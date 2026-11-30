@@ -1,0 +1,30 @@
+{
+  "pass": true,
+  "deterministic_rerun_ignoring_durations": true,
+  "export_ordinals": {
+    "1": "sb_abi_version",
+    "2": "sb_add_impulse",
+    "3": "sb_copy_beams",
+    "4": "sb_copy_nodes",
+    "5": "sb_copy_vertices",
+    "6": "sb_create",
+    "7": "sb_destroy",
+    "8": "sb_raycast",
+    "9": "sb_step",
+    "10": "sb_copy_ccd_stats"
+  },
+  "objects": {
+    "rest": {
+      "sha256": "674dfc497a1b0dde6665d3a78ffbfbfdcbd3fae4ad1ea605c93229150c2dc827",
+      "sum_oriented_collision_volume_m3": 1.0499999999999998,
+      "time_s": 0
+    },
+    "contact": {
+      "sha256": "e64c178089f581e3478decace8cde341c2457fb5a922014f2ec1f812daf553ad",
+      "sum_oriented_collision_volume_m3": 0.9694361160775321,
+      "time_s": 0.07916666666666666
+    }
+  },
+  "dll_sha256": "b88d7a29026d2a39b66d44a7def3b9527bef88bc50e6fc0ef2d8fc3b2e96dfe9",
+  "exe_sha256": "1a0aab9ea100a049f536d50deecaf111fad4aec0d46ad41f3fd4120aa814c570"
+}

@@ -1,0 +1,4 @@
+export	executable	initialized
+?nativeInit@@YAX_K@Z	true	true
+?nativePush64@@YAX_K@Z	true	true
+?nativeCall@@YAPEA_KXZ	true	true

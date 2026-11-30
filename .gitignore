@@ -1,0 +1,15 @@
+/build/
+/lidar/build/
+/softbody/bin/
+/softbody/baseline-src/*.dll
+/softbody/baseline-src/*.exe
+/softbody/baseline-src/*.a
+/bridge/bin/
+/suspension/bin/
+/rage-adapter/bin/
+/hybrid/*/bin/
+/hybrid/*/build/
+/continuation/*/build/
+/towing/run/
+/towing/tow_chain.exe
+__pycache__/

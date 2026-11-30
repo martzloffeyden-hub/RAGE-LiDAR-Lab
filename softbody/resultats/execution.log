@@ -1,0 +1,22 @@
+240 Hz suspension sag 0.0981001 m, force 2746.8 N
+480 Hz suspension sag 0.0981 m, force 2746.8 N
+Finite plate fraction 0.6, front x 0.549988, residual 0, contacts 7
+Finite plate fraction 0.6, front x 0.549852, residual 0, contacts 3
+Exact endpoint patch maxima 0.55 m and 0.549992 m
+Obstacle order first 0.6, impulse -268.383 vs -268.383, active 3 vs 3, front x 0.549852
+PASS: ABI, oscillator, plasticity, suspension, friction, CCD, BVH and detachable part
+Wall 1 m/s 240 Hz volume 0, impulse residual 9.06643e-11, penetration 0, contacts 71
+Wall 5 m/s 240 Hz volume 0, impulse residual 1.16487e-10, penetration 0, contacts 97
+Wall 5 m/s 480 Hz volume 0, impulse residual 3.10504e-10, penetration 0, contacts 205
+Wall 5 m/s 960 Hz volume 0, impulse residual 3.57574e-09, penetration 0, contacts 429
+Wall 8 m/s 240 Hz volume 0, impulse residual 1.41114e-10, penetration 0, contacts 185
+Wall 8 m/s 240 Hz volume 0.25, impulse residual 1.70846e-10, penetration 0, contacts 194
+Wall 8 m/s 480 Hz volume 0.25, impulse residual 2.07136e-10, penetration 0, contacts 302
+1 m/s 240 Hz, volume 0, signed min 0.963902, ray pairs 45
+5 m/s 240 Hz, volume 0, signed min 0.758184, ray pairs 45
+5 m/s 480 Hz, volume 0, signed min 0.733456, ray pairs 45
+5 m/s 960 Hz, volume 0, signed min 0.717685, ray pairs 45
+8 m/s 240 Hz, volume 0, signed min -0.852766, ray pairs 45
+8 m/s 240 Hz, volume 0.25, signed min 0.24308, ray pairs 45
+8 m/s 480 Hz, volume 0.25, signed min 0.24756, ray pairs 45
+PASS: seven wall impacts, dynamic raycasting and export, solver and ray capacity

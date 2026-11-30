@@ -1,0 +1,4 @@
+bodies,samples,scheduled_shots,shots_with_returns,p95_physics_ms,p95_publication_ms,p95_rays_ms,p95_total_ms
+16,40,231481,21947,0.4844,0.0765,0.6243,1.0403
+64,40,231481,22019,0.7551,0.3274,0.6621,1.5094
+256,40,231481,22019,2.8182,0.787,0.8043,4.1514

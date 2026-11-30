@@ -1,0 +1,105 @@
+{
+  "rays_per_full_turn": 28939,
+  "rays_per_window_60_hz": [
+    4817,
+    4826
+  ],
+  "ply_points": 20858,
+  "ply_points_on_moving_instances": 4014,
+  "ply_rings": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15
+  ],
+  "benchmark_samples_per_mode": 32,
+  "maturation": {
+    "frames": 120,
+    "scheduled_shots_per_mode": 578704,
+    "shots_per_frame": [
+      4817,
+      4826
+    ],
+    "detected_shots_per_mode": {
+      "legacy": 287289,
+      "pinhole": 287289,
+      "beam": 287428
+    },
+    "percentiles_ms": {
+      "input_vertices_ms": {
+        "p50": 0.1073,
+        "p95": 0.145,
+        "p99": 0.1651
+      },
+      "mesh_refit_ms": {
+        "p50": 0.7325,
+        "p95": 0.891,
+        "p99": 0.9305
+      },
+      "pose_refit_ms": {
+        "p50": 0.0677,
+        "p95": 0.076,
+        "p99": 0.1078
+      },
+      "sensor_ms": {
+        "p50": 0.3875,
+        "p95": 0.4247,
+        "p99": 0.4493
+      },
+      "legacy_ms": {
+        "p50": 1.8823,
+        "p95": 3.0486,
+        "p99": 3.4401
+      },
+      "pinhole_ms": {
+        "p50": 1.917,
+        "p95": 3.1033,
+        "p99": 4.2201
+      },
+      "beam_ms": {
+        "p50": 7.243,
+        "p95": 11.4056,
+        "p99": 13.2172
+      },
+      "legacy_total_ms": {
+        "p50": 3.2281,
+        "p95": 4.4064,
+        "p99": 4.7495
+      },
+      "pinhole_total_ms": {
+        "p50": 3.2203,
+        "p95": 4.5669,
+        "p99": 5.5792
+      },
+      "beam_total_ms": {
+        "p50": 8.5532,
+        "p95": 12.6906,
+        "p99": 14.7215
+      }
+    }
+  },
+  "sha256": {
+    "lidar_lab.dll": "54fad559a41e1189bf11cb8e1dce091e1dfdf0cf502e815cce33095fa61db27d",
+    "lidar_bench.exe": "40b3150ad59101480e9255cd22fe13850bfddf883319843eeda990faf163384c",
+    "lidar_maturation.exe": "86f6a40fe2d54c90ed025270beea233dcf32fc3580992a541e3f3e867a41e7ca",
+    "exemple_c.exe": "60ba5cff14192c4c4a912040e1de7b9e9a9185a1a4351a976762265a9b24edf0",
+    "abi-resultat.txt": "304c85b7ca993c9d64ce7180097b9b018507ff435fcb65cb8b1a865ba72fb994",
+    "resultats.txt": "38d0e12b18f3727d0ea83d24ca239846a9e3f9b7c4f0f21190a065ee3013f05e",
+    "benchmark.csv": "9a9386d8480593ae6fb743f703567c0d8fe6b184ef9031e4030e2c50700d74c0",
+    "dense-motion.ply": "5291a9244d411618af50ee4878992c57c1bbef823223dd802d90e2b23cb6e553",
+    "maturation.csv": "92516a6c31f57850b04428a61daf8b6f537d622938014cc94e12b0ecf93bb942",
+    "maturation-resultats.txt": "b49b90677ec61b4eda350d7adb0baed01d99b8b0d3cb842ab3ee57354f32f37e"
+  }
+}

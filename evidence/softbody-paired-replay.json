@@ -1,0 +1,260 @@
+{
+  "pairs": 5,
+  "step_hz": 240,
+  "substeps_per_frame": 4,
+  "iterations_per_substep": 8,
+  "tests": {
+    "baseline": {
+      "bench_sha256": "bce7f185df67857ae89d626896390174234189e92a80a7352713f73e476f0eda",
+      "dll_sha256": "0cc2e989941fc297a3730e05dfca701bbcf9c4ff82f39471268d55d819b90fb5",
+      "runs": [
+        [
+          {
+            "instances": 1,
+            "samples": 150,
+            "p50_ms": 0.053,
+            "p95_ms": 0.1001,
+            "p99_ms": 0.1308
+          },
+          {
+            "instances": 4,
+            "samples": 150,
+            "p50_ms": 0.2079,
+            "p95_ms": 0.396,
+            "p99_ms": 0.5004
+          },
+          {
+            "instances": 16,
+            "samples": 150,
+            "p50_ms": 1.495,
+            "p95_ms": 1.7176,
+            "p99_ms": 1.9759
+          }
+        ],
+        [
+          {
+            "instances": 1,
+            "samples": 150,
+            "p50_ms": 0.0502,
+            "p95_ms": 0.0959,
+            "p99_ms": 0.9126
+          },
+          {
+            "instances": 4,
+            "samples": 150,
+            "p50_ms": 0.2151,
+            "p95_ms": 0.4033,
+            "p99_ms": 0.4349
+          },
+          {
+            "instances": 16,
+            "samples": 150,
+            "p50_ms": 0.8426,
+            "p95_ms": 1.5312,
+            "p99_ms": 1.5878
+          }
+        ],
+        [
+          {
+            "instances": 1,
+            "samples": 150,
+            "p50_ms": 0.0547,
+            "p95_ms": 0.0987,
+            "p99_ms": 0.1328
+          },
+          {
+            "instances": 4,
+            "samples": 150,
+            "p50_ms": 0.2521,
+            "p95_ms": 0.4735,
+            "p99_ms": 0.5735
+          },
+          {
+            "instances": 16,
+            "samples": 150,
+            "p50_ms": 1.5138,
+            "p95_ms": 1.6646,
+            "p99_ms": 1.8604
+          }
+        ],
+        [
+          {
+            "instances": 1,
+            "samples": 150,
+            "p50_ms": 0.0517,
+            "p95_ms": 0.0681,
+            "p99_ms": 0.1095
+          },
+          {
+            "instances": 4,
+            "samples": 150,
+            "p50_ms": 0.206,
+            "p95_ms": 0.4159,
+            "p99_ms": 0.437
+          },
+          {
+            "instances": 16,
+            "samples": 150,
+            "p50_ms": 0.9281,
+            "p95_ms": 1.5484,
+            "p99_ms": 2.0627
+          }
+        ],
+        [
+          {
+            "instances": 1,
+            "samples": 150,
+            "p50_ms": 0.0862,
+            "p95_ms": 0.0943,
+            "p99_ms": 0.1203
+          },
+          {
+            "instances": 4,
+            "samples": 150,
+            "p50_ms": 0.1987,
+            "p95_ms": 0.3552,
+            "p99_ms": 0.3947
+          },
+          {
+            "instances": 16,
+            "samples": 150,
+            "p50_ms": 1.318,
+            "p95_ms": 1.5053,
+            "p99_ms": 1.5999
+          }
+        ]
+      ],
+      "median_p95_ms_by_instances": {
+        "1": 0.0959,
+        "4": 0.4033,
+        "16": 1.5484
+      }
+    },
+    "candidate": {
+      "bench_sha256": "d8b5270c461adbd0c1c3fff6f98702d0988c49b3db1845b35e24ab106d4687c7",
+      "dll_sha256": "bb7be9d360bbd3d50bce940e093ad018137efd9935472b7335b081a201c1a396",
+      "runs": [
+        [
+          {
+            "instances": 1,
+            "samples": 150,
+            "p50_ms": 0.0818,
+            "p95_ms": 0.1663,
+            "p99_ms": 0.2026
+          },
+          {
+            "instances": 4,
+            "samples": 150,
+            "p50_ms": 0.194,
+            "p95_ms": 0.353,
+            "p99_ms": 0.3692
+          },
+          {
+            "instances": 16,
+            "samples": 150,
+            "p50_ms": 1.3076,
+            "p95_ms": 2.5531,
+            "p99_ms": 2.8906
+          }
+        ],
+        [
+          {
+            "instances": 1,
+            "samples": 150,
+            "p50_ms": 0.08,
+            "p95_ms": 0.1476,
+            "p99_ms": 0.2723
+          },
+          {
+            "instances": 4,
+            "samples": 150,
+            "p50_ms": 0.3277,
+            "p95_ms": 0.6623,
+            "p99_ms": 0.6986
+          },
+          {
+            "instances": 16,
+            "samples": 150,
+            "p50_ms": 1.2388,
+            "p95_ms": 2.4107,
+            "p99_ms": 2.5385
+          }
+        ],
+        [
+          {
+            "instances": 1,
+            "samples": 150,
+            "p50_ms": 0.082,
+            "p95_ms": 0.1711,
+            "p99_ms": 0.2075
+          },
+          {
+            "instances": 4,
+            "samples": 150,
+            "p50_ms": 0.3329,
+            "p95_ms": 0.6597,
+            "p99_ms": 0.7419
+          },
+          {
+            "instances": 16,
+            "samples": 150,
+            "p50_ms": 1.264,
+            "p95_ms": 2.5681,
+            "p99_ms": 2.6651
+          }
+        ],
+        [
+          {
+            "instances": 1,
+            "samples": 150,
+            "p50_ms": 0.083,
+            "p95_ms": 0.1595,
+            "p99_ms": 0.1776
+          },
+          {
+            "instances": 4,
+            "samples": 150,
+            "p50_ms": 0.3315,
+            "p95_ms": 0.6369,
+            "p99_ms": 0.6674
+          },
+          {
+            "instances": 16,
+            "samples": 150,
+            "p50_ms": 1.2662,
+            "p95_ms": 2.3868,
+            "p99_ms": 2.5914
+          }
+        ],
+        [
+          {
+            "instances": 1,
+            "samples": 150,
+            "p50_ms": 0.075,
+            "p95_ms": 0.1731,
+            "p99_ms": 0.1828
+          },
+          {
+            "instances": 4,
+            "samples": 150,
+            "p50_ms": 0.3024,
+            "p95_ms": 0.7039,
+            "p99_ms": 0.7792
+          },
+          {
+            "instances": 16,
+            "samples": 150,
+            "p50_ms": 1.1887,
+            "p95_ms": 2.6509,
+            "p99_ms": 2.7689
+          }
+        ]
+      ],
+      "median_p95_ms_by_instances": {
+        "1": 0.1663,
+        "4": 0.6597,
+        "16": 2.5531
+      }
+    }
+  }
+}

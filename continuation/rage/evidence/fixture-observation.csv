@@ -1,0 +1,7 @@
+control,result
+invalid_admission_no_calls,pass
+matrix_order_and_independent_readiness,pass
+nonfinite_pose,pass
+wrong_handed_basis,pass
+frame_advanced,pass
+recycled_handle,pass

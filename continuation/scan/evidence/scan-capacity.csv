@@ -1,0 +1,4 @@
+pieces,samples,shots_per_mode,unique_triangles,total_instances,p95_warm_ms,p95_cold_ms,warm_mesh_builds,cold_mesh_builds
+4,24,138888,18440,56,11.8356,23.6146,0,432
+12,24,138888,18440,56,13.9869,28.0518,0,432
+32,24,138888,18440,56,12.9569,29.539,0,432

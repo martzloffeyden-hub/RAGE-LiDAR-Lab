@@ -1,0 +1,16 @@
+PASS refits: swept bounds, independent clocks, shared instances, copy and failure atomicity
+PASS geometry: analytic bent normal, degenerate recovery, combined deformation and rotation
+PASS refit oracle: 9225 rays against independently rebuilt shot-time scenes
+PASS receiver: temporal separation, calibrated gain, attenuation, gates, modes, optical budget, overlap
+PASS footprint: opaque edge and power partition, seeded replay, parallel batches, capacity flags
+BENCH: 120 frames, 12 warm-up, four trace lanes, 578704 scheduled shots per mode, 333 instances, 431168 instanced triangles, 8 independently deforming meshes with 9600 triangles total
+input_vertices p50/p95/p99 ms 0.107 0.145 0.165
+mesh_refit p50/p95/p99 ms 0.733 0.891 0.930
+pose_refit p50/p95/p99 ms 0.068 0.076 0.108
+sensor p50/p95/p99 ms 0.388 0.425 0.449
+legacy p50/p95/p99 ms 1.882 3.049 3.440
+pinhole p50/p95/p99 ms 1.917 3.103 4.220
+beam p50/p95/p99 ms 7.243 11.406 13.217
+legacy_total p50/p95/p99 ms 3.228 4.406 4.750
+pinhole_total p50/p95/p99 ms 3.220 4.567 5.579
+beam_total p50/p95/p99 ms 8.553 12.691 14.721

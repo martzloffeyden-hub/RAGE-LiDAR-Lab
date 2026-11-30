@@ -1,0 +1,53 @@
+{
+  "equivalent_dense_windows": 120,
+  "scenarios": {
+    "automatic_333_0": {
+      "windows": 120,
+      "shots": 578704,
+      "optical_hits": 258117,
+      "pose_tree_rebuilds": 2,
+      "consolidated_layers": 0,
+      "p95_ms": {
+        "publish_ms": 0.1419,
+        "trace_and_schedule_ms": 1.3205,
+        "total_ms": 1.4865
+      }
+    },
+    "automatic_333_8": {
+      "windows": 120,
+      "shots": 578704,
+      "optical_hits": 258117,
+      "pose_tree_rebuilds": 2,
+      "consolidated_layers": 2,
+      "p95_ms": {
+        "publish_ms": 0.8873,
+        "trace_and_schedule_ms": 1.5362,
+        "total_ms": 2.3443
+      }
+    },
+    "automatic_1024_48": {
+      "windows": 120,
+      "shots": 578704,
+      "optical_hits": 271809,
+      "pose_tree_rebuilds": 240,
+      "consolidated_layers": 240,
+      "p95_ms": {
+        "publish_ms": 6.1649,
+        "trace_and_schedule_ms": 3.1471,
+        "total_ms": 8.8707
+      }
+    },
+    "preserve_tree_1024_48": {
+      "windows": 120,
+      "shots": 578704,
+      "optical_hits": 271809,
+      "pose_tree_rebuilds": 2,
+      "consolidated_layers": 0,
+      "p95_ms": {
+        "publish_ms": 7.4813,
+        "trace_and_schedule_ms": 2.2712,
+        "total_ms": 9.5169
+      }
+    }
+  }
+}

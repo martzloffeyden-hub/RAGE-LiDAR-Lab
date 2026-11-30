@@ -1,0 +1,12 @@
+LIBRARY SoftBodyCore
+EXPORTS
+    sb_abi_version    @1
+    sb_add_impulse    @2
+    sb_copy_beams     @3
+    sb_copy_nodes     @4
+    sb_copy_vertices  @5
+    sb_create         @6
+    sb_destroy        @7
+    sb_raycast        @8
+    sb_step           @9
+    sb_copy_ccd_stats @10

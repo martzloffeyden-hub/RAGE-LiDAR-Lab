@@ -1,0 +1,42 @@
+{
+  "offset_reference_to_com_m": [
+    0.25000000000000006,
+    -0.3,
+    0.11999999999999998
+  ],
+  "linear_response_per_native_unit": 0.0010416666666666667,
+  "angular_impulse_response_columns": [
+    [
+      0.0012000000000000001,
+      0.00010999999999999999,
+      -8e-05
+    ],
+    [
+      0.00011000000000000002,
+      0.0014,
+      0.00015000000000000001
+    ],
+    [
+      -8e-05,
+      0.00015,
+      0.0010999999999999998
+    ]
+  ],
+  "angular_map_max_asymmetry": 2.710505431213761e-20,
+  "angular_map_symmetric_part_positive_definite": true,
+  "fitted": {
+    "max_delta_omega_error": 2.2898349882893854e-16,
+    "max_delta_v_error": 0.0
+  },
+  "held_out": {
+    "max_delta_omega_error": 1.1188630228279524e-16,
+    "max_delta_v_error": 0.0
+  },
+  "held_out_count": 4,
+  "native_units_per_newton_second": 0.8,
+  "synthetic_control": {
+    "assertions_pass": true,
+    "singular_rejected": true,
+    "five_pct_angular_perturbation_residual": 0.010222659941991598
+  }
+}

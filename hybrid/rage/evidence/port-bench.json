@@ -1,0 +1,1 @@
+{"assertions_pass": true, "random_wrenches": 4096, "max_linear_residual_ns": 5.0242958677880805E-15, "max_angular_residual_nms": 3.5704330589399866E-14, "transport_relative_linear_error": 1.6879191377938696E-08, "transport_relative_angular_error": 2.9344473958454291E-08, "rejected_quantized_away_lever": true, "touched_gta": false}

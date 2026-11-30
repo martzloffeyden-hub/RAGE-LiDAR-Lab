@@ -1,0 +1,9 @@
+PASS two layers, independent meshes, immutable views, topology and LOD, partial failures, clocks
+PASS four retained readers and deterministic backpressure
+PASS dense layer consolidation after failed collision staging
+PASS 512 generations reused across four tracing threads
+PASS SoftBody x64 endpoints optical=4.02 m collision=3.965 m, retained view outlived owner
+BENCH automatic 333 rigid, 0 deforming, 120 windows, 258117 optical hits, p95 publish/trace/total 0.1419/1.3205/1.4865 ms; LOD publish 0.2659/0.2122 ms; first slot builds 56.8826/59.4539 ms; results 3d82eaa35d084e7b
+BENCH automatic 333 rigid, 8 deforming, 120 windows, 258117 optical hits, p95 publish/trace/total 0.8873/1.5362/2.3443 ms; LOD publish 0.7979/0.7712 ms; first slot builds 57.1262/55.5989 ms; results 64459ff3bb1611cd
+BENCH automatic 1024 rigid, 48 deforming, 120 windows, 271809 optical hits, p95 publish/trace/total 6.1649/3.1471/8.8707 ms; LOD publish 2.6399/2.7153 ms; first slot builds 84.5687/99.5099 ms; results 2db39a006ace1a33
+BENCH preserve_tree 1024 rigid, 48 deforming, 120 windows, 271809 optical hits, p95 publish/trace/total 7.4813/2.2712/9.5169 ms; LOD publish 5.8439/3.684 ms; first slot builds 102.9535/106.0275 ms; results 2db39a006ace1a33

@@ -1,0 +1,292 @@
+{
+  "analysis": "REA 6.10.1 static managed member, managed native boundary, and PE export inspection",
+  "managed_api_version": "3.7.0.188",
+  "managed_api_sha256": "3b2cd1a998d278f584c287bb05bbe14d1699ce0e4f117b62038f25fa19427951",
+  "dispatcher_sha256": "ac7431af952bbdffe2499d68e9e71616e974fd03eeebbd1279bca2615acbd9d9",
+  "pe_exports_sha256": "126be57ca9dca00e471f9de611766009c900aad88f89ae6c2926ec62e5aaeb4f",
+  "api_boundaries": [
+    {
+      "name": "GTA.Entity.get_Position",
+      "token": "0x060001ec",
+      "native_hashes": [
+        "0x3FEF770D40960D5A"
+      ],
+      "observed_calls": [
+        "GTA.Native.Function.Call"
+      ]
+    },
+    {
+      "name": "GTA.Entity.get_Quaternion",
+      "token": "0x060001f5",
+      "native_hashes": [
+        "0x7B3703D2D32DFA18"
+      ],
+      "observed_calls": [
+        "GTA.Native.Function.Call",
+        "GTA.Math.Quaternion..ctor"
+      ]
+    },
+    {
+      "name": "GTA.Entity.get_Velocity",
+      "token": "0x06000206",
+      "native_hashes": [
+        "0x4805D2B1D8CF94A9"
+      ],
+      "observed_calls": [
+        "GTA.Native.Function.Call"
+      ]
+    },
+    {
+      "name": "GTA.Entity.get_RotationVelocity",
+      "token": "0x060002ac",
+      "native_hashes": [
+        "0x213B91045D09B983"
+      ],
+      "observed_calls": [
+        "GTA.Native.Function.Call"
+      ]
+    },
+    {
+      "name": "GTA.Entity.get_WorldRotationVelocity",
+      "token": "0x06000208",
+      "native_hashes": [],
+      "observed_calls": [
+        "GTA.Entity.TryGetMemoryAddress",
+        "GTA.Math.Vector3.get_Zero",
+        "SHVDN.NativeMemory.GetEntityAngularVelocity",
+        "GTA.Math.Vector3..ctor"
+      ]
+    },
+    {
+      "name": "GTA.Entity.get_CenterOfGravityOffset",
+      "token": "0x06000283",
+      "native_hashes": [
+        "0x8214A4B5A7A33612"
+      ],
+      "observed_calls": [
+        "GTA.Native.Function.Call"
+      ]
+    },
+    {
+      "name": "GTA.Entity.get_HasCollided",
+      "token": "0x06000253",
+      "native_hashes": [
+        "0x8BAD02F0368D9E14"
+      ],
+      "observed_calls": [
+        "GTA.Native.Function.Call"
+      ]
+    },
+    {
+      "name": "GTA.Entity.TryGetPhysicalEntityFromLastCollisionRecord",
+      "token": "0x06000259",
+      "native_hashes": [],
+      "observed_calls": [
+        "SHVDN.NativeMemory.GetPhysicalEntityHandleFromLastCollisionEntryOfEntity",
+        "GTA.Entity.FromHandle"
+      ]
+    },
+    {
+      "name": "GTA.Entity.SetNoCollision",
+      "token": "0x0600025e",
+      "native_hashes": [
+        "0xA53ED5520C07654A"
+      ],
+      "observed_calls": [
+        "GTA.Native.Function.Call"
+      ]
+    },
+    {
+      "name": "GTA.Entity.ApplyWorldForceWorldOffset",
+      "token": "0x06000288",
+      "native_hashes": [],
+      "observed_calls": [
+        "GTA.Entity.ApplyForceInternal"
+      ]
+    },
+    {
+      "name": "GTA.Entity.ApplyForceInternal",
+      "token": "0x0600028c",
+      "native_hashes": [
+        "0xC5F68BE9613E2D18"
+      ],
+      "observed_calls": [
+        "GTA.Native.Function.Call"
+      ]
+    },
+    {
+      "name": "GTA.Entity.set_IsCollisionEnabled",
+      "token": "0x0600025b",
+      "native_hashes": [
+        "0x1A9205C1B9EE827F"
+      ],
+      "observed_calls": [
+        "GTA.Native.Function.Call"
+      ]
+    },
+    {
+      "name": "GTA.EntityBone.get_PoseMatrix",
+      "token": "0x060002bb",
+      "native_hashes": [],
+      "observed_calls": [
+        "GTA.EntityBone.get_Owner",
+        "GTA.EntityBone.get_Index",
+        "SHVDN.NativeMemory.GetEntityBoneObjectMatrixAddress",
+        "GTA.Math.Matrix.get_Zero",
+        "SHVDN.MemDataMarshal.ReadMatrix",
+        "GTA.Math.Matrix..ctor"
+      ]
+    },
+    {
+      "name": "GTA.EntityBone.set_PoseMatrix",
+      "token": "0x060002bc",
+      "native_hashes": [],
+      "observed_calls": [
+        "GTA.EntityBone.get_Owner",
+        "GTA.EntityBone.get_Index",
+        "SHVDN.NativeMemory.GetEntityBoneObjectMatrixAddress",
+        "GTA.Math.Matrix.ToArray",
+        "SHVDN.MemDataMarshal.WriteMatrix"
+      ]
+    },
+    {
+      "name": "GTA.EntityBone.set_RelativeMatrix",
+      "token": "0x060002be",
+      "native_hashes": [],
+      "observed_calls": [
+        "GTA.EntityBone.get_Owner",
+        "GTA.EntityBone.get_Index",
+        "SHVDN.NativeMemory.GetEntityBoneGlobalMatrixAddress",
+        "GTA.Math.Matrix.ToArray",
+        "SHVDN.MemDataMarshal.WriteMatrix"
+      ]
+    },
+    {
+      "name": "GTA.Vehicle.get_HandlingData",
+      "token": "0x06000865",
+      "native_hashes": [],
+      "observed_calls": [
+        "GTA.Entity.TryGetMemoryAddress",
+        "Vehicle.get_HandlingDataOffset",
+        "GTA.HandlingData..ctor",
+        "Vehicle.get_HandlingDataOffset",
+        "SHVDN.MemDataMarshal.ReadAddress",
+        "GTA.HandlingData..ctor"
+      ]
+    },
+    {
+      "name": "GTA.Vehicle.ApplyDamageDeformation",
+      "token": "0x060008d7",
+      "native_hashes": [
+        "0xA1DD317EA8FD4F29"
+      ],
+      "observed_calls": [
+        "GTA.Native.Function.Call"
+      ]
+    },
+    {
+      "name": "GTA.HandlingData.get_Mass",
+      "token": "0x0600077a",
+      "native_hashes": [],
+      "observed_calls": [
+        "GTA.HandlingData.get_IsValid",
+        "GTA.HandlingData.get_MemoryAddress",
+        "SHVDN.MemDataMarshal.ReadFloat"
+      ]
+    },
+    {
+      "name": "GTA.HandlingData.get_CenterOfMassOffset",
+      "token": "0x06000758",
+      "native_hashes": [],
+      "observed_calls": [
+        "GTA.HandlingData.get_IsValid",
+        "GTA.Math.Vector3.get_Zero",
+        "GTA.HandlingData.get_MemoryAddress",
+        "SHVDN.MemDataMarshal.ReadVector3",
+        "GTA.Math.Vector3..ctor"
+      ]
+    },
+    {
+      "name": "GTA.HandlingData.get_InertiaMultiplier",
+      "token": "0x0600076c",
+      "native_hashes": [],
+      "observed_calls": [
+        "GTA.HandlingData.get_IsValid",
+        "GTA.Math.Vector3.get_Zero",
+        "GTA.HandlingData.get_MemoryAddress",
+        "SHVDN.MemDataMarshal.ReadVector3",
+        "GTA.Math.Vector3..ctor"
+      ]
+    },
+    {
+      "name": "GTA.VehicleWheel.get_LastContactPosition",
+      "token": "0x060009c3",
+      "native_hashes": [],
+      "observed_calls": [
+        "GTA.VehicleWheel.TryGetMemoryAddress",
+        "GTA.Math.Vector3.get_Zero",
+        "SHVDN.MemDataMarshal.ReadVector3",
+        "GTA.Math.Vector3..ctor"
+      ]
+    },
+    {
+      "name": "GTA.VehicleWheel.get_IsTouchingSurface",
+      "token": "0x060009cb",
+      "native_hashes": [],
+      "observed_calls": [
+        "GTA.VehicleWheel.TryGetMemoryAddress",
+        "GTA.VehicleWheel.get_Vehicle",
+        "GTA.Entity.get_MemoryAddress",
+        "Vehicle.IsWheelTouchingSurface"
+      ]
+    }
+  ],
+  "function_call_overloads_reaching_native_invoke": 36,
+  "invoke_batch_calls": [
+    "NativeInit",
+    "NativePush64",
+    "NativeCall",
+    "ConvertPrimitiveArguments",
+    "InvokeInternal"
+  ],
+  "invoke_tls_observation": [
+    [
+      "0x06000112",
+      47
+    ],
+    [
+      "0x06000114",
+      40
+    ]
+  ],
+  "dispatcher_export_pairs": [
+    {
+      "name": "NativeInit",
+      "declared_import": "?nativeInit@@YAX_K@Z",
+      "target_dll": "ScriptHookV.dll",
+      "non_forwarded_pe_export": true
+    },
+    {
+      "name": "NativePush64",
+      "declared_import": "?nativePush64@@YAX_K@Z",
+      "target_dll": "ScriptHookV.dll",
+      "non_forwarded_pe_export": true
+    },
+    {
+      "name": "NativeCall",
+      "declared_import": "?nativeCall@@YAPEA_KXZ",
+      "target_dll": "ScriptHookV.dll",
+      "non_forwarded_pe_export": true
+    }
+  ],
+  "compiled_port_plain_world_external_impulse": {
+    "il_argument_constants": [
+      3,
+      0,
+      0,
+      0
+    ],
+    "call": "GTA.Entity.ApplyWorldForceWorldOffset",
+    "call_offset": 569
+  }
+}

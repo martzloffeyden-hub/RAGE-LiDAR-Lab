@@ -1,0 +1,14 @@
+metric,value
+windows_before_injected_failure,3
+shots_before_injected_failure,2
+exact_boundary_shot_id,1
+exact_boundary_time_ns,2304
+late_failure_retry_built_meshes,2
+finite_beam_partition_shots,5792
+published_concurrent_batches,96
+reader_threads,4
+distinct_mobile_impacts,10
+impact_scan_windows,11
+impact_scan_shots,5792
+impact_scan_returns,1561
+impact_scan_max_distance_error_m,3.233673684377436e-08
