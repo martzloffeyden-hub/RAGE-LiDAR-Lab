@@ -1,56 +1,58 @@
-# AI contribution record
+# Research credits
 
-This investigation used OpenAI Codex with independent coding agents. The contributions below identify responsibilities and the checks associated with each result.
+Codex and Claude contributed to the implementation and verification recorded below. The project collaborator defined the offline and story-mode scope and supplied the observation that motivated the convoy study.
 
-| Contributor | Work and verification |
-| --- | --- |
-| Codex coordinator | Ran REA and independent Ghidra and Python static checks against separately held copies. Examined metadata and fragment layout. Built the Blender fixture, .NET interop, two-mass suspension reference and optional story-mode telemetry adapter. Verified the offline package and prepared the runtime gates. |
-| Codex LiDAR agent | Implemented temporal mesh and pose refits, finite beam sampling, optical attenuation and receiver selection. Wrote analytical and geometric regression fixtures and produced timed scan data. |
-| Codex SoftBody agent | Implemented continuous triangle contact and solver validation. Rebuilt the Windows x64 library, measured penetration and momentum, and checked the exported visual and collision surfaces. |
-| Codex convoy agent | Built the synthetic rigid-chain study and longitudinal reference. Swept chain lengths, solver schedules and contact settings with repeatability checks. |
-| Project collaborator | Set the story-mode scope and offline constraint and supplied the convoy observation that motivated the secondary study. |
+## Initial research
 
-Claims in the accompanying reports are scoped to the recorded inputs and checks. Open game-runtime questions are collected in [the deferred validation plan](GTA_VALIDATION.md).
+| Work | Evidence and deliverables | Credit |
+| --- | --- | --- |
+| RAGE static analysis | The static review cross-checked results from REA, Ghidra and Python on separate copies. It covered metadata and fragment layout. | Codex coordinator |
+| Offline integration | The Blender fixture, .NET bridge and two-mass suspension model supported the offline package checks. The optional story-mode telemetry adapter has a separate validation plan. | Codex coordinator |
+| LiDAR | Time-dependent mesh and pose refits, finite beam sampling, optical attenuation and receiver selection. The regression fixtures include analytic cases, geometric checks and scan timings. | Codex LiDAR agent |
+| SoftBody | Continuous triangle contact and solver tests. The Windows x64 build was checked for penetration, momentum and consistency of the exported visual and collision surfaces. | Codex SoftBody agent |
+| Convoy | Synthetic rigid-chain model and longitudinal reference, with repeatability checks across chain lengths, solver schedules and contact settings. | Codex convoy agent |
 
 ## Hybrid phase
 
-| Contributor | Work and verification |
-| --- | --- |
-| Codex coordinator | Built the rational clock and exchange solver, checked delayed feedback, integrated mobile SoftBody response and rollback, compiled the managed bridge, and replayed the full package. |
-| Codex mobile contact agent | Implemented triangle CCD across moving bodies, feature manifolds, event enumeration, temporal broad-phase pruning and independent continuous SAT controls. |
-| Codex geometry agent | Implemented coherent double-buffered scene publication, LOD changes and reader backpressure. Measured the warmed path and cold catalog switching. |
-| Codex RAGE boundary agent | Verified public wrapper dispatch using REA and Ghidra. Built the optional Windows managed port and calibrated impulse reconstruction against synthetic fixtures. |
+| Work | Evidence and deliverables | Credit |
+| --- | --- | --- |
+| Host exchange | Rational clock, exchange solver, mobile SoftBody response and rollback, and the managed bridge. The offline replay checked delayed feedback. | Codex coordinator |
+| Mobile contacts | Triangle collision detection across moving bodies, feature manifolds, event enumeration and temporal broad-phase pruning. Independent continuous separating-axis tests served as a check. | Codex mobile contact agent |
+| Geometry publication | Double-buffered scene publication, level-of-detail changes and reader backpressure. Timings cover warmed operation and cold catalog switching. | Codex geometry agent |
+| RAGE boundary | Public wrapper dispatch checks with REA and Ghidra, an optional Windows managed port and impulse reconstruction calibrated on synthetic fixtures. | Codex RAGE boundary agent |
 
 ## Continuation
 
-| Contributor | Work and verification |
-| --- | --- |
-| Codex coordinator | Added circular Coulomb projection, persistent planar support, retiming under load and regression fixtures. Integrated and rebuilt the public source package. |
-| Codex scan agent | Implemented atomic scan-window assembly, failure injection, independent motion oracle and reader and capacity tests. |
-| Codex host acknowledgement agent | Implemented and exercised the calibrated acknowledgement gate against the native ledger and a synthetic host. |
-| Codex RAGE asset agent | Recorded targeted managed call evidence and implemented the operator-invoked fixture observation adapter. |
+| Work | Evidence and deliverables | Credit |
+| --- | --- | --- |
+| Hybrid solver and packaging | Circular Coulomb projection, persistent planar support, retiming under load, the associated regression fixtures and a rebuilt public package. | Codex coordinator |
+| Scan assembly | Atomic scan windows with failure injection, an independent motion oracle and reader and capacity tests. | Codex scan agent |
+| Host acknowledgement | Calibrated acknowledgement gate, exercised against the native ledger and a synthetic host. | Codex host acknowledgement agent |
+| Fixture observation | Static evidence for managed calls and an observation adapter invoked by the operator. | Codex RAGE asset agent |
 
 ## Mission 06
 
-| Contributor | Work and verification |
-| --- | --- |
-| Claude | Proposed the collect-then-sweep contact method and supplied the independent Mission 04/05 analysis that informed the materialized Mission 05 kernel. |
-| Codex coordinator | Built the T-junction and overlap controls, rational ray oracle and eligible world-plane prototype. Replayed the C ABI, offline scan and native controls and curated the reproducible source snapshot. |
-| Codex BVH agent | Isolated mesh reconstruction cadence, ran the balanced three-variant replay and computed paired uncertainty by phase and rebuild status. |
-| Codex geometry and timing agent | Audited exact geometry witnesses and tested collision-window guarantees under one burst of faults. |
-| Codex reviewer | Independently checked a LiDAR counterexample against the raw measurements, reconciled the geometry aggregates and recalculated the BVH timing estimates. |
+| Work | Evidence and deliverables | Credit |
+| --- | --- | --- |
+| Contact collection | The collect-then-sweep method and the independent review of Missions 04–05 informed the Mission 05 kernel. | Claude |
+| LiDAR seams and overlaps | T-junction and overlap controls, a rational ray oracle and an experimental world-plane implementation. The source snapshot supports C ABI, native and offline scan replays. | Codex coordinator |
+| BVH rebuild cadence | Balanced three-variant replay and paired uncertainty estimates by firing phase and rebuild status. | Codex BVH agent |
+| Geometry and timing | Exact geometry witnesses and collision-window guarantees tested under one burst of faults. | Codex geometry and timing agent |
+| Independent checks | One LiDAR counterexample checked against raw measurements, reconciliation of the geometry totals and recalculation of BVH timing estimates. | Codex reviewer |
 
 ## Mission 07
 
-| Contributor | Work and verification |
-| --- | --- |
-| Claude | Designed and ran the tolerant collector study, the near-coplanar audit, shot recall, triage, self-checks and geometry identity. Fixed the defects found in review and staged this package. |
-| Claude reviewer agent | Independently reviewed the seam replay and prediction, the triage self-check and the geometry identity hashes. It found the pair-order gap that led to the audit-order check. |
+| Work | Evidence and deliverables | Credit |
+| --- | --- | --- |
+| Collector and geometry audit | Tolerant collector study, near-coplanar audit, independent shot recall, triage, self-checks and geometry identity. The package includes corrections made after review. | Claude |
+| Independent review | Checks of the seam replay and prediction, triage self-check and geometry identity hashes. The review identified the pair-order gap behind the audit-order check. | Claude reviewer agent |
 
-## Public integration of Missions 01–07
+## Publication of Missions 01–07
 
-| Contributor | Work and verification |
-| --- | --- |
-| Codex research and integration | Produced the early cold-scan, pose, revision, optical and grouped-collision experiments. Published their qualified journals, portable replays, measured samples and scoped aggregates alongside the later packages. |
-| Claude independent audit | Reproduced traversal-order counterexamples, prototyped a canonical collector and independently reanalysed the BVH timing and RAGE collision-window results. The historical implementation and the subsequent Mission 05 physical attenuation changes are both credited. |
-| Codex publication verification | Reconciled the per-export and per-geometry counts, checked source fingerprints and reproduced the deterministic comparisons from the curated publication inputs. |
+| Work | Evidence and deliverables | Credit |
+| --- | --- | --- |
+| Historical evidence | Cold-scan, pose, revision, optical and grouped-collision experiments, published with qualified journals, portable replays, measured samples and scoped aggregates. | Codex research and integration |
+| Independent audit | Traversal-order counterexamples, the canonical collector prototype and independent BVH and RAGE timing analyses. The original implementation and the Mission 05 attenuation changes have separate credits. | Claude |
+| Release checks | Reconciliation of counts by export and by distinct geometry, source fingerprint checks and deterministic comparisons from the public inputs. | Codex publication verification |
+
+The reports describe the inputs and checks that support each result. Runtime tests remain in the [deferred validation plan](GTA_VALIDATION.md).

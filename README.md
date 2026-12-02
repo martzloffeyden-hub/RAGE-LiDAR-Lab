@@ -98,4 +98,4 @@ In five pairs from the clean source build, the median of the frame p95 for 16 ca
 
 Blender, Sollumz, Ghidra and a separately acquired ScriptHookVDotNet reference are optional for the corresponding [RAGE and integration checks](RAGE.md). The offline verification driver runs lab-built executables. All validation during this research was offline. The [story-mode validation plan](GTA_VALIDATION.md) lists the outstanding runtime questions.
 
-[Step-by-step reproduction](REPRODUCE.md) · [File checksums](SHA256SUMS.txt) · [AI contribution record](AI_CONTRIBUTIONS.md)
+[Step-by-step reproduction](REPRODUCE.md) · [File checksums](SHA256SUMS.txt) · [Research credits](AI_CONTRIBUTIONS.md)
