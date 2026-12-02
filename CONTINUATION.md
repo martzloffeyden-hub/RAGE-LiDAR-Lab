@@ -28,6 +28,10 @@ The new gate compares calibrated world-space velocity and angular-velocity chang
 
 The managed wrapper contains a bone-to-fragment-group index lookup. Its bone position reports skeleton geometry. The model and local-area collision readiness queries have distinct public entry points. Shape-test outputs carry entity information without bone or triangle attribution. Use isolated old, new and root rays around one procedural fixture to test movement after pose changes and streaming. The separately compilable observer now rejects stale frame changes, an invalid root basis and a recycled handle with a different model in synthetic tests. [REA trace, compiled observer and deferred comparison](continuation/rage/COLLISION-OBSERVATION.md)
 
+## Research after the initial hybrid package
+
+The offline continuation adds prepared catalogs, shared immutable mesh definitions, four reconstruction cadences and exact collision-window inference with per-lot or burst errors. The isolated optical candidates and report corrections are indexed with the data needed to reproduce each conclusion. [Missions 01–05](continuation/missions-01-05/README.md) · [Mission 06](continuation/mission-06/README.md) · [Mission 07](continuation/mission-07/README.md)
+
 ## Reproduce
 
 Run `Verify.cmd` from the package root to build and exercise the offline fixtures. The scan, acknowledgement and RAGE snapshot targets can also be run separately from their component directories. Compile the two managed adapters against a separately acquired SHVDN reference for future work. The native application latency, contact ownership, and collision-volume updates in RAGE remain runtime questions. [Deferred validation](GTA_VALIDATION.md)

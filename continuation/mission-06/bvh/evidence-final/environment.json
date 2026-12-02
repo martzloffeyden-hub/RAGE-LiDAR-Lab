@@ -1,0 +1,49 @@
+{
+  "compiler": "g++ (MinGW-W64 x86_64-ucrt-posix-seh, built by Brecht Sanders, r3) 16.2.0",
+  "system": "Windows",
+  "machine": "AMD64",
+  "flags": [
+    "-std=c++20",
+    "-O3",
+    "-Wall",
+    "-Wextra",
+    "-Wpedantic",
+    "-Werror",
+    "-D_GLIBCXX_ASSERTIONS",
+    "-static",
+    "-ffp-contract=off"
+  ],
+  "variants": {
+    "median": [
+      0,
+      0
+    ],
+    "mesh": [
+      1,
+      0
+    ],
+    "both": [
+      1,
+      1
+    ]
+  },
+  "sha256": {
+    "Timing.cpp": "571923aa41309595c80bd2ef9edd36baaec676e1cd808352536e5072cdc8a9b7",
+    "lab_counts.h": "4f0588d918433b7c9a069ba2e4e991dc599d662b89dd4804a64aeb4f213d5146",
+    "profile.h": "7bbc56b891adba9482b3e58a68e1d20b83166aead03582d8b877b895a14e6d92",
+    "lidar/lidar_lab.cpp": "b5937ac3a9a46e7d5330fbefb52c63ae5db02817bc84c34d8988c14a58b1ba45",
+    "lidar/lidar_lab.h": "e6d431341cd7ce2243e0aad399f8b2fd111189ece0b1a3506beed06b6e10b32b",
+    "lidar/contacts.inc": "f515430b9ab276ce524e94a57373a8cb82e8fa5cf5fc64a7c3611c6ba32305dc",
+    "lidar/watertight.inc": "35183bc405ca2518eb5977c96adccd5be52ea029c77227643ed879cdb890902a",
+    "hybrid/geometry/geometry_exchange.h": "f55ccad112b8eff7f14600d7a4695cc09f78f37d68cb863838f400080627bf77",
+    "hybrid/geometry/profiled_geometry.cpp": "5bd2ef7abf433d734b722d40fa45eca812407cd8a57cc191e945c3bf4dafffdc",
+    "continuation/scan/scan_batch.h": "7a5a201e99e024d66a8d7b5550eaf4a5bb1fc2c256c474d3aa56f785ef600c7c",
+    "continuation/scan/profiled_scan.cpp": "065489b8b2c405f02052d9b9ad61a4547324f86e372b786ae2679f08df49a814",
+    "lidar/sah_partition.inc": "a40a2e41d29aa87320778d37efee29e344f4fe66bcc22bcc18f6877e09768628",
+    "rate.cpp": "0699dcf5e571337719cc2db848a82f757cfec3b6a6b85f93bc2b1adfb5b057c8",
+    "RateBench.exe": "db15edbbcafb25be5133d812f21cb67aeb504e46d88622701ab000be90b9dcb3",
+    "median/lidar_lab.dll": "d82878c9ad2878523b5f0cd226da7975582e5f91838511ef4dfd5c597a7e4f53",
+    "mesh/lidar_lab.dll": "16584ea9b17a36981a7fdee1ebf9db22442bbe9b1d47b1a34c28c7d434ee73cb",
+    "both/lidar_lab.dll": "e8cf399368c460eab79230c0b094799f1dc8ef11ab3b32123417bae6049a4043"
+  }
+}

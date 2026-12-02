@@ -29,3 +29,28 @@ Claims in the accompanying reports are scoped to the recorded inputs and checks.
 | Codex scan agent | Implemented atomic scan-window assembly, failure injection, independent motion oracle and reader and capacity tests. |
 | Codex host acknowledgement agent | Implemented and exercised the calibrated acknowledgement gate against the native ledger and a synthetic host. |
 | Codex RAGE asset agent | Recorded targeted managed call evidence and implemented the operator-invoked fixture observation adapter. |
+
+## Mission 06
+
+| Contributor | Work and verification |
+| --- | --- |
+| Claude | Proposed the collect-then-sweep contact method and supplied the independent Mission 04/05 analysis that informed the materialized Mission 05 kernel. |
+| Codex coordinator | Built the T-junction and overlap controls, rational ray oracle and eligible world-plane prototype. Replayed the C ABI, offline scan and native controls and curated the reproducible source snapshot. |
+| Codex BVH agent | Isolated mesh reconstruction cadence, ran the balanced three-variant replay and computed paired uncertainty by phase and rebuild status. |
+| Codex geometry and timing agent | Audited exact geometry witnesses and tested collision-window guarantees under one burst of faults. |
+| Codex reviewer | Independently checked a LiDAR counterexample against the raw measurements, reconciled the geometry aggregates and recalculated the BVH timing estimates. |
+
+## Mission 07
+
+| Contributor | Work and verification |
+| --- | --- |
+| Claude | Designed and ran the tolerant collector study, the near-coplanar audit, shot recall, triage, self-checks and geometry identity. Fixed the defects found in review and staged this package. |
+| Claude reviewer agent | Independently reviewed the seam replay and prediction, the triage self-check and the geometry identity hashes. It found the pair-order gap that led to the audit-order check. |
+
+## Public integration of Missions 01–07
+
+| Contributor | Work and verification |
+| --- | --- |
+| Codex research and integration | Produced the early cold-scan, pose, revision, optical and grouped-collision experiments. Published their qualified journals, portable replays, measured samples and scoped aggregates alongside the later packages. |
+| Claude independent audit | Reproduced traversal-order counterexamples, prototyped a canonical collector and independently reanalysed the BVH timing and RAGE collision-window results. The historical implementation and the subsequent Mission 05 physical attenuation changes are both credited. |
+| Codex publication verification | Reconciled the per-export and per-geometry counts, checked source fingerprints and reproduced the deterministic comparisons from the curated publication inputs. |

@@ -6,6 +6,10 @@ The hybrid phase located the public force path from its managed signature throug
 
 The continued study identifies a build-local mapping from a bone to a fragment-group index and two distinct collision streaming queries. The shape-test result carries an entity identifier and no fragment primitive identifier. The compiled observation probe records a single-frame snapshot to separate pose and streaming evidence from the subsequent ray result. [Articulated collision observation](continuation/rage/COLLISION-OBSERVATION.md)
 
+## Subsequent collision studies
+
+The procedural export and prepared bone-basis work establishes reference geometry and a qualification protocol. Exact time solvers distinguish a single excursion, multiple excursions, errors by lot and a contiguous burst. The guarantees apply to specified observation windows and error models. Static exact and near-coplanar audits use different geometric predicates. Mission 07’s canonical triangle-set key gives 17 distinct geometries and corrects the older exact-decimal counts to 589 positive-area pairs, 270 candidate T vertices and 19 opposite-side vertices. An exact evaluation on the decoded binary32 lattice gives 591 positive-area pairs over the same geometries. [Early evidence](continuation/missions-01-05/README.md#collision-windows-and-export-topology) · [Window guarantees](continuation/mission-06/time/BURSTS.md) · [Geometry identity and limits](continuation/mission-07/rage/GEOMETRY.md)
+
 ## Static discovery
 
 The earlier inventory contained 91,759 function entries, including 89,420 one-byte bodies. A header-only Ghidra import recovered 91,630 of the historical addresses from its PE metadata processing. This makes the inventory unsuitable as a count of recovered function bodies. A build-specific native physics call graph remains unavailable.

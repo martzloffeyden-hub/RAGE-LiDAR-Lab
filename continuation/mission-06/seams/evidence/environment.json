@@ -1,0 +1,24 @@
+{
+  "compiler": "g++ (MinGW-W64 x86_64-ucrt-posix-seh, built by Brecht Sanders, r3) 16.2.0",
+  "flags": [
+    "-std=c++20",
+    "-O3",
+    "-Wall",
+    "-Wextra",
+    "-ffp-contract=off"
+  ],
+  "source": {
+    "lidar/lidar_lab.cpp": "b5937ac3a9a46e7d5330fbefb52c63ae5db02817bc84c34d8988c14a58b1ba45",
+    "lidar/lidar_lab.h": "e6d431341cd7ce2243e0aad399f8b2fd111189ece0b1a3506beed06b6e10b32b",
+    "lidar/contacts.inc": "f515430b9ab276ce524e94a57373a8cb82e8fa5cf5fc64a7c3611c6ba32305dc",
+    "lidar/watertight.inc": "35183bc405ca2518eb5977c96adccd5be52ea029c77227643ed879cdb890902a",
+    "lab_counts.h": "4f0588d918433b7c9a069ba2e4e991dc599d662b89dd4804a64aeb4f213d5146",
+    "sah_partition.inc": "a40a2e41d29aa87320778d37efee29e344f4fe66bcc22bcc18f6877e09768628"
+  },
+  "probe": {
+    "seam_probe.cpp": "0204a3c0346d3c40ff66261ecdabd98a08a34b6068fadcc3d93adaa39c5a3729",
+    "seam_study.py": "e42d81c780642821afffd70551631e395622886762b26e30b30d0a9daf436829",
+    "plane.inc": "0bf660d24d5a91076b68fb11186236f95de58975c6a9eaf8e7e398252f9ee4ec",
+    "world_plane.inc": "2d7f72f20d4d6bfff4233cedbc8863cf73da4cf6dc4e35391e0646357916d0df"
+  }
+}

@@ -1,0 +1,7 @@
+PASS sparse and indexed registration ignore unreferenced radius extremes
+PASS slabs: three planar axes, signed zeros and extreme components at a translated edge
+PASS refits: swept bounds, independent clocks, shared instances, copy and failure atomicity
+PASS geometry: analytic bent normal, degenerate recovery, combined deformation and rotation
+PASS refit oracle: 9225 rays against independently rebuilt shot-time scenes
+PASS receiver: temporal separation, calibrated gain, attenuation, gates, modes, optical budget, overlap
+PASS footprint: opaque edge and power partition, seeded replay, parallel batches, capacity flags

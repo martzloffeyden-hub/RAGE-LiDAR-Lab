@@ -1,0 +1,8 @@
+sheet_api_output_differences_by_permutation=0
+grid offset=1 range=1 rays=8192 misses=0 multiple=0 max_range_error_m=7.84099452e-11
+grid offset=1 range=1000 rays=8192 misses=0 multiple=0 max_range_error_m=6.86997055e-08
+grid offset=1000 range=1 rays=8192 misses=0 multiple=0 max_range_error_m=6.57275345e-11
+grid offset=1000 range=1000 rays=8192 misses=0 multiple=0 max_range_error_m=6.88814907e-08
+grid offset=1000000 range=1 rays=8192 misses=0 multiple=0 max_range_error_m=8.06626987e-11
+grid offset=1000000 range=1000 rays=8192 misses=0 multiple=0 max_range_error_m=7.89168553e-08
+PASS interface, capacity, grid, fold and aperture controls

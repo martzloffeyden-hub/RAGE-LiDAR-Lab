@@ -1,0 +1,102 @@
+{
+  "guarantee_checks": 88331,
+  "schedule_minimum_checks": 69,
+  "horizon": 24,
+  "first_start": 5,
+  "last_return": 21,
+  "max_batches": 6,
+  "choices": [
+    {
+      "delay": 0,
+      "duration": 4,
+      "windows": [
+        [
+          0,
+          0
+        ],
+        [
+          8,
+          8
+        ],
+        [
+          12,
+          12
+        ],
+        [
+          16,
+          16
+        ],
+        [
+          20,
+          20
+        ],
+        [
+          24,
+          24
+        ]
+      ],
+      "pairs": 91,
+      "exact_pairs": 0
+    },
+    {
+      "delay": 1,
+      "duration": 5,
+      "windows": [
+        [
+          0,
+          1
+        ],
+        [
+          8,
+          9
+        ],
+        [
+          12,
+          13
+        ],
+        [
+          16,
+          17
+        ],
+        [
+          23,
+          24
+        ]
+      ],
+      "pairs": 78,
+      "exact_pairs": 0
+    },
+    {
+      "delay": 3,
+      "duration": 6,
+      "windows": [
+        [
+          0,
+          3
+        ],
+        [
+          7,
+          10
+        ],
+        [
+          10,
+          13
+        ],
+        [
+          13,
+          16
+        ],
+        [
+          16,
+          19
+        ],
+        [
+          21,
+          24
+        ]
+      ],
+      "pairs": 66,
+      "exact_pairs": 0
+    }
+  ]
+}

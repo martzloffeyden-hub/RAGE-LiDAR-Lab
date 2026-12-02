@@ -1,0 +1,4 @@
+stage,samples,p50_ms,p95_ms,max_ms,at_most_20ms
+prepare_ms,32,14.3804,18.1961,20.2676,31
+first_combined_ms,32,28.99175,39.5869,46.222,0
+first_prepared_ms,32,14.4845,18.2213,22.7376,31

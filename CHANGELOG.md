@@ -1,0 +1,28 @@
+# Changelog
+
+## 2026-12-02 — Public research update through Mission 07
+
+- Publish the earlier cold-scan, articulated-fixture, prepared-catalog and mesh-sharing benchmarks with scoped evidence and replay instructions.
+- Include the exact transition and per-lot error solvers, the Mission 06 burst model and Claude’s independent optical, latency and timing counterexamples.
+- Record the Mission 07 geometry-identity correction beside the historical Mission 06 counts and retain the off-lattice, false-merge and pair-order failures.
+- Add a Windows entry point that builds LiDAR V and regenerates optical and collision-window evidence from a clean clone.
+- Add a rendered native LiDAR point cloud and two benchmark figures with a data-driven renderer.
+- Verify exact source and evidence hashes and document the parts of the static export audit that require separately held inputs.
+
+## 2026-12-02 — Mission 07
+
+- Add the tolerant (hybrid) LiDAR interface collector study: ten fixtures across five kernels and two APIs, plus an exact two-layer sweep that predicts every false merge.
+- Add the near-coplanar audit of the RAGE exports, the brute-force shot recall, the stage-by-stage triage of unrecorded overlaps and its self-checks.
+- Correct the Mission 06 headline geometry counts for one duplicated optical geometry. The Mission 06 files are unchanged.
+
+## 2026-12-02 — Mission 06
+
+- Add reproducible LiDAR controls for T junctions, coplanar overlap, translated instances and distinct close layers. Include the experimental local- and world-plane variants and their counterexamples.
+- Add the paired median-versus-SAH benchmark across four mesh reconstruction rates, with complete paired sample data, phase analysis and a sensitivity check.
+- Add exact geometry checks and corpus aggregates for coplanar positive-area overlap and T vertices on the previously audited RAGE exports.
+- Extend the collision-window model to one contiguous burst of errors. Record an exhaustive oracle, a failed schedule and the limits of the guarantee.
+- Include the source snapshot needed for the Mission 05 kernel and update offline reproduction and file integrity records.
+
+## Published baseline
+
+- Added the initial offline LiDAR, SoftBody, hybrid integration, suspension and RAGE boundary studies. [Initial public commit](https://github.com/martzloffeyden-hub/RAGE-LiDAR-Lab/commit/0b6bc2481e50a4468256be3c0da788619eeb4f35)

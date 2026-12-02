@@ -1,0 +1,66 @@
+{
+  "schema": 1,
+  "algorithm_sha256": "6fe2e3a76ef636e979880d43fd570e37be6e71a3fd836684a89e83e9334545e9",
+  "triage_sha256": "7d3c4475bb1819fc89186c8fd3a5ca827a60a5827bbf0229a196b329dcdddfe4",
+  "positive_control": {
+    "collision|missed": 50886,
+    "optical|missed": 488332
+  },
+  "positive_control_not_kept": 0,
+  "positive_control_rep_mismatch": 0,
+  "positive_control_swapped": {
+    "collision|beyond_gap_max": 38,
+    "collision|missed": 50848,
+    "optical|beyond_gap_max": 47,
+    "optical|missed": 485498,
+    "optical|sliver": 1,
+    "optical|touching_or_separated": 2786
+  },
+  "positive_control_swapped_not_kept": 2872,
+  "pair_order": {
+    "collision|True": 150,
+    "optical|beyond_gap_max->missed": 1,
+    "optical|touching_or_separated->missed": 4,
+    "optical|False": 5,
+    "optical|True": 2090
+  },
+  "audit_order": {
+    "collision|raw_order_is_audit_order|False": 1,
+    "collision|raw_order_is_audit_order|True": 149,
+    "collision|stage|beyond_gap_max": 78,
+    "collision|stage|sliver": 19,
+    "collision|stage|touching_or_separated": 53,
+    "optical|asymmetric_audit_stage|beyond_gap_max": 1,
+    "optical|asymmetric_audit_stage|touching_or_separated": 4,
+    "optical|raw_order_is_audit_order|False": 23,
+    "optical|raw_order_is_audit_order|True": 2072,
+    "optical|stage|beyond_gap_max": 20,
+    "optical|stage|box": 4,
+    "optical|stage|slab": 2,
+    "optical|stage|sliver": 21,
+    "optical|stage|touching_or_separated": 2048
+  },
+  "audit_order_missed": 0,
+  "gap_symmetry": {
+    "collision|beyond_gap_max|max_gap_gt_GAP_MAX|False": 78,
+    "collision|sliver|max_gap_gt_GAP_MAX|False": 19,
+    "collision|stored_gap_matches_one_normal|True": 150,
+    "collision|touching_or_separated|max_gap_gt_GAP_MAX|False": 53,
+    "optical|beyond_gap_max|max_gap_gt_GAP_MAX|False": 18,
+    "optical|beyond_gap_max|max_gap_gt_GAP_MAX|True": 2,
+    "optical|box|max_gap_gt_GAP_MAX|False": 4,
+    "optical|slab|max_gap_gt_GAP_MAX|True": 2,
+    "optical|sliver|max_gap_gt_GAP_MAX|False": 21,
+    "optical|stored_gap_matches_one_normal|True": 2095,
+    "optical|touching_or_separated|max_gap_gt_GAP_MAX|False": 2048
+  },
+  "worst_normal_gap_ratio": 1.2916418794463131,
+  "relaxed_box_slab": {
+    "optical|box|raw_order|touching_or_separated": 4,
+    "optical|box|swapped_order|touching_or_separated": 4,
+    "optical|slab|raw_order|beyond_gap_max": 1,
+    "optical|slab|raw_order|touching_or_separated": 1,
+    "optical|slab|swapped_order|beyond_gap_max": 1,
+    "optical|slab|swapped_order|touching_or_separated": 1
+  }
+}

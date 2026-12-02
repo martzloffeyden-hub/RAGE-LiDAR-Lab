@@ -1,0 +1,19 @@
+# Claude's independent offline audit
+
+## Optical findings
+
+The traversal fault was reproduced across both median and SAH trees. With 25 orders on each adversarial scene, the historical collector can change output across orders in all 256 scenes with either tree. This undermines a fidelity argument for either split. A three-layer counterexample shows that the old check assigned transmission by retained-echo rank. When a hidden layer is suppressed, its transmission disappears from that check. The distant return can therefore be four times too strong. A second counterexample changes the tie winner for identical ranges with differing material.
+
+Claude's original canonical collector keeps a prefix of 32 raw contacts and sweeps from the front. The retained order audit covers 1,520 scenes and three optical modes. The two canonical trees agree on the collected results, and the 168 standard regression signatures match. Those claims cover the recorded fixtures. Mission 05 integrates the approach with a revised physical transmission rule and a different capacity. Mission 07 exposes the tradeoff of treating close interfaces as one. [Order audit and raw tables](claude/lidar/audit2/) · [Original collector](claude/lidar/canonical_contacts.inc) · [Regression summary](claude/lidar/regress/summary.json) · [Current candidate study](../mission-07/seams/SEAMS.md)
+
+Claude independently reproduced coplanar misses at shared edges in the old intersection method, including 437 of 59,993 targeted shots in the 1 km case. The experiment requires NumPy and tests ordinary adjacent edges and vertices. Mission 05 verifies the replacement on its conforming grid. Mission 06 finds failures at T junctions and partially overlapping facets even with that replacement. [Edge experiment](claude/lidar/edge_tolerance.py) · [Recorded results](claude/lidar/edge-tolerance.json) · [Mission 06 witnesses](../mission-06/seams/SEAMS.md)
+
+## BVH timings
+
+Both raw timing series show strong firing-phase dependence. The independent reanalysis finds no established p95 gain from two-level SAH, while the paired median in the second local-revision series favors median splitting by 2.15 ms. The paired interval for SAH minus median is +0.90 to +3.31 ms. A separate synthetic microbenchmark measured about 1.7–2 times the registration cost with SAH. It uses different meshes from the dense benchmark. The later rebuild-rate sweep reports the dependence on reconstruction frequency. [Reanalysis code](claude/bvh/latency_audit.py) · [Reanalysis results](claude/bvh/latency-audit.json) · [Build microbenchmark](claude/lidar/bvhcost/)
+
+## Temporal inference
+
+The independent exhaustively enumerated model and the Mission 04 dynamic program agree on the replay cases. A separate fuzz test found zero mismatches on 2,500 instances. Leave-one-lot-out, flip-one-lot and frame-widening checks show how the minimum changes. The exact-pair counterexample has 512 admissible paths, of which 511 have more than one excursion. It limits dating based on the single-excursion assumption. Posterior examples in the evidence condition on hypothetical error rates and priors. The single-switch generator and inference shared the same model, so 100% coverage on its 576 scenarios checks the implementation under those assumptions. It leaves runtime identifiability open. Runtime errors and execution windows were outside this audit. [Reanalysis results](claude/rage/rage-audit.json) · [Fuzz result](claude/rage/solver-fuzz.json) · [Exact-pair counterexample](claude/rage/exact-pair-multi-excursion.txt)
+
+Source snapshots and deterministic analysis replays are documented with the historical notes. Claude's later near-coplanar and tolerant collector work is published in the Mission 07 package with its negative controls. [Historical context](README.md) · [Reproduction](../../REPRODUCE.md)

@@ -1,0 +1,76 @@
+{
+  "compiler": "g++ (MinGW-W64 x86_64-ucrt-posix-seh, built by Brecht Sanders, r3) 16.2.0",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "flags": [
+    "-std=c++20",
+    "-O3",
+    "-Wall",
+    "-Wextra",
+    "-Wpedantic",
+    "-Werror",
+    "-D_GLIBCXX_ASSERTIONS",
+    "-static",
+    "-ffp-contract=off"
+  ],
+  "variants": {
+    "legacy": [
+      0,
+      0
+    ],
+    "median": [
+      0,
+      0
+    ],
+    "mesh": [
+      1,
+      0
+    ],
+    "both": [
+      1,
+      1
+    ]
+  },
+  "historical_kernel_sha256": "a94aea26fb92ffe538380b0b786cb68eef8f33f398b0400e593c20e9e43bf4f7",
+  "materialized_patch_sha256": "11cda45e5690c3c365547d3d663b2f2ad047dbcab0543280127ca0a5b8c8b847",
+  "sources": {
+    "legacy.cpp": "cf3d62a8c76e089d05dd8f8a9c1e465b54a49063c93eb0276b496415abf62733",
+    "lidar_lab.cpp": "b5937ac3a9a46e7d5330fbefb52c63ae5db02817bc84c34d8988c14a58b1ba45",
+    "contacts.inc": "f515430b9ab276ce524e94a57373a8cb82e8fa5cf5fc64a7c3611c6ba32305dc",
+    "watertight.inc": "35183bc405ca2518eb5977c96adccd5be52ea029c77227643ed879cdb890902a",
+    "sah_partition.inc": "a40a2e41d29aa87320778d37efee29e344f4fe66bcc22bcc18f6877e09768628",
+    "controls.cpp": "501d9d3ecc7e47a1fcb6835d3a7eab158242a059b06577764c4b86ba8bea0495",
+    "run_lidar.py": "35a5507f64f898ad021c13e8e6fcf76dd8aceb18277735c1787601c5fb734acf"
+  },
+  "dlls": {
+    "legacy": "18420b99536a813c4997e676df1cd933e831f12b2d558d882f22ed9ee7377bd9",
+    "median": "2b0906f37a828158d547e485e213199962b8c2d7467a6a55cb6a635157c96cff",
+    "mesh": "33e6e69c43a103ab09ddf2294e015ec444b203ee765b5981a4f6f40b76ebb81b",
+    "both": "201c7fcb6957e91cebb59f96751efaa7bc020164316ed58544916559604a1a71"
+  },
+  "benchmark_orders": [
+    [
+      "legacy",
+      "median",
+      "both",
+      "mesh"
+    ],
+    [
+      "median",
+      "mesh",
+      "legacy",
+      "both"
+    ],
+    [
+      "mesh",
+      "both",
+      "median",
+      "legacy"
+    ],
+    [
+      "both",
+      "legacy",
+      "mesh",
+      "median"
+    ]
+  ]
+}

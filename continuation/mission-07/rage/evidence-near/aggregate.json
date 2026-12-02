@@ -1,0 +1,101 @@
+{
+  "schema": 1,
+  "covered_exports": 21,
+  "unique_exports": 18,
+  "algorithm_sha256": "589e05af159889cd212d307ecd0298f3ab2ccf45192883160db4f459bd6b08bd",
+  "parameters": {
+    "max_angle_deg": 2.0,
+    "gap_max_m": 0.05,
+    "min_width_U": 16
+  },
+  "aggregate": {
+    "collision": {
+      "unique_exports": 9,
+      "tokens": 187044,
+      "unique_values": 118221,
+      "shortest_binary32": 49069,
+      "exact_binary32": 248,
+      "dotnet_r_format": 118221,
+      "double_rounding_corrections": 0,
+      "max_significant_digits": 9,
+      "decimal_positive_area_pairs": 314,
+      "dyadic_positive_area_pairs": 315,
+      "decimal_only_pairs": 0,
+      "dyadic_only_pairs": 1,
+      "decimal_opposite_side_vertices": 0,
+      "dyadic_opposite_side_vertices": 0,
+      "near_overlaps": 50886,
+      "near_exact_overlaps": 274,
+      "near_crossing": 3919,
+      "near_opposite_facing": 22382,
+      "slivers": 10785,
+      "gap_in_U": {
+        "exact": 274,
+        "<=1.73205U": 2464,
+        "<=4U": 2047,
+        "<=16U": 8932,
+        "<=64U": 8660,
+        "<=256U": 18351,
+        "<=1024U": 9246,
+        "<=16384U": 0,
+        "<=131072U": 545,
+        "<=1.04858e+06U": 367,
+        ">1.04858e+06U": 0
+      },
+      "gap_in_m": {
+        "exact": 274,
+        "<=1e-07m": 4,
+        "<=1e-06m": 328,
+        "<=1e-05m": 394,
+        "<=0.0001m": 949,
+        "<=0.001m": 6942,
+        "<=0.01m": 15687,
+        ">0.01m": 26308
+      }
+    },
+    "optical": {
+      "unique_exports": 9,
+      "tokens": 2747385,
+      "unique_values": 1206722,
+      "shortest_binary32": 551129,
+      "exact_binary32": 91,
+      "dotnet_r_format": 1206722,
+      "double_rounding_corrections": 0,
+      "max_significant_digits": 9,
+      "decimal_positive_area_pairs": 550,
+      "dyadic_positive_area_pairs": 552,
+      "decimal_only_pairs": 0,
+      "dyadic_only_pairs": 2,
+      "decimal_opposite_side_vertices": 22,
+      "dyadic_opposite_side_vertices": 22,
+      "near_overlaps": 488332,
+      "near_exact_overlaps": 552,
+      "near_crossing": 1691,
+      "near_opposite_facing": 192295,
+      "slivers": 5852,
+      "gap_in_U": {
+        "exact": 552,
+        "<=1.73205U": 380,
+        "<=4U": 182,
+        "<=16U": 163,
+        "<=64U": 717,
+        "<=256U": 1976,
+        "<=1024U": 8479,
+        "<=16384U": 132994,
+        "<=131072U": 209368,
+        "<=1.04858e+06U": 131954,
+        ">1.04858e+06U": 1567
+      },
+      "gap_in_m": {
+        "exact": 552,
+        "<=1e-07m": 322,
+        "<=1e-06m": 300,
+        "<=1e-05m": 1072,
+        "<=0.0001m": 12633,
+        "<=0.001m": 103848,
+        "<=0.01m": 210061,
+        ">0.01m": 159544
+      }
+    }
+  }
+}

@@ -1,0 +1,772 @@
+{
+  "horizon": 14,
+  "cases": {
+    "two_forced_excursions": {
+      "qualified_observations": [
+        {
+          "batch": 0,
+          "role": "old",
+          "state": 0,
+          "issue": 0,
+          "completion": 1
+        },
+        {
+          "batch": 0,
+          "role": "new",
+          "state": 0,
+          "issue": 0,
+          "completion": 2
+        },
+        {
+          "batch": 1,
+          "role": "old",
+          "state": 1,
+          "issue": 3,
+          "completion": 4
+        },
+        {
+          "batch": 1,
+          "role": "new",
+          "state": 1,
+          "issue": 3,
+          "completion": 5
+        },
+        {
+          "batch": 2,
+          "role": "old",
+          "state": 0,
+          "issue": 6,
+          "completion": 7
+        },
+        {
+          "batch": 2,
+          "role": "new",
+          "state": 0,
+          "issue": 6,
+          "completion": 8
+        },
+        {
+          "batch": 3,
+          "role": "old",
+          "state": 1,
+          "issue": 9,
+          "completion": 10
+        },
+        {
+          "batch": 3,
+          "role": "new",
+          "state": 1,
+          "issue": 9,
+          "completion": 11
+        },
+        {
+          "batch": 4,
+          "role": "old",
+          "state": 0,
+          "issue": 12,
+          "completion": 13
+        },
+        {
+          "batch": 4,
+          "role": "new",
+          "state": 0,
+          "issue": 12,
+          "completion": 14
+        }
+      ],
+      "rejected_batches": [],
+      "free_edges": {
+        "counts_by_transitions": [
+          0,
+          0,
+          0,
+          0,
+          209,
+          515,
+          1086,
+          1564,
+          1642,
+          1398,
+          832,
+          388,
+          117,
+          23,
+          2
+        ],
+        "total": 7776,
+        "minimum": 4,
+        "witness_runs": [
+          [
+            0,
+            0,
+            1
+          ],
+          [
+            1,
+            1,
+            4
+          ],
+          [
+            0,
+            4,
+            7
+          ],
+          [
+            1,
+            7,
+            10
+          ],
+          [
+            0,
+            10,
+            15
+          ]
+        ]
+      },
+      "assuming_A_at_both_horizon_edges": {
+        "counts_by_transitions": [
+          0,
+          0,
+          0,
+          0,
+          209,
+          0,
+          821,
+          0,
+          1034,
+          0,
+          466,
+          0,
+          61,
+          0,
+          1
+        ],
+        "total": 2592,
+        "minimum": 4,
+        "witness_runs": [
+          [
+            0,
+            0,
+            1
+          ],
+          [
+            1,
+            1,
+            4
+          ],
+          [
+            0,
+            4,
+            7
+          ],
+          [
+            1,
+            7,
+            10
+          ],
+          [
+            0,
+            10,
+            15
+          ]
+        ]
+      }
+    },
+    "middle_A_rejected": {
+      "qualified_observations": [
+        {
+          "batch": 0,
+          "role": "old",
+          "state": 0,
+          "issue": 0,
+          "completion": 1
+        },
+        {
+          "batch": 0,
+          "role": "new",
+          "state": 0,
+          "issue": 0,
+          "completion": 2
+        },
+        {
+          "batch": 1,
+          "role": "old",
+          "state": 1,
+          "issue": 3,
+          "completion": 4
+        },
+        {
+          "batch": 1,
+          "role": "new",
+          "state": 1,
+          "issue": 3,
+          "completion": 5
+        },
+        {
+          "batch": 3,
+          "role": "old",
+          "state": 1,
+          "issue": 9,
+          "completion": 10
+        },
+        {
+          "batch": 3,
+          "role": "new",
+          "state": 1,
+          "issue": 9,
+          "completion": 11
+        },
+        {
+          "batch": 4,
+          "role": "old",
+          "state": 0,
+          "issue": 12,
+          "completion": 13
+        },
+        {
+          "batch": 4,
+          "role": "new",
+          "state": 0,
+          "issue": 12,
+          "completion": 14
+        }
+      ],
+      "rejected_batches": [
+        {
+          "batch": 2,
+          "reason": "collision_readiness"
+        }
+      ],
+      "free_edges": {
+        "counts_by_transitions": [
+          0,
+          0,
+          16,
+          40,
+          354,
+          784,
+          1526,
+          2124,
+          2148,
+          1760,
+          1008,
+          452,
+          130,
+          24,
+          2
+        ],
+        "total": 10368,
+        "minimum": 2,
+        "witness_runs": [
+          [
+            0,
+            0,
+            1
+          ],
+          [
+            1,
+            1,
+            10
+          ],
+          [
+            0,
+            10,
+            15
+          ]
+        ]
+      },
+      "assuming_A_at_both_horizon_edges": {
+        "counts_by_transitions": [
+          0,
+          0,
+          16,
+          0,
+          333,
+          0,
+          1139,
+          0,
+          1336,
+          0,
+          564,
+          0,
+          67,
+          0,
+          1
+        ],
+        "total": 3456,
+        "minimum": 2,
+        "witness_runs": [
+          [
+            0,
+            0,
+            1
+          ],
+          [
+            1,
+            1,
+            10
+          ],
+          [
+            0,
+            10,
+            15
+          ]
+        ]
+      }
+    },
+    "one_or_two_excursions": {
+      "qualified_observations": [
+        {
+          "batch": 0,
+          "role": "old",
+          "state": 0,
+          "issue": 0,
+          "completion": 1
+        },
+        {
+          "batch": 0,
+          "role": "new",
+          "state": 0,
+          "issue": 0,
+          "completion": 2
+        },
+        {
+          "batch": 1,
+          "role": "old",
+          "state": 1,
+          "issue": 1,
+          "completion": 2
+        },
+        {
+          "batch": 1,
+          "role": "new",
+          "state": 1,
+          "issue": 1,
+          "completion": 3
+        },
+        {
+          "batch": 2,
+          "role": "old",
+          "state": 0,
+          "issue": 7,
+          "completion": 8
+        },
+        {
+          "batch": 2,
+          "role": "new",
+          "state": 0,
+          "issue": 7,
+          "completion": 9
+        }
+      ],
+      "rejected_batches": [],
+      "free_edges": {
+        "counts_by_transitions": [
+          0,
+          0,
+          13,
+          95,
+          357,
+          925,
+          1772,
+          2518,
+          2650,
+          2074,
+          1205,
+          507,
+          145,
+          25,
+          2
+        ],
+        "total": 12288,
+        "minimum": 2,
+        "witness_runs": [
+          [
+            0,
+            0,
+            1
+          ],
+          [
+            1,
+            1,
+            2
+          ],
+          [
+            0,
+            2,
+            15
+          ]
+        ]
+      },
+      "assuming_A_at_both_horizon_edges": {
+        "counts_by_transitions": [
+          0,
+          0,
+          13,
+          0,
+          316,
+          0,
+          1447,
+          0,
+          1952,
+          0,
+          795,
+          0,
+          84,
+          0,
+          1
+        ],
+        "total": 4608,
+        "minimum": 2,
+        "witness_runs": [
+          [
+            0,
+            0,
+            1
+          ],
+          [
+            1,
+            1,
+            2
+          ],
+          [
+            0,
+            2,
+            15
+          ]
+        ]
+      }
+    },
+    "issue_order_reverses_real_order": {
+      "qualified_observations": [
+        {
+          "batch": 0,
+          "role": "old",
+          "state": 1,
+          "issue": 1,
+          "completion": 5
+        },
+        {
+          "batch": 0,
+          "role": "new",
+          "state": 1,
+          "issue": 1,
+          "completion": 6
+        },
+        {
+          "batch": 1,
+          "role": "old",
+          "state": 0,
+          "issue": 2,
+          "completion": 6
+        },
+        {
+          "batch": 1,
+          "role": "new",
+          "state": 0,
+          "issue": 2,
+          "completion": 7
+        }
+      ],
+      "rejected_batches": [],
+      "free_edges": {
+        "counts_by_transitions": [
+          0,
+          8,
+          92,
+          488,
+          1582,
+          3500,
+          5586,
+          6624,
+          5916,
+          3984,
+          2000,
+          728,
+          182,
+          28,
+          2
+        ],
+        "total": 30720,
+        "minimum": 1,
+        "witness_runs": [
+          [
+            1,
+            0,
+            2
+          ],
+          [
+            0,
+            2,
+            15
+          ]
+        ]
+      },
+      "assuming_A_at_both_horizon_edges": {
+        "counts_by_transitions": [
+          0,
+          0,
+          39,
+          0,
+          763,
+          0,
+          2807,
+          0,
+          2978,
+          0,
+          1001,
+          0,
+          91,
+          0,
+          1
+        ],
+        "total": 7680,
+        "minimum": 2,
+        "witness_runs": [
+          [
+            0,
+            0,
+            1
+          ],
+          [
+            1,
+            1,
+            2
+          ],
+          [
+            0,
+            2,
+            15
+          ]
+        ]
+      }
+    },
+    "both_edges_censored": {
+      "qualified_observations": [
+        {
+          "batch": 0,
+          "role": "old",
+          "state": 1,
+          "issue": 5,
+          "completion": 6
+        },
+        {
+          "batch": 0,
+          "role": "new",
+          "state": 1,
+          "issue": 5,
+          "completion": 7
+        }
+      ],
+      "rejected_batches": [],
+      "free_edges": {
+        "counts_by_transitions": [
+          1,
+          15,
+          104,
+          442,
+          1287,
+          2717,
+          4290,
+          5148,
+          4719,
+          3289,
+          1716,
+          650,
+          169,
+          27,
+          2
+        ],
+        "total": 24576,
+        "minimum": 0,
+        "witness_runs": [
+          [
+            1,
+            0,
+            15
+          ]
+        ]
+      },
+      "assuming_A_at_both_horizon_edges": {
+        "counts_by_transitions": [
+          0,
+          0,
+          53,
+          0,
+          646,
+          0,
+          2135,
+          0,
+          2372,
+          0,
+          851,
+          0,
+          86,
+          0,
+          1
+        ],
+        "total": 6144,
+        "minimum": 2,
+        "witness_runs": [
+          [
+            0,
+            0,
+            1
+          ],
+          [
+            1,
+            1,
+            6
+          ],
+          [
+            0,
+            6,
+            15
+          ]
+        ]
+      }
+    },
+    "all_rejected": {
+      "qualified_observations": [],
+      "rejected_batches": [
+        {
+          "batch": 0,
+          "reason": "unobserved_frame"
+        }
+      ],
+      "free_edges": {
+        "counts_by_transitions": [
+          2,
+          28,
+          182,
+          728,
+          2002,
+          4004,
+          6006,
+          6864,
+          6006,
+          4004,
+          2002,
+          728,
+          182,
+          28,
+          2
+        ],
+        "total": 32768,
+        "minimum": 0,
+        "witness_runs": [
+          [
+            0,
+            0,
+            15
+          ]
+        ]
+      },
+      "assuming_A_at_both_horizon_edges": {
+        "counts_by_transitions": [
+          1,
+          0,
+          91,
+          0,
+          1001,
+          0,
+          3003,
+          0,
+          3003,
+          0,
+          1001,
+          0,
+          91,
+          0,
+          1
+        ],
+        "total": 8192,
+        "minimum": 0,
+        "witness_runs": [
+          [
+            0,
+            0,
+            15
+          ]
+        ]
+      }
+    },
+    "contradictory_singletons": {
+      "qualified_observations": [
+        {
+          "batch": 0,
+          "role": "old",
+          "state": 0,
+          "issue": 5,
+          "completion": 5
+        },
+        {
+          "batch": 0,
+          "role": "new",
+          "state": 0,
+          "issue": 5,
+          "completion": 5
+        },
+        {
+          "batch": 1,
+          "role": "old",
+          "state": 1,
+          "issue": 5,
+          "completion": 5
+        },
+        {
+          "batch": 1,
+          "role": "new",
+          "state": 1,
+          "issue": 5,
+          "completion": 5
+        }
+      ],
+      "rejected_batches": [],
+      "free_edges": {
+        "counts_by_transitions": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "total": 0,
+        "minimum": null,
+        "witness_runs": null
+      },
+      "assuming_A_at_both_horizon_edges": {
+        "counts_by_transitions": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "total": 0,
+        "minimum": null,
+        "witness_runs": null
+      }
+    }
+  }
+}

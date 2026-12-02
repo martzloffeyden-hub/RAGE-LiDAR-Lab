@@ -2,6 +2,10 @@
 
 The native library traces timestamped pulses through static, rigid and deforming triangle geometry. It builds on the earlier fixed-cadence scanner and two-level BVH. The offline work here adds vertex-frame refits, a finite beam and a configurable receiver. The library uses external geometry and pose providers, making its scan results reproducible without a game session.
 
+## Offline research extensions
+
+Mission 05 gathers a bounded sequence of physical interfaces and applies transmission before deciding which returns the receiver reports. The corrected median kernel is the reference for the Mission 06 rebuild-rate bench. The SAH timing comparison depends on rebuild rate and firing phase. Mission 07’s tolerance fixes several eligible overlap failures but merges genuinely distinct close layers. Its result qualifies the candidate for further study. [Mission 05 controls](../continuation/missions-01-05/README.md#static-mesh-sharing-and-traversal) · [Rebuild-rate benchmark](../continuation/mission-06/bvh/README.md) · [Collector limits](../continuation/mission-07/seams/SEAMS.md)
+
 ## Build and reproduce
 
 Use a Windows x64 MinGW-w64 toolchain with C++20 and C11 support. From this directory, run these commands. The full benchmark writes both datasets to `build/`. The Python validator checks their schema, counts, timing totals, point-cloud records and hashes.

@@ -1,0 +1,630 @@
+{
+  "reference": {
+    "f32_overlap/ray": {
+      "rays": 24576,
+      "max_front_range_error_m": 4.398451901561657,
+      "split_rows": 23780,
+      "max_observed_K": 42905605.81689296,
+      "split_rows_K_gt_tol": 23780,
+      "max_gap_over_ulp32": 0.15259530742836347,
+      "front_count_error": 23780,
+      "extra_front": 23780,
+      "attenuation_error": 23780,
+      "one_extra_interface": 23418,
+      "front_range_error": 18084,
+      "two_extra_interfaces": 362
+    },
+    "f32_overlap/pulse": {
+      "rays": 24576,
+      "max_front_range_error_m": 4.398451901561657,
+      "attenuation_error": 23780,
+      "one_extra_interface": 23418,
+      "front_count_error": 18396,
+      "extra_front": 18396,
+      "front_range_error": 18084,
+      "two_extra_interfaces": 362
+    },
+    "mixed/ray": {
+      "rays": 24576,
+      "max_front_range_error_m": 3.27406723954482e-09,
+      "split_rows": 15738,
+      "max_observed_K": 0.36713623822624136,
+      "front_count_error": 15738,
+      "extra_front": 15738,
+      "attenuation_error": 15738,
+      "one_extra_interface": 4848,
+      "two_extra_interfaces": 10890
+    },
+    "mixed/pulse": {
+      "rays": 24576,
+      "max_front_range_error_m": 2.9796183298458345e-09,
+      "attenuation_error": 15738,
+      "one_extra_interface": 4848,
+      "two_extra_interfaces": 10890
+    },
+    "near/ray": {
+      "rays": 24576,
+      "max_front_range_error_m": 3.2636080504744314e-09
+    },
+    "near/pulse": {
+      "rays": 24576,
+      "expected_single_front_echo": 12240,
+      "max_front_range_error_m": 3.2636080504744314e-09
+    },
+    "offgrid_rebase/ray": {
+      "rays": 24576,
+      "max_front_range_error_m": 3.2636080504744314e-09,
+      "split_rows": 13880,
+      "max_observed_K": 0.36701167194214457,
+      "front_count_error": 13880,
+      "extra_front": 13880,
+      "attenuation_error": 13880,
+      "one_extra_interface": 13880
+    },
+    "offgrid_rebase/pulse": {
+      "rays": 24576,
+      "max_front_range_error_m": 3.1866420613368973e-09,
+      "attenuation_error": 13880,
+      "one_extra_interface": 13880
+    },
+    "overlap/ray": {
+      "rays": 24576,
+      "max_front_range_error_m": 3.2636080504744314e-09,
+      "split_rows": 13802,
+      "max_observed_K": 0.3022811839104637,
+      "front_count_error": 13802,
+      "extra_front": 13802,
+      "attenuation_error": 13802,
+      "one_extra_interface": 13802
+    },
+    "overlap/pulse": {
+      "rays": 24576,
+      "max_front_range_error_m": 3.1866420613368973e-09,
+      "attenuation_error": 13802,
+      "one_extra_interface": 13802
+    },
+    "rebased/ray": {
+      "rays": 24576,
+      "max_front_range_error_m": 3.2636080504744314e-09,
+      "split_rows": 13880,
+      "max_observed_K": 0.36701167194214457,
+      "front_count_error": 13880,
+      "extra_front": 13880,
+      "attenuation_error": 13880,
+      "one_extra_interface": 13880
+    },
+    "rebased/pulse": {
+      "rays": 24576,
+      "max_front_range_error_m": 3.1866420613368973e-09,
+      "attenuation_error": 13880,
+      "one_extra_interface": 13880
+    },
+    "rotated/ray": {
+      "rays": 24576,
+      "max_front_range_error_m": 9.595396477379836e-09,
+      "split_rows": 18612,
+      "max_observed_K": 0.6971941782021281,
+      "front_count_error": 18612,
+      "extra_front": 18612,
+      "attenuation_error": 18612,
+      "one_extra_interface": 18612
+    },
+    "rotated/pulse": {
+      "rays": 24576,
+      "max_front_range_error_m": 9.182826943288092e-09,
+      "attenuation_error": 18612,
+      "one_extra_interface": 18612
+    },
+    "rotated180/ray": {
+      "rays": 24576,
+      "max_front_range_error_m": 3.2636080504744314e-09,
+      "split_rows": 13846,
+      "max_observed_K": 0.24483094413112574,
+      "front_count_error": 13846,
+      "extra_front": 13846,
+      "attenuation_error": 13846,
+      "one_extra_interface": 13846
+    },
+    "rotated180/pulse": {
+      "rays": 24576,
+      "max_front_range_error_m": 3.1865283744991757e-09,
+      "attenuation_error": 13846,
+      "one_extra_interface": 13846
+    },
+    "split/ray": {
+      "rays": 24576,
+      "max_front_range_error_m": 3.1865283744991757e-09
+    },
+    "split/pulse": {
+      "rays": 24576,
+      "max_front_range_error_m": 3.1865283744991757e-09
+    },
+    "tee/ray": {
+      "rays": 24576,
+      "max_front_range_error_m": 3.1865283744991757e-09,
+      "missing_front": 150,
+      "front_count_error": 310,
+      "attenuation_error": 310,
+      "extra_front": 160,
+      "one_extra_interface": 160
+    },
+    "tee/pulse": {
+      "rays": 24576,
+      "max_front_range_error_m": 3.1865283744991757e-09,
+      "missing_front": 150,
+      "front_count_error": 150,
+      "attenuation_error": 310,
+      "one_extra_interface": 160
+    }
+  },
+  "plane": {
+    "f32_overlap/ray": {
+      "rays": 24576,
+      "max_front_range_error_m": 4.398451901589851,
+      "split_rows": 23780,
+      "max_observed_K": 42905605.81702535,
+      "split_rows_K_gt_tol": 23780,
+      "max_gap_over_ulp32": 0.15259530742883431,
+      "front_count_error": 23780,
+      "extra_front": 23780,
+      "attenuation_error": 23780,
+      "one_extra_interface": 23418,
+      "front_range_error": 18084,
+      "two_extra_interfaces": 362
+    },
+    "f32_overlap/pulse": {
+      "rays": 24576,
+      "max_front_range_error_m": 4.398451901589851,
+      "attenuation_error": 23780,
+      "one_extra_interface": 23418,
+      "front_count_error": 18396,
+      "extra_front": 18396,
+      "front_range_error": 18084,
+      "two_extra_interfaces": 362
+    },
+    "mixed/ray": {
+      "rays": 24576,
+      "max_front_range_error_m": 3.27406723954482e-09,
+      "split_rows": 16214,
+      "max_observed_K": 0.3931031442558472,
+      "front_count_error": 16214,
+      "extra_front": 16214,
+      "attenuation_error": 16214,
+      "one_extra_interface": 3990,
+      "two_extra_interfaces": 12224
+    },
+    "mixed/pulse": {
+      "rays": 24576,
+      "max_front_range_error_m": 2.9796183298458345e-09,
+      "attenuation_error": 16214,
+      "one_extra_interface": 3990,
+      "two_extra_interfaces": 12224
+    },
+    "near/ray": {
+      "rays": 24576,
+      "max_front_range_error_m": 3.1403715183841996e-09
+    },
+    "near/pulse": {
+      "rays": 24576,
+      "expected_single_front_echo": 12240,
+      "max_front_range_error_m": 3.1403715183841996e-09
+    },
+    "offgrid_rebase/ray": {
+      "rays": 24576,
+      "max_front_range_error_m": 3.1866420613368973e-09,
+      "split_rows": 15042,
+      "max_observed_K": 0.36207487496329394,
+      "front_count_error": 15042,
+      "extra_front": 15042,
+      "attenuation_error": 15042,
+      "one_extra_interface": 15042
+    },
+    "offgrid_rebase/pulse": {
+      "rays": 24576,
+      "max_front_range_error_m": 3.1866420613368973e-09,
+      "attenuation_error": 15042,
+      "one_extra_interface": 15042
+    },
+    "overlap/ray": {
+      "rays": 24576,
+      "max_front_range_error_m": 1.1368683772161603e-13
+    },
+    "overlap/pulse": {
+      "rays": 24576,
+      "max_front_range_error_m": 1.1368683772161603e-13
+    },
+    "rebased/ray": {
+      "rays": 24576,
+      "max_front_range_error_m": 3.1866420613368973e-09,
+      "split_rows": 15042,
+      "max_observed_K": 0.36207487496329394,
+      "front_count_error": 15042,
+      "extra_front": 15042,
+      "attenuation_error": 15042,
+      "one_extra_interface": 15042
+    },
+    "rebased/pulse": {
+      "rays": 24576,
+      "max_front_range_error_m": 3.1866420613368973e-09,
+      "attenuation_error": 15042,
+      "one_extra_interface": 15042
+    },
+    "rotated/ray": {
+      "rays": 24576,
+      "max_front_range_error_m": 9.595396477379836e-09,
+      "split_rows": 18686,
+      "max_observed_K": 0.7675690684298728,
+      "front_count_error": 18686,
+      "extra_front": 18686,
+      "attenuation_error": 18686,
+      "one_extra_interface": 18686
+    },
+    "rotated/pulse": {
+      "rays": 24576,
+      "max_front_range_error_m": 9.182826943288092e-09,
+      "attenuation_error": 18686,
+      "one_extra_interface": 18686
+    },
+    "rotated180/ray": {
+      "rays": 24576,
+      "max_front_range_error_m": 1.1368683772161603e-13
+    },
+    "rotated180/pulse": {
+      "rays": 24576,
+      "max_front_range_error_m": 1.1368683772161603e-13
+    },
+    "split/ray": {
+      "rays": 24576,
+      "max_front_range_error_m": 1.1368683772161603e-13
+    },
+    "split/pulse": {
+      "rays": 24576,
+      "max_front_range_error_m": 1.1368683772161603e-13
+    },
+    "tee/ray": {
+      "rays": 24576,
+      "max_front_range_error_m": 1.1368683772161603e-13,
+      "missing_front": 150,
+      "front_count_error": 150,
+      "attenuation_error": 150
+    },
+    "tee/pulse": {
+      "rays": 24576,
+      "max_front_range_error_m": 1.1368683772161603e-13,
+      "missing_front": 150,
+      "front_count_error": 150,
+      "attenuation_error": 150
+    }
+  },
+  "world": {
+    "f32_overlap/ray": {
+      "rays": 24576,
+      "max_front_range_error_m": 4.398451901589851,
+      "split_rows": 23780,
+      "max_observed_K": 42905605.81702535,
+      "split_rows_K_gt_tol": 23780,
+      "max_gap_over_ulp32": 0.15259530742883431,
+      "front_count_error": 23780,
+      "extra_front": 23780,
+      "attenuation_error": 23780,
+      "one_extra_interface": 23418,
+      "front_range_error": 18084,
+      "two_extra_interfaces": 362
+    },
+    "f32_overlap/pulse": {
+      "rays": 24576,
+      "max_front_range_error_m": 4.398451901589851,
+      "attenuation_error": 23780,
+      "one_extra_interface": 23418,
+      "front_count_error": 18396,
+      "extra_front": 18396,
+      "front_range_error": 18084,
+      "two_extra_interfaces": 362
+    },
+    "mixed/ray": {
+      "rays": 24576,
+      "max_front_range_error_m": 3.27406723954482e-09,
+      "split_rows": 15310,
+      "max_observed_K": 0.3931031442558472,
+      "front_count_error": 15310,
+      "extra_front": 15310,
+      "attenuation_error": 15310,
+      "one_extra_interface": 15310
+    },
+    "mixed/pulse": {
+      "rays": 24576,
+      "max_front_range_error_m": 2.955175659735687e-09,
+      "attenuation_error": 15310,
+      "one_extra_interface": 15310
+    },
+    "near/ray": {
+      "rays": 24576,
+      "max_front_range_error_m": 1.1368683772161603e-13
+    },
+    "near/pulse": {
+      "rays": 24576,
+      "expected_single_front_echo": 12240,
+      "max_front_range_error_m": 1.1368683772161603e-13
+    },
+    "offgrid_rebase/ray": {
+      "rays": 24576,
+      "max_front_range_error_m": 3.1866420613368973e-09,
+      "split_rows": 15042,
+      "max_observed_K": 0.36207487496329394,
+      "front_count_error": 15042,
+      "extra_front": 15042,
+      "attenuation_error": 15042,
+      "one_extra_interface": 15042
+    },
+    "offgrid_rebase/pulse": {
+      "rays": 24576,
+      "max_front_range_error_m": 3.1866420613368973e-09,
+      "attenuation_error": 15042,
+      "one_extra_interface": 15042
+    },
+    "overlap/ray": {
+      "rays": 24576,
+      "max_front_range_error_m": 1.1368683772161603e-13
+    },
+    "overlap/pulse": {
+      "rays": 24576,
+      "max_front_range_error_m": 1.1368683772161603e-13
+    },
+    "rebased/ray": {
+      "rays": 24576,
+      "max_front_range_error_m": 1.1368683772161603e-13
+    },
+    "rebased/pulse": {
+      "rays": 24576,
+      "max_front_range_error_m": 1.1368683772161603e-13
+    },
+    "rotated/ray": {
+      "rays": 24576,
+      "max_front_range_error_m": 9.595396477379836e-09,
+      "split_rows": 18686,
+      "max_observed_K": 0.7675690684298728,
+      "front_count_error": 18686,
+      "extra_front": 18686,
+      "attenuation_error": 18686,
+      "one_extra_interface": 18686
+    },
+    "rotated/pulse": {
+      "rays": 24576,
+      "max_front_range_error_m": 9.182826943288092e-09,
+      "attenuation_error": 18686,
+      "one_extra_interface": 18686
+    },
+    "rotated180/ray": {
+      "rays": 24576,
+      "max_front_range_error_m": 3.1865283744991757e-09,
+      "split_rows": 15064,
+      "max_observed_K": 0.304362232036237,
+      "front_count_error": 15064,
+      "extra_front": 15064,
+      "attenuation_error": 15064,
+      "one_extra_interface": 15064
+    },
+    "rotated180/pulse": {
+      "rays": 24576,
+      "max_front_range_error_m": 3.1865283744991757e-09,
+      "attenuation_error": 15064,
+      "one_extra_interface": 15064
+    },
+    "split/ray": {
+      "rays": 24576,
+      "max_front_range_error_m": 1.1368683772161603e-13
+    },
+    "split/pulse": {
+      "rays": 24576,
+      "max_front_range_error_m": 1.1368683772161603e-13
+    },
+    "tee/ray": {
+      "rays": 24576,
+      "max_front_range_error_m": 1.1368683772161603e-13,
+      "missing_front": 150,
+      "front_count_error": 150,
+      "attenuation_error": 150
+    },
+    "tee/pulse": {
+      "rays": 24576,
+      "max_front_range_error_m": 1.1368683772161603e-13,
+      "missing_front": 150,
+      "front_count_error": 150,
+      "attenuation_error": 150
+    }
+  },
+  "hybrid": {
+    "f32_overlap/ray": {
+      "rays": 24576,
+      "max_front_range_error_m": 4.398451901589851,
+      "split_rows": 23780,
+      "max_observed_K": 42905605.81702535,
+      "split_rows_K_gt_tol": 23780,
+      "max_gap_over_ulp32": 0.15259530742883431,
+      "front_count_error": 23780,
+      "extra_front": 23780,
+      "attenuation_error": 23780,
+      "one_extra_interface": 23418,
+      "front_range_error": 18084,
+      "two_extra_interfaces": 362
+    },
+    "f32_overlap/pulse": {
+      "rays": 24576,
+      "max_front_range_error_m": 4.398451901589851,
+      "attenuation_error": 23780,
+      "one_extra_interface": 23418,
+      "front_count_error": 18396,
+      "extra_front": 18396,
+      "front_range_error": 18084,
+      "two_extra_interfaces": 362
+    },
+    "mixed/ray": {
+      "rays": 24576,
+      "max_front_range_error_m": 1.1368683772161603e-13
+    },
+    "mixed/pulse": {
+      "rays": 24576,
+      "max_front_range_error_m": 1.1368683772161603e-13
+    },
+    "near/ray": {
+      "rays": 24576,
+      "max_front_range_error_m": 1.1368683772161603e-13
+    },
+    "near/pulse": {
+      "rays": 24576,
+      "expected_single_front_echo": 12240,
+      "max_front_range_error_m": 1.1368683772161603e-13
+    },
+    "offgrid_rebase/ray": {
+      "rays": 24576,
+      "max_front_range_error_m": 1.1368683772161603e-13
+    },
+    "offgrid_rebase/pulse": {
+      "rays": 24576,
+      "max_front_range_error_m": 1.1368683772161603e-13
+    },
+    "overlap/ray": {
+      "rays": 24576,
+      "max_front_range_error_m": 1.1368683772161603e-13
+    },
+    "overlap/pulse": {
+      "rays": 24576,
+      "max_front_range_error_m": 1.1368683772161603e-13
+    },
+    "rebased/ray": {
+      "rays": 24576,
+      "max_front_range_error_m": 1.1368683772161603e-13
+    },
+    "rebased/pulse": {
+      "rays": 24576,
+      "max_front_range_error_m": 1.1368683772161603e-13
+    },
+    "rotated/ray": {
+      "rays": 24576,
+      "max_front_range_error_m": 1.1368683772161603e-13
+    },
+    "rotated/pulse": {
+      "rays": 24576,
+      "max_front_range_error_m": 1.1368683772161603e-13
+    },
+    "rotated180/ray": {
+      "rays": 24576,
+      "max_front_range_error_m": 1.1368683772161603e-13
+    },
+    "rotated180/pulse": {
+      "rays": 24576,
+      "max_front_range_error_m": 1.1368683772161603e-13
+    },
+    "split/ray": {
+      "rays": 24576,
+      "max_front_range_error_m": 1.1368683772161603e-13
+    },
+    "split/pulse": {
+      "rays": 24576,
+      "max_front_range_error_m": 1.1368683772161603e-13
+    },
+    "tee/ray": {
+      "rays": 24576,
+      "max_front_range_error_m": 1.1368683772161603e-13,
+      "missing_front": 150,
+      "front_count_error": 150,
+      "attenuation_error": 150
+    },
+    "tee/pulse": {
+      "rays": 24576,
+      "max_front_range_error_m": 1.1368683772161603e-13,
+      "missing_front": 150,
+      "front_count_error": 150,
+      "attenuation_error": 150
+    }
+  },
+  "hybrid_f32": {
+    "f32_overlap/ray": {
+      "rays": 24576,
+      "max_front_range_error_m": 1.1368683772161603e-13
+    },
+    "f32_overlap/pulse": {
+      "rays": 24576,
+      "max_front_range_error_m": 1.1368683772161603e-13
+    },
+    "mixed/ray": {
+      "rays": 24576,
+      "max_front_range_error_m": 1.1368683772161603e-13
+    },
+    "mixed/pulse": {
+      "rays": 24576,
+      "max_front_range_error_m": 1.1368683772161603e-13
+    },
+    "near/ray": {
+      "rays": 24576,
+      "max_front_range_error_m": 1.1368683772161603e-13
+    },
+    "near/pulse": {
+      "rays": 24576,
+      "expected_single_front_echo": 12240,
+      "max_front_range_error_m": 1.1368683772161603e-13
+    },
+    "offgrid_rebase/ray": {
+      "rays": 24576,
+      "max_front_range_error_m": 1.1368683772161603e-13
+    },
+    "offgrid_rebase/pulse": {
+      "rays": 24576,
+      "max_front_range_error_m": 1.1368683772161603e-13
+    },
+    "overlap/ray": {
+      "rays": 24576,
+      "max_front_range_error_m": 1.1368683772161603e-13
+    },
+    "overlap/pulse": {
+      "rays": 24576,
+      "max_front_range_error_m": 1.1368683772161603e-13
+    },
+    "rebased/ray": {
+      "rays": 24576,
+      "max_front_range_error_m": 1.1368683772161603e-13
+    },
+    "rebased/pulse": {
+      "rays": 24576,
+      "max_front_range_error_m": 1.1368683772161603e-13
+    },
+    "rotated/ray": {
+      "rays": 24576,
+      "max_front_range_error_m": 1.1368683772161603e-13
+    },
+    "rotated/pulse": {
+      "rays": 24576,
+      "max_front_range_error_m": 1.1368683772161603e-13
+    },
+    "rotated180/ray": {
+      "rays": 24576,
+      "max_front_range_error_m": 1.1368683772161603e-13
+    },
+    "rotated180/pulse": {
+      "rays": 24576,
+      "max_front_range_error_m": 1.1368683772161603e-13
+    },
+    "split/ray": {
+      "rays": 24576,
+      "max_front_range_error_m": 1.1368683772161603e-13
+    },
+    "split/pulse": {
+      "rays": 24576,
+      "max_front_range_error_m": 1.1368683772161603e-13
+    },
+    "tee/ray": {
+      "rays": 24576,
+      "max_front_range_error_m": 1.1368683772161603e-13,
+      "missing_front": 150,
+      "front_count_error": 150,
+      "attenuation_error": 150
+    },
+    "tee/pulse": {
+      "rays": 24576,
+      "max_front_range_error_m": 1.1368683772161603e-13,
+      "missing_front": 150,
+      "front_count_error": 150,
+      "attenuation_error": 150
+    }
+  }
+}

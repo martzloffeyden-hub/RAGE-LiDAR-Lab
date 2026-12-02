@@ -1,0 +1,5 @@
+point windows A@4 B@5 B@9 A@10, A at both edges, H=14
+counts_by_transitions: [0, 0, 1, 0, 18, 0, 111, 0, 252, 0, 111, 0, 18, 0, 1]
+minimum: 2 total: 512
+calendars with 2 transitions (single excursion): 1
+calendars with >=4 transitions (several excursions, same log): 511

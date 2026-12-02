@@ -1,0 +1,654 @@
+{
+ "method": "How large must the same-surface fusion tolerance be? (Claude counter-expertise)\n\nReplicates the kernel's Moller-Trumbore test (same formulas, same tolerances, IEEE double, evaluation\norder of lidar_lab.cpp) on rays aimed exactly at the SHARED EDGE of two triangles of one mesh.\nMeasures: both triangles hit (double hit, the case the 1 um fusion exists for), exactly one, none\n(leak), and |d1 - d2| for double hits, across geometry offset M, range R and incidence angle.\nUsage: python -B edge_tolerance.py OUT.json\n",
+ "seed": 20261201,
+ "results": [
+  {
+   "offset_M_m": 1.0,
+   "range_R_m": 1.0,
+   "rays": 200000,
+   "double_hits": 199989,
+   "single_hits": 11,
+   "leaks": 0,
+   "max_abs_d1_minus_d2_m": 2.894040562750888e-11,
+   "p999_abs_d1_minus_d2_m": 6.472866687090304e-14,
+   "max_abs_diff_grazing_gt89deg_m": 3.902878020767275e-12,
+   "double_hits_beyond_1um": 0,
+   "max_relative_to_range": 2.894040562750888e-11,
+   "coplanar_rays": 60182,
+   "leaks_coplanar": 0,
+   "leaks_folded": 0,
+   "double_hits_beyond_1um_coplanar": 0,
+   "worst_double_hits": [
+    {
+     "gap_m": 2.894040562750888e-11,
+     "fold_deg": 30.411106527378884,
+     "incidence_tri1_deg": 64.63194581944519,
+     "incidence_tri2_deg": 89.99975281087957,
+     "edge_size_m": 2.1656581734966545
+    },
+    {
+     "gap_m": 5.503597577671826e-12,
+     "fold_deg": 88.8051227312784,
+     "incidence_tri1_deg": 88.08162319021143,
+     "incidence_tri2_deg": 89.99945707828981,
+     "edge_size_m": 0.3391627727993806
+    },
+    {
+     "gap_m": 3.902878020767275e-12,
+     "fold_deg": 1.9963285846057308,
+     "incidence_tri1_deg": 89.61092553061968,
+     "incidence_tri2_deg": 89.99852384229942,
+     "edge_size_m": 0.4020517189489188
+    },
+    {
+     "gap_m": 3.870681553053146e-12,
+     "fold_deg": 31.601814857650837,
+     "incidence_tri1_deg": 62.264060705638414,
+     "incidence_tri2_deg": 89.99720218483832,
+     "edge_size_m": 0.05891037771770071
+    },
+    {
+     "gap_m": 3.715583396513011e-12,
+     "fold_deg": 81.80637151590643,
+     "incidence_tri1_deg": 8.193307577707815,
+     "incidence_tri2_deg": 89.99815609011038,
+     "edge_size_m": 0.5931577761818573
+    }
+   ]
+  },
+  {
+   "offset_M_m": 1.0,
+   "range_R_m": 10.0,
+   "rays": 200000,
+   "double_hits": 199834,
+   "single_hits": 165,
+   "leaks": 1,
+   "max_abs_d1_minus_d2_m": 1.1162271107423294e-10,
+   "p999_abs_d1_minus_d2_m": 3.751079447056091e-13,
+   "max_abs_diff_grazing_gt89deg_m": 2.1966428676023497e-11,
+   "double_hits_beyond_1um": 0,
+   "max_relative_to_range": 1.1162271107423294e-11,
+   "coplanar_rays": 60353,
+   "leaks_coplanar": 1,
+   "leaks_folded": 0,
+   "double_hits_beyond_1um_coplanar": 0,
+   "worst_double_hits": [
+    {
+     "gap_m": 1.1162271107423294e-10,
+     "fold_deg": 79.21402273086903,
+     "incidence_tri1_deg": 11.163151355882754,
+     "incidence_tri2_deg": 89.9996097764991,
+     "edge_size_m": 0.1503558876857322
+    },
+    {
+     "gap_m": 7.123546197362884e-11,
+     "fold_deg": 3.8473337465580126,
+     "incidence_tri1_deg": 87.69577048293688,
+     "incidence_tri2_deg": 89.99943971140483,
+     "edge_size_m": 0.8273398503168848
+    },
+    {
+     "gap_m": 2.1966428676023497e-11,
+     "fold_deg": 9.654287043145409,
+     "incidence_tri1_deg": 89.31975471311469,
+     "incidence_tri2_deg": 89.99871546135974,
+     "edge_size_m": 0.5122862738073053
+    },
+    {
+     "gap_m": 1.6296297644657898e-11,
+     "fold_deg": 49.44476054673771,
+     "incidence_tri1_deg": 75.22253234403635,
+     "incidence_tri2_deg": 89.9955768114826,
+     "edge_size_m": 0.06070974496919115
+    },
+    {
+     "gap_m": 9.659828492658562e-12,
+     "fold_deg": 60.06112250865026,
+     "incidence_tri1_deg": 83.9084166085987,
+     "incidence_tri2_deg": 89.99616176292263,
+     "edge_size_m": 4.656669133871367
+    }
+   ]
+  },
+  {
+   "offset_M_m": 1.0,
+   "range_R_m": 100.0,
+   "rays": 200000,
+   "double_hits": 198034,
+   "single_hits": 1917,
+   "leaks": 49,
+   "max_abs_d1_minus_d2_m": 2.7911539746128256e-10,
+   "p999_abs_d1_minus_d2_m": 3.183231456205249e-12,
+   "max_abs_diff_grazing_gt89deg_m": 1.8403056856186595e-11,
+   "double_hits_beyond_1um": 0,
+   "max_relative_to_range": 2.7911539746128255e-12,
+   "coplanar_rays": 60043,
+   "leaks_coplanar": 36,
+   "leaks_folded": 13,
+   "double_hits_beyond_1um_coplanar": 0,
+   "worst_double_hits": [
+    {
+     "gap_m": 2.7911539746128256e-10,
+     "fold_deg": 80.66936182716353,
+     "incidence_tri1_deg": 16.388360317619068,
+     "incidence_tri2_deg": 89.99860638082815,
+     "edge_size_m": 0.06426325171685618
+    },
+    {
+     "gap_m": 1.7853096778708277e-10,
+     "fold_deg": 8.68060943655701,
+     "incidence_tri1_deg": 84.03593518173466,
+     "incidence_tri2_deg": 89.99379011636036,
+     "edge_size_m": 0.8445361283004816
+    },
+    {
+     "gap_m": 1.5772627648402704e-10,
+     "fold_deg": 82.65611627697344,
+     "incidence_tri1_deg": 7.479065920376146,
+     "incidence_tri2_deg": 89.99904828939721,
+     "edge_size_m": 0.07036979473561278
+    },
+    {
+     "gap_m": 9.679013146524085e-11,
+     "fold_deg": 56.41325022411124,
+     "incidence_tri1_deg": 75.5719688185882,
+     "incidence_tri2_deg": 89.99585870015807,
+     "edge_size_m": 0.4226008737270581
+    },
+    {
+     "gap_m": 5.982769835100044e-11,
+     "fold_deg": 32.567378154941466,
+     "incidence_tri1_deg": 62.51868492189196,
+     "incidence_tri2_deg": 89.99766169793699,
+     "edge_size_m": 1.0587234998090944
+    }
+   ]
+  },
+  {
+   "offset_M_m": 1.0,
+   "range_R_m": 1000.0,
+   "rays": 200000,
+   "double_hits": 179349,
+   "single_hits": 19014,
+   "leaks": 1637,
+   "max_abs_d1_minus_d2_m": 1.972807694983203e-09,
+   "p999_abs_d1_minus_d2_m": 2.9672264645341784e-11,
+   "max_abs_diff_grazing_gt89deg_m": 9.174527804134414e-11,
+   "double_hits_beyond_1um": 0,
+   "max_relative_to_range": 1.972807694983203e-12,
+   "coplanar_rays": 59993,
+   "leaks_coplanar": 437,
+   "leaks_folded": 1200,
+   "double_hits_beyond_1um_coplanar": 0,
+   "worst_double_hits": [
+    {
+     "gap_m": 1.972807694983203e-09,
+     "fold_deg": 69.67911405788782,
+     "incidence_tri1_deg": 33.15689784698438,
+     "incidence_tri2_deg": 89.99552790732292,
+     "edge_size_m": 0.13367666290369865
+    },
+    {
+     "gap_m": 1.865259946498554e-09,
+     "fold_deg": 9.749741993662411,
+     "incidence_tri1_deg": 85.93388028178884,
+     "incidence_tri2_deg": 89.99909122873446,
+     "edge_size_m": 0.08706377445159015
+    },
+    {
+     "gap_m": 7.179323802120052e-10,
+     "fold_deg": 40.55947085135434,
+     "incidence_tri1_deg": 71.02262425222705,
+     "incidence_tri2_deg": 89.98942581336505,
+     "edge_size_m": 0.08382450224898642
+    },
+    {
+     "gap_m": 6.642721928074025e-10,
+     "fold_deg": 81.93842455376837,
+     "incidence_tri1_deg": 12.957973446482121,
+     "incidence_tri2_deg": 89.97987855726629,
+     "edge_size_m": 2.536622030948669
+    },
+    {
+     "gap_m": 5.068159225629643e-10,
+     "fold_deg": 49.41935783833329,
+     "incidence_tri1_deg": 56.50289620279003,
+     "incidence_tri2_deg": 89.99448699383115,
+     "edge_size_m": 0.4129424276640121
+    }
+   ]
+  },
+  {
+   "offset_M_m": 100.0,
+   "range_R_m": 1.0,
+   "rays": 200000,
+   "double_hits": 198578,
+   "single_hits": 1416,
+   "leaks": 6,
+   "max_abs_d1_minus_d2_m": 1.6407941672014204e-10,
+   "p999_abs_d1_minus_d2_m": 1.7398869012201637e-12,
+   "max_abs_diff_grazing_gt89deg_m": 8.682887742139656e-11,
+   "double_hits_beyond_1um": 0,
+   "max_relative_to_range": 1.6407941672014204e-10,
+   "coplanar_rays": 59984,
+   "leaks_coplanar": 0,
+   "leaks_folded": 6,
+   "double_hits_beyond_1um_coplanar": 0,
+   "worst_double_hits": [
+    {
+     "gap_m": 1.6407941672014204e-10,
+     "fold_deg": 71.428700328341,
+     "incidence_tri1_deg": 18.922044851866705,
+     "incidence_tri2_deg": 89.99752545801682,
+     "edge_size_m": 0.4307826247920396
+    },
+    {
+     "gap_m": 1.1984491177230439e-10,
+     "fold_deg": 79.5952728817278,
+     "incidence_tri1_deg": 61.13037406836492,
+     "incidence_tri2_deg": 89.99646592203155,
+     "edge_size_m": 0.7157997273131794
+    },
+    {
+     "gap_m": 8.682887742139656e-11,
+     "fold_deg": 61.129352200168896,
+     "incidence_tri1_deg": 89.41529624898992,
+     "incidence_tri2_deg": 89.99912112671963,
+     "edge_size_m": 0.2554229310201746
+    },
+    {
+     "gap_m": 7.769784815536696e-11,
+     "fold_deg": 30.870040382318606,
+     "incidence_tri1_deg": 76.14195421167712,
+     "incidence_tri2_deg": 89.99341194496525,
+     "edge_size_m": 0.3525592959600446
+    },
+    {
+     "gap_m": 4.707811918081006e-11,
+     "fold_deg": 13.486056362946389,
+     "incidence_tri1_deg": 82.24287861673078,
+     "incidence_tri2_deg": 89.99681845072219,
+     "edge_size_m": 0.06424053587010571
+    }
+   ]
+  },
+  {
+   "offset_M_m": 100.0,
+   "range_R_m": 10.0,
+   "rays": 200000,
+   "double_hits": 198491,
+   "single_hits": 1501,
+   "leaks": 8,
+   "max_abs_d1_minus_d2_m": 2.4505730777946155e-10,
+   "p999_abs_d1_minus_d2_m": 1.7879209224247626e-12,
+   "max_abs_diff_grazing_gt89deg_m": 1.6370904631912708e-11,
+   "double_hits_beyond_1um": 0,
+   "max_relative_to_range": 2.4505730777946155e-11,
+   "coplanar_rays": 59958,
+   "leaks_coplanar": 0,
+   "leaks_folded": 8,
+   "double_hits_beyond_1um_coplanar": 0,
+   "worst_double_hits": [
+    {
+     "gap_m": 2.4505730777946155e-10,
+     "fold_deg": 68.3575280096165,
+     "incidence_tri1_deg": 69.1155764417011,
+     "incidence_tri2_deg": 89.99907032042555,
+     "edge_size_m": 0.4135348511864273
+    },
+    {
+     "gap_m": 2.0512480602974392e-10,
+     "fold_deg": 17.197679518468036,
+     "incidence_tri1_deg": 83.99076965775865,
+     "incidence_tri2_deg": 89.99818317905881,
+     "edge_size_m": 0.2839396464054202
+    },
+    {
+     "gap_m": 1.0167333641675214e-10,
+     "fold_deg": 86.39843856941701,
+     "incidence_tri1_deg": 65.78351164869052,
+     "incidence_tri2_deg": 89.99771419043228,
+     "edge_size_m": 0.15712013365590627
+    },
+    {
+     "gap_m": 3.644373691713554e-11,
+     "fold_deg": 40.00674000996867,
+     "incidence_tri1_deg": 51.47381368276409,
+     "incidence_tri2_deg": 89.98207965398771,
+     "edge_size_m": 0.1452801555473613
+    },
+    {
+     "gap_m": 3.541167359344399e-11,
+     "fold_deg": 64.64516405417142,
+     "incidence_tri1_deg": 35.19165449059095,
+     "incidence_tri2_deg": 89.99497847533121,
+     "edge_size_m": 0.08487944009543051
+    }
+   ]
+  },
+  {
+   "offset_M_m": 100.0,
+   "range_R_m": 100.0,
+   "rays": 200000,
+   "double_hits": 197330,
+   "single_hits": 2619,
+   "leaks": 51,
+   "max_abs_d1_minus_d2_m": 1.0978169484587852e-09,
+   "p999_abs_d1_minus_d2_m": 3.917520530194481e-12,
+   "max_abs_diff_grazing_gt89deg_m": 1.0219025625701761e-10,
+   "double_hits_beyond_1um": 0,
+   "max_relative_to_range": 1.0978169484587852e-11,
+   "coplanar_rays": 59988,
+   "leaks_coplanar": 25,
+   "leaks_folded": 26,
+   "double_hits_beyond_1um_coplanar": 0,
+   "worst_double_hits": [
+    {
+     "gap_m": 1.0978169484587852e-09,
+     "fold_deg": 15.205069403809581,
+     "incidence_tri1_deg": 81.43690354960609,
+     "incidence_tri2_deg": 89.99924863366529,
+     "edge_size_m": 0.061484429977564405
+    },
+    {
+     "gap_m": 2.1996982013661182e-10,
+     "fold_deg": 3.562676637636285,
+     "incidence_tri1_deg": 87.40263666037428,
+     "incidence_tri2_deg": 89.99737529139993,
+     "edge_size_m": 1.0460790718999433
+    },
+    {
+     "gap_m": 1.7151080555777298e-10,
+     "fold_deg": 21.867171924542145,
+     "incidence_tri1_deg": 70.56899368301012,
+     "incidence_tri2_deg": 89.99853645712051,
+     "edge_size_m": 0.46447447037560363
+    },
+    {
+     "gap_m": 1.4233592082746327e-10,
+     "fold_deg": 53.74540932958976,
+     "incidence_tri1_deg": 78.00391078074477,
+     "incidence_tri2_deg": 89.99754826074562,
+     "edge_size_m": 0.11324431538333096
+    },
+    {
+     "gap_m": 1.2009593319817213e-10,
+     "fold_deg": 80.94040110389551,
+     "incidence_tri1_deg": 45.29306092568714,
+     "incidence_tri2_deg": 89.99847816077752,
+     "edge_size_m": 0.22617751416633447
+    }
+   ]
+  },
+  {
+   "offset_M_m": 100.0,
+   "range_R_m": 1000.0,
+   "rays": 200000,
+   "double_hits": 179056,
+   "single_hits": 19342,
+   "leaks": 1602,
+   "max_abs_d1_minus_d2_m": 2.160504664061591e-09,
+   "p999_abs_d1_minus_d2_m": 2.830802259268239e-11,
+   "max_abs_diff_grazing_gt89deg_m": 1.4995293895481154e-10,
+   "double_hits_beyond_1um": 0,
+   "max_relative_to_range": 2.160504664061591e-12,
+   "coplanar_rays": 59597,
+   "leaks_coplanar": 437,
+   "leaks_folded": 1165,
+   "double_hits_beyond_1um_coplanar": 0,
+   "worst_double_hits": [
+    {
+     "gap_m": 2.160504664061591e-09,
+     "fold_deg": 47.97973834199473,
+     "incidence_tri1_deg": 57.67936476165102,
+     "incidence_tri2_deg": 89.9989915166053,
+     "edge_size_m": 1.6661567371205346
+    },
+    {
+     "gap_m": 1.0859366739168763e-09,
+     "fold_deg": 35.027146859888866,
+     "incidence_tri1_deg": 61.23154200416423,
+     "incidence_tri2_deg": 89.99387712510148,
+     "edge_size_m": 1.428589345044365
+    },
+    {
+     "gap_m": 1.0472831490915269e-09,
+     "fold_deg": 46.4145688543313,
+     "incidence_tri1_deg": 55.676448583454366,
+     "incidence_tri2_deg": 89.99455739021518,
+     "edge_size_m": 0.8092526833330986
+    },
+    {
+     "gap_m": 8.741380952415057e-10,
+     "fold_deg": 5.805464851372965,
+     "incidence_tri1_deg": 88.73653974459246,
+     "incidence_tri2_deg": 89.99840793051582,
+     "edge_size_m": 1.2615420916068032
+    },
+    {
+     "gap_m": 5.557012627832592e-10,
+     "fold_deg": 58.93876070685841,
+     "incidence_tri1_deg": 55.50070986451504,
+     "incidence_tri2_deg": 89.99621241140805,
+     "edge_size_m": 4.864608885411655
+    }
+   ]
+  },
+  {
+   "offset_M_m": 1000.0,
+   "range_R_m": 1.0,
+   "rays": 200000,
+   "double_hits": 184995,
+   "single_hits": 14164,
+   "leaks": 841,
+   "max_abs_d1_minus_d2_m": 1.0636290737053855e-09,
+   "p999_abs_d1_minus_d2_m": 1.3491458394909251e-11,
+   "max_abs_diff_grazing_gt89deg_m": 5.1639359455180056e-11,
+   "double_hits_beyond_1um": 0,
+   "max_relative_to_range": 1.0636290737053855e-09,
+   "coplanar_rays": 59873,
+   "leaks_coplanar": 0,
+   "leaks_folded": 841,
+   "double_hits_beyond_1um_coplanar": 0,
+   "worst_double_hits": [
+    {
+     "gap_m": 1.0636290737053855e-09,
+     "fold_deg": 13.974475665537009,
+     "incidence_tri1_deg": 77.70407998969638,
+     "incidence_tri2_deg": 89.9964679428817,
+     "edge_size_m": 0.1514478072142681
+    },
+    {
+     "gap_m": 4.666058650570903e-10,
+     "fold_deg": 54.27332806676782,
+     "incidence_tri1_deg": 38.86852800437896,
+     "incidence_tri2_deg": 89.99620635690738,
+     "edge_size_m": 0.0891154068833615
+    },
+    {
+     "gap_m": 4.0069181306279233e-10,
+     "fold_deg": 28.038111231715256,
+     "incidence_tri1_deg": 62.12073516313058,
+     "incidence_tri2_deg": 89.9998429906732,
+     "edge_size_m": 0.4120145841707981
+    },
+    {
+     "gap_m": 3.525781888669144e-10,
+     "fold_deg": 30.22202084541238,
+     "incidence_tri1_deg": 87.28958550715153,
+     "incidence_tri2_deg": 89.99287409818437,
+     "edge_size_m": 0.34582933142749156
+    },
+    {
+     "gap_m": 2.6405277964158813e-10,
+     "fold_deg": 78.4671436083519,
+     "incidence_tri1_deg": 39.04598586783945,
+     "incidence_tri2_deg": 89.98815394279924,
+     "edge_size_m": 4.262411051233117
+    }
+   ]
+  },
+  {
+   "offset_M_m": 1000.0,
+   "range_R_m": 10.0,
+   "rays": 200000,
+   "double_hits": 185223,
+   "single_hits": 13935,
+   "leaks": 842,
+   "max_abs_d1_minus_d2_m": 1.1648931881325097e-06,
+   "p999_abs_d1_minus_d2_m": 1.3885980365557708e-11,
+   "max_abs_diff_grazing_gt89deg_m": 8.01279043116665e-11,
+   "double_hits_beyond_1um": 1,
+   "max_relative_to_range": 1.1648931881325098e-07,
+   "coplanar_rays": 60143,
+   "leaks_coplanar": 0,
+   "leaks_folded": 842,
+   "double_hits_beyond_1um_coplanar": 0,
+   "worst_double_hits": [
+    {
+     "gap_m": 1.1648931881325097e-06,
+     "fold_deg": 45.384812811589974,
+     "incidence_tri1_deg": 55.64912930027898,
+     "incidence_tri2_deg": 89.99999979223763,
+     "edge_size_m": 1.5710481464351982
+    },
+    {
+     "gap_m": 3.644396784352466e-09,
+     "fold_deg": 84.09700000557918,
+     "incidence_tri1_deg": 58.837412046737384,
+     "incidence_tri2_deg": 89.99846079992875,
+     "edge_size_m": 0.06389034857279262
+    },
+    {
+     "gap_m": 3.0049722710145943e-09,
+     "fold_deg": 43.80019164090079,
+     "incidence_tri1_deg": 88.40681605039582,
+     "incidence_tri2_deg": 89.99931743989785,
+     "edge_size_m": 1.4861425747544823
+    },
+    {
+     "gap_m": 1.6104131361771579e-09,
+     "fold_deg": 33.333837839832185,
+     "incidence_tri1_deg": 82.53509833640847,
+     "incidence_tri2_deg": 89.99940972987534,
+     "edge_size_m": 0.5265855150841122
+    },
+    {
+     "gap_m": 7.748681696284621e-10,
+     "fold_deg": 65.30943480367326,
+     "incidence_tri1_deg": 58.02834697116098,
+     "incidence_tri2_deg": 89.99741680857073,
+     "edge_size_m": 0.16334184487589284
+    }
+   ]
+  },
+  {
+   "offset_M_m": 1000.0,
+   "range_R_m": 100.0,
+   "rays": 200000,
+   "double_hits": 184755,
+   "single_hits": 14435,
+   "leaks": 810,
+   "max_abs_d1_minus_d2_m": 1.1757634865716682e-09,
+   "p999_abs_d1_minus_d2_m": 1.3119887398716922e-11,
+   "max_abs_diff_grazing_gt89deg_m": 2.241051788587356e-10,
+   "double_hits_beyond_1um": 0,
+   "max_relative_to_range": 1.1757634865716682e-11,
+   "coplanar_rays": 60030,
+   "leaks_coplanar": 6,
+   "leaks_folded": 804,
+   "double_hits_beyond_1um_coplanar": 0,
+   "worst_double_hits": [
+    {
+     "gap_m": 1.1757634865716682e-09,
+     "fold_deg": 77.52074237347091,
+     "incidence_tri1_deg": 24.91895783824087,
+     "incidence_tri2_deg": 89.99932114095733,
+     "edge_size_m": 2.542197098042613
+    },
+    {
+     "gap_m": 1.1667538046822301e-09,
+     "fold_deg": 25.46947851100027,
+     "incidence_tri1_deg": 65.27686776412379,
+     "incidence_tri2_deg": 89.99721297499387,
+     "edge_size_m": 3.8603638148605675
+    },
+    {
+     "gap_m": 4.128253294766182e-10,
+     "fold_deg": 89.48275758043093,
+     "incidence_tri1_deg": 8.047045937726612,
+     "incidence_tri2_deg": 89.99888376441373,
+     "edge_size_m": 0.8766019519002107
+    },
+    {
+     "gap_m": 3.397389036763343e-10,
+     "fold_deg": 34.47725723602251,
+     "incidence_tri1_deg": 63.715263325875576,
+     "incidence_tri2_deg": 89.99597875195924,
+     "edge_size_m": 4.508404246049094
+    },
+    {
+     "gap_m": 3.2868285870790714e-10,
+     "fold_deg": 47.433055738388006,
+     "incidence_tri1_deg": 42.77416137367758,
+     "incidence_tri2_deg": 89.99019160436546,
+     "edge_size_m": 2.3683379272900233
+    }
+   ]
+  },
+  {
+   "offset_M_m": 1000.0,
+   "range_R_m": 1000.0,
+   "rays": 200000,
+   "double_hits": 173438,
+   "single_hits": 24653,
+   "leaks": 1909,
+   "max_abs_d1_minus_d2_m": 1.9278331819805317e-08,
+   "p999_abs_d1_minus_d2_m": 3.139189175271773e-11,
+   "max_abs_diff_grazing_gt89deg_m": 1.9278331819805317e-08,
+   "double_hits_beyond_1um": 0,
+   "max_relative_to_range": 1.9278331819805318e-11,
+   "coplanar_rays": 59768,
+   "leaks_coplanar": 302,
+   "leaks_folded": 1607,
+   "double_hits_beyond_1um_coplanar": 0,
+   "worst_double_hits": [
+    {
+     "gap_m": 1.9278331819805317e-08,
+     "fold_deg": 40.360746270699416,
+     "incidence_tri1_deg": 89.57107195866139,
+     "incidence_tri2_deg": 89.99939665680418,
+     "edge_size_m": 0.46633215296365926
+    },
+    {
+     "gap_m": 4.734260983241256e-09,
+     "fold_deg": 44.437966211294416,
+     "incidence_tri1_deg": 63.826716810167355,
+     "incidence_tri2_deg": 89.99911147385254,
+     "edge_size_m": 0.27511685892354165
+    },
+    {
+     "gap_m": 3.447894414421171e-09,
+     "fold_deg": 69.43718616711878,
+     "incidence_tri1_deg": 34.617058988088075,
+     "incidence_tri2_deg": 89.99807139550242,
+     "edge_size_m": 1.7966949851580898
+    },
+    {
+     "gap_m": 8.368488124688156e-10,
+     "fold_deg": 48.595118527567585,
+     "incidence_tri1_deg": 44.0853884665504,
+     "incidence_tri2_deg": 89.99897566935414,
+     "edge_size_m": 0.4611400801156829
+    },
+    {
+     "gap_m": 7.736389306955971e-10,
+     "fold_deg": 60.644543347057464,
+     "incidence_tri1_deg": 43.3469770807582,
+     "incidence_tri2_deg": 89.98803555515953,
+     "edge_size_m": 0.07284784886192343
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,38 @@
+{
+  "schema": 1,
+  "algorithm_sha256": "7d3c4475bb1819fc89186c8fd3a5ca827a60a5827bbf0229a196b329dcdddfe4",
+  "stages": [
+    "angle",
+    "box",
+    "slab",
+    "touching_or_separated",
+    "clip_empty",
+    "sliver",
+    "beyond_gap_max",
+    "missed"
+  ],
+  "totals": {
+    "collision": {
+      "touching_or_separated": 53,
+      "sliver": 19,
+      "beyond_gap_max": 78
+    },
+    "optical": {
+      "touching_or_separated": 2048,
+      "box": 4,
+      "beyond_gap_max": 20,
+      "sliver": 21,
+      "slab": 2
+    }
+  },
+  "gmax_of_dropped": {
+    "optical": {
+      "<=0.1": 20
+    },
+    "collision": {
+      "<=0.1": 59,
+      "<=0.5": 19
+    }
+  },
+  "missed": 0
+}

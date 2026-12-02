@@ -1,0 +1,3079 @@
+{
+  "blocks": 24,
+  "interval_draws": 3000,
+  "seed": 120105,
+  "shots_matching_between_corrected_bvhs": true,
+  "unique_dense_signatures": 24,
+  "historical_changes": [
+    {
+      "scene": "fixed-512",
+      "scan": 0,
+      "difference": {
+        "signature": [
+          "2353609a35e0267e",
+          "a27cd2d2aa6874ce"
+        ]
+      }
+    },
+    {
+      "scene": "fixed-512",
+      "scan": 1,
+      "difference": {
+        "signature": [
+          "40d40a0b710568f6",
+          "fb66723413924673"
+        ]
+      }
+    },
+    {
+      "scene": "fixed-512",
+      "scan": 3,
+      "difference": {
+        "signature": [
+          "cc64ad96c10dcdb",
+          "3bb7acc746051568"
+        ]
+      }
+    },
+    {
+      "scene": "fixed-512",
+      "scan": 4,
+      "difference": {
+        "signature": [
+          "d369bf9afa0d6583",
+          "9b289ff117f89a2b"
+        ]
+      }
+    },
+    {
+      "scene": "fixed-512",
+      "scan": 5,
+      "difference": {
+        "signature": [
+          "836b400f1f6944d5",
+          "4560a18e5b778db8"
+        ]
+      }
+    },
+    {
+      "scene": "fixed-512",
+      "scan": 6,
+      "difference": {
+        "signature": [
+          "bbce307ec37c9f55",
+          "9d8d1570a4b59bd3"
+        ]
+      }
+    },
+    {
+      "scene": "fixed-512",
+      "scan": 8,
+      "difference": {
+        "signature": [
+          "6508028bf2d96e46",
+          "bab79edb734bc383"
+        ]
+      }
+    },
+    {
+      "scene": "fixed-512",
+      "scan": 9,
+      "difference": {
+        "signature": [
+          "f193651c1984c2ed",
+          "8a0930d61523a114"
+        ]
+      }
+    },
+    {
+      "scene": "fixed-512",
+      "scan": 10,
+      "difference": {
+        "signature": [
+          "79492c4ce06eb4a5",
+          "c034b6ede82c1c8b"
+        ]
+      }
+    },
+    {
+      "scene": "fixed-512",
+      "scan": 11,
+      "difference": {
+        "signature": [
+          "8e31d53cf9cb38c9",
+          "bd430110c3b18f18"
+        ]
+      }
+    },
+    {
+      "scene": "local-512",
+      "scan": 0,
+      "difference": {
+        "signature": [
+          "c3e5043cff92cc35",
+          "e51f291dba00708b"
+        ]
+      }
+    },
+    {
+      "scene": "local-512",
+      "scan": 1,
+      "difference": {
+        "signature": [
+          "40d40a0b710568f6",
+          "fb66723413924673"
+        ]
+      }
+    },
+    {
+      "scene": "local-512",
+      "scan": 3,
+      "difference": {
+        "signature": [
+          "cc64ad96c10dcdb",
+          "3bb7acc746051568"
+        ]
+      }
+    },
+    {
+      "scene": "local-512",
+      "scan": 4,
+      "difference": {
+        "signature": [
+          "5640cde5aa988171",
+          "7133c9e4ca26182b"
+        ]
+      }
+    },
+    {
+      "scene": "local-512",
+      "scan": 5,
+      "difference": {
+        "signature": [
+          "a17711794ccb83cc",
+          "fa63e65a3b22f37a"
+        ]
+      }
+    },
+    {
+      "scene": "local-512",
+      "scan": 6,
+      "difference": {
+        "signature": [
+          "bbce307ec37c9f55",
+          "9d8d1570a4b59bd3"
+        ]
+      }
+    },
+    {
+      "scene": "local-512",
+      "scan": 8,
+      "difference": {
+        "signature": [
+          "6508028bf2d96e46",
+          "bab79edb734bc383"
+        ]
+      }
+    },
+    {
+      "scene": "local-512",
+      "scan": 9,
+      "difference": {
+        "signature": [
+          "74ce334bbeb96dd1",
+          "92e7953e951b0d86"
+        ]
+      }
+    },
+    {
+      "scene": "local-512",
+      "scan": 10,
+      "difference": {
+        "signature": [
+          "40065786fdb4835a",
+          "3ad04b424c5fce74"
+        ]
+      }
+    },
+    {
+      "scene": "local-512",
+      "scan": 11,
+      "difference": {
+        "signature": [
+          "8e31d53cf9cb38c9",
+          "bd430110c3b18f18"
+        ]
+      }
+    }
+  ],
+  "timings": {
+    "fixed-512/all": {
+      "pairs": 240,
+      "comparisons": {
+        "median-minus-legacy": {
+          "submit_ms": {
+            "reference_p50_ms": 6.17515,
+            "candidate_p50_ms": 6.28485,
+            "reference_p95_ms": 30.16713,
+            "candidate_p95_ms": 37.358425,
+            "paired_p50_delta_ms": 0.36565000000000003,
+            "paired_p50_ci95_ms": [
+              0.2096687500000002,
+              0.5990999999999995
+            ],
+            "p95_delta_ms": 7.191294999999997,
+            "p95_ci95_ms": [
+              3.532297625000002,
+              15.154700000000002
+            ],
+            "candidate_faster": 73,
+            "nonzero": true
+          },
+          "mesh_build_ns": {
+            "reference_p50_ms": 0,
+            "candidate_p50_ms": 0,
+            "reference_p95_ms": 0,
+            "candidate_p95_ms": 0,
+            "paired_p50_delta_ms": 0,
+            "paired_p50_ci95_ms": [
+              0,
+              0
+            ],
+            "p95_delta_ms": 0,
+            "p95_ci95_ms": [
+              0,
+              0
+            ],
+            "candidate_faster": 0,
+            "nonzero": false
+          },
+          "geometry_ns": {
+            "reference_p50_ms": 1.7719,
+            "candidate_p50_ms": 1.83085,
+            "reference_p95_ms": 2.5910549999999994,
+            "candidate_p95_ms": 2.726949999999999,
+            "paired_p50_delta_ms": 0.026449999999999974,
+            "paired_p50_ci95_ms": [
+              0.009000000000000119,
+              0.058699999999999974
+            ],
+            "p95_delta_ms": 0.13589499999999965,
+            "p95_ci95_ms": [
+              -0.3639052500000001,
+              0.8383861249999954
+            ],
+            "candidate_faster": 93,
+            "nonzero": true
+          },
+          "trace_ns": {
+            "reference_p50_ms": 3.5471500000000002,
+            "candidate_p50_ms": 3.5637499999999998,
+            "reference_p95_ms": 27.54545,
+            "candidate_p95_ms": 34.10574499999999,
+            "paired_p50_delta_ms": 0.13880000000000003,
+            "paired_p50_ci95_ms": [
+              0.0606000000000001,
+              0.2629500000000007
+            ],
+            "p95_delta_ms": 6.560294999999993,
+            "p95_ci95_ms": [
+              3.4205506249999935,
+              13.607490000000002
+            ],
+            "candidate_faster": 82,
+            "nonzero": true
+          },
+          "within_20_ms": {
+            "legacy": 144,
+            "median": 144
+          }
+        },
+        "mesh-minus-median": {
+          "submit_ms": {
+            "reference_p50_ms": 6.28485,
+            "candidate_p50_ms": 6.21,
+            "reference_p95_ms": 37.358425,
+            "candidate_p95_ms": 39.089214999999975,
+            "paired_p50_delta_ms": 0.017699999999999827,
+            "paired_p50_ci95_ms": [
+              -0.1572575,
+              0.18420000000000014
+            ],
+            "p95_delta_ms": 1.7307899999999776,
+            "p95_ci95_ms": [
+              -8.238424125000003,
+              7.179404625000018
+            ],
+            "candidate_faster": 118,
+            "nonzero": true
+          },
+          "mesh_build_ns": {
+            "reference_p50_ms": 0,
+            "candidate_p50_ms": 0,
+            "reference_p95_ms": 0,
+            "candidate_p95_ms": 0,
+            "paired_p50_delta_ms": 0,
+            "paired_p50_ci95_ms": [
+              0,
+              0
+            ],
+            "p95_delta_ms": 0,
+            "p95_ci95_ms": [
+              0,
+              0
+            ],
+            "candidate_faster": 0,
+            "nonzero": false
+          },
+          "geometry_ns": {
+            "reference_p50_ms": 1.83085,
+            "candidate_p50_ms": 1.7808000000000002,
+            "reference_p95_ms": 2.726949999999999,
+            "candidate_p95_ms": 2.8187999999999995,
+            "paired_p50_delta_ms": -0.024950000000000028,
+            "paired_p50_ci95_ms": [
+              -0.06614999999999982,
+              0.0042999999999999705
+            ],
+            "p95_delta_ms": 0.09185000000000043,
+            "p95_ci95_ms": [
+              -0.7459073749999999,
+              0.644822875
+            ],
+            "candidate_faster": 138,
+            "nonzero": true
+          },
+          "trace_ns": {
+            "reference_p50_ms": 3.5637499999999998,
+            "candidate_p50_ms": 3.4772499999999997,
+            "reference_p95_ms": 34.10574499999999,
+            "candidate_p95_ms": 36.01982499999998,
+            "paired_p50_delta_ms": 0.028000000000000025,
+            "paired_p50_ci95_ms": [
+              -0.037603750000000075,
+              0.059700000000000086
+            ],
+            "p95_delta_ms": 1.9140799999999913,
+            "p95_ci95_ms": [
+              -7.135999999999989,
+              6.658869374999998
+            ],
+            "candidate_faster": 110,
+            "nonzero": true
+          },
+          "within_20_ms": {
+            "median": 144,
+            "mesh": 144
+          }
+        },
+        "both-minus-median": {
+          "submit_ms": {
+            "reference_p50_ms": 6.28485,
+            "candidate_p50_ms": 5.6166,
+            "reference_p95_ms": 37.358425,
+            "candidate_p95_ms": 36.491054999999996,
+            "paired_p50_delta_ms": -0.39464999999999995,
+            "paired_p50_ci95_ms": [
+              -0.5652662499999999,
+              -0.24734749999999994
+            ],
+            "p95_delta_ms": -0.8673700000000011,
+            "p95_ci95_ms": [
+              -10.905280000000047,
+              2.678309999999996
+            ],
+            "candidate_faster": 165,
+            "nonzero": true
+          },
+          "mesh_build_ns": {
+            "reference_p50_ms": 0,
+            "candidate_p50_ms": 0,
+            "reference_p95_ms": 0,
+            "candidate_p95_ms": 0,
+            "paired_p50_delta_ms": 0,
+            "paired_p50_ci95_ms": [
+              0,
+              0
+            ],
+            "p95_delta_ms": 0,
+            "p95_ci95_ms": [
+              0,
+              0
+            ],
+            "candidate_faster": 0,
+            "nonzero": false
+          },
+          "geometry_ns": {
+            "reference_p50_ms": 1.83085,
+            "candidate_p50_ms": 1.7925499999999999,
+            "reference_p95_ms": 2.726949999999999,
+            "candidate_p95_ms": 2.7240499999999983,
+            "paired_p50_delta_ms": -0.016249999999999987,
+            "paired_p50_ci95_ms": [
+              -0.05635000000000001,
+              0.007866249999999972
+            ],
+            "p95_delta_ms": -0.002900000000000791,
+            "p95_ci95_ms": [
+              -0.6473298749999951,
+              0.657236125
+            ],
+            "candidate_faster": 130,
+            "nonzero": true
+          },
+          "trace_ns": {
+            "reference_p50_ms": 3.5637499999999998,
+            "candidate_p50_ms": 2.9295999999999998,
+            "reference_p95_ms": 34.10574499999999,
+            "candidate_p95_ms": 33.476519999999994,
+            "paired_p50_delta_ms": -0.2851499999999999,
+            "paired_p50_ci95_ms": [
+              -0.4182500000000001,
+              -0.21240000000000003
+            ],
+            "p95_delta_ms": -0.6292249999999981,
+            "p95_ci95_ms": [
+              -9.806136000000016,
+              2.4890867500000122
+            ],
+            "candidate_faster": 170,
+            "nonzero": true
+          },
+          "within_20_ms": {
+            "median": 144,
+            "both": 144
+          }
+        }
+      }
+    },
+    "fixed-512/0": {
+      "pairs": 48,
+      "comparisons": {
+        "median-minus-legacy": {
+          "submit_ms": {
+            "reference_p50_ms": 28.034550000000003,
+            "candidate_p50_ms": 31.910449999999997,
+            "reference_p95_ms": 32.242414999999994,
+            "candidate_p95_ms": 46.44454999999999,
+            "paired_p50_delta_ms": 3.5431000000000026,
+            "paired_p50_ci95_ms": [
+              3.098699999999999,
+              4.622091250000002
+            ],
+            "p95_delta_ms": 14.202134999999998,
+            "p95_ci95_ms": [
+              4.358849999999997,
+              30.877615
+            ],
+            "candidate_faster": 4,
+            "nonzero": true
+          },
+          "mesh_build_ns": {
+            "reference_p50_ms": 0,
+            "candidate_p50_ms": 0,
+            "reference_p95_ms": 0,
+            "candidate_p95_ms": 0,
+            "paired_p50_delta_ms": 0,
+            "paired_p50_ci95_ms": [
+              0,
+              0
+            ],
+            "p95_delta_ms": 0,
+            "p95_ci95_ms": [
+              0,
+              0
+            ],
+            "candidate_faster": 0,
+            "nonzero": false
+          },
+          "geometry_ns": {
+            "reference_p50_ms": 1.8630499999999999,
+            "candidate_p50_ms": 1.89595,
+            "reference_p95_ms": 2.337345,
+            "candidate_p95_ms": 3.104344999999999,
+            "paired_p50_delta_ms": 0.06704999999999994,
+            "paired_p50_ci95_ms": [
+              0.02069999999999994,
+              0.15700000000000003
+            ],
+            "p95_delta_ms": 0.766999999999999,
+            "p95_ci95_ms": [
+              -0.025048500000000206,
+              1.7652
+            ],
+            "candidate_faster": 15,
+            "nonzero": true
+          },
+          "trace_ns": {
+            "reference_p50_ms": 25.566499999999998,
+            "candidate_p50_ms": 29.3763,
+            "reference_p95_ms": 29.118475,
+            "candidate_p95_ms": 42.19065,
+            "paired_p50_delta_ms": 3.3025499999999983,
+            "paired_p50_ci95_ms": [
+              3.140400000000003,
+              4.546016250000005
+            ],
+            "p95_delta_ms": 13.072174999999998,
+            "p95_ci95_ms": [
+              4.538864625000004,
+              28.331162125000006
+            ],
+            "candidate_faster": 4,
+            "nonzero": true
+          },
+          "within_20_ms": {
+            "legacy": 0,
+            "median": 0
+          }
+        },
+        "mesh-minus-median": {
+          "submit_ms": {
+            "reference_p50_ms": 31.910449999999997,
+            "candidate_p50_ms": 32.8817,
+            "reference_p95_ms": 46.44454999999999,
+            "candidate_p95_ms": 45.40080999999999,
+            "paired_p50_delta_ms": 1.0245500000000032,
+            "paired_p50_ci95_ms": [
+              -0.0945999999999998,
+              2.249749999999999
+            ],
+            "p95_delta_ms": -1.0437399999999997,
+            "p95_ci95_ms": [
+              -19.740335,
+              10.378390500000004
+            ],
+            "candidate_faster": 18,
+            "nonzero": true
+          },
+          "mesh_build_ns": {
+            "reference_p50_ms": 0,
+            "candidate_p50_ms": 0,
+            "reference_p95_ms": 0,
+            "candidate_p95_ms": 0,
+            "paired_p50_delta_ms": 0,
+            "paired_p50_ci95_ms": [
+              0,
+              0
+            ],
+            "p95_delta_ms": 0,
+            "p95_ci95_ms": [
+              0,
+              0
+            ],
+            "candidate_faster": 0,
+            "nonzero": false
+          },
+          "geometry_ns": {
+            "reference_p50_ms": 1.89595,
+            "candidate_p50_ms": 1.91445,
+            "reference_p95_ms": 3.104344999999999,
+            "candidate_p95_ms": 2.72042,
+            "paired_p50_delta_ms": -0.011850000000000027,
+            "paired_p50_ci95_ms": [
+              -0.10789999999999988,
+              0.09325000000000006
+            ],
+            "p95_delta_ms": -0.3839249999999992,
+            "p95_ci95_ms": [
+              -1.4529349999999996,
+              0.4336299999999995
+            ],
+            "candidate_faster": 24,
+            "nonzero": true
+          },
+          "trace_ns": {
+            "reference_p50_ms": 29.3763,
+            "candidate_p50_ms": 30.2686,
+            "reference_p95_ms": 42.19065,
+            "candidate_p95_ms": 41.740179999999995,
+            "paired_p50_delta_ms": 1.00915,
+            "paired_p50_ci95_ms": [
+              0.03500000000000014,
+              2.0498499999999993
+            ],
+            "p95_delta_ms": -0.4504700000000028,
+            "p95_ci95_ms": [
+              -17.77847,
+              9.756424875
+            ],
+            "candidate_faster": 17,
+            "nonzero": true
+          },
+          "within_20_ms": {
+            "median": 0,
+            "mesh": 0
+          }
+        },
+        "both-minus-median": {
+          "submit_ms": {
+            "reference_p50_ms": 31.910449999999997,
+            "candidate_p50_ms": 25.2888,
+            "reference_p95_ms": 46.44454999999999,
+            "candidate_p95_ms": 31.428394999999995,
+            "paired_p50_delta_ms": -6.36505,
+            "paired_p50_ci95_ms": [
+              -7.309950000000001,
+              -5.831149999999999
+            ],
+            "p95_delta_ms": -15.016154999999998,
+            "p95_ci95_ms": [
+              -32.8527,
+              -3.83096212499995
+            ],
+            "candidate_faster": 46,
+            "nonzero": true
+          },
+          "mesh_build_ns": {
+            "reference_p50_ms": 0,
+            "candidate_p50_ms": 0,
+            "reference_p95_ms": 0,
+            "candidate_p95_ms": 0,
+            "paired_p50_delta_ms": 0,
+            "paired_p50_ci95_ms": [
+              0,
+              0
+            ],
+            "p95_delta_ms": 0,
+            "p95_ci95_ms": [
+              0,
+              0
+            ],
+            "candidate_faster": 0,
+            "nonzero": false
+          },
+          "geometry_ns": {
+            "reference_p50_ms": 1.89595,
+            "candidate_p50_ms": 1.87725,
+            "reference_p95_ms": 3.104344999999999,
+            "candidate_p95_ms": 2.459904999999999,
+            "paired_p50_delta_ms": -0.036150000000000015,
+            "paired_p50_ci95_ms": [
+              -0.11170000000000002,
+              0.0615
+            ],
+            "p95_delta_ms": -0.6444399999999999,
+            "p95_ci95_ms": [
+              -1.8222399999999999,
+              0.40543374999999965
+            ],
+            "candidate_faster": 26,
+            "nonzero": true
+          },
+          "trace_ns": {
+            "reference_p50_ms": 29.3763,
+            "candidate_p50_ms": 22.87705,
+            "reference_p95_ms": 42.19065,
+            "candidate_p95_ms": 28.034824999999998,
+            "paired_p50_delta_ms": -6.29585,
+            "paired_p50_ci95_ms": [
+              -7.222899999999999,
+              -5.910148749999999
+            ],
+            "p95_delta_ms": -14.155825,
+            "p95_ci95_ms": [
+              -30.486909999999998,
+              -4.4120399999999975
+            ],
+            "candidate_faster": 48,
+            "nonzero": true
+          },
+          "within_20_ms": {
+            "median": 0,
+            "both": 0
+          }
+        }
+      }
+    },
+    "fixed-512/1": {
+      "pairs": 48,
+      "comparisons": {
+        "median-minus-legacy": {
+          "submit_ms": {
+            "reference_p50_ms": 4.7433,
+            "candidate_p50_ms": 4.7215,
+            "reference_p95_ms": 6.40653,
+            "candidate_p95_ms": 6.776314999999999,
+            "paired_p50_delta_ms": 0.035650000000000404,
+            "paired_p50_ci95_ms": [
+              -0.07525000000000004,
+              0.11939999999999973
+            ],
+            "p95_delta_ms": 0.36978499999999936,
+            "p95_ci95_ms": [
+              -1.2440699999999962,
+              1.9238999999999997
+            ],
+            "candidate_faster": 22,
+            "nonzero": true
+          },
+          "mesh_build_ns": {
+            "reference_p50_ms": 0,
+            "candidate_p50_ms": 0,
+            "reference_p95_ms": 0,
+            "candidate_p95_ms": 0,
+            "paired_p50_delta_ms": 0,
+            "paired_p50_ci95_ms": [
+              0,
+              0
+            ],
+            "p95_delta_ms": 0,
+            "p95_ci95_ms": [
+              0,
+              0
+            ],
+            "candidate_faster": 0,
+            "nonzero": false
+          },
+          "geometry_ns": {
+            "reference_p50_ms": 1.72045,
+            "candidate_p50_ms": 1.7578,
+            "reference_p95_ms": 2.5046049999999997,
+            "candidate_p95_ms": 2.691145,
+            "paired_p50_delta_ms": 0.01649999999999996,
+            "paired_p50_ci95_ms": [
+              0.00014999999999987246,
+              0.062450000000000006
+            ],
+            "p95_delta_ms": 0.18654000000000037,
+            "p95_ci95_ms": [
+              -0.6537500000000005,
+              0.6714449999999998
+            ],
+            "candidate_faster": 18,
+            "nonzero": true
+          },
+          "trace_ns": {
+            "reference_p50_ms": 2.29145,
+            "candidate_p50_ms": 2.2709,
+            "reference_p95_ms": 3.1373799999999994,
+            "candidate_p95_ms": 3.29571,
+            "paired_p50_delta_ms": -0.028899999999999926,
+            "paired_p50_ci95_ms": [
+              -0.09206124999999996,
+              0.024399999999999977
+            ],
+            "p95_delta_ms": 0.15833000000000075,
+            "p95_ci95_ms": [
+              -0.9411683749999985,
+              0.9749913750000001
+            ],
+            "candidate_faster": 25,
+            "nonzero": true
+          },
+          "within_20_ms": {
+            "legacy": 48,
+            "median": 48
+          }
+        },
+        "mesh-minus-median": {
+          "submit_ms": {
+            "reference_p50_ms": 4.7215,
+            "candidate_p50_ms": 4.59545,
+            "reference_p95_ms": 6.776314999999999,
+            "candidate_p95_ms": 7.8537799999999995,
+            "paired_p50_delta_ms": -0.10154999999999959,
+            "paired_p50_ci95_ms": [
+              -0.20400000000000063,
+              0.03135000000000021
+            ],
+            "p95_delta_ms": 1.0774650000000001,
+            "p95_ci95_ms": [
+              -1.2709900000000003,
+              4.838044999999993
+            ],
+            "candidate_faster": 30,
+            "nonzero": true
+          },
+          "mesh_build_ns": {
+            "reference_p50_ms": 0,
+            "candidate_p50_ms": 0,
+            "reference_p95_ms": 0,
+            "candidate_p95_ms": 0,
+            "paired_p50_delta_ms": 0,
+            "paired_p50_ci95_ms": [
+              0,
+              0
+            ],
+            "p95_delta_ms": 0,
+            "p95_ci95_ms": [
+              0,
+              0
+            ],
+            "candidate_faster": 0,
+            "nonzero": false
+          },
+          "geometry_ns": {
+            "reference_p50_ms": 1.7578,
+            "candidate_p50_ms": 1.71185,
+            "reference_p95_ms": 2.691145,
+            "candidate_p95_ms": 3.00441,
+            "paired_p50_delta_ms": -0.016549999999999954,
+            "paired_p50_ci95_ms": [
+              -0.0714999999999999,
+              0.013399999999999967
+            ],
+            "p95_delta_ms": 0.3132649999999999,
+            "p95_ci95_ms": [
+              -0.3901750000000006,
+              2.011394999999997
+            ],
+            "candidate_faster": 28,
+            "nonzero": true
+          },
+          "trace_ns": {
+            "reference_p50_ms": 2.2709,
+            "candidate_p50_ms": 2.1997,
+            "reference_p95_ms": 3.29571,
+            "candidate_p95_ms": 3.769079999999999,
+            "paired_p50_delta_ms": -0.05174999999999996,
+            "paired_p50_ci95_ms": [
+              -0.10104999999999986,
+              -0.015800000000000036
+            ],
+            "p95_delta_ms": 0.47336999999999874,
+            "p95_ci95_ms": [
+              -0.6895678749999997,
+              2.225299999999998
+            ],
+            "candidate_faster": 32,
+            "nonzero": true
+          },
+          "within_20_ms": {
+            "median": 48,
+            "mesh": 48
+          }
+        },
+        "both-minus-median": {
+          "submit_ms": {
+            "reference_p50_ms": 4.7215,
+            "candidate_p50_ms": 4.5342,
+            "reference_p95_ms": 6.776314999999999,
+            "candidate_p95_ms": 6.555714999999999,
+            "paired_p50_delta_ms": -0.25749999999999984,
+            "paired_p50_ci95_ms": [
+              -0.36299999999999955,
+              -0.15284999999999993
+            ],
+            "p95_delta_ms": -0.22060000000000013,
+            "p95_ci95_ms": [
+              -1.5791249999999994,
+              0.9436900000000001
+            ],
+            "candidate_faster": 35,
+            "nonzero": true
+          },
+          "mesh_build_ns": {
+            "reference_p50_ms": 0,
+            "candidate_p50_ms": 0,
+            "reference_p95_ms": 0,
+            "candidate_p95_ms": 0,
+            "paired_p50_delta_ms": 0,
+            "paired_p50_ci95_ms": [
+              0,
+              0
+            ],
+            "p95_delta_ms": 0,
+            "p95_ci95_ms": [
+              0,
+              0
+            ],
+            "candidate_faster": 0,
+            "nonzero": false
+          },
+          "geometry_ns": {
+            "reference_p50_ms": 1.7578,
+            "candidate_p50_ms": 1.7483,
+            "reference_p95_ms": 2.691145,
+            "candidate_p95_ms": 3.092864999999999,
+            "paired_p50_delta_ms": -0.006550000000000056,
+            "paired_p50_ci95_ms": [
+              -0.0603999999999999,
+              0.023150000000000004
+            ],
+            "p95_delta_ms": 0.40171999999999874,
+            "p95_ci95_ms": [
+              -0.44803499999999996,
+              1.0995650000000001
+            ],
+            "candidate_faster": 25,
+            "nonzero": true
+          },
+          "trace_ns": {
+            "reference_p50_ms": 2.2709,
+            "candidate_p50_ms": 1.9848,
+            "reference_p95_ms": 3.29571,
+            "candidate_p95_ms": 2.6877850000000003,
+            "paired_p50_delta_ms": -0.26305,
+            "paired_p50_ci95_ms": [
+              -0.2853000000000001,
+              -0.21700000000000008
+            ],
+            "p95_delta_ms": -0.6079249999999998,
+            "p95_ci95_ms": [
+              -1.2015649999999996,
+              -0.03138000000000041
+            ],
+            "candidate_faster": 39,
+            "nonzero": true
+          },
+          "within_20_ms": {
+            "median": 48,
+            "both": 48
+          }
+        }
+      }
+    },
+    "fixed-512/2": {
+      "pairs": 48,
+      "comparisons": {
+        "median-minus-legacy": {
+          "submit_ms": {
+            "reference_p50_ms": 3.003,
+            "candidate_p50_ms": 3.1163,
+            "reference_p95_ms": 4.397714999999999,
+            "candidate_p95_ms": 4.79251,
+            "paired_p50_delta_ms": 0.044950000000000045,
+            "paired_p50_ci95_ms": [
+              -0.017800000000000038,
+              0.1189
+            ],
+            "p95_delta_ms": 0.3947950000000011,
+            "p95_ci95_ms": [
+              -2.516624999999995,
+              2.3830154999999973
+            ],
+            "candidate_faster": 19,
+            "nonzero": true
+          },
+          "mesh_build_ns": {
+            "reference_p50_ms": 0,
+            "candidate_p50_ms": 0,
+            "reference_p95_ms": 0,
+            "candidate_p95_ms": 0,
+            "paired_p50_delta_ms": 0,
+            "paired_p50_ci95_ms": [
+              0,
+              0
+            ],
+            "p95_delta_ms": 0,
+            "p95_ci95_ms": [
+              0,
+              0
+            ],
+            "candidate_faster": 0,
+            "nonzero": false
+          },
+          "geometry_ns": {
+            "reference_p50_ms": 1.7138499999999999,
+            "candidate_p50_ms": 1.7549,
+            "reference_p95_ms": 2.5456999999999996,
+            "candidate_p95_ms": 2.781185,
+            "paired_p50_delta_ms": 0.0242,
+            "paired_p50_ci95_ms": [
+              0.0045000000000001705,
+              0.0524
+            ],
+            "p95_delta_ms": 0.23548500000000017,
+            "p95_ci95_ms": [
+              -1.3166699999999976,
+              1.3755499999999983
+            ],
+            "candidate_faster": 15,
+            "nonzero": true
+          },
+          "trace_ns": {
+            "reference_p50_ms": 0.64165,
+            "candidate_p50_ms": 0.6453500000000001,
+            "reference_p95_ms": 0.89056,
+            "candidate_p95_ms": 1.1330299999999998,
+            "paired_p50_delta_ms": -0.0010000000000000009,
+            "paired_p50_ci95_ms": [
+              -0.018199999999999994,
+              0.012471250000000093
+            ],
+            "p95_delta_ms": 0.24246999999999974,
+            "p95_ci95_ms": [
+              -0.5959749999999986,
+              0.6203899999999992
+            ],
+            "candidate_faster": 25,
+            "nonzero": true
+          },
+          "within_20_ms": {
+            "legacy": 48,
+            "median": 48
+          }
+        },
+        "mesh-minus-median": {
+          "submit_ms": {
+            "reference_p50_ms": 3.1163,
+            "candidate_p50_ms": 3.1005000000000003,
+            "reference_p95_ms": 4.79251,
+            "candidate_p95_ms": 4.194545,
+            "paired_p50_delta_ms": 0.0036000000000000476,
+            "paired_p50_ci95_ms": [
+              -0.1966000000000001,
+              0.07965
+            ],
+            "p95_delta_ms": -0.5979650000000003,
+            "p95_ci95_ms": [
+              -2.9569407499999967,
+              3.1488849999999955
+            ],
+            "candidate_faster": 24,
+            "nonzero": true
+          },
+          "mesh_build_ns": {
+            "reference_p50_ms": 0,
+            "candidate_p50_ms": 0,
+            "reference_p95_ms": 0,
+            "candidate_p95_ms": 0,
+            "paired_p50_delta_ms": 0,
+            "paired_p50_ci95_ms": [
+              0,
+              0
+            ],
+            "p95_delta_ms": 0,
+            "p95_ci95_ms": [
+              0,
+              0
+            ],
+            "candidate_faster": 0,
+            "nonzero": false
+          },
+          "geometry_ns": {
+            "reference_p50_ms": 1.7549,
+            "candidate_p50_ms": 1.7322000000000002,
+            "reference_p95_ms": 2.781185,
+            "candidate_p95_ms": 2.4374849999999997,
+            "paired_p50_delta_ms": -0.012400000000000078,
+            "paired_p50_ci95_ms": [
+              -0.047599999999999865,
+              0.02089999999999992
+            ],
+            "p95_delta_ms": -0.3437000000000001,
+            "p95_ci95_ms": [
+              -1.741749999999998,
+              1.2271299999999976
+            ],
+            "candidate_faster": 26,
+            "nonzero": true
+          },
+          "trace_ns": {
+            "reference_p50_ms": 0.6453500000000001,
+            "candidate_p50_ms": 0.6687,
+            "reference_p95_ms": 1.1330299999999998,
+            "candidate_p95_ms": 1.0996249999999994,
+            "paired_p50_delta_ms": 0.03154999999999997,
+            "paired_p50_ci95_ms": [
+              0.008469999999999964,
+              0.03920000000000001
+            ],
+            "p95_delta_ms": -0.03340500000000035,
+            "p95_ci95_ms": [
+              -0.6884849999999993,
+              0.6586499999999994
+            ],
+            "candidate_faster": 15,
+            "nonzero": true
+          },
+          "within_20_ms": {
+            "median": 48,
+            "mesh": 48
+          }
+        },
+        "both-minus-median": {
+          "submit_ms": {
+            "reference_p50_ms": 3.1163,
+            "candidate_p50_ms": 3.02905,
+            "reference_p95_ms": 4.79251,
+            "candidate_p95_ms": 4.7274199999999995,
+            "paired_p50_delta_ms": -0.07064999999999988,
+            "paired_p50_ci95_ms": [
+              -0.1918000000000002,
+              -0.020499999999999297
+            ],
+            "p95_delta_ms": -0.06509000000000054,
+            "p95_ci95_ms": [
+              -2.448174999999998,
+              1.300576374999998
+            ],
+            "candidate_faster": 31,
+            "nonzero": true
+          },
+          "mesh_build_ns": {
+            "reference_p50_ms": 0,
+            "candidate_p50_ms": 0,
+            "reference_p95_ms": 0,
+            "candidate_p95_ms": 0,
+            "paired_p50_delta_ms": 0,
+            "paired_p50_ci95_ms": [
+              0,
+              0
+            ],
+            "p95_delta_ms": 0,
+            "p95_ci95_ms": [
+              0,
+              0
+            ],
+            "candidate_faster": 0,
+            "nonzero": false
+          },
+          "geometry_ns": {
+            "reference_p50_ms": 1.7549,
+            "candidate_p50_ms": 1.7266,
+            "reference_p95_ms": 2.781185,
+            "candidate_p95_ms": 2.753029999999999,
+            "paired_p50_delta_ms": -0.016249999999999987,
+            "paired_p50_ci95_ms": [
+              -0.04909999999999992,
+              0.012400000000000078
+            ],
+            "p95_delta_ms": -0.028155000000000818,
+            "p95_ci95_ms": [
+              -1.6560949999999983,
+              1.0533000000000001
+            ],
+            "candidate_faster": 28,
+            "nonzero": true
+          },
+          "trace_ns": {
+            "reference_p50_ms": 0.6453500000000001,
+            "candidate_p50_ms": 0.63825,
+            "reference_p95_ms": 1.1330299999999998,
+            "candidate_p95_ms": 1.0215599999999996,
+            "paired_p50_delta_ms": -0.008700000000000041,
+            "paired_p50_ci95_ms": [
+              -0.027100000000000013,
+              0.009101250000000002
+            ],
+            "p95_delta_ms": -0.11147000000000018,
+            "p95_ci95_ms": [
+              -0.6518144999999995,
+              0.344295
+            ],
+            "candidate_faster": 25,
+            "nonzero": true
+          },
+          "within_20_ms": {
+            "median": 48,
+            "both": 48
+          }
+        }
+      }
+    },
+    "fixed-512/3": {
+      "pairs": 48,
+      "comparisons": {
+        "median-minus-legacy": {
+          "submit_ms": {
+            "reference_p50_ms": 6.07635,
+            "candidate_p50_ms": 6.16775,
+            "reference_p95_ms": 9.2179,
+            "candidate_p95_ms": 7.869105,
+            "paired_p50_delta_ms": 0.014250000000000096,
+            "paired_p50_ci95_ms": [
+              -0.17159999999999975,
+              0.1598999999999995
+            ],
+            "p95_delta_ms": -1.348795,
+            "p95_ci95_ms": [
+              -2.9421000000000017,
+              1.6590521250000014
+            ],
+            "candidate_faster": 24,
+            "nonzero": true
+          },
+          "mesh_build_ns": {
+            "reference_p50_ms": 0,
+            "candidate_p50_ms": 0,
+            "reference_p95_ms": 0,
+            "candidate_p95_ms": 0,
+            "paired_p50_delta_ms": 0,
+            "paired_p50_ci95_ms": [
+              0,
+              0
+            ],
+            "p95_delta_ms": 0,
+            "p95_ci95_ms": [
+              0,
+              0
+            ],
+            "candidate_faster": 0,
+            "nonzero": false
+          },
+          "geometry_ns": {
+            "reference_p50_ms": 1.724,
+            "candidate_p50_ms": 1.7936,
+            "reference_p95_ms": 3.0169749999999995,
+            "candidate_p95_ms": 2.2109,
+            "paired_p50_delta_ms": 0.009849999999999914,
+            "paired_p50_ci95_ms": [
+              -0.01649999999999996,
+              0.040650000000000075
+            ],
+            "p95_delta_ms": -0.8060749999999994,
+            "p95_ci95_ms": [
+              -1.1100950000000003,
+              0.41951499999999786
+            ],
+            "candidate_faster": 23,
+            "nonzero": true
+          },
+          "trace_ns": {
+            "reference_p50_ms": 3.54,
+            "candidate_p50_ms": 3.5523,
+            "reference_p95_ms": 5.49623,
+            "candidate_p95_ms": 5.097395,
+            "paired_p50_delta_ms": -0.041300000000000114,
+            "paired_p50_ci95_ms": [
+              -0.18525000000000014,
+              0.07130000000000014
+            ],
+            "p95_delta_ms": -0.39883500000000005,
+            "p95_ci95_ms": [
+              -2.028530000000001,
+              1.0395049999999983
+            ],
+            "candidate_faster": 25,
+            "nonzero": true
+          },
+          "within_20_ms": {
+            "legacy": 48,
+            "median": 48
+          }
+        },
+        "mesh-minus-median": {
+          "submit_ms": {
+            "reference_p50_ms": 6.16775,
+            "candidate_p50_ms": 5.86145,
+            "reference_p95_ms": 7.869105,
+            "candidate_p95_ms": 8.022019999999998,
+            "paired_p50_delta_ms": -0.1919500000000003,
+            "paired_p50_ci95_ms": [
+              -0.35585624999999965,
+              -0.08300000000000018
+            ],
+            "p95_delta_ms": 0.15291499999999747,
+            "p95_ci95_ms": [
+              -3.4580714999999955,
+              1.8529469999999981
+            ],
+            "candidate_faster": 32,
+            "nonzero": true
+          },
+          "mesh_build_ns": {
+            "reference_p50_ms": 0,
+            "candidate_p50_ms": 0,
+            "reference_p95_ms": 0,
+            "candidate_p95_ms": 0,
+            "paired_p50_delta_ms": 0,
+            "paired_p50_ci95_ms": [
+              0,
+              0
+            ],
+            "p95_delta_ms": 0,
+            "p95_ci95_ms": [
+              0,
+              0
+            ],
+            "candidate_faster": 0,
+            "nonzero": false
+          },
+          "geometry_ns": {
+            "reference_p50_ms": 1.7936,
+            "candidate_p50_ms": 1.70285,
+            "reference_p95_ms": 2.2109,
+            "candidate_p95_ms": 2.269115,
+            "paired_p50_delta_ms": -0.05590000000000006,
+            "paired_p50_ci95_ms": [
+              -0.12819999999999987,
+              -0.02180000000000004
+            ],
+            "p95_delta_ms": 0.05821500000000013,
+            "p95_ci95_ms": [
+              -1.0824249999999978,
+              0.6532299999999993
+            ],
+            "candidate_faster": 33,
+            "nonzero": true
+          },
+          "trace_ns": {
+            "reference_p50_ms": 3.5523,
+            "candidate_p50_ms": 3.4318999999999997,
+            "reference_p95_ms": 5.097395,
+            "candidate_p95_ms": 5.140355,
+            "paired_p50_delta_ms": -0.12619999999999987,
+            "paired_p50_ci95_ms": [
+              -0.28794999999999993,
+              -0.03289999999999971
+            ],
+            "p95_delta_ms": 0.04295999999999989,
+            "p95_ci95_ms": [
+              -1.8522150000000002,
+              1.23583
+            ],
+            "candidate_faster": 32,
+            "nonzero": true
+          },
+          "within_20_ms": {
+            "median": 48,
+            "mesh": 48
+          }
+        },
+        "both-minus-median": {
+          "submit_ms": {
+            "reference_p50_ms": 6.16775,
+            "candidate_p50_ms": 5.32665,
+            "reference_p95_ms": 7.869105,
+            "candidate_p95_ms": 7.344925,
+            "paired_p50_delta_ms": -0.8060499999999995,
+            "paired_p50_ci95_ms": [
+              -1.0216500000000002,
+              -0.59585
+            ],
+            "p95_delta_ms": -0.5241800000000003,
+            "p95_ci95_ms": [
+              -3.800294999999995,
+              0.6317367500000005
+            ],
+            "candidate_faster": 38,
+            "nonzero": true
+          },
+          "mesh_build_ns": {
+            "reference_p50_ms": 0,
+            "candidate_p50_ms": 0,
+            "reference_p95_ms": 0,
+            "candidate_p95_ms": 0,
+            "paired_p50_delta_ms": 0,
+            "paired_p50_ci95_ms": [
+              0,
+              0
+            ],
+            "p95_delta_ms": 0,
+            "p95_ci95_ms": [
+              0,
+              0
+            ],
+            "candidate_faster": 0,
+            "nonzero": false
+          },
+          "geometry_ns": {
+            "reference_p50_ms": 1.7936,
+            "candidate_p50_ms": 1.73145,
+            "reference_p95_ms": 2.2109,
+            "candidate_p95_ms": 2.36885,
+            "paired_p50_delta_ms": -0.05625000000000002,
+            "paired_p50_ci95_ms": [
+              -0.09370000000000012,
+              0.027100000000000124
+            ],
+            "p95_delta_ms": 0.15795000000000003,
+            "p95_ci95_ms": [
+              -0.941329999999998,
+              0.6796399999999996
+            ],
+            "candidate_faster": 29,
+            "nonzero": true
+          },
+          "trace_ns": {
+            "reference_p50_ms": 3.5523,
+            "candidate_p50_ms": 2.8846499999999997,
+            "reference_p95_ms": 5.097395,
+            "candidate_p95_ms": 4.2501999999999995,
+            "paired_p50_delta_ms": -0.6811499999999999,
+            "paired_p50_ci95_ms": [
+              -0.72265,
+              -0.5760000000000001
+            ],
+            "p95_delta_ms": -0.8471950000000001,
+            "p95_ci95_ms": [
+              -2.387002499999999,
+              0.3805000000000005
+            ],
+            "candidate_faster": 43,
+            "nonzero": true
+          },
+          "within_20_ms": {
+            "median": 48,
+            "both": 48
+          }
+        }
+      }
+    },
+    "fixed-512/4": {
+      "pairs": 48,
+      "comparisons": {
+        "median-minus-legacy": {
+          "submit_ms": {
+            "reference_p50_ms": 26.1354,
+            "candidate_p50_ms": 30.02045,
+            "reference_p95_ms": 31.522724999999998,
+            "candidate_p95_ms": 43.08371999999999,
+            "paired_p50_delta_ms": 3.634550000000001,
+            "paired_p50_ci95_ms": [
+              3.1693,
+              4.302100000000001
+            ],
+            "p95_delta_ms": 11.560994999999995,
+            "p95_ci95_ms": [
+              0.773495000000004,
+              18.028999999999996
+            ],
+            "candidate_faster": 4,
+            "nonzero": true
+          },
+          "mesh_build_ns": {
+            "reference_p50_ms": 0,
+            "candidate_p50_ms": 0,
+            "reference_p95_ms": 0,
+            "candidate_p95_ms": 0,
+            "paired_p50_delta_ms": 0,
+            "paired_p50_ci95_ms": [
+              0,
+              0
+            ],
+            "p95_delta_ms": 0,
+            "p95_ci95_ms": [
+              0,
+              0
+            ],
+            "candidate_faster": 0,
+            "nonzero": false
+          },
+          "geometry_ns": {
+            "reference_p50_ms": 1.86715,
+            "candidate_p50_ms": 1.91615,
+            "reference_p95_ms": 2.29612,
+            "candidate_p95_ms": 2.6914249999999997,
+            "paired_p50_delta_ms": 0.042549999999999866,
+            "paired_p50_ci95_ms": [
+              -0.032299999999999995,
+              0.11865000000000003
+            ],
+            "p95_delta_ms": 0.3953049999999996,
+            "p95_ci95_ms": [
+              -0.22553499999999982,
+              0.9718800000000001
+            ],
+            "candidate_faster": 22,
+            "nonzero": true
+          },
+          "trace_ns": {
+            "reference_p50_ms": 23.542650000000002,
+            "candidate_p50_ms": 27.3799,
+            "reference_p95_ms": 28.436474999999998,
+            "candidate_p95_ms": 39.30193499999999,
+            "paired_p50_delta_ms": 3.6137999999999995,
+            "paired_p50_ci95_ms": [
+              3.146600000000001,
+              4.11595
+            ],
+            "p95_delta_ms": 10.865459999999995,
+            "p95_ci95_ms": [
+              1.1900949999999995,
+              16.576549999999994
+            ],
+            "candidate_faster": 3,
+            "nonzero": true
+          },
+          "within_20_ms": {
+            "legacy": 0,
+            "median": 0
+          }
+        },
+        "mesh-minus-median": {
+          "submit_ms": {
+            "reference_p50_ms": 30.02045,
+            "candidate_p50_ms": 30.7573,
+            "reference_p95_ms": 43.08371999999999,
+            "candidate_p95_ms": 43.969049999999996,
+            "paired_p50_delta_ms": 1.3387499999999992,
+            "paired_p50_ci95_ms": [
+              0.5586999999999982,
+              1.8425000000000011
+            ],
+            "p95_delta_ms": 0.8853300000000033,
+            "p95_ci95_ms": [
+              -9.96399000000001,
+              19.600395874999986
+            ],
+            "candidate_faster": 14,
+            "nonzero": true
+          },
+          "mesh_build_ns": {
+            "reference_p50_ms": 0,
+            "candidate_p50_ms": 0,
+            "reference_p95_ms": 0,
+            "candidate_p95_ms": 0,
+            "paired_p50_delta_ms": 0,
+            "paired_p50_ci95_ms": [
+              0,
+              0
+            ],
+            "p95_delta_ms": 0,
+            "p95_ci95_ms": [
+              0,
+              0
+            ],
+            "candidate_faster": 0,
+            "nonzero": false
+          },
+          "geometry_ns": {
+            "reference_p50_ms": 1.91615,
+            "candidate_p50_ms": 1.8537,
+            "reference_p95_ms": 2.6914249999999997,
+            "candidate_p95_ms": 2.83525,
+            "paired_p50_delta_ms": -0.018450000000000077,
+            "paired_p50_ci95_ms": [
+              -0.13154999999999994,
+              0.03430000000000011
+            ],
+            "p95_delta_ms": 0.1438250000000001,
+            "p95_ci95_ms": [
+              -0.8054049999999999,
+              1.1983549999999994
+            ],
+            "candidate_faster": 27,
+            "nonzero": true
+          },
+          "trace_ns": {
+            "reference_p50_ms": 27.3799,
+            "candidate_p50_ms": 28.219900000000003,
+            "reference_p95_ms": 39.30193499999999,
+            "candidate_p95_ms": 40.20607999999999,
+            "paired_p50_delta_ms": 1.2075000000000014,
+            "paired_p50_ci95_ms": [
+              0.6708499999999997,
+              1.9154000000000018
+            ],
+            "p95_delta_ms": 0.9041449999999998,
+            "p95_ci95_ms": [
+              -8.731332500000002,
+              18.139813625000002
+            ],
+            "candidate_faster": 14,
+            "nonzero": true
+          },
+          "within_20_ms": {
+            "median": 0,
+            "mesh": 0
+          }
+        },
+        "both-minus-median": {
+          "submit_ms": {
+            "reference_p50_ms": 30.02045,
+            "candidate_p50_ms": 31.1663,
+            "reference_p95_ms": 43.08371999999999,
+            "candidate_p95_ms": 46.40132,
+            "paired_p50_delta_ms": 1.7041000000000004,
+            "paired_p50_ci95_ms": [
+              0.776600000000002,
+              2.5751500000000007
+            ],
+            "p95_delta_ms": 3.317600000000006,
+            "p95_ci95_ms": [
+              -4.884510000000006,
+              14.150802750000011
+            ],
+            "candidate_faster": 15,
+            "nonzero": true
+          },
+          "mesh_build_ns": {
+            "reference_p50_ms": 0,
+            "candidate_p50_ms": 0,
+            "reference_p95_ms": 0,
+            "candidate_p95_ms": 0,
+            "paired_p50_delta_ms": 0,
+            "paired_p50_ci95_ms": [
+              0,
+              0
+            ],
+            "p95_delta_ms": 0,
+            "p95_ci95_ms": [
+              0,
+              0
+            ],
+            "candidate_faster": 0,
+            "nonzero": false
+          },
+          "geometry_ns": {
+            "reference_p50_ms": 1.91615,
+            "candidate_p50_ms": 1.9048500000000002,
+            "reference_p95_ms": 2.6914249999999997,
+            "candidate_p95_ms": 2.9412749999999996,
+            "paired_p50_delta_ms": 0.025800000000000045,
+            "paired_p50_ci95_ms": [
+              -0.11724999999999997,
+              0.09109999999999996
+            ],
+            "p95_delta_ms": 0.2498499999999999,
+            "p95_ci95_ms": [
+              -0.6326,
+              0.8104843750000001
+            ],
+            "candidate_faster": 22,
+            "nonzero": true
+          },
+          "trace_ns": {
+            "reference_p50_ms": 27.3799,
+            "candidate_p50_ms": 28.538600000000002,
+            "reference_p95_ms": 39.30193499999999,
+            "candidate_p95_ms": 42.053754999999995,
+            "paired_p50_delta_ms": 1.623800000000001,
+            "paired_p50_ci95_ms": [
+              0.7823499999999992,
+              2.5402499999999986
+            ],
+            "p95_delta_ms": 2.751820000000002,
+            "p95_ci95_ms": [
+              -4.356204999999996,
+              13.354404999999993
+            ],
+            "candidate_faster": 15,
+            "nonzero": true
+          },
+          "within_20_ms": {
+            "median": 0,
+            "both": 0
+          }
+        }
+      }
+    },
+    "local-512/all": {
+      "pairs": 240,
+      "comparisons": {
+        "median-minus-legacy": {
+          "submit_ms": {
+            "reference_p50_ms": 12.43045,
+            "candidate_p50_ms": 12.636199999999999,
+            "reference_p95_ms": 40.838530000000006,
+            "candidate_p95_ms": 48.707265,
+            "paired_p50_delta_ms": 0.6293500000000005,
+            "paired_p50_ci95_ms": [
+              0.3719000000000001,
+              1.080377500000001
+            ],
+            "p95_delta_ms": 7.868734999999994,
+            "p95_ci95_ms": [
+              3.233876500000002,
+              10.533780875000007
+            ],
+            "candidate_faster": 84,
+            "nonzero": true
+          },
+          "mesh_build_ns": {
+            "reference_p50_ms": 2.56665,
+            "candidate_p50_ms": 2.64985,
+            "reference_p95_ms": 3.388289999999999,
+            "candidate_p95_ms": 3.73797,
+            "paired_p50_delta_ms": 0.09440000000000004,
+            "paired_p50_ci95_ms": [
+              0.06284999999999985,
+              0.13060000000000027
+            ],
+            "p95_delta_ms": 0.34968000000000066,
+            "p95_ci95_ms": [
+              -0.19803025000000224,
+              0.7772950000000018
+            ],
+            "candidate_faster": 84,
+            "nonzero": true
+          },
+          "geometry_ns": {
+            "reference_p50_ms": 7.89565,
+            "candidate_p50_ms": 7.93285,
+            "reference_p95_ms": 10.470994999999998,
+            "candidate_p95_ms": 10.898729999999995,
+            "paired_p50_delta_ms": 0.05810000000000004,
+            "paired_p50_ci95_ms": [
+              -0.09399999999999942,
+              0.23320000000000007
+            ],
+            "p95_delta_ms": 0.42773499999999665,
+            "p95_ci95_ms": [
+              -1.1592200000000012,
+              1.762302625000005
+            ],
+            "candidate_faster": 118,
+            "nonzero": true
+          },
+          "trace_ns": {
+            "reference_p50_ms": 3.5999,
+            "candidate_p50_ms": 3.6653000000000002,
+            "reference_p95_ms": 30.400749999999995,
+            "candidate_p95_ms": 37.51565999999998,
+            "paired_p50_delta_ms": 0.11230000000000018,
+            "paired_p50_ci95_ms": [
+              0.0373,
+              0.22930000000000028
+            ],
+            "p95_delta_ms": 7.114909999999988,
+            "p95_ci95_ms": [
+              3.2271407499999873,
+              9.210890000000003
+            ],
+            "candidate_faster": 91,
+            "nonzero": true
+          },
+          "within_20_ms": {
+            "legacy": 142,
+            "median": 144
+          }
+        },
+        "mesh-minus-median": {
+          "submit_ms": {
+            "reference_p50_ms": 12.636199999999999,
+            "candidate_p50_ms": 13.5216,
+            "reference_p95_ms": 48.707265,
+            "candidate_p95_ms": 47.45265,
+            "paired_p50_delta_ms": 0.8068499999999998,
+            "paired_p50_ci95_ms": [
+              0.6258499999999971,
+              1.2721999999999998
+            ],
+            "p95_delta_ms": -1.2546150000000011,
+            "p95_ci95_ms": [
+              -5.250719375000022,
+              6.2085675000000204
+            ],
+            "candidate_faster": 70,
+            "nonzero": true
+          },
+          "mesh_build_ns": {
+            "reference_p50_ms": 2.64985,
+            "candidate_p50_ms": 3.4663500000000003,
+            "reference_p95_ms": 3.73797,
+            "candidate_p95_ms": 4.96104,
+            "paired_p50_delta_ms": 0.8036499999999998,
+            "paired_p50_ci95_ms": [
+              0.7440599999999999,
+              0.8754649999999999
+            ],
+            "p95_delta_ms": 1.2230699999999999,
+            "p95_ci95_ms": [
+              0.5250862500000002,
+              1.8933999999999997
+            ],
+            "candidate_faster": 20,
+            "nonzero": true
+          },
+          "geometry_ns": {
+            "reference_p50_ms": 7.93285,
+            "candidate_p50_ms": 8.68295,
+            "reference_p95_ms": 10.898729999999995,
+            "candidate_p95_ms": 12.990109999999996,
+            "paired_p50_delta_ms": 0.7944500000000003,
+            "paired_p50_ci95_ms": [
+              0.5922999999999998,
+              1.0251062500000008
+            ],
+            "p95_delta_ms": 2.091380000000001,
+            "p95_ci95_ms": [
+              -0.3433849999999996,
+              3.3177000000000003
+            ],
+            "candidate_faster": 54,
+            "nonzero": true
+          },
+          "trace_ns": {
+            "reference_p50_ms": 3.6653000000000002,
+            "candidate_p50_ms": 3.5013,
+            "reference_p95_ms": 37.51565999999998,
+            "candidate_p95_ms": 35.279014999999994,
+            "paired_p50_delta_ms": 0.003500000000000003,
+            "paired_p50_ci95_ms": [
+              -0.054199999999999804,
+              0.03761000000000006
+            ],
+            "p95_delta_ms": -2.2366449999999887,
+            "p95_ci95_ms": [
+              -5.917695000000002,
+              3.033504999999991
+            ],
+            "candidate_faster": 117,
+            "nonzero": true
+          },
+          "within_20_ms": {
+            "median": 144,
+            "mesh": 143
+          }
+        },
+        "both-minus-median": {
+          "submit_ms": {
+            "reference_p50_ms": 12.636199999999999,
+            "candidate_p50_ms": 14.8475,
+            "reference_p95_ms": 48.707265,
+            "candidate_p95_ms": 44.978624999999994,
+            "paired_p50_delta_ms": 2.0753000000000004,
+            "paired_p50_ci95_ms": [
+              1.7363,
+              2.4121499999999996
+            ],
+            "p95_delta_ms": -3.7286400000000057,
+            "p95_ci95_ms": [
+              -7.976381624999997,
+              3.090441625
+            ],
+            "candidate_faster": 63,
+            "nonzero": true
+          },
+          "mesh_build_ns": {
+            "reference_p50_ms": 2.64985,
+            "candidate_p50_ms": 3.4396,
+            "reference_p95_ms": 3.73797,
+            "candidate_p95_ms": 5.038825,
+            "paired_p50_delta_ms": 0.7981499999999999,
+            "paired_p50_ci95_ms": [
+              0.7390999999999999,
+              0.8614999999999999
+            ],
+            "p95_delta_ms": 1.3008550000000003,
+            "p95_ci95_ms": [
+              0.5118950000000009,
+              2.675624874999999
+            ],
+            "candidate_faster": 15,
+            "nonzero": true
+          },
+          "geometry_ns": {
+            "reference_p50_ms": 7.93285,
+            "candidate_p50_ms": 10.3125,
+            "reference_p95_ms": 10.898729999999995,
+            "candidate_p95_ms": 15.317539999999994,
+            "paired_p50_delta_ms": 2.5438,
+            "paired_p50_ci95_ms": [
+              2.2946,
+              2.820745
+            ],
+            "p95_delta_ms": 4.418809999999999,
+            "p95_ci95_ms": [
+              1.4583350000000008,
+              8.736899999999999
+            ],
+            "candidate_faster": 22,
+            "nonzero": true
+          },
+          "trace_ns": {
+            "reference_p50_ms": 3.6653000000000002,
+            "candidate_p50_ms": 3.0842,
+            "reference_p95_ms": 37.51565999999998,
+            "candidate_p95_ms": 31.35471499999999,
+            "paired_p50_delta_ms": -0.35505,
+            "paired_p50_ci95_ms": [
+              -0.46540000000000015,
+              -0.2209000000000001
+            ],
+            "p95_delta_ms": -6.160944999999991,
+            "p95_ci95_ms": [
+              -9.261740000000003,
+              -1.1712652500000331
+            ],
+            "candidate_faster": 157,
+            "nonzero": true
+          },
+          "within_20_ms": {
+            "median": 144,
+            "both": 136
+          }
+        }
+      }
+    },
+    "local-512/0": {
+      "pairs": 48,
+      "comparisons": {
+        "median-minus-legacy": {
+          "submit_ms": {
+            "reference_p50_ms": 37.924099999999996,
+            "candidate_p50_ms": 41.120850000000004,
+            "reference_p95_ms": 47.21568499999999,
+            "candidate_p95_ms": 59.33639999999998,
+            "paired_p50_delta_ms": 3.8543500000000037,
+            "paired_p50_ci95_ms": [
+              2.340950000000003,
+              4.4009
+            ],
+            "p95_delta_ms": 12.12071499999999,
+            "p95_ci95_ms": [
+              -6.125554999999977,
+              21.31485500000001
+            ],
+            "candidate_faster": 8,
+            "nonzero": true
+          },
+          "mesh_build_ns": {
+            "reference_p50_ms": 2.7051499999999997,
+            "candidate_p50_ms": 2.7261,
+            "reference_p95_ms": 3.2453399999999997,
+            "candidate_p95_ms": 4.062365,
+            "paired_p50_delta_ms": 0.08970000000000011,
+            "paired_p50_ci95_ms": [
+              0.03600000000000003,
+              0.16295000000000015
+            ],
+            "p95_delta_ms": 0.8170250000000001,
+            "p95_ci95_ms": [
+              -0.02221999999999929,
+              2.4908999999999977
+            ],
+            "candidate_faster": 15,
+            "nonzero": true
+          },
+          "geometry_ns": {
+            "reference_p50_ms": 8.3003,
+            "candidate_p50_ms": 8.3562,
+            "reference_p95_ms": 10.555189999999998,
+            "candidate_p95_ms": 11.288174999999999,
+            "paired_p50_delta_ms": -0.07595000000000018,
+            "paired_p50_ci95_ms": [
+              -0.16115000000000013,
+              0.3041999999999998
+            ],
+            "p95_delta_ms": 0.7329850000000011,
+            "p95_ci95_ms": [
+              -1.3081000000000014,
+              3.6959099999999996
+            ],
+            "candidate_faster": 26,
+            "nonzero": true
+          },
+          "trace_ns": {
+            "reference_p50_ms": 29.08775,
+            "candidate_p50_ms": 32.3532,
+            "reference_p95_ms": 36.106519999999996,
+            "candidate_p95_ms": 45.895634999999984,
+            "paired_p50_delta_ms": 3.6751499999999986,
+            "paired_p50_ci95_ms": [
+              2.4575999999999993,
+              4.265600000000001
+            ],
+            "p95_delta_ms": 9.789114999999988,
+            "p95_ci95_ms": [
+              -5.16222999999998,
+              17.040249125000006
+            ],
+            "candidate_faster": 6,
+            "nonzero": true
+          },
+          "within_20_ms": {
+            "legacy": 0,
+            "median": 0
+          }
+        },
+        "mesh-minus-median": {
+          "submit_ms": {
+            "reference_p50_ms": 41.120850000000004,
+            "candidate_p50_ms": 41.560950000000005,
+            "reference_p95_ms": 59.33639999999998,
+            "candidate_p95_ms": 60.317054999999996,
+            "paired_p50_delta_ms": 0.49975000000000236,
+            "paired_p50_ci95_ms": [
+              -0.980400000000003,
+              1.8260500000000022
+            ],
+            "p95_delta_ms": 0.9806550000000129,
+            "p95_ci95_ms": [
+              -13.116215000000004,
+              11.828534375000004
+            ],
+            "candidate_faster": 20,
+            "nonzero": true
+          },
+          "mesh_build_ns": {
+            "reference_p50_ms": 2.7261,
+            "candidate_p50_ms": 3.5715500000000002,
+            "reference_p95_ms": 4.062365,
+            "candidate_p95_ms": 5.239909999999999,
+            "paired_p50_delta_ms": 0.78165,
+            "paired_p50_ci95_ms": [
+              0.6468000000000003,
+              0.95625
+            ],
+            "p95_delta_ms": 1.1775449999999994,
+            "p95_ci95_ms": [
+              -1.1245203749999961,
+              2.1407249999999993
+            ],
+            "candidate_faster": 4,
+            "nonzero": true
+          },
+          "geometry_ns": {
+            "reference_p50_ms": 8.3562,
+            "candidate_p50_ms": 9.07235,
+            "reference_p95_ms": 11.288174999999999,
+            "candidate_p95_ms": 13.846389999999998,
+            "paired_p50_delta_ms": 0.7401499999999999,
+            "paired_p50_ci95_ms": [
+              0.2764999999999995,
+              1.1730000000000005
+            ],
+            "p95_delta_ms": 2.558214999999999,
+            "p95_ci95_ms": [
+              -2.182459999999999,
+              4.059280000000001
+            ],
+            "candidate_faster": 13,
+            "nonzero": true
+          },
+          "trace_ns": {
+            "reference_p50_ms": 32.3532,
+            "candidate_p50_ms": 31.7879,
+            "reference_p95_ms": 45.895634999999984,
+            "candidate_p95_ms": 45.008469999999996,
+            "paired_p50_delta_ms": -0.11859999999999715,
+            "paired_p50_ci95_ms": [
+              -1.0347499999999972,
+              0.20230000000000103
+            ],
+            "p95_delta_ms": -0.8871649999999889,
+            "p95_ci95_ms": [
+              -10.742821374999998,
+              8.499299999999998
+            ],
+            "candidate_faster": 27,
+            "nonzero": true
+          },
+          "within_20_ms": {
+            "median": 0,
+            "mesh": 0
+          }
+        },
+        "both-minus-median": {
+          "submit_ms": {
+            "reference_p50_ms": 41.120850000000004,
+            "candidate_p50_ms": 35.504,
+            "reference_p95_ms": 59.33639999999998,
+            "candidate_p95_ms": 44.701035,
+            "paired_p50_delta_ms": -6.657400000000003,
+            "paired_p50_ci95_ms": [
+              -8.256599999999999,
+              -5.137800000000006
+            ],
+            "p95_delta_ms": -14.635364999999986,
+            "p95_ci95_ms": [
+              -23.322734875,
+              6.640839750000028
+            ],
+            "candidate_faster": 43,
+            "nonzero": true
+          },
+          "mesh_build_ns": {
+            "reference_p50_ms": 2.7261,
+            "candidate_p50_ms": 3.5805,
+            "reference_p95_ms": 4.062365,
+            "candidate_p95_ms": 4.5528949999999995,
+            "paired_p50_delta_ms": 0.7438499999999997,
+            "paired_p50_ci95_ms": [
+              0.6046999999999998,
+              0.9132062500000004
+            ],
+            "p95_delta_ms": 0.4905299999999997,
+            "p95_ci95_ms": [
+              -1.3426,
+              1.9570199999999986
+            ],
+            "candidate_faster": 6,
+            "nonzero": true
+          },
+          "geometry_ns": {
+            "reference_p50_ms": 8.3562,
+            "candidate_p50_ms": 10.4955,
+            "reference_p95_ms": 11.288174999999999,
+            "candidate_p95_ms": 13.41791,
+            "paired_p50_delta_ms": 1.9669500000000006,
+            "paired_p50_ci95_ms": [
+              1.4463999999999988,
+              2.53465
+            ],
+            "p95_delta_ms": 2.129735,
+            "p95_ci95_ms": [
+              -1.2583000000000002,
+              7.3826999999999945
+            ],
+            "candidate_faster": 9,
+            "nonzero": true
+          },
+          "trace_ns": {
+            "reference_p50_ms": 32.3532,
+            "candidate_p50_ms": 24.06055,
+            "reference_p95_ms": 45.895634999999984,
+            "candidate_p95_ms": 30.694615,
+            "paired_p50_delta_ms": -8.540149999999999,
+            "paired_p50_ci95_ms": [
+              -9.55895,
+              -7.5733999999999995
+            ],
+            "p95_delta_ms": -15.201019999999986,
+            "p95_ci95_ms": [
+              -21.982205000000004,
+              -0.31450000000000244
+            ],
+            "candidate_faster": 46,
+            "nonzero": true
+          },
+          "within_20_ms": {
+            "median": 0,
+            "both": 0
+          }
+        }
+      }
+    },
+    "local-512/1": {
+      "pairs": 48,
+      "comparisons": {
+        "median-minus-legacy": {
+          "submit_ms": {
+            "reference_p50_ms": 10.2487,
+            "candidate_p50_ms": 10.438600000000001,
+            "reference_p95_ms": 14.240604999999999,
+            "candidate_p95_ms": 14.720349999999996,
+            "paired_p50_delta_ms": 0.15225000000000044,
+            "paired_p50_ci95_ms": [
+              -0.011199999999998766,
+              0.3519999999999994
+            ],
+            "p95_delta_ms": 0.47974499999999765,
+            "p95_ci95_ms": [
+              -5.398989999999996,
+              3.9284999999999997
+            ],
+            "candidate_faster": 20,
+            "nonzero": true
+          },
+          "mesh_build_ns": {
+            "reference_p50_ms": 2.4252000000000002,
+            "candidate_p50_ms": 2.5601000000000003,
+            "reference_p95_ms": 3.168865,
+            "candidate_p95_ms": 3.547024999999999,
+            "paired_p50_delta_ms": 0.09440000000000004,
+            "paired_p50_ci95_ms": [
+              0.0475000000000001,
+              0.15342375000000036
+            ],
+            "p95_delta_ms": 0.3781599999999994,
+            "p95_ci95_ms": [
+              -1.0165249999999983,
+              0.8930299999999995
+            ],
+            "candidate_faster": 17,
+            "nonzero": true
+          },
+          "geometry_ns": {
+            "reference_p50_ms": 7.18555,
+            "candidate_p50_ms": 7.324999999999999,
+            "reference_p95_ms": 10.49279,
+            "candidate_p95_ms": 10.760379999999998,
+            "paired_p50_delta_ms": 0.17999999999999927,
+            "paired_p50_ci95_ms": [
+              -0.02319999999999922,
+              0.24870000000000037
+            ],
+            "p95_delta_ms": 0.26758999999999844,
+            "p95_ci95_ms": [
+              -3.9603386250000026,
+              2.622819999999999
+            ],
+            "candidate_faster": 20,
+            "nonzero": true
+          },
+          "trace_ns": {
+            "reference_p50_ms": 2.41255,
+            "candidate_p50_ms": 2.3925,
+            "reference_p95_ms": 3.3515149999999996,
+            "candidate_p95_ms": 3.298309999999999,
+            "paired_p50_delta_ms": -0.0371999999999999,
+            "paired_p50_ci95_ms": [
+              -0.08460000000000001,
+              0.0012999999999998568
+            ],
+            "p95_delta_ms": -0.05320500000000061,
+            "p95_ci95_ms": [
+              -1.1856149999999985,
+              0.8962000000000003
+            ],
+            "candidate_faster": 29,
+            "nonzero": true
+          },
+          "within_20_ms": {
+            "legacy": 48,
+            "median": 48
+          }
+        },
+        "mesh-minus-median": {
+          "submit_ms": {
+            "reference_p50_ms": 10.438600000000001,
+            "candidate_p50_ms": 11.163499999999999,
+            "reference_p95_ms": 14.720349999999996,
+            "candidate_p95_ms": 18.220014999999997,
+            "paired_p50_delta_ms": 0.7040499999999996,
+            "paired_p50_ci95_ms": [
+              0.617700000000001,
+              1.1475999999999997
+            ],
+            "p95_delta_ms": 3.4996650000000002,
+            "p95_ci95_ms": [
+              -1.446751375000002,
+              7.154964999999999
+            ],
+            "candidate_faster": 11,
+            "nonzero": true
+          },
+          "mesh_build_ns": {
+            "reference_p50_ms": 2.5601000000000003,
+            "candidate_p50_ms": 3.33915,
+            "reference_p95_ms": 3.547024999999999,
+            "candidate_p95_ms": 5.610759999999999,
+            "paired_p50_delta_ms": 0.85595,
+            "paired_p50_ci95_ms": [
+              0.7540999999999998,
+              0.8959000000000001
+            ],
+            "p95_delta_ms": 2.063735,
+            "p95_ci95_ms": [
+              0.6818650000000006,
+              2.9253549999999997
+            ],
+            "candidate_faster": 4,
+            "nonzero": true
+          },
+          "geometry_ns": {
+            "reference_p50_ms": 7.324999999999999,
+            "candidate_p50_ms": 8.26475,
+            "reference_p95_ms": 10.760379999999998,
+            "candidate_p95_ms": 13.745869999999996,
+            "paired_p50_delta_ms": 0.8653,
+            "paired_p50_ci95_ms": [
+              0.7042000000000002,
+              1.1925000000000008
+            ],
+            "p95_delta_ms": 2.9854899999999986,
+            "p95_ci95_ms": [
+              -0.46615437499999673,
+              6.005928874999997
+            ],
+            "candidate_faster": 7,
+            "nonzero": true
+          },
+          "trace_ns": {
+            "reference_p50_ms": 2.3925,
+            "candidate_p50_ms": 2.2616,
+            "reference_p95_ms": 3.298309999999999,
+            "candidate_p95_ms": 3.5186699999999993,
+            "paired_p50_delta_ms": -0.06459999999999977,
+            "paired_p50_ci95_ms": [
+              -0.1257999999999999,
+              0.0022999999999999687
+            ],
+            "p95_delta_ms": 0.22036000000000033,
+            "p95_ci95_ms": [
+              -0.7984250000000004,
+              1.0847949999999988
+            ],
+            "candidate_faster": 30,
+            "nonzero": true
+          },
+          "within_20_ms": {
+            "median": 48,
+            "mesh": 48
+          }
+        },
+        "both-minus-median": {
+          "submit_ms": {
+            "reference_p50_ms": 10.438600000000001,
+            "candidate_p50_ms": 12.493500000000001,
+            "reference_p95_ms": 14.720349999999996,
+            "candidate_p95_ms": 18.173054999999998,
+            "paired_p50_delta_ms": 2.0679,
+            "paired_p50_ci95_ms": [
+              1.5759000000000007,
+              2.4894000000000007
+            ],
+            "p95_delta_ms": 3.4527050000000017,
+            "p95_ci95_ms": [
+              -0.878544999999999,
+              8.509219999999997
+            ],
+            "candidate_faster": 4,
+            "nonzero": true
+          },
+          "mesh_build_ns": {
+            "reference_p50_ms": 2.5601000000000003,
+            "candidate_p50_ms": 3.2848499999999996,
+            "reference_p95_ms": 3.547024999999999,
+            "candidate_p95_ms": 4.69207,
+            "paired_p50_delta_ms": 0.7596499999999999,
+            "paired_p50_ci95_ms": [
+              0.6707537500000001,
+              0.8569
+            ],
+            "p95_delta_ms": 1.145045000000001,
+            "p95_ci95_ms": [
+              0.5895799999999993,
+              2.0237899999999995
+            ],
+            "candidate_faster": 1,
+            "nonzero": true
+          },
+          "geometry_ns": {
+            "reference_p50_ms": 7.324999999999999,
+            "candidate_p50_ms": 9.770150000000001,
+            "reference_p95_ms": 10.760379999999998,
+            "candidate_p95_ms": 13.281095,
+            "paired_p50_delta_ms": 2.3397,
+            "paired_p50_ci95_ms": [
+              1.9893500000000004,
+              2.810217500000001
+            ],
+            "p95_delta_ms": 2.5207150000000027,
+            "p95_ci95_ms": [
+              0.4832400000000039,
+              6.824235374999998
+            ],
+            "candidate_faster": 4,
+            "nonzero": true
+          },
+          "trace_ns": {
+            "reference_p50_ms": 2.3925,
+            "candidate_p50_ms": 2.034,
+            "reference_p95_ms": 3.298309999999999,
+            "candidate_p95_ms": 3.510525,
+            "paired_p50_delta_ms": -0.31779999999999997,
+            "paired_p50_ci95_ms": [
+              -0.43020000000000014,
+              -0.24840000000000018
+            ],
+            "p95_delta_ms": 0.21221500000000093,
+            "p95_ci95_ms": [
+              -0.7852199999999998,
+              1.4726200000000005
+            ],
+            "candidate_faster": 44,
+            "nonzero": true
+          },
+          "within_20_ms": {
+            "median": 48,
+            "both": 47
+          }
+        }
+      }
+    },
+    "local-512/2": {
+      "pairs": 48,
+      "comparisons": {
+        "median-minus-legacy": {
+          "submit_ms": {
+            "reference_p50_ms": 9.0806,
+            "candidate_p50_ms": 9.0013,
+            "reference_p95_ms": 12.126994999999999,
+            "candidate_p95_ms": 12.197099999999999,
+            "paired_p50_delta_ms": 0.2298499999999999,
+            "paired_p50_ci95_ms": [
+              -0.2439499999999999,
+              0.5410499999999994
+            ],
+            "p95_delta_ms": 0.07010499999999986,
+            "p95_ci95_ms": [
+              -2.7505700000000015,
+              1.8925549999999998
+            ],
+            "candidate_faster": 20,
+            "nonzero": true
+          },
+          "mesh_build_ns": {
+            "reference_p50_ms": 2.5324,
+            "candidate_p50_ms": 2.5764,
+            "reference_p95_ms": 3.455115,
+            "candidate_p95_ms": 3.454085,
+            "paired_p50_delta_ms": 0.08750000000000013,
+            "paired_p50_ci95_ms": [
+              0.031050000000000244,
+              0.1724000000000001
+            ],
+            "p95_delta_ms": -0.0010300000000000864,
+            "p95_ci95_ms": [
+              -0.7142896249999995,
+              0.5300992500000004
+            ],
+            "candidate_faster": 15,
+            "nonzero": true
+          },
+          "geometry_ns": {
+            "reference_p50_ms": 7.779999999999999,
+            "candidate_p50_ms": 7.6929,
+            "reference_p95_ms": 10.40768,
+            "candidate_p95_ms": 10.340329999999998,
+            "paired_p50_delta_ms": 0.1575000000000002,
+            "paired_p50_ci95_ms": [
+              -0.19710000000000072,
+              0.5261000000000005
+            ],
+            "p95_delta_ms": -0.06735000000000113,
+            "p95_ci95_ms": [
+              -2.1316636249999963,
+              1.5507025000000014
+            ],
+            "candidate_faster": 21,
+            "nonzero": true
+          },
+          "trace_ns": {
+            "reference_p50_ms": 0.6810499999999999,
+            "candidate_p50_ms": 0.656,
+            "reference_p95_ms": 1.024055,
+            "candidate_p95_ms": 0.9769549999999999,
+            "paired_p50_delta_ms": -0.015000000000000013,
+            "paired_p50_ci95_ms": [
+              -0.02860000000000007,
+              0.00379999999999997
+            ],
+            "p95_delta_ms": -0.04710000000000003,
+            "p95_ci95_ms": [
+              -0.40302000000000004,
+              0.22212999999999994
+            ],
+            "candidate_faster": 28,
+            "nonzero": true
+          },
+          "within_20_ms": {
+            "legacy": 48,
+            "median": 48
+          }
+        },
+        "mesh-minus-median": {
+          "submit_ms": {
+            "reference_p50_ms": 9.0013,
+            "candidate_p50_ms": 9.97615,
+            "reference_p95_ms": 12.197099999999999,
+            "candidate_p95_ms": 13.323699999999999,
+            "paired_p50_delta_ms": 0.8462000000000005,
+            "paired_p50_ci95_ms": [
+              0.3514999999999997,
+              1.5096000000000007
+            ],
+            "p95_delta_ms": 1.1265999999999998,
+            "p95_ci95_ms": [
+              -1.5268200000000007,
+              2.7947399999999973
+            ],
+            "candidate_faster": 14,
+            "nonzero": true
+          },
+          "mesh_build_ns": {
+            "reference_p50_ms": 2.5764,
+            "candidate_p50_ms": 3.46765,
+            "reference_p95_ms": 3.454085,
+            "candidate_p95_ms": 4.65213,
+            "paired_p50_delta_ms": 0.8107499999999999,
+            "paired_p50_ci95_ms": [
+              0.6722999999999999,
+              0.9144499999999998
+            ],
+            "p95_delta_ms": 1.1980449999999996,
+            "p95_ci95_ms": [
+              0.2316072500000001,
+              1.515948000000001
+            ],
+            "candidate_faster": 3,
+            "nonzero": true
+          },
+          "geometry_ns": {
+            "reference_p50_ms": 7.6929,
+            "candidate_p50_ms": 8.632349999999999,
+            "reference_p95_ms": 10.340329999999998,
+            "candidate_p95_ms": 11.322415,
+            "paired_p50_delta_ms": 0.7767500000000003,
+            "paired_p50_ci95_ms": [
+              0.2830999999999997,
+              1.3721999999999994
+            ],
+            "p95_delta_ms": 0.9820850000000014,
+            "p95_ci95_ms": [
+              -1.229825,
+              2.8981699999999986
+            ],
+            "candidate_faster": 14,
+            "nonzero": true
+          },
+          "trace_ns": {
+            "reference_p50_ms": 0.656,
+            "candidate_p50_ms": 0.7103999999999999,
+            "reference_p95_ms": 0.9769549999999999,
+            "candidate_p95_ms": 1.0365199999999999,
+            "paired_p50_delta_ms": 0.03760000000000002,
+            "paired_p50_ci95_ms": [
+              0.022749999999999937,
+              0.07039999999999991
+            ],
+            "p95_delta_ms": 0.05956499999999998,
+            "p95_ci95_ms": [
+              -0.2586449999999999,
+              0.28359999999999996
+            ],
+            "candidate_faster": 13,
+            "nonzero": true
+          },
+          "within_20_ms": {
+            "median": 48,
+            "mesh": 48
+          }
+        },
+        "both-minus-median": {
+          "submit_ms": {
+            "reference_p50_ms": 9.0013,
+            "candidate_p50_ms": 11.5831,
+            "reference_p95_ms": 12.197099999999999,
+            "candidate_p95_ms": 19.302639999999993,
+            "paired_p50_delta_ms": 2.67605,
+            "paired_p50_ci95_ms": [
+              2.3849,
+              2.995786250000002
+            ],
+            "p95_delta_ms": 7.105539999999994,
+            "p95_ci95_ms": [
+              0.6293974999999981,
+              13.000699999999995
+            ],
+            "candidate_faster": 3,
+            "nonzero": true
+          },
+          "mesh_build_ns": {
+            "reference_p50_ms": 2.5764,
+            "candidate_p50_ms": 3.36085,
+            "reference_p95_ms": 3.454085,
+            "candidate_p95_ms": 5.496774999999999,
+            "paired_p50_delta_ms": 0.8251499999999998,
+            "paired_p50_ci95_ms": [
+              0.74745,
+              0.8914500000000003
+            ],
+            "p95_delta_ms": 2.0426899999999986,
+            "p95_ci95_ms": [
+              0.31621100000000013,
+              3.8351799999999976
+            ],
+            "candidate_faster": 3,
+            "nonzero": true
+          },
+          "geometry_ns": {
+            "reference_p50_ms": 7.6929,
+            "candidate_p50_ms": 10.258700000000001,
+            "reference_p95_ms": 10.340329999999998,
+            "candidate_p95_ms": 17.086814999999994,
+            "paired_p50_delta_ms": 2.5909500000000003,
+            "paired_p50_ci95_ms": [
+              2.3285,
+              3.1916499999999997
+            ],
+            "p95_delta_ms": 6.746484999999996,
+            "p95_ci95_ms": [
+              1.0280992500000004,
+              12.152579999999997
+            ],
+            "candidate_faster": 3,
+            "nonzero": true
+          },
+          "trace_ns": {
+            "reference_p50_ms": 0.656,
+            "candidate_p50_ms": 0.68415,
+            "reference_p95_ms": 0.9769549999999999,
+            "candidate_p95_ms": 1.2310849999999998,
+            "paired_p50_delta_ms": 0.02815000000000001,
+            "paired_p50_ci95_ms": [
+              0.015999999999999903,
+              0.053199999999999914
+            ],
+            "p95_delta_ms": 0.25412999999999986,
+            "p95_ci95_ms": [
+              -0.28008999999999995,
+              0.4991827500000004
+            ],
+            "candidate_faster": 14,
+            "nonzero": true
+          },
+          "within_20_ms": {
+            "median": 48,
+            "both": 45
+          }
+        }
+      }
+    },
+    "local-512/3": {
+      "pairs": 48,
+      "comparisons": {
+        "median-minus-legacy": {
+          "submit_ms": {
+            "reference_p50_ms": 11.96255,
+            "candidate_p50_ms": 12.1101,
+            "reference_p95_ms": 15.529924999999999,
+            "candidate_p95_ms": 16.381765,
+            "paired_p50_delta_ms": -0.08205000000000062,
+            "paired_p50_ci95_ms": [
+              -0.5975000000000001,
+              0.42210000000000036
+            ],
+            "p95_delta_ms": 0.8518400000000028,
+            "p95_ci95_ms": [
+              -7.752969999999998,
+              2.7034650000000013
+            ],
+            "candidate_faster": 25,
+            "nonzero": true
+          },
+          "mesh_build_ns": {
+            "reference_p50_ms": 2.451,
+            "candidate_p50_ms": 2.5875000000000004,
+            "reference_p95_ms": 3.322879999999999,
+            "candidate_p95_ms": 3.6377649999999995,
+            "paired_p50_delta_ms": 0.10325000000000006,
+            "paired_p50_ci95_ms": [
+              -0.03180000000000005,
+              0.19680000000000009
+            ],
+            "p95_delta_ms": 0.3148850000000003,
+            "p95_ci95_ms": [
+              -1.8253099999999969,
+              1.3537368750000003
+            ],
+            "candidate_faster": 19,
+            "nonzero": true
+          },
+          "geometry_ns": {
+            "reference_p50_ms": 7.56605,
+            "candidate_p50_ms": 7.51245,
+            "reference_p95_ms": 10.035349999999998,
+            "candidate_p95_ms": 10.848645,
+            "paired_p50_delta_ms": -0.017699999999999605,
+            "paired_p50_ci95_ms": [
+              -0.4675499999999997,
+              0.4770375000000009
+            ],
+            "p95_delta_ms": 0.8132950000000019,
+            "p95_ci95_ms": [
+              -4.779255000000001,
+              2.4092187500000004
+            ],
+            "candidate_faster": 25,
+            "nonzero": true
+          },
+          "trace_ns": {
+            "reference_p50_ms": 3.5509,
+            "candidate_p50_ms": 3.65295,
+            "reference_p95_ms": 6.318899999999998,
+            "candidate_p95_ms": 5.5700249999999984,
+            "paired_p50_delta_ms": 0.03760000000000008,
+            "paired_p50_ci95_ms": [
+              -0.11240000000000006,
+              0.16080000000000005
+            ],
+            "p95_delta_ms": -0.748875,
+            "p95_ci95_ms": [
+              -2.0941400000000003,
+              0.9873499999999993
+            ],
+            "candidate_faster": 22,
+            "nonzero": true
+          },
+          "within_20_ms": {
+            "legacy": 46,
+            "median": 48
+          }
+        },
+        "mesh-minus-median": {
+          "submit_ms": {
+            "reference_p50_ms": 12.1101,
+            "candidate_p50_ms": 12.7203,
+            "reference_p95_ms": 16.381765,
+            "candidate_p95_ms": 15.680665,
+            "paired_p50_delta_ms": 0.7733500000000006,
+            "paired_p50_ci95_ms": [
+              0.3575499999999998,
+              1.0965000000000007
+            ],
+            "p95_delta_ms": -0.701100000000002,
+            "p95_ci95_ms": [
+              -2.1722483750000023,
+              3.8369099999999996
+            ],
+            "candidate_faster": 12,
+            "nonzero": true
+          },
+          "mesh_build_ns": {
+            "reference_p50_ms": 2.5875000000000004,
+            "candidate_p50_ms": 3.34605,
+            "reference_p95_ms": 3.6377649999999995,
+            "candidate_p95_ms": 4.253475,
+            "paired_p50_delta_ms": 0.84575,
+            "paired_p50_ci95_ms": [
+              0.6871,
+              0.9678
+            ],
+            "p95_delta_ms": 0.6157100000000004,
+            "p95_ci95_ms": [
+              -0.27499999999999947,
+              1.6355
+            ],
+            "candidate_faster": 5,
+            "nonzero": true
+          },
+          "geometry_ns": {
+            "reference_p50_ms": 7.51245,
+            "candidate_p50_ms": 8.51785,
+            "reference_p95_ms": 10.848645,
+            "candidate_p95_ms": 11.143609999999999,
+            "paired_p50_delta_ms": 0.8761999999999999,
+            "paired_p50_ci95_ms": [
+              0.42710000000000026,
+              1.2417500000000001
+            ],
+            "p95_delta_ms": 0.2949649999999995,
+            "p95_ci95_ms": [
+              -1.32254,
+              2.8350550000000005
+            ],
+            "candidate_faster": 11,
+            "nonzero": true
+          },
+          "trace_ns": {
+            "reference_p50_ms": 3.65295,
+            "candidate_p50_ms": 3.4843,
+            "reference_p95_ms": 5.5700249999999984,
+            "candidate_p95_ms": 4.48346,
+            "paired_p50_delta_ms": -0.16599999999999993,
+            "paired_p50_ci95_ms": [
+              -0.26269999999999993,
+              -0.10494999999999988
+            ],
+            "p95_delta_ms": -1.0865649999999984,
+            "p95_ci95_ms": [
+              -1.8431957500000014,
+              1.0128343750000022
+            ],
+            "candidate_faster": 32,
+            "nonzero": true
+          },
+          "within_20_ms": {
+            "median": 48,
+            "mesh": 47
+          }
+        },
+        "both-minus-median": {
+          "submit_ms": {
+            "reference_p50_ms": 12.1101,
+            "candidate_p50_ms": 13.89795,
+            "reference_p95_ms": 16.381765,
+            "candidate_p95_ms": 23.485599999999994,
+            "paired_p50_delta_ms": 1.85705,
+            "paired_p50_ci95_ms": [
+              1.6123000000000003,
+              2.439399999999999
+            ],
+            "p95_delta_ms": 7.103834999999993,
+            "p95_ci95_ms": [
+              1.3442000000000007,
+              10.5983
+            ],
+            "candidate_faster": 5,
+            "nonzero": true
+          },
+          "mesh_build_ns": {
+            "reference_p50_ms": 2.5875000000000004,
+            "candidate_p50_ms": 3.3087,
+            "reference_p95_ms": 3.6377649999999995,
+            "candidate_p95_ms": 5.726234999999998,
+            "paired_p50_delta_ms": 0.8013000000000001,
+            "paired_p50_ci95_ms": [
+              0.7202000000000002,
+              0.8611
+            ],
+            "p95_delta_ms": 2.0884699999999987,
+            "p95_ci95_ms": [
+              0.3286050000000005,
+              3.231011000000001
+            ],
+            "candidate_faster": 3,
+            "nonzero": true
+          },
+          "geometry_ns": {
+            "reference_p50_ms": 7.51245,
+            "candidate_p50_ms": 10.05835,
+            "reference_p95_ms": 10.848645,
+            "candidate_p95_ms": 17.771724999999996,
+            "paired_p50_delta_ms": 2.5979000000000005,
+            "paired_p50_ci95_ms": [
+              2.260418749999999,
+              3.0054500000000006
+            ],
+            "p95_delta_ms": 6.923079999999997,
+            "p95_ci95_ms": [
+              1.6349100000000014,
+              9.973334999999999
+            ],
+            "candidate_faster": 2,
+            "nonzero": true
+          },
+          "trace_ns": {
+            "reference_p50_ms": 3.65295,
+            "candidate_p50_ms": 2.9837499999999997,
+            "reference_p95_ms": 5.5700249999999984,
+            "candidate_p95_ms": 4.977189999999999,
+            "paired_p50_delta_ms": -0.68265,
+            "paired_p50_ci95_ms": [
+              -0.7849562499999999,
+              -0.5586
+            ],
+            "p95_delta_ms": -0.5928349999999991,
+            "p95_ci95_ms": [
+              -1.7289549999999982,
+              0.6879950000000017
+            ],
+            "candidate_faster": 41,
+            "nonzero": true
+          },
+          "within_20_ms": {
+            "median": 48,
+            "both": 44
+          }
+        }
+      }
+    },
+    "local-512/4": {
+      "pairs": 48,
+      "comparisons": {
+        "median-minus-legacy": {
+          "submit_ms": {
+            "reference_p50_ms": 33.506,
+            "candidate_p50_ms": 36.3277,
+            "reference_p95_ms": 39.67571,
+            "candidate_p95_ms": 45.803415,
+            "paired_p50_delta_ms": 3.0164500000000025,
+            "paired_p50_ci95_ms": [
+              2.036900000000003,
+              4.440600000000003
+            ],
+            "p95_delta_ms": 6.127704999999999,
+            "p95_ci95_ms": [
+              1.8514100000000013,
+              20.415339999999986
+            ],
+            "candidate_faster": 11,
+            "nonzero": true
+          },
+          "mesh_build_ns": {
+            "reference_p50_ms": 2.66965,
+            "candidate_p50_ms": 2.782,
+            "reference_p95_ms": 3.232915,
+            "candidate_p95_ms": 3.5484649999999998,
+            "paired_p50_delta_ms": 0.10735000000000006,
+            "paired_p50_ci95_ms": [
+              -0.01059999999999972,
+              0.2142999999999997
+            ],
+            "p95_delta_ms": 0.31554999999999955,
+            "p95_ci95_ms": [
+              -0.08681999999999945,
+              1.309074999999999
+            ],
+            "candidate_faster": 18,
+            "nonzero": true
+          },
+          "geometry_ns": {
+            "reference_p50_ms": 8.4215,
+            "candidate_p50_ms": 8.3783,
+            "reference_p95_ms": 9.89063,
+            "candidate_p95_ms": 11.27418,
+            "paired_p50_delta_ms": -0.04610000000000003,
+            "paired_p50_ci95_ms": [
+              -0.2771499999999998,
+              0.3384999999999998
+            ],
+            "p95_delta_ms": 1.3835499999999996,
+            "p95_ci95_ms": [
+              -0.6349599999999977,
+              3.31297
+            ],
+            "candidate_faster": 26,
+            "nonzero": true
+          },
+          "trace_ns": {
+            "reference_p50_ms": 24.44055,
+            "candidate_p50_ms": 27.232750000000003,
+            "reference_p95_ms": 28.94795,
+            "candidate_p95_ms": 33.990334999999995,
+            "paired_p50_delta_ms": 3.0560499999999973,
+            "paired_p50_ci95_ms": [
+              2.1495500000000014,
+              4.0565
+            ],
+            "p95_delta_ms": 5.042384999999996,
+            "p95_ci95_ms": [
+              1.5166237500000004,
+              17.00341999999999
+            ],
+            "candidate_faster": 6,
+            "nonzero": true
+          },
+          "within_20_ms": {
+            "legacy": 0,
+            "median": 0
+          }
+        },
+        "mesh-minus-median": {
+          "submit_ms": {
+            "reference_p50_ms": 36.3277,
+            "candidate_p50_ms": 37.5801,
+            "reference_p95_ms": 45.803415,
+            "candidate_p95_ms": 47.3533,
+            "paired_p50_delta_ms": 1.4033499999999997,
+            "paired_p50_ci95_ms": [
+              1.1295499999999947,
+              2.39405
+            ],
+            "p95_delta_ms": 1.5498849999999962,
+            "p95_ci95_ms": [
+              -12.28996999999999,
+              9.562938749999994
+            ],
+            "candidate_faster": 13,
+            "nonzero": true
+          },
+          "mesh_build_ns": {
+            "reference_p50_ms": 2.782,
+            "candidate_p50_ms": 3.51555,
+            "reference_p95_ms": 3.5484649999999998,
+            "candidate_p95_ms": 4.926175,
+            "paired_p50_delta_ms": 0.7376,
+            "paired_p50_ci95_ms": [
+              0.5846500000000001,
+              0.8425499999999999
+            ],
+            "p95_delta_ms": 1.37771,
+            "p95_ci95_ms": [
+              0.07369000000000181,
+              1.7744000000000004
+            ],
+            "candidate_faster": 4,
+            "nonzero": true
+          },
+          "geometry_ns": {
+            "reference_p50_ms": 8.3783,
+            "candidate_p50_ms": 9.14335,
+            "reference_p95_ms": 11.27418,
+            "candidate_p95_ms": 12.71314,
+            "paired_p50_delta_ms": 0.6430000000000002,
+            "paired_p50_ci95_ms": [
+              0.3922000000000003,
+              1.0968500000000003
+            ],
+            "p95_delta_ms": 1.4389599999999998,
+            "p95_ci95_ms": [
+              -1.2956249999999976,
+              3.150343874999998
+            ],
+            "candidate_faster": 9,
+            "nonzero": true
+          },
+          "trace_ns": {
+            "reference_p50_ms": 27.232750000000003,
+            "candidate_p50_ms": 27.8585,
+            "reference_p95_ms": 33.990334999999995,
+            "candidate_p95_ms": 34.019304999999996,
+            "paired_p50_delta_ms": 0.8112500000000011,
+            "paired_p50_ci95_ms": [
+              0.3947000000000003,
+              1.1720500000000005
+            ],
+            "p95_delta_ms": 0.02897000000000105,
+            "p95_ci95_ms": [
+              -11.622309999999999,
+              6.229486124999995
+            ],
+            "candidate_faster": 15,
+            "nonzero": true
+          },
+          "within_20_ms": {
+            "median": 0,
+            "mesh": 0
+          }
+        },
+        "both-minus-median": {
+          "submit_ms": {
+            "reference_p50_ms": 36.3277,
+            "candidate_p50_ms": 40.362700000000004,
+            "reference_p95_ms": 45.803415,
+            "candidate_p95_ms": 52.84804499999999,
+            "paired_p50_delta_ms": 4.008050000000001,
+            "paired_p50_ci95_ms": [
+              3.0767500000000005,
+              5.31155
+            ],
+            "p95_delta_ms": 7.044629999999991,
+            "p95_ci95_ms": [
+              -10.010969999999986,
+              30.13920499999996
+            ],
+            "candidate_faster": 8,
+            "nonzero": true
+          },
+          "mesh_build_ns": {
+            "reference_p50_ms": 2.782,
+            "candidate_p50_ms": 3.6528,
+            "reference_p95_ms": 3.5484649999999998,
+            "candidate_p95_ms": 5.018669999999999,
+            "paired_p50_delta_ms": 0.8917000000000002,
+            "paired_p50_ci95_ms": [
+              0.7228000000000003,
+              0.97295
+            ],
+            "p95_delta_ms": 1.4702049999999995,
+            "p95_ci95_ms": [
+              0.10934000000000133,
+              2.4131649999999985
+            ],
+            "candidate_faster": 2,
+            "nonzero": true
+          },
+          "geometry_ns": {
+            "reference_p50_ms": 8.3783,
+            "candidate_p50_ms": 11.014949999999999,
+            "reference_p95_ms": 11.27418,
+            "candidate_p95_ms": 14.839104999999998,
+            "paired_p50_delta_ms": 2.8896500000000005,
+            "paired_p50_ci95_ms": [
+              2.29385,
+              3.06115875
+            ],
+            "p95_delta_ms": 3.564924999999999,
+            "p95_ci95_ms": [
+              0.48214499999999916,
+              7.920679999999994
+            ],
+            "candidate_faster": 4,
+            "nonzero": true
+          },
+          "trace_ns": {
+            "reference_p50_ms": 27.232750000000003,
+            "candidate_p50_ms": 28.4567,
+            "reference_p95_ms": 33.990334999999995,
+            "candidate_p95_ms": 37.12642999999999,
+            "paired_p50_delta_ms": 1.2977500000000006,
+            "paired_p50_ci95_ms": [
+              0.6697499999999987,
+              2.077300000000001
+            ],
+            "p95_delta_ms": 3.1360949999999974,
+            "p95_ci95_ms": [
+              -10.14551999999999,
+              21.91043499999997
+            ],
+            "candidate_faster": 12,
+            "nonzero": true
+          },
+          "within_20_ms": {
+            "median": 0,
+            "both": 0
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,14 @@
+{
+ "median": {
+  "scan_signatures_equal": 168,
+  "scan_signatures_total": 168,
+  "scan_controls_csv_identical": true,
+  "differing_rows": []
+ },
+ "canon_median": {
+  "scan_signatures_equal": 168,
+  "scan_signatures_total": 168,
+  "scan_controls_csv_identical": true,
+  "differing_rows": []
+ }
+}

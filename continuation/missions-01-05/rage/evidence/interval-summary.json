@@ -1,0 +1,43 @@
+{
+  "random_seed": 14753,
+  "negative_controls": 10,
+  "range_tolerance_m": 0.002,
+  "position_tolerance_m": 0.002,
+  "axis_vector_tolerance": 0.003,
+  "identical_log_example": {
+    "status": "bounded",
+    "lower_frame": 1,
+    "upper_frame": 5,
+    "used": 1,
+    "rejected": []
+  },
+  "runs": [
+    {
+      "poll_delay_frames": 1,
+      "finite_cases": 160,
+      "exact_cases": 67,
+      "median_width_frames": 1.0,
+      "max_width_frames": 1,
+      "censored_cases": 32,
+      "censored_lower_frames": 10
+    },
+    {
+      "poll_delay_frames": 3,
+      "finite_cases": 160,
+      "exact_cases": 9,
+      "median_width_frames": 2.0,
+      "max_width_frames": 3,
+      "censored_cases": 32,
+      "censored_lower_frames": 10
+    },
+    {
+      "poll_delay_frames": 5,
+      "finite_cases": 160,
+      "exact_cases": 6,
+      "median_width_frames": 4.0,
+      "max_width_frames": 5,
+      "censored_cases": 32,
+      "censored_lower_frames": 10
+    }
+  ]
+}

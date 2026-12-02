@@ -1,0 +1,156 @@
+{
+  "schema": 1,
+  "algorithm_sha256": "7c2262c9cbfefda320489fe955867f4e2da23400c1a39263d976cb5118e9747c",
+  "unique_byte_contents": 18,
+  "distinct_ordered_geometry": 18,
+  "distinct_canonical_geometry": 17,
+  "per_kind": {
+    "collision": {
+      "contents": 9,
+      "canonical": 9,
+      "group_sizes": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    "optical": {
+      "contents": 9,
+      "canonical": 8,
+      "group_sizes": [
+        2,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    }
+  },
+  "totals": {
+    "collision": {
+      "m06_positive_area_pairs": {
+        "all": 314,
+        "one_per_geometry": 314
+      },
+      "m06_t_candidates": {
+        "all": 222,
+        "one_per_geometry": 222
+      },
+      "m06_opposite_side_vertices": {
+        "all": 0,
+        "one_per_geometry": 0
+      },
+      "dyadic_positive_area_pairs": {
+        "all": 315,
+        "one_per_geometry": 315
+      },
+      "near_overlaps": {
+        "all": 50886,
+        "one_per_geometry": 50886
+      },
+      "near_exact_overlaps": {
+        "all": 274,
+        "one_per_geometry": 274
+      },
+      "near_crossing": {
+        "all": 3919,
+        "one_per_geometry": 3919
+      },
+      "near_opposite_facing": {
+        "all": 22382,
+        "one_per_geometry": 22382
+      },
+      "slivers": {
+        "all": 10785,
+        "one_per_geometry": 10785
+      },
+      "shot_rays": {
+        "all": 147456,
+        "one_per_geometry": 147456
+      },
+      "shot_detections": {
+        "all": 37182,
+        "one_per_geometry": 37182
+      },
+      "shot_distinct_pairs": {
+        "all": 4063,
+        "one_per_geometry": 4063
+      },
+      "shot_unexplained_pairs": {
+        "all": 150,
+        "one_per_geometry": 150
+      },
+      "triage_unexplained": {
+        "all": 150,
+        "one_per_geometry": 150
+      }
+    },
+    "optical": {
+      "m06_positive_area_pairs": {
+        "all": 550,
+        "one_per_geometry": 275
+      },
+      "m06_t_candidates": {
+        "all": 72,
+        "one_per_geometry": 48
+      },
+      "m06_opposite_side_vertices": {
+        "all": 22,
+        "one_per_geometry": 19
+      },
+      "dyadic_positive_area_pairs": {
+        "all": 552,
+        "one_per_geometry": 276
+      },
+      "near_overlaps": {
+        "all": 488332,
+        "one_per_geometry": 282352
+      },
+      "near_exact_overlaps": {
+        "all": 552,
+        "one_per_geometry": 276
+      },
+      "near_crossing": {
+        "all": 1691,
+        "one_per_geometry": 936
+      },
+      "near_opposite_facing": {
+        "all": 192295,
+        "one_per_geometry": 117535
+      },
+      "slivers": {
+        "all": 5852,
+        "one_per_geometry": 3622
+      },
+      "shot_rays": {
+        "all": 147456,
+        "one_per_geometry": 131072
+      },
+      "shot_detections": {
+        "all": 30104,
+        "one_per_geometry": 22526
+      },
+      "shot_distinct_pairs": {
+        "all": 15269,
+        "one_per_geometry": 9770
+      },
+      "shot_unexplained_pairs": {
+        "all": 2095,
+        "one_per_geometry": 1346
+      },
+      "triage_unexplained": {
+        "all": 2095,
+        "one_per_geometry": 1346
+      }
+    }
+  }
+}

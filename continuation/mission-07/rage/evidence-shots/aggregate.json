@@ -1,0 +1,142 @@
+{
+ "by_kind": {
+  "collision": {
+   "exports": 9,
+   "rays": 147456,
+   "hits": 203455,
+   "target_face_hit_rays": 147456,
+   "detections": 37182,
+   "distinct_pairs": 4063,
+   "classes": {
+    "witnessed": {
+     "pairs": 3826,
+     "detections": 36584,
+     "g_eq_0": 28,
+     "g_le_sqrt3U": 483,
+     "g_le_1e-6": 224,
+     "g_le_1e-3": 965,
+     "g_le_0.05": 3826
+    },
+    "duplicate": {
+     "pairs": 28,
+     "detections": 30,
+     "g_eq_0": 27,
+     "g_le_sqrt3U": 28,
+     "g_le_1e-6": 28,
+     "g_le_1e-3": 28,
+     "g_le_0.05": 28
+    },
+    "via_representative": {
+     "pairs": 59,
+     "detections": 62,
+     "g_eq_0": 0,
+     "g_le_sqrt3U": 0,
+     "g_le_1e-6": 0,
+     "g_le_1e-3": 0,
+     "g_le_0.05": 59
+    },
+    "unexplained": {
+     "pairs": 150,
+     "detections": 506,
+     "g_eq_0": 0,
+     "g_le_sqrt3U": 0,
+     "g_le_1e-6": 0,
+     "g_le_1e-3": 2,
+     "g_le_0.05": 150
+    }
+   },
+   "gap_all_pairs": {
+    "pairs": 4063,
+    "g_eq_0": 55,
+    "g_le_sqrt3U": 511,
+    "g_le_1e-6": 252,
+    "g_le_1e-3": 995,
+    "g_le_0.05": 4063
+   }
+  },
+  "optical": {
+   "exports": 9,
+   "rays": 147456,
+   "hits": 230492,
+   "target_face_hit_rays": 147456,
+   "detections": 30104,
+   "distinct_pairs": 15269,
+   "classes": {
+    "witnessed": {
+     "pairs": 12733,
+     "detections": 18120,
+     "g_eq_0": 3,
+     "g_le_sqrt3U": 35,
+     "g_le_1e-6": 43,
+     "g_le_1e-3": 1517,
+     "g_le_0.05": 12733
+    },
+    "duplicate": {
+     "pairs": 257,
+     "detections": 9531,
+     "g_eq_0": 222,
+     "g_le_sqrt3U": 257,
+     "g_le_1e-6": 257,
+     "g_le_1e-3": 257,
+     "g_le_0.05": 257
+    },
+    "via_representative": {
+     "pairs": 184,
+     "detections": 290,
+     "g_eq_0": 0,
+     "g_le_sqrt3U": 0,
+     "g_le_1e-6": 0,
+     "g_le_1e-3": 10,
+     "g_le_0.05": 184
+    },
+    "unexplained": {
+     "pairs": 2095,
+     "detections": 2163,
+     "g_eq_0": 0,
+     "g_le_sqrt3U": 0,
+     "g_le_1e-6": 0,
+     "g_le_1e-3": 22,
+     "g_le_0.05": 2095
+    }
+   },
+   "gap_all_pairs": {
+    "pairs": 15269,
+    "g_eq_0": 225,
+    "g_le_sqrt3U": 292,
+    "g_le_1e-6": 300,
+    "g_le_1e-3": 1806,
+    "g_le_0.05": 15269
+   }
+  }
+ },
+ "seeds": {
+  "formula": "70000 + id",
+  "ids": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12,
+   13,
+   14,
+   15,
+   16,
+   17,
+   18
+  ]
+ },
+ "rays_per_export": 16384,
+ "gap_breakdown_note": "cumulative counts of distinct pairs by minimum local gap",
+ "sha256": {
+  "shot_recall.py": "f1c699e16b8a834fa59244d07a36ee13278dbc92ca07cd62687f636573edda00",
+  "shot_caster.cpp": "5623bc595450d4d914e4a6dc502e71e4b137a4ecf8a160e6b6e109339ac38015"
+ },
+ "wall_seconds": 88.45
+}

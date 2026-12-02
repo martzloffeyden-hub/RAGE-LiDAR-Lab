@@ -1,0 +1,44 @@
+{
+  "schema": 1,
+  "covered_exports": 21,
+  "pilot": false,
+  "algorithm_sha256": "9ce6698bde834eb094b6d317a8700106f6293d14c0d9a9837b0324c09361551d",
+  "aggregate": {
+    "collision": {
+      "unique_exports": 9,
+      "input_faces": 66984,
+      "repeated_corner_faces": 0,
+      "duplicate_faces": 302,
+      "collinear_faces": 0,
+      "nondegenerate_faces": 66682,
+      "nontrivial_planes": 5235,
+      "coplanar_box_candidates": 28010,
+      "boundary_contact_pairs": 26804,
+      "positive_area_pairs": 314,
+      "oblique_positive_area_pairs": 40,
+      "containment_pairs": 8,
+      "partial_overlap_pairs": 306,
+      "collinear_supported_interior_vertices": 222,
+      "coplanar_opposite_side_vertices": 0,
+      "coplanar_two_sided_split_vertices": 0
+    },
+    "optical": {
+      "unique_exports": 9,
+      "input_faces": 1170090,
+      "repeated_corner_faces": 0,
+      "duplicate_faces": 1885,
+      "collinear_faces": 0,
+      "nondegenerate_faces": 1168205,
+      "nontrivial_planes": 9889,
+      "coplanar_box_candidates": 48454,
+      "boundary_contact_pairs": 40005,
+      "positive_area_pairs": 550,
+      "oblique_positive_area_pairs": 16,
+      "containment_pairs": 10,
+      "partial_overlap_pairs": 540,
+      "collinear_supported_interior_vertices": 72,
+      "coplanar_opposite_side_vertices": 22,
+      "coplanar_two_sided_split_vertices": 0
+    }
+  }
+}

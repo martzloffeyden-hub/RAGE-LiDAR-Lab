@@ -1,0 +1,5 @@
+max_leaf,n,first_scan_p50_ms,steady_p50_ms,steady_p95_ms,max_ms,at_most_20ms,different_steady_outputs,different_first_or_warm_outputs
+2,40,36.76425,6.9047,31.8202,47.2155,24,0,0
+4,40,37.2823,8.8223,44.5534,63.5385,23,0,0
+8,40,40.2616,7.1826,32.6324,41.0524,24,0,0
+16,40,45.104600000000005,7.4086,44.2548,49.9667,24,0,0

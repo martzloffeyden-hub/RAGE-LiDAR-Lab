@@ -1,0 +1,12 @@
+{
+  "scope": "Deduplicated by export bytes before the Mission 07 geometry-identity correction",
+  "exports": 21,
+  "byte_distinct_exports": 18,
+  "faces": 1237074,
+  "exact_coordinate_duplicate_faces": 2187,
+  "edges_with_incidence_above_two_after_deduplication": 1624,
+  "axial_eligible_faces": 15324,
+  "distinct_plane_pairs_with_identical_projection": 8469,
+  "positive_gap_pairs_at_most_threshold": 0,
+  "parallel_gap_threshold_native_units": "1e-6"
+}

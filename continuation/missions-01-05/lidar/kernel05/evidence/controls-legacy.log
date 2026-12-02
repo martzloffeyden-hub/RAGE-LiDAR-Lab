@@ -1,0 +1,8 @@
+sheet_api_output_differences_by_permutation=6
+grid offset=1 range=1 rays=8192 misses=336 multiple=6063 max_range_error_m=1.40661816e-10
+grid offset=1 range=1000 rays=8192 misses=1124 multiple=3428 max_range_error_m=1.25964334e-07
+grid offset=1000 range=1 rays=8192 misses=2 multiple=2127 max_range_error_m=1.24305677e-10
+grid offset=1000 range=1000 rays=8192 misses=888 multiple=2974 max_range_error_m=1.33657068e-07
+grid offset=1000000 range=1 rays=8192 misses=0 multiple=5 max_range_error_m=9.89750504e-11
+grid offset=1000000 range=1000 rays=8192 misses=5 multiple=13 max_range_error_m=1.28450324e-07
+RECORDED historical outcomes, without corrected-kernel assertions

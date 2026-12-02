@@ -1,0 +1,6 @@
+analyzed 3,102,720 observations in 5 variant(s); validation passed
+
+real	3m29.415s
+user	0m0.015s
+sys	0m0.031s
+exit=0
