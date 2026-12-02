@@ -1,50 +1,71 @@
-# RAGE sensor and vehicle physics lab
+# RAGE-LiDAR-Lab
 
-This repository contains an offline Windows x64 hybrid simulation stack. LiDAR V traces timestamped laser pulses against moving geometry. SoftBody Physics V simulates deformable bodies and exports separate render and collision surfaces. The hybrid layer exchanges impulses with a host, steps mobile SoftBody contacts and publishes the resulting geometry for independent query. The host tests use a mock and local wrapper metadata.
+An offline Windows x64 research lab for LiDAR, deformable vehicles and their interaction with a simulated host.
 
-![Native LiDAR point cloud in a synthetic urban scene. The full footprint and an oblique detail show 20,858 returns coloured by height.](figures/lidar-point-cloud.png)
+- **Get started** · [Download the complete lab (ZIP)](https://github.com/martzloffeyden-hub/RAGE-LiDAR-Lab/archive/refs/heads/main.zip) · [Run it on Windows](#run-the-lab) · [Verify the build](#reproduce-offline)
+- **Explore** · [Figures](#visual-results) · [Benchmarks and data files](#benchmarks-and-data) · [Mission reports](#research-through-mission-07)
+- **Inspect** · [Code and technical guides](#code-and-documentation) · [Evidence and limits](#evidence-status) · [Changelog](CHANGELOG.md)
+
+## Visual results
+
+[![Native LiDAR point cloud in a synthetic urban scene. The full footprint and an oblique detail show 20,858 returns coloured by height.](figures/lidar-point-cloud.png)](figures/lidar-point-cloud.png)
+
+### Benchmarks at a glance
+
+| BVH rebuild rate | LiDAR close-layer separation |
+| --- | --- |
+| [![Paired median and p95 effects of SAH at four rebuild rates](figures/bvh-cadence.png)](figures/bvh-cadence.png) | [![False merges for five LiDAR variants on a two-interface sweep](figures/lidar-false-merges.png)](figures/lidar-false-merges.png) |
+
+Select a figure to open it at full size. [Regenerate the figures](REPRODUCE.md#regenerate-the-figures) · [Figure renderer](figures/render.py)
 
 ## Run the lab
 
-From a Windows x64 checkout with MinGW-w64 and Python on PATH:
+Extract the [source ZIP](https://github.com/martzloffeyden-hub/RAGE-LiDAR-Lab/archive/refs/heads/main.zip) and open PowerShell in the extracted folder on Windows x64. Have MinGW-w64 and Python 3.10 or later on PATH.
 
 ```powershell
 .\Run-Research.cmd
 ```
 
-This builds the native LiDAR V reference, runs the seam fixtures and regenerates the collision-window and burst proofs. The run writes raw shots, witness JSON and proof outputs under `build/research-*`. [Full candidate and benchmark commands](REPRODUCE.md)
+The offline run builds the LiDAR V reference and runs the seam fixtures, collision-window solver, burst replay and synthetic geometry audit. It writes the shot CSVs and JSON results under `build/research-*`. [Launcher source](Run-Research.cmd) · [All benchmark commands](REPRODUCE.md)
+
+## Benchmarks and data
+
+Open the reports, measured data and counterexamples directly from this table.
+
+| Study | Direct links |
+| --- | --- |
+| LiDAR seam and overlap experiments | [Mission 06 report](continuation/mission-06/seams/SEAMS.md) · [Mission 07 report](continuation/mission-07/seams/SEAMS.md) · [Close-layer sweep JSON](continuation/mission-07/seams/evidence/sweep.json) · [Counterexamples JSON](continuation/mission-07/seams/evidence/witnesses.json) |
+| BVH rebuild rates | [Benchmark](continuation/mission-06/bvh/README.md) · [Raw samples CSV](continuation/mission-06/bvh/evidence-final/samples.csv) · [Summary JSON](continuation/mission-06/bvh/evidence-final/summary.json) |
+| LiDAR scans and mesh preparation | [Earlier benchmark notes](continuation/missions-01-05/README.md) · [Scan replay CSV](evidence/lidar-replay.csv) · [First-scan timings CSV](continuation/missions-01-05/lidar/evidence-catalog/first-scans.csv) · [Mesh revision timings CSV](continuation/missions-01-05/lidar/evidence-revisions/samples.csv) |
+| RAGE geometry audit | [Exact audit](continuation/mission-06/rage/GEOMETRY.md) · [Near-coplanar audit](continuation/mission-07/rage/GEOMETRY.md) · [Corrected counts JSON](continuation/mission-07/rage/evidence-geometry/aggregate.json) · [Near-overlap counts JSON](continuation/mission-07/rage/evidence-near/aggregate.json) |
+| RAGE collision windows | [Burst error model](continuation/mission-06/time/BURSTS.md) · [Qualified journals JSON](continuation/missions-01-05/time/fixtures.json) · [Burst replay JSON](continuation/mission-06/time/burst-results.json) |
+| SoftBody and hybrid physics | [SoftBody timing JSON](evidence/softbody-paired-replay.json) · [Mobile world controls CSV](hybrid/evidence/world-controls.csv) · [Host exchange latency CSV](hybrid/evidence/exchange-latency.csv) |
+| Interop, suspension and convoy | [Interop CSV](evidence/interop.csv) · [Quarter-car CSV](evidence/quarter-car.csv) · [Convoy results CSV](towing/planar.csv) |
 
 ## Research through Mission 07
 
-The release includes the early offline studies, their independent counterexamples, and the Mission 06 and 07 packages. Measurements refer to the fixtures and workloads identified in each report. [Reproduction and prerequisites](REPRODUCE.md) · [Changelog](CHANGELOG.md)
+- **[Missions 01–05](continuation/missions-01-05/README.md)** · Articulated geometry oracle, prepared catalogs, shared rigid mesh trees, corrected optical transmission and collision-window inference.
+- **[Mission 06](continuation/mission-06/README.md)** · LiDAR junctions and overlaps, four BVH rebuild rates, exact geometry and burst errors.
+- **[Mission 07](continuation/mission-07/README.md)** · Tolerant LiDAR collector, false merges and corrected geometry counts.
+- **[Claude’s independent audit](continuation/missions-01-05/CLAUDE_AUDIT.md)** · Optical, latency and temporal reanalyses with preserved counterexamples and replayable inputs.
 
-| Workstream | Evidence available |
+## Code and documentation
+
+| Component | Source and guide |
 | --- | --- |
-| [Missions 01–05 evidence](continuation/missions-01-05/README.md) | Articulated geometry oracle, prepared catalogs, shared rigid mesh trees, corrected optical transmission and exact collision-window inference. |
-| [Independent audit](continuation/missions-01-05/CLAUDE_AUDIT.md) | Claude’s optical, latency and temporal reanalyses with preserved counterexamples and replayable inputs. |
-| [Mission 07 research](continuation/mission-07/README.md) | A tolerant LiDAR interface collector with its false-merge limit, and a validated near-coplanar audit of the RAGE exports with corrected duplicate-geometry counts. |
-| [Mission 06 research](continuation/mission-06/README.md) | LiDAR seam corrections and their limits, four BVH rebuild rates, exact exported-geometry counts and collision windows with burst errors. |
-| [Continuation](CONTINUATION.md) | Persistent planar contact, atomic scans across physics windows, acknowledgement with observed linear and angular response, and an articulated-collision observation probe. |
-| [Hybrid foundation](HYBRID.md) | Fixed-step clock and acknowledged exchange, mobile deformable contact response, timed geometry publication, and a compiled managed port. The combined one-triangle-per-body fixture reaches 5.77 ms p95 at 256 bodies. |
-| [LiDAR V](lidar/LIDAR.md) | 9,225 rays compared with rebuilt shot-time geometry. The 120-window benchmark measured 4.57 ms p95 for the pinhole receiver and 12.69 ms p95 for the five-sample beam, including scene updates. |
-| [SoftBody Physics V](softbody/SOFTBODY.md) | Continuous face and edge contact fixtures, chassis impacts, permanent plastic strain, momentum and signed volume checks, and regenerated geometry exports. |
-| [Integration and suspension](INTEGRATION.md) | Compiled C# x64 interop, timestamped mesh and pose updates, two echoes, a two-mass numerical reference and clock-boundary regression. |
-| [RAGE evidence](RAGE.md) | Independent PE scans, verified managed API boundaries, and tests of physics resources and bone-bound collision in the authoring pipeline. |
-| [Secondary convoy study](towing/TOWING.md) | Synthetic constraint and contact experiments that characterize stability across convoy sizes. |
+| LiDAR V | [Native engine](lidar/lidar_lab.cpp) · [C API](lidar/lidar_lab.h) · [Mission 07 experiment](continuation/mission-07/seams/seam_study.py) · [LiDAR guide](lidar/LIDAR.md) |
+| SoftBody Physics V | [Dynamics](softbody/softbody.cpp) · [Continuous collision detection](softbody/ccd.cpp) · [SoftBody guide](softbody/SOFTBODY.md) |
+| Hybrid simulation | [Host exchange](hybrid/coupling/hybrid_exchange.cpp) · [Mobile world](hybrid/world/mobile_world.cpp) · [Geometry exchange](hybrid/geometry/geometry_exchange.cpp) · [Hybrid guide](HYBRID.md) |
+| Atomic scans and host acknowledgement | [Scan code](continuation/scan/scan_batch.cpp) · [Acknowledgement code](continuation/host/HostAckGate.cs) · [Continuation guide](CONTINUATION.md) |
+| RAGE analysis | [Collision-window solver](continuation/missions-01-05/time/collision_runs.py) · [Exact mesh audit](continuation/mission-06/rage/mesh_junctions.py) · [Near-coplanar audit](continuation/mission-07/rage/near_audit.py) · [RAGE guide](RAGE.md) |
+| Interop and suspension | [Interop probe](bridge/InteropProbe.cs) · [Quarter-car model](suspension/quarter_car.cpp) · [Integration guide](INTEGRATION.md) |
+| Convoy | [Native chain model](towing/tow_chain.cpp) · [Convoy report](towing/TOWING.md) |
 
 ## Evidence status
 
-- **Confirmed offline.** The cold-scan and revision replays, conforming-seam controls, discrete collision inference and verified export aggregates are scoped to their recorded inputs. The corrected decimal geometry totals use 17 distinct geometries under the Mission 07 key. [Geometry correction](continuation/mission-07/rage/GEOMETRY.md#distinct-geometries-and-corrected-mission-06-counts)
-- **Experimental.** The world-plane and tolerant-interface variants expose opposite errors on coincident and genuinely separate surfaces. The most tolerant variant merges 24,472 of the 108,392 exact two-interface rays in the sweep. The installed baseline verification uses the original offline prototype. [Collector experiments](continuation/mission-07/seams/SEAMS.md)
+- **Confirmed offline.** The cold-scan and revision replays, conforming-seam controls, discrete collision inference and verified export aggregates are scoped to their recorded inputs. The corrected decimal geometry totals use [17 distinct geometries](continuation/mission-07/rage/GEOMETRY.md#distinct-geometries-and-corrected-mission-06-counts).
+- **Experimental.** The world-plane and tolerant-interface variants expose opposite errors on coincident and genuinely separate surfaces. The most tolerant variant merges 24,472 of the 108,392 exact two-interface rays in the sweep. [Collector experiments](continuation/mission-07/seams/SEAMS.md)
 - **Deferred in GTA V.** Collision attribution, execution timing, observed run lengths of errors and optical calibration still need runtime measurements. [Validation plan](GTA_VALIDATION.md)
-
-## Benchmarks at a glance
-
-| [BVH rebuild rate](continuation/mission-06/bvh/README.md) | [LiDAR close-layer separation](continuation/mission-07/seams/SEAMS.md) |
-| --- | --- |
-| [![Paired median and p95 effects of SAH at four rebuild rates](figures/bvh-cadence.png)](figures/bvh-cadence.png) | [![False merges for five LiDAR variants on a two-interface sweep](figures/lidar-false-merges.png)](figures/lidar-false-merges.png) |
-
-[Rebuild the figures from the native point cloud and benchmark data](REPRODUCE.md#regenerate-the-figures)
 
 ## Reproduce offline
 
@@ -53,6 +74,9 @@ Use Windows x64 with MinGW-w64 GCC and G++ on PATH, Python 3.10 or later and the
 ```powershell
 .\Verify.cmd
 ```
+
+<details>
+<summary>Earlier LiDAR and SoftBody timing runs</summary>
 
 For the timed LiDAR workload, enter `lidar` and run `build-and-test.cmd --bench` followed by `python valider_sorties.py`. Wall times vary by machine and workload. The CSVs and JSON reports are reference measurements with their respective configurations. `SHA256SUMS.txt` covers the staged inputs and evidence files.
 
@@ -70,6 +94,8 @@ python softbody/compare_baseline.py softbody/baseline-src/SoftBodyBench.exe soft
 
 In five pairs from the clean source build, the median of the frame p95 for 16 cages was 1.55 ms with the previous sampler and 2.55 ms with CCD. The native benchmark excludes game work and mesh upload. The build also reproduced the interop, quarter-car and convoy CSV values exactly. [Paired replay measurements](evidence/softbody-paired-replay.json)
 
+</details>
+
 Blender, Sollumz, Ghidra and a separately acquired ScriptHookVDotNet reference are optional for the corresponding [RAGE and integration checks](RAGE.md). The offline verification driver runs lab-built executables. All validation during this research was offline. The [story-mode validation plan](GTA_VALIDATION.md) lists the outstanding runtime questions.
 
-The repository includes project sources, synthetic fixtures and the research measurements identified in each study. [Changelog](CHANGELOG.md) · [AI contribution record](AI_CONTRIBUTIONS.md)
+[Step-by-step reproduction](REPRODUCE.md) · [File checksums](SHA256SUMS.txt) · [AI contribution record](AI_CONTRIBUTIONS.md)
