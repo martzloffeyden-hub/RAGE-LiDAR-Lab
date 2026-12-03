@@ -24,7 +24,7 @@ def geometry(name, locations):
     return mesh
 
 
-def make_fixture(name):
+def make_fixture(name, near_far=False):
     arm = bpy.data.objects.new(name, bpy.data.armatures.new(name))
     bpy.context.collection.objects.link(arm)
     arm.sollum_type = SollumType.FRAGMENT
@@ -59,6 +59,15 @@ def make_fixture(name):
     for i, bone in enumerate(bones):
         skin.vertex_groups.new(name=bone).add(list(range(4 * i, 4 * i + 4)), 1.0, "REPLACE")
     skin.modifiers.new("Fixture", "ARMATURE").object = arm
+    if near_far:
+        medium = mesh.copy()
+        medium.name = name + "_medium"
+        # A silhouette witness on the child changes only the rendered geometry.
+        for vert in list(medium.vertices)[4:]:
+            vert.co.z += .30
+        skin.sz_lods.get_lod(LODLevel.MEDIUM).mesh = medium
+        drawable.drawable_properties.lod_dist_high = 12
+        drawable.drawable_properties.lod_dist_med = 40
 
     composite = create_empty_object(SollumType.BOUND_COMPOSITE)
     composite.parent = arm
@@ -82,20 +91,33 @@ def clear_scene():
         bpy.data.objects.remove(obj, do_unlink=True)
 
 
-def verify(dest):
-    name = "lab_articulated_proxy"
-    make_fixture(name)
+def verify(dest, near_far=False, register=False):
+    name = "lab_articulated_lod" if near_far else "lab_articulated_proxy"
+    make_fixture(name, near_far)
+    if register:
+        assert bpy.ops.sollumz.createytyp() == {"FINISHED"}
+        ytyp = bpy.context.scene.ytyps[-1]
+        ytyp.name = name + "_types"
+        assert bpy.ops.sollumz.createarchetypefromselected() == {"FINISHED"}
+        archetype, = ytyp.archetypes
+        assert archetype.name == name
+        archetype.lod_dist = 100
     status = bpy.ops.sollumz.export_assets(
         directory=str(dest), direct_export=True, use_custom_settings=True, target_formats={"NATIVE"},
-        target_versions={"GEN8"}, limit_to_selected=True, export_ytyps=False, export_ymaps=False,
+        target_versions={"GEN8"}, limit_to_selected=True, export_ytyps=register, export_ymaps=False,
         export_ytds=False)
     yft = dest / (name + ".yft")
     assert status == {"FINISHED"} and yft.read_bytes()[:4] == b"RSC7"
+    if register:
+        assert (dest / (ytyp.name + ".ytyp")).stat().st_size > 16
     clear_scene()
     assert bpy.ops.sollumz.import_assets(
         directory=str(dest), files=[{"name": yft.name}], import_as_asset=False) == {"FINISHED"}
     arm, = [o for o in bpy.context.scene.objects if o.sollum_type == SollumType.FRAGMENT]
-    skin_parts = [o for o in bpy.context.scene.objects if o.sollum_type == SollumType.DRAWABLE_MODEL]
+    models = [o for o in bpy.context.scene.objects if o.sollum_type == SollumType.DRAWABLE_MODEL]
+    skin_parts = [o for o in models if o.sz_lods.get_lod(LODLevel.HIGH).mesh is not None]
+    for skin in skin_parts:
+        skin.sz_lods.active_lod_level = LODLevel.HIGH
     proxies = {}
     for obj in bpy.context.scene.objects:
         if obj.sollum_type == SollumType.BOUND_GEOMETRY:
@@ -110,6 +132,20 @@ def verify(dest):
     root_points = [Vector(p) for p in TET_POINTS]
     child_points = [v + Vector((0, 1, 0)) for v in root_points]
     expected_rest = {"render": root_points + child_points, "chassis": root_points, "lab_knuckle": child_points}
+    if near_far:
+        drawable, = [o for o in bpy.context.scene.objects if o.sollum_type == SollumType.DRAWABLE]
+        assert abs(drawable.drawable_properties.lod_dist_high - 12) < 1e-5
+        assert abs(drawable.drawable_properties.lod_dist_med - 40) < 1e-5
+        medium_parts = [o for o in models if o.sz_lods.get_lod(LODLevel.MEDIUM).mesh is not None]
+        for skin in medium_parts:
+            skin.sz_lods.active_lod_level = LODLevel.MEDIUM
+        observed = [v for skin in medium_parts for v in evaluated_vertices(skin)]
+        expected = root_points + [v + Vector((0, 0, .30)) for v in child_points]
+        error = max(max(min((a - b).length for b in right) for a in left)
+                    for left, right in ((observed, expected), (expected, observed)))
+        assert len({tuple(v) for v in observed}) == 8 and error < 1e-5, (error, [tuple(v) for v in observed])
+        for skin in skin_parts:
+            skin.sz_lods.active_lod_level = LODLevel.HIGH
     p = arm.pose.bones["lab_knuckle"]
     p.rotation_mode = "XYZ"
     angle = radians(18)
@@ -143,6 +179,9 @@ def verify(dest):
         assert rest_error < 0.00001, (role, output[role])
         assert output[role]["max_error_m"] < 0.00001, (role, output[role])
     assert output["chassis"]["max_motion_m"] < 1e-7 and output["lab_knuckle"]["max_motion_m"] > .1
+    if near_far:
+        output["render_lod"] = {"high_distance_field_m": 12, "medium_distance_field_m": 40,
+                                "medium_child_vertical_shift_m": .30, "max_roundtrip_error_m": error}
     (dest / "roundtrip.json").write_text(json.dumps(output, indent=2) + "\n", encoding="utf-8")
     print(json.dumps(output), flush=True)
 
@@ -157,4 +196,5 @@ if __name__ == "__main__":
                                             create_empty_object, get_child_of_constraint)
     from Sollumz.ydr.shader_materials import create_shader
     from Sollumz.ybn.collision_materials import create_collision_material_from_index
-    verify(output_directory)
+    options = sys.argv[sys.argv.index("--") + 2:]
+    verify(output_directory, "--near-far" in options, "--register" in options)

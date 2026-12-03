@@ -43,3 +43,6 @@ blender -b -t 2 --factory-startup --python-exit-code 9 --python rage/articulated
 ```
 
 This optional check used Blender 5.2 and Sollumz 2.9.1 with native GEN8 import and export. The authoring result motivates a small per-component collision-proxy experiment in the future runtime. In-game BVH refresh and contact response remain unverified. [Synthetic round-trip evidence](evidence/articulated-roundtrip.json) · [Sollumz source](https://github.com/Sollumz/Sollumz)
+## Collision timing and streamed proxies
+
+The final campaign provides paired sync and async telemetry, original fragment and archetype resources, and a controlled runtime sequence. [Missions 11 and 12](continuation/campaign-11-15/README.md)

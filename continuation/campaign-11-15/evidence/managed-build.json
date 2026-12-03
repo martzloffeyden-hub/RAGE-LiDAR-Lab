@@ -1,0 +1,22 @@
+{
+  "managed_sources": {
+    "AutoTest.cs": "86e105532302f258a76afe55ec37473624859fb326a835547fbffb4a1c89ac9c",
+    "CloudWriter.cs": "5e38d20226974163ff8a34e2e31fa46ec1fc2bb83423e71c26d6ea0fa8d64500",
+    "CoreInterop.cs": "40f6db2d9f7668514721b7edb1b6eafc33f28105e355c794515c285095513acf",
+    "HudTexture.cs": "5a00ac5f2175a4baef34dc5cf461ef60e370b9f64a4b190eca6dad1841d13c2d",
+    "LidarEngine.cs": "49ce2f6412db420a7f8b1fe6716b7b96740a00d04021714b5b08da5f9add756f",
+    "LidarRules.cs": "70c5f6ec126baa0575eff7870ac25c53cc781cc6c59772ff1fdd476709cec068",
+    "LidarScript.cs": "0f637a75bf2225a43dc4b50371e6d9704f7daf793dc17b48dfe4fb8490fb29bd",
+    "LidarTests.cs": "ffad833ad34b5ff60296fecd2179db512c7483ef80f25ab555c904a399812e9f"
+  },
+  "legacy_control": true,
+  "native_abi": true,
+  "telemetry": true,
+  "full_mod_build": true,
+  "reference_sha256": {
+    "ScriptHookVDotNet3.dll": "3b2cd1a998d278f584c287bb05bbe14d1699ce0e4f117b62038f25fa19427951",
+    "ScriptHookVDotNet2.dll": "ac7431af952bbdffe2499d68e9e71616e974fd03eeebbd1279bca2615acbd9d9",
+    "LemonUI.SHVDN3-v2.2.dll": "b52ef80136152ed7afdf335bd4ff16183977c8e27223aaf5c94a8c16e62e1aeb"
+  },
+  "compiled_full_mod_sha256": "7bf6c541ac8b38b7430bec9576ccc0fad8c0616d808e00aed187c665b552bdfc"
+}

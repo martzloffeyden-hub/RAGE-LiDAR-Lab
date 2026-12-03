@@ -1,0 +1,96 @@
+[
+  {
+    "lag": 0,
+    "rejected": "Unobservable or nearly singular calibration"
+  },
+  {
+    "lag": 1,
+    "rejected": "Unobservable or nearly singular calibration"
+  },
+  {
+    "lag": 2,
+    "fit": {
+      "offset_reference_to_com_m": [
+        0.04999999999999998,
+        -0.04,
+        0.019999999999999997
+      ],
+      "linear_response_per_native_unit": 0.05,
+      "angular_impulse_response_columns": [
+        [
+          0.12,
+          0.011,
+          -0.008000000000000002
+        ],
+        [
+          0.011000000000000003,
+          0.14000000000000004,
+          0.015000000000000001
+        ],
+        [
+          -0.008000000000000002,
+          0.015000000000000001,
+          0.11
+        ]
+      ],
+      "angular_map_max_asymmetry": 3.469446951953614e-18,
+      "angular_map_symmetric_part_positive_definite": true,
+      "fitted": {
+        "max_delta_omega_error": 1.801211927639142e-18,
+        "max_delta_v_error": 0.0
+      },
+      "held_out": {
+        "max_delta_omega_error": 8.940560153363745e-19,
+        "max_delta_v_error": 0.0
+      },
+      "held_out_count": 1
+    }
+  },
+  {
+    "lag": 3,
+    "fit": {
+      "offset_reference_to_com_m": [
+        0.04999999999999998,
+        -0.04,
+        0.01999999999999999
+      ],
+      "linear_response_per_native_unit": 0.05,
+      "angular_impulse_response_columns": [
+        [
+          0.12,
+          0.011,
+          -0.008000000000000002
+        ],
+        [
+          0.011000000000000001,
+          0.14000000000000004,
+          0.015000000000000001
+        ],
+        [
+          -0.007999999999999998,
+          0.015000000000000001,
+          0.11
+        ]
+      ],
+      "angular_map_max_asymmetry": 3.469446951953614e-18,
+      "angular_map_symmetric_part_positive_definite": true,
+      "fitted": {
+        "max_delta_omega_error": 1.801211927639142e-18,
+        "max_delta_v_error": 0.0
+      },
+      "held_out": {
+        "max_delta_omega_error": 8.940560153363745e-19,
+        "max_delta_v_error": 3.469446951953614e-18
+      },
+      "held_out_count": 1
+    }
+  },
+  {
+    "control": "held_disturbed",
+    "angular_holdout_residual": 0.012
+  },
+  {
+    "control": "held_collision",
+    "rejected": "collision, streaming loss or lease changed at tick 6."
+  }
+]

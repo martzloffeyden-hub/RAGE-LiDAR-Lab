@@ -1,0 +1,35 @@
+{
+  "model": "lab_articulated_proxy",
+  "run_status": [
+    "begin",
+    "complete"
+  ],
+  "issue_to_ready_host_ms": {
+    "async": {
+      "n": 240,
+      "p50": 0.0542,
+      "p95": 0.1186,
+      "p99": 0.2087
+    },
+    "sync": {
+      "n": 240,
+      "p50": 0.0013,
+      "p95": 0.005,
+      "p99": 0.0113
+    }
+  },
+  "availability": {
+    "async/Ready": 240,
+    "sync/Ready": 240,
+    "paired_ready_agreement": 238,
+    "paired_ready_disagreement": 2
+  },
+  "seen_generations": 2,
+  "by_mode_ray_attribution": {
+    "async/root/fixture_hit": 229,
+    "sync/root/fixture_hit": 229,
+    "async/root/miss": 11,
+    "sync/root/miss": 11
+  },
+  "operator_marks": 1
+}

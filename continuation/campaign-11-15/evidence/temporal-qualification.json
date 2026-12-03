@@ -1,0 +1,152 @@
+{
+  "moving": {
+    "model": "lab_articulated_lod",
+    "run_status": [
+      "begin",
+      "complete"
+    ],
+    "issue_to_ready_host_ms": {
+      "async": {
+        "n": 1,
+        "p50": 28.7,
+        "p95": 28.7,
+        "p99": 28.7
+      },
+      "sync": {
+        "n": 1,
+        "p50": 0.3,
+        "p95": 0.3,
+        "p99": 0.3
+      }
+    },
+    "availability": {
+      "async/Ready": 1,
+      "sync/Ready": 1,
+      "paired_ready_disagreement": 1
+    },
+    "seen_generations": 1,
+    "by_mode_ray_attribution": {
+      "async/root/fixture_hit": 1,
+      "sync/root/fixture_hit": 1
+    },
+    "operator_marks": 1,
+    "compatible_snapshot_frames": [
+      6
+    ]
+  },
+  "static": {
+    "model": "lab_articulated_lod",
+    "run_status": [
+      "begin",
+      "complete"
+    ],
+    "issue_to_ready_host_ms": {
+      "async": {
+        "n": 1,
+        "p50": 28.7,
+        "p95": 28.7,
+        "p99": 28.7
+      },
+      "sync": {
+        "n": 1,
+        "p50": 0.3,
+        "p95": 0.3,
+        "p99": 0.3
+      }
+    },
+    "availability": {
+      "async/Ready": 1,
+      "sync/Ready": 1,
+      "paired_ready_agreement": 1
+    },
+    "seen_generations": 1,
+    "by_mode_ray_attribution": {
+      "async/root/fixture_hit": 1,
+      "sync/root/fixture_hit": 1
+    },
+    "operator_marks": 1,
+    "compatible_snapshot_frames": [
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ]
+  },
+  "partial": {
+    "model": "lab_articulated_lod",
+    "run_status": [
+      "begin",
+      "pending_at_drain_limit"
+    ],
+    "issue_to_ready_host_ms": {
+      "async": {
+        "n": 1,
+        "p50": 28.7,
+        "p95": 28.7,
+        "p99": 28.7
+      },
+      "sync": {
+        "n": 1,
+        "p50": 0.3,
+        "p95": 0.3,
+        "p99": 0.3
+      }
+    },
+    "availability": {
+      "async/Ready": 1,
+      "sync/Ready": 1,
+      "async/unresolved": 1,
+      "sync/RequestFailed": 1,
+      "paired_ready_disagreement": 1
+    },
+    "seen_generations": 1,
+    "by_mode_ray_attribution": {
+      "async/root/fixture_hit": 1,
+      "sync/root/fixture_hit": 1,
+      "async/root/unqualified": 1,
+      "sync/root/unqualified": 1
+    },
+    "operator_marks": 1,
+    "compatible_snapshot_frames": [
+      6
+    ]
+  },
+  "bone_unreadable": {
+    "model": "lab_articulated_lod",
+    "run_status": [
+      "begin",
+      "complete"
+    ],
+    "issue_to_ready_host_ms": {
+      "async": {
+        "n": 1,
+        "p50": 28.7,
+        "p95": 28.7,
+        "p99": 28.7
+      },
+      "sync": {
+        "n": 1,
+        "p50": 0.3,
+        "p95": 0.3,
+        "p99": 0.3
+      }
+    },
+    "availability": {
+      "async/Ready": 1,
+      "sync/Ready": 1,
+      "paired_ready_disagreement": 1
+    },
+    "seen_generations": 1,
+    "by_mode_ray_attribution": {
+      "async/root/fixture_hit": 1,
+      "sync/root/fixture_hit": 1
+    },
+    "operator_marks": 1,
+    "compatible_snapshot_frames": []
+  },
+  "jittered_ray_observations": 405,
+  "geometry_hypotheses_per_ray": 5
+}

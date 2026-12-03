@@ -1,0 +1,12 @@
+metric,value
+off_center_impulse_ns,2
+off_center_torque_nms,4
+off_center_energy_loss_j,3
+coulomb_oblique_impulse_ns,1
+clock_24h_ticks,20736000
+clock_backlog_discarded,235
+host_to_soft_total_ns,11.9999999999995
+soft_to_host_event_ns,2.000000000000013
+two_way_terminal_mps,5.000000000000362
+two_way_momentum_residual_ns,1.936228954946273e-12
+two_way_anchor_drift_m,4.336808689942018e-19

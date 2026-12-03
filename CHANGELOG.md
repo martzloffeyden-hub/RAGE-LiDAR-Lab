@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-04 — Missions 11–15
+
+- Added clock-qualified paired shape-test logging and a trace reducer with explicit snapshot ambiguity.
+- Added registered original fragments with a visual LOD marker and a discriminating ray deck.
+- Hardened acknowledgement against expired and contradictory host observations.
+- Added the connected-interface kernel, paired costs and a replay through the SoftBody geometry exchange.
+- Staged the story-mode validation pilot and closed the offline campaign. [Reports and evidence](continuation/campaign-11-15/README.md)
+
 ## 2026-12-03 - Missions 08–10 and the December revision
 
 - Publish the dense LiDAR timings, symmetric near-coplanar audit and exact contact and rigid-identity findings.

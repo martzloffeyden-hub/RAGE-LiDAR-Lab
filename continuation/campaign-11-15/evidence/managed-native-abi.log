@@ -1,0 +1,11 @@
+verification	resultat
+ABI x64 NRay=24 NHit=40	OK
+DLL v3 sans fournisseur dans le processus	OK
+CastSync=-1 conserve un hit sentinelle	OK
+Collect=-1 conserve un hit sentinelle	OK
+Invocateur factice charge sans rendu	OK
+Cast arrete sur le premier handle nul	OK
+Collect expose pending miss terminal et invalide	OK
+Collect expose le payload d'un hit terminal	OK
+CastSync retourne la taille traitee avec miss et handle nul	OK
+Ordre exact des six coordonnees et trois parametres	OK

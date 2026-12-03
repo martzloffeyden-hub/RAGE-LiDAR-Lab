@@ -171,7 +171,8 @@ namespace RageLab
         {
             CheckThread();
             AckState admitted = AdmitTime(command, nowNs);
-            if (admitted != AckState.Pending && admitted != AckState.NoObservedEffect) return admitted;
+            if (admitted != AckState.Pending && admitted != AckState.NoObservedEffect &&
+                admitted != AckState.AwaitingExternal) return admitted;
             var lease = sample.Lease;
             if (lease.BodyId != baseline.Lease.BodyId || sample.TimeNs <= lastSample || sample.TimeNs > nowNs ||
                 nowNs - sample.TimeNs > policy.MaxStateAgeNs) return AckState.Ignored;
@@ -186,6 +187,8 @@ namespace RageLab
             if (!dv.IsFinite || !dw.IsFinite) return Finish(Hy.Uncertain, AckState.Uncertain);
             if ((dv - expectedV).Length <= policy.LinearTolerance && (dw - expectedOmega).Length <= policy.AngularTolerance)
                 return State = AckState.AwaitingExternal;
+            if (admitted == AckState.AwaitingExternal)
+                return Finish(Hy.Uncertain, AckState.Uncertain);
             if (dv.Length <= policy.LinearTolerance && dw.Length <= policy.AngularTolerance)
                 return State = AckState.NoObservedEffect;
             return State = AckState.Pending;
@@ -202,6 +205,8 @@ namespace RageLab
             CheckThread();
             AckState admitted = AdmitTime(command, nowNs);
             if (admitted != AckState.AwaitingExternal) return admitted;
+            if (nowNs - lastSample > policy.MaxStateAgeNs)
+                return Finish(Hy.Uncertain, AckState.Uncertain);
             return committed ? Finish(Hy.Applied, AckState.Applied) : Finish(Hy.Uncertain, AckState.Uncertain);
         }
 

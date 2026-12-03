@@ -1,5 +1,7 @@
 # Deferred story-mode validation
 
+Start with the staged Mission 15 protocol. It provides fixed-ray capture, original GEN8 fixtures with registration resources, impulse and sham measurements, and explicit acceptance checks. This page retains the earlier rationale and integration details. [Story-mode pilot](continuation/campaign-11-15/mission-15.md)
+
 These tests require a separate future, explicitly permitted story-mode session on disposable resources. Match the game edition, executable build, SHVDN assembly and native DLL architecture, and record that tuple before interpreting telemetry. Keep copies of the stable mods, use original procedural test assets and remove the test setup afterwards. The offline workflow never invokes this procedure.
 
 ## 1. Read-only shape probe

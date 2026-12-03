@@ -1,0 +1,56 @@
+[
+  {
+    "facet_order": [
+      0,
+      1,
+      2
+    ],
+    "implicit": 1,
+    "declared": 2
+  },
+  {
+    "facet_order": [
+      0,
+      2,
+      1
+    ],
+    "implicit": 1,
+    "declared": 2
+  },
+  {
+    "facet_order": [
+      1,
+      0,
+      2
+    ],
+    "implicit": 1,
+    "declared": 2
+  },
+  {
+    "facet_order": [
+      1,
+      2,
+      0
+    ],
+    "implicit": 1,
+    "declared": 2
+  },
+  {
+    "facet_order": [
+      2,
+      0,
+      1
+    ],
+    "implicit": 1,
+    "declared": 2
+  },
+  {
+    "facet_order": [
+      2,
+      1,
+      0
+    ],
+    "implicit": 1,
+    "declared": 2
+  }
+]
