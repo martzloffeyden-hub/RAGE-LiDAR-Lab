@@ -3,10 +3,31 @@
 An offline Windows x64 research lab for LiDAR, deformable vehicles and their interaction with a simulated host.
 
 - **Get started** · [Download the complete lab (ZIP)](https://github.com/martzloffeyden-hub/RAGE-LiDAR-Lab/archive/refs/heads/main.zip) · [Run it on Windows](#run-the-lab) · [Verify the build](#reproduce-offline)
-- **Explore** · [Figures](#visual-results) · [Benchmarks and data files](#benchmarks-and-data) · [Mission reports](#research-missions)
+- **Explore** · [Latest results](#latest-results--december-3-2026) · [Figures](#visual-results) · [Benchmarks and data files](#benchmarks-and-data) · [Mission reports](#research-missions)
 - **Inspect** · [Code and technical guides](#code-and-documentation) · [Evidence and limits](#evidence-status) · [Changelog](CHANGELOG.md)
 
-**December 3 research update.** The experimental collector preserves all 108,392 distinct-layer cases in the sweep. The update includes dense timings, symmetric export checks, exact junction subdivision and the revised timing probe. [Read the evidence and limits](continuation/revision-2026-12-03/README.md)
+## Latest results · December 3, 2026
+
+| Research advance | What the offline tests showed |
+| --- | --- |
+| **LiDAR contact collection** | The revised collector preserved both interfaces on **108,392 of 108,392** distinct-layer oracle shots. It also kept both contacts where the ranges were identical on planes crossing at **7.13°**. In the twelve-layer scene the median paired cost was **+3.43 ms per 4,096-ray batch** against the Mission 05 reference. |
+| **Symmetric geometry audit** | Reversing the input order gave identical verdicts and measurements for **10,475,096 pairs**. The audit found **579,234 projected overlaps** in 18 exports. An independent rational check agreed on all **1,633** sampled cases. |
+| **Exact contacts and rigid identity** | Of **2,245** previously unexplained pairs, **2,217** were disjoint in 3D, **4** shared a point and **24** shared a segment. The 18 exports contained **17 distinct geometries**. |
+| **T-junction subdivision** | The test fixture went from **150 missed front returns per API to zero**. On the retained exports, **14 faces were split into 52** with their exact area and orientation preserved. |
+| **Native returns, firing and clocks** | The bridge now rejects stale hits after a failed batch. Across **5,760** firing windows, out-of-window firings went from **67,190 to zero**. All **53 physics checks** passed. The revised RAGE probe logs script ticks, RAGE frames, game milliseconds and host ticks separately. |
+
+The tests use offline fixtures and retained exports. A folded-edge fixture remains order-sensitive with implicit provenance. The timing model shows that collision execution can precede a pending poll. In-game measurement still needs to connect execution timing and impact attribution to a known collision fixture.
+
+### Reproduce the certified collector
+
+Run from the repository root on Windows x64 with MinGW-w64 and Python 3.12.
+
+~~~powershell
+python -B continuation/revision-2026-12-03/build_kernel.py build/certified
+python -B continuation/revision-2026-12-03/check_kernel.py build/certified
+~~~
+
+[Detailed report and evidence](continuation/revision-2026-12-03/README.md) · [All reproduction commands](REPRODUCE.md#missions-08-10-and-the-december-revision)
 
 ## Visual results
 
