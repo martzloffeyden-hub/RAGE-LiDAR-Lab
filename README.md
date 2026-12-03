@@ -3,8 +3,10 @@
 An offline Windows x64 research lab for LiDAR, deformable vehicles and their interaction with a simulated host.
 
 - **Get started** · [Download the complete lab (ZIP)](https://github.com/martzloffeyden-hub/RAGE-LiDAR-Lab/archive/refs/heads/main.zip) · [Run it on Windows](#run-the-lab) · [Verify the build](#reproduce-offline)
-- **Explore** · [Figures](#visual-results) · [Benchmarks and data files](#benchmarks-and-data) · [Mission reports](#research-through-mission-07)
+- **Explore** · [Figures](#visual-results) · [Benchmarks and data files](#benchmarks-and-data) · [Mission reports](#research-missions)
 - **Inspect** · [Code and technical guides](#code-and-documentation) · [Evidence and limits](#evidence-status) · [Changelog](CHANGELOG.md)
+
+**December 3 research update.** The experimental collector preserves all 108,392 distinct-layer cases in the sweep. The update includes dense timings, symmetric export checks, exact junction subdivision and the revised timing probe. [Read the evidence and limits](continuation/revision-2026-12-03/README.md)
 
 ## Visual results
 
@@ -38,15 +40,20 @@ Open the reports, measured data and counterexamples directly from this table.
 | BVH rebuild rates | [Benchmark](continuation/mission-06/bvh/README.md) · [Raw samples CSV](continuation/mission-06/bvh/evidence-final/samples.csv) · [Summary JSON](continuation/mission-06/bvh/evidence-final/summary.json) |
 | LiDAR scans and mesh preparation | [Earlier benchmark notes](continuation/missions-01-05/README.md) · [Scan replay CSV](evidence/lidar-replay.csv) · [First-scan timings CSV](continuation/missions-01-05/lidar/evidence-catalog/first-scans.csv) · [Mesh revision timings CSV](continuation/missions-01-05/lidar/evidence-revisions/samples.csv) |
 | RAGE geometry audit | [Exact audit](continuation/mission-06/rage/GEOMETRY.md) · [Near-coplanar audit](continuation/mission-07/rage/GEOMETRY.md) · [Corrected counts JSON](continuation/mission-07/rage/evidence-geometry/aggregate.json) · [Near-overlap counts JSON](continuation/mission-07/rage/evidence-near/aggregate.json) |
+| December 3 validation | [Certified sweep](continuation/revision-2026-12-03/evidence/seam-check.json) · [Paired dense samples](continuation/revision-2026-12-03/evidence/dense-samples.csv) · [Symmetric audit](continuation/mission-09/evidence/summary.json) · [Exact contact census](continuation/mission-10/evidence/contacts.json) |
 | RAGE collision windows | [Burst error model](continuation/mission-06/time/BURSTS.md) · [Qualified journals JSON](continuation/missions-01-05/time/fixtures.json) · [Burst replay JSON](continuation/mission-06/time/burst-results.json) |
 | SoftBody and hybrid physics | [SoftBody timing JSON](evidence/softbody-paired-replay.json) · [Mobile world controls CSV](hybrid/evidence/world-controls.csv) · [Host exchange latency CSV](hybrid/evidence/exchange-latency.csv) |
 | Interop, suspension and convoy | [Interop CSV](evidence/interop.csv) · [Quarter-car CSV](evidence/quarter-car.csv) · [Convoy results CSV](towing/planar.csv) |
 
-## Research through Mission 07
+## Research missions
 
 - **[Missions 01–05](continuation/missions-01-05/README.md)** · Articulated geometry oracle, prepared catalogs, shared rigid mesh trees, corrected optical transmission and collision-window inference.
 - **[Mission 06](continuation/mission-06/README.md)** · LiDAR junctions and overlaps, four BVH rebuild rates, exact geometry and burst errors.
 - **[Mission 07](continuation/mission-07/README.md)** · Tolerant LiDAR collector, false merges and corrected geometry counts.
+- **[Mission 08](continuation/mission-08/README.md)** · Dense LiDAR contact collection and paired timings.
+- **[Mission 09](continuation/mission-09/README.md)** · Symmetric overlap predicate and rational cross-check.
+- **[Mission 10](continuation/mission-10/README.md)** · Exact contact census, rigid identity and equal-range witnesses.
+- **[December revision](continuation/revision-2026-12-03/README.md)** · Certified interfaces, subdivision, managed corrections and clock-qualified telemetry.
 - **[Claude’s independent audit](continuation/missions-01-05/CLAUDE_AUDIT.md)** · Optical, latency and temporal reanalyses with preserved counterexamples and replayable inputs.
 
 ## Code and documentation
@@ -64,7 +71,7 @@ Open the reports, measured data and counterexamples directly from this table.
 ## Evidence status
 
 - **Confirmed offline.** The cold-scan and revision replays, conforming-seam controls, discrete collision inference and verified export aggregates are scoped to their recorded inputs. The corrected decimal geometry totals use [17 distinct geometries](continuation/mission-07/rage/GEOMETRY.md#distinct-geometries-and-corrected-mission-06-counts).
-- **Experimental.** The world-plane and tolerant-interface variants expose opposite errors on coincident and genuinely separate surfaces. The most tolerant variant merges 24,472 of the 108,392 exact two-interface rays in the sweep. [Collector experiments](continuation/mission-07/seams/SEAMS.md)
+- **Experimental.** The world-plane and tolerant-interface variants expose opposite errors on coincident and genuinely separate surfaces. The most tolerant variant merges 24,472 of the 108,392 exact two-interface rays in the sweep. [Tolerant collector experiments](continuation/mission-07/seams/SEAMS.md) · [Certified collector and remaining counterexamples](continuation/revision-2026-12-03/README.md#limits-and-next-measurements)
 - **Deferred in GTA V.** Collision attribution, execution timing, observed run lengths of errors and optical calibration still need runtime measurements. [Validation plan](GTA_VALIDATION.md)
 
 ## Reproduce offline

@@ -1,0 +1,57 @@
+{
+  "controls": {
+    "contact_queries": 16,
+    "rigid": {
+      "rigid_positives": 4,
+      "negative_cases": [
+        "deformed",
+        "reflected",
+        "face_winding_changed",
+        "duplicate_removed",
+        "rounded_oblique_rotation"
+      ],
+      "symmetry_ties": 24
+    }
+  },
+  "layer_observations": 64,
+  "sources": {
+    "contacts.py": "b7ecde623e0c70ef7668f6deedc61dadab2ef5831c68d05824f212d0524335a7",
+    "layers.py": "303496908d97a51755aa708ffd5dc1d069f0e919da61824e2f3be989d1ec7941",
+    "rigid.py": "503612f79d73e64748e603e193b9eb7e66a4e2bf8219bb6483708ebf1b005eef",
+    "study.py": "50ac8c2221a80b9e7f8c071920686a3800a142ec49b59ba73dfc49f69cabffea"
+  },
+  "exact_oracle_sha256": "d7c73584ac7813b4ae4a746a66fe1cf78ade3a9456e1e7e9607e47b1cb67f46e",
+  "contact_records": 2245,
+  "geometry_groups": 17,
+  "geometry_certificates": [
+    {
+      "reference": 8,
+      "other": 9,
+      "rotation": [
+        [
+          "1",
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "1",
+          "0"
+        ],
+        [
+          "0",
+          "0",
+          "1"
+        ]
+      ],
+      "translation": [
+        "0",
+        "0",
+        "0"
+      ]
+    }
+  ],
+  "symmetric_summary_sha256": "51f92ca115f826f998e998d0eb6cfcdeb9e48bbb670115c1e8fda900c9fcd273",
+  "legacy_triage_sha256": "aa504058b5f0c9f575234fd5a768db612e91122877c9d9c1bdbb776549c4039e",
+  "index_sha256": "4cc8cfb3c22178ccb4f49a6984fd1c67b27621a784c09be36f95293522b6a1a9"
+}

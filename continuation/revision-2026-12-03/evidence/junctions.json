@@ -1,0 +1,44 @@
+{
+  "controls": {
+    "windings_and_orders": 3,
+    "splits_per_control": 4
+  },
+  "totals": {
+    "witnesses": 22,
+    "long_edges": 10,
+    "source_faces": 14,
+    "output_faces": 52
+  },
+  "exports": [
+    {
+      "export": 5,
+      "witnesses": 8,
+      "long_edges": 2,
+      "source_faces": 4,
+      "output_faces": 20
+    },
+    {
+      "export": 6,
+      "witnesses": 8,
+      "long_edges": 2,
+      "source_faces": 4,
+      "output_faces": 20
+    },
+    {
+      "export": 8,
+      "witnesses": 3,
+      "long_edges": 3,
+      "source_faces": 3,
+      "output_faces": 6
+    },
+    {
+      "export": 9,
+      "witnesses": 3,
+      "long_edges": 3,
+      "source_faces": 3,
+      "output_faces": 6
+    }
+  ],
+  "source_sha256": "8b6b05ac80779fa81f9bdef53fa12643046167b6761ddcc8aee38e1b99b3e1f9",
+  "index_sha256": "4cc8cfb3c22178ccb4f49a6984fd1c67b27621a784c09be36f95293522b6a1a9"
+}

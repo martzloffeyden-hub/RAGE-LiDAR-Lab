@@ -1,0 +1,67 @@
+{
+  "compiler": "g++ (MinGW-W64 x86_64-ucrt-posix-seh, built by Brecht Sanders, r3) 16.2.0",
+  "flags": [
+    "-std=c++20",
+    "-O3",
+    "-Wall",
+    "-Wextra",
+    "-Werror",
+    "-ffp-contract=off",
+    "-static-libstdc++",
+    "-static-libgcc"
+  ],
+  "platform": "Windows-11-10.0.26300-SP0",
+  "cpu": "Intel64 Family 6 Model 154 Stepping 4, GenuineIntel",
+  "logical_cpus": 12,
+  "sources": {
+    "reference": {
+      "lab_counts.h": "4f0588d918433b7c9a069ba2e4e991dc599d662b89dd4804a64aeb4f213d5146",
+      "lidar/contacts.inc": "f515430b9ab276ce524e94a57373a8cb82e8fa5cf5fc64a7c3611c6ba32305dc",
+      "lidar/lidar_lab.cpp": "b5937ac3a9a46e7d5330fbefb52c63ae5db02817bc84c34d8988c14a58b1ba45",
+      "lidar/lidar_lab.h": "e6d431341cd7ce2243e0aad399f8b2fd111189ece0b1a3506beed06b6e10b32b",
+      "lidar/watertight.inc": "35183bc405ca2518eb5977c96adccd5be52ea029c77227643ed879cdb890902a",
+      "sah_partition.inc": "a40a2e41d29aa87320778d37efee29e344f4fe66bcc22bcc18f6877e09768628"
+    },
+    "world": {
+      "lab_counts.h": "4f0588d918433b7c9a069ba2e4e991dc599d662b89dd4804a64aeb4f213d5146",
+      "lidar/contacts.inc": "f515430b9ab276ce524e94a57373a8cb82e8fa5cf5fc64a7c3611c6ba32305dc",
+      "lidar/lidar_lab.cpp": "156b3cd65a5b72a806da7e910660a55bb1f3ea5f19bca6b71943f691bfb72b16",
+      "lidar/lidar_lab.h": "e6d431341cd7ce2243e0aad399f8b2fd111189ece0b1a3506beed06b6e10b32b",
+      "lidar/watertight.inc": "0f59a8fdc0417e57317deef892bfdcd1dda79391cf9c2f341e5ae8dbb7e5382c",
+      "lidar/world_plane.inc": "2d7f72f20d4d6bfff4233cedbc8863cf73da4cf6dc4e35391e0646357916d0df",
+      "sah_partition.inc": "a40a2e41d29aa87320778d37efee29e344f4fe66bcc22bcc18f6877e09768628"
+    },
+    "hybrid": {
+      "lab_counts.h": "4f0588d918433b7c9a069ba2e4e991dc599d662b89dd4804a64aeb4f213d5146",
+      "lidar/contacts.inc": "258239b7253942e163353e6b610c9e40c9f2b7e898d4e86deeb8c95312de936d",
+      "lidar/lidar_lab.cpp": "b8e93ec3c4af453d883a4fbd70fdc0f67c8af1b1dfaca4fe17a51e953a68b1b5",
+      "lidar/lidar_lab.h": "c9c09f2b9ce71e0d998a65caaf371aec4297f051f53ebc4d9b1dcbe2ce839c86",
+      "lidar/watertight.inc": "0f59a8fdc0417e57317deef892bfdcd1dda79391cf9c2f341e5ae8dbb7e5382c",
+      "lidar/world_plane.inc": "2d7f72f20d4d6bfff4233cedbc8863cf73da4cf6dc4e35391e0646357916d0df",
+      "sah_partition.inc": "a40a2e41d29aa87320778d37efee29e344f4fe66bcc22bcc18f6877e09768628"
+    },
+    "hybrid_f32": {
+      "lab_counts.h": "4f0588d918433b7c9a069ba2e4e991dc599d662b89dd4804a64aeb4f213d5146",
+      "lidar/contacts.inc": "258239b7253942e163353e6b610c9e40c9f2b7e898d4e86deeb8c95312de936d",
+      "lidar/lidar_lab.cpp": "b8e93ec3c4af453d883a4fbd70fdc0f67c8af1b1dfaca4fe17a51e953a68b1b5",
+      "lidar/lidar_lab.h": "c9c09f2b9ce71e0d998a65caaf371aec4297f051f53ebc4d9b1dcbe2ce839c86",
+      "lidar/watertight.inc": "0f59a8fdc0417e57317deef892bfdcd1dda79391cf9c2f341e5ae8dbb7e5382c",
+      "lidar/world_plane.inc": "2d7f72f20d4d6bfff4233cedbc8863cf73da4cf6dc4e35391e0646357916d0df",
+      "sah_partition.inc": "a40a2e41d29aa87320778d37efee29e344f4fe66bcc22bcc18f6877e09768628"
+    }
+  },
+  "probe": "a8f6bed0d1914cc75697570cf54baa866853fdc1dc85297c3671e2246c76d23b",
+  "runner": "b97f24c4ecc5b3f0da38eee243435b07af354869fda77b9c01a1ac4f46c1b364",
+  "binaries": {
+    "dense.exe": "f34a703a71d3b695f8cc29d58c56ff4299a69cd49df73331259dd0acbc3ab814",
+    "hybrid.dll": "401c6fb0acb5e342147f8aad8a07fb6d40945463e4b06df1784a8d2facd18822",
+    "hybrid_f32.dll": "e01461263a2abc0de3b3a58c8dc457d54d8a50527513c4c7ea4b903c058c6a9d",
+    "reference.dll": "dc95b9d453b63219b840152b9888ff54d8bd1e0d81a55ba00a82c1de0ca1a7e0",
+    "world.dll": "14ad3ff423f4d777b7a630aef8862b5d07c9d6d30e18119964400c561d6d028f"
+  },
+  "analysis_runner": "d60e0da05ccefbf972164b4aabacd1b27ff73bde0d8058f5efd9bd78eb82927d",
+  "blocks": 48,
+  "shots_per_trace": 4096,
+  "timing_samples_sha256": "bc739a1ff36ab0adc1e10cbdcb3c1118abdea15d85708e2a6f19781c4a1895b5",
+  "observations_sha256": "1c8ef2079f0928eee07120fdec3dd15628650bdcc96cb5f945e4187526919655"
+}

@@ -1,0 +1,8 @@
+LIBRARY ScriptHookV.dll
+EXPORTS
+    "?nativeInit@@YAX_K@Z" = stub_begin
+    "?nativePush64@@YAX_K@Z" = stub_push
+    "?nativeCall@@YAPEA_KXZ" = stub_call
+    stub_reset
+    stub_invalid_calls
+    stub_starts

@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-03 - Missions 08–10 and the December revision
+
+- Publish the dense LiDAR timings, symmetric near-coplanar audit and exact contact and rigid-identity findings.
+- Add a certified native collector with a public replay of the equal-range and close-layer witnesses. Retain the mixed edge and plane order counterexample.
+- Publish exact T-junction subdivision controls, managed timing and capture fixes, and a RAGE probe with separate game and host clocks.
+- Add self-checks for the new experiments and document the inputs needed for full corpus and runtime reproduction.
+
 ## 2026-12-02 — Public research update through Mission 07
 
 - Publish the earlier cold-scan, articulated-fixture, prepared-catalog and mesh-sharing benchmarks with scoped evidence and replay instructions.

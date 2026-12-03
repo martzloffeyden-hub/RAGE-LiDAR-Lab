@@ -187,8 +187,7 @@ def make_tolerant(folder):
     contacts.write_text(head + TOLERANT_FINALIZE + tail[end:], encoding="utf-8")
 
 
-def build(source, run, variant, tol_k):
-    folder = run / variant
+def stage(source, folder, variant, tol_k):
     for file in FILES:
         dest = folder / file
         dest.parent.mkdir(parents=True, exist_ok=True)
@@ -214,6 +213,12 @@ def build(source, run, variant, tol_k):
         if variant.startswith("hybrid"):
             make_tolerant(folder)
             defines = [f"-DLV_TOL_K={tol_k}", f"-DLV_GRID={int(variant == 'hybrid_f32')}"]
+    return defines
+
+
+def build(source, run, variant, tol_k):
+    folder = run / variant
+    defines = stage(source, folder, variant, tol_k)
     compile_flags = [*FLAGS, "-Werror", "-static-libstdc++", "-static-libgcc"]
     command(["g++", *compile_flags, *defines, "-DM04_COUNT=0", "-DM04_MESH_SAH=0",
              "-DM04_INSTANCE_SAH=0", "-DLIDAR_LAB_BUILD", "-shared", "-I.",

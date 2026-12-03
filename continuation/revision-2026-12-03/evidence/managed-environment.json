@@ -1,0 +1,20 @@
+{
+  "mod_sources": {
+    "AutoTest.cs": "86e105532302f258a76afe55ec37473624859fb326a835547fbffb4a1c89ac9c",
+    "CloudWriter.cs": "5e38d20226974163ff8a34e2e31fa46ec1fc2bb83423e71c26d6ea0fa8d64500",
+    "CoreInterop.cs": "40f6db2d9f7668514721b7edb1b6eafc33f28105e355c794515c285095513acf",
+    "HudTexture.cs": "5a00ac5f2175a4baef34dc5cf461ef60e370b9f64a4b190eca6dad1841d13c2d",
+    "LidarEngine.cs": "49ce2f6412db420a7f8b1fe6716b7b96740a00d04021714b5b08da5f9add756f",
+    "LidarRules.cs": "70c5f6ec126baa0575eff7870ac25c53cc781cc6c59772ff1fdd476709cec068",
+    "LidarScript.cs": "0f637a75bf2225a43dc4b50371e6d9704f7daf793dc17b48dfe4fb8490fb29bd"
+  },
+  "detached_checks": {
+    "ManagedChecks.cs": "d9e3b83889ba85d1db77f2689a9f0d0ee02e17eb67aea4ef88cce9747011ad89",
+    "RageBoundaryProbe.cs": "91763a7d3d9b5dd159016ff52113a939c94221c064c255f43cf5fc566c0cd086",
+    "ProbeClockCheck.cs": "7f72ed6845004d748351794460e0fecd131add5986704b0acc0851be0af96505",
+    "verify_managed.py": "184bf78b1519a13f59e7ff886f420acda4ca49d1cc42c5b1d96b99e9116da457"
+  },
+  "full_mod_build": false,
+  "telemetry_sha256": "567d18bc9a936c457f777f64b01421d624a210beb5ca667fb1e07dfe3271cc1a",
+  "assembly_reference_sha256": "3b2cd1a998d278f584c287bb05bbe14d1699ce0e4f117b62038f25fa19427951"
+}

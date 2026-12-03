@@ -1,0 +1,14 @@
+{
+  "blocks": 48,
+  "probe_source": "a8f6bed0d1914cc75697570cf54baa866853fdc1dc85297c3671e2246c76d23b",
+  "analysis_source": "d60e0da05ccefbf972164b4aabacd1b27ff73bde0d8058f5efd9bd78eb82927d",
+  "runner": "429439ba2a920dd781f639756f89b1f1c96317a308989d3b25384194e73fb483",
+  "binaries": {
+    "reference.dll": "dc95b9d453b63219b840152b9888ff54d8bd1e0d81a55ba00a82c1de0ca1a7e0",
+    "world.dll": "14ad3ff423f4d777b7a630aef8862b5d07c9d6d30e18119964400c561d6d028f",
+    "hybrid.dll": "401c6fb0acb5e342147f8aad8a07fb6d40945463e4b06df1784a8d2facd18822",
+    "lidar_lab.dll": "b869388a96d556a1e5dad2c6435e2e1f96b5d9e2446a06fb0d78baf5becbc0e1"
+  },
+  "timing_samples": "34bfb4dc1826b3e3061f572a4f16303da0e7b3f8f2619820431819ddecce104c",
+  "observations": "8af40dbba22023369c95415b6a3133ac4490bb02174920daad5b087b0ceb2766"
+}

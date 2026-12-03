@@ -1,0 +1,91 @@
+{
+  "records": 2245,
+  "independent_contact_disagreements": 0,
+  "by_kind": {
+    "collision": {
+      "records": 150,
+      "legacy/touching_or_separated": 53,
+      "old_projection/empty": 53,
+      "new_projection/empty": 28,
+      "contact/empty": 125,
+      "new/no_area": 28,
+      "legacy/sliver": 19,
+      "old_projection/area": 97,
+      "new_projection/area": 122,
+      "new/sliver": 30,
+      "new/overlap": 15,
+      "legacy/beyond_gap_max": 78,
+      "new/gap": 77,
+      "contact/segment": 24,
+      "contact/point": 1
+    },
+    "optical": {
+      "records": 2095,
+      "legacy/touching_or_separated": 2048,
+      "old_projection/empty": 1770,
+      "new_projection/empty": 1393,
+      "contact/empty": 2092,
+      "new/no_area": 1424,
+      "old_projection/segment": 230,
+      "new_projection/segment": 26,
+      "new_projection/area": 671,
+      "new/overlap": 633,
+      "old_projection/point": 53,
+      "legacy/box": 4,
+      "legacy/beyond_gap_max": 20,
+      "old_projection/area": 42,
+      "new_projection/point": 5,
+      "legacy/sliver": 21,
+      "legacy/slab": 2,
+      "new/sliver": 19,
+      "new/gap": 19,
+      "contact/point": 3
+    }
+  },
+  "by_legacy_stage": {
+    "touching_or_separated": {
+      "records": 2101,
+      "contact/empty": 2098,
+      "old_projection/empty": 1818,
+      "new/no_area": 1434,
+      "old_projection/segment": 230,
+      "new/overlap": 638,
+      "old_projection/point": 53,
+      "new/sliver": 29,
+      "contact/point": 3
+    },
+    "sliver": {
+      "records": 40,
+      "contact/empty": 39,
+      "old_projection/area": 40,
+      "new/sliver": 20,
+      "new/no_area": 12,
+      "new/overlap": 8,
+      "contact/segment": 1
+    },
+    "box": {
+      "records": 4,
+      "contact/empty": 4,
+      "old_projection/empty": 4,
+      "new/no_area": 4
+    },
+    "beyond_gap_max": {
+      "records": 98,
+      "contact/empty": 74,
+      "old_projection/area": 98,
+      "new/overlap": 2,
+      "new/no_area": 1,
+      "new/gap": 95,
+      "contact/segment": 23,
+      "contact/point": 1
+    },
+    "slab": {
+      "records": 2,
+      "contact/empty": 2,
+      "old_projection/empty": 1,
+      "new/no_area": 1,
+      "old_projection/area": 1,
+      "new/gap": 1
+    }
+  }
+}

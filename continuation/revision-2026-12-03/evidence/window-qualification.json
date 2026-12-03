@@ -1,0 +1,14 @@
+{
+  "controls": {
+    "model_cases": 504,
+    "true_executions_excluded_if_pending_used_as_lower_bound": 126,
+    "example_frames": {
+      "issue": 0,
+      "execution": 0,
+      "last_pending": 2,
+      "publication": 3,
+      "ready": 3
+    },
+    "frame_wrap_and_invalid_trace_controls": "pass"
+  }
+}
