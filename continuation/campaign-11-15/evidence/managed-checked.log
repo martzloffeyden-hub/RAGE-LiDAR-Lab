@@ -1,0 +1,4 @@
+clock windows=5760 thinned=4937 outside=0 missing=0 mismatches=0
+sweep boundary controls=84
+native gate controls=6
+recorder commit and injected write failure passed

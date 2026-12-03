@@ -1,0 +1,11 @@
+{
+  "artifacts": {
+    "CampaignProbe.dll": "01331b66b5d0b079b2f92ab578382d3bb374bc234ac368b59110c5305e1754d1",
+    "HostAcknowledgement.dll": "19af3638f1c7f8c9cbc918a8735280ca6111c344775c8779b375cc07fffa911d",
+    "HybridExchange.dll": "5951dc3f53bcb28183510a94efafff4acd104c2fb1fc3ee86e634397eb534dfc",
+    "lidar_lab.dll": "2062d2765cd6ee3de9e22c8cefd121d88fa3fa3a7f3f9ba54886815b3cc57b59",
+    "SoftBodyCore.dll": "73ddd4f00e04c5caecc6c4a8c7bb05be121e880e2db5c7c90a3d9afbb776d940"
+  },
+  "compiler": "g++.EXE",
+  "shvdn3": "3b2cd1a998d278f584c287bb05bbe14d1699ce0e4f117b62038f25fa19427951"
+}

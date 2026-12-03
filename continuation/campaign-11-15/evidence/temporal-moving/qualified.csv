@@ -1,0 +1,3 @@
+id,mode,slot,terminal,attribution,issue_frame,read_frame,issue_to_last_ms,last_pending_frame,match_hypotheses_frames,unobserved,camera_m,observer_m,model_loaded,model_collision,area_collision,lod_setting,generation,first_in_pair
+0,async,root,Ready,fixture_hit,7,10,28.7,9,bone_bound:6 medium_render:6 root_only:6 root_rigid:6,,4.182104733265297,1.2206555615733703,1,1,1,40,1,0
+0,sync,root,Ready,fixture_hit,7,7,0.3,,bone_bound:7 medium_render:7 root_only:7 root_rigid:7,,4.182104733265297,1.2206555615733703,1,1,1,40,1,1

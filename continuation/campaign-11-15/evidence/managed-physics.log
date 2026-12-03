@@ -1,0 +1,63 @@
+=== Bilan de liaison vs fiches techniques ===
+OK   VLP16 : cible 10 % a 55 m -> 90 % de detection  [Pd=0,900]
+OK   HDL32 : cible 10 % a 45 m -> 90 % de detection  [Pd=0,900]
+OK   HDL64 : cible 10 % a 50 m -> 90 % de detection  [Pd=0,900]
+OK   OS1 : cible 10 % a 90 m -> 90 % de detection  [Pd=0,900]
+OK   MID40 : cible 10 % a 90 m -> 90 % de detection  [Pd=0,900]
+OK   FMCW : cible 10 % a 200 m -> 90 % de detection  [Pd=0,900]
+OK   TLS : cible 10 % a 70 m -> 90 % de detection  [Pd=0,900]
+OK   Livox Mid-40 : 20 % -> 130 m (fiche)  [127,3 m]
+OK   Livox Mid-40 : 80 % -> 260 m (fiche)  [254,5 m]
+OK   HDL-64E : voitures/feuillage 80 % -> 120 m (borne fiche)  [120,0 m]
+=== Detection Monte-Carlo (chaine complete) ===
+OK   VLP-16 : 10 % a 55 m  [0,898]
+OK   VLP-16 : 10 % a 80 m presque invisible  [0,109]
+OK   VLP-16 : 10 % a 30 m toujours vu  [1,0000]
+OK   Loi 1/R^2 : 4x moins reflechissant -> 2x moins loin (2,5 % a 27,5 m)  [0,897]
+=== Incidence, intensite, bruit de distance ===
+OK   Intensite calibree : cible 50 % -> ~50  [50,0]
+OK   Loi de Lambert : 60 deg -> intensite / 2  [0,501]
+OK   Bruit de distance VLP-16 ~1,5 cm (1 sigma)  [1,50 cm]
+OK   Biais moyen < 1 cm a fort signal  [-0,02 cm]
+OK   Quantification 2 mm
+OK   Cible 10 % -> intensite ~10  [10,0]
+OK   Panneau retroreflechissant -> intensite > 100  [255]
+OK   Retroreflecteur a 1,5 m : saturation 255  [255]
+OK   Halo (blooming) autour des retroreflecteurs  [1131 points de halo / 200 tirs]
+=== Materiaux et meteo ===
+OK   Chaussee mouillee a 25 m (incidence rasante) : trous dans le nuage  [sec 0,75 / mouille 0,10]
+OK   Voiture noire a 40 m, 60 deg : quasi invisible (blanche : vue)  [noire 0,11 / blanche 1,00]
+OK   Voiture noire de face : reflet speculaire du vernis  [1,00]
+OK   Vitre a 30 deg : le faisceau la traverse (mur derriere)  [4000/4000]
+OK   Double retour : reflet de la vitre (le plus fort) + mur (le dernier)  [1000/1000]
+OK   Extinction pluie 25 mm/h ~2,8 /km  [2,78 /km]
+OK   Brouillard (visee du ciel) : 'mur' de points pres du capteur, dense seulement par brouillard epais  [V=30 m 1,00 / 200 m 0,14 / 1 km 0,000]
+OK   Brouillard 50 m : portee sur cible 10 % effondree  [15,9 m]
+OK   Pluie forte : gouttes detectees pres du capteur (2-6 % des tirs)  [3,8 %]
+OK   Sous abri : aucune goutte
+OK   Neige : brillante a 905 nm, sombre a 1550 nm (absorption de la glace)  [85 vs 12]
+=== Pixels mixtes, soleil, Doppler ===
+OK   Bords : points 'fantomes' entre avant-plan et fond  [7,8 % des points]
+OK   Visee du soleil : detecteur ebloui (faux points)  [1588/2000]
+OK   FMCW (detection coherente) : insensible au soleil
+OK   OS1 : portee plus grande la nuit qu'en plein soleil (cible 10 % a 120 m)  [jour 0,28 / nuit 0,84]
+OK   FMCW : vitesse radiale d'une voiture a 10 m/s  [10,000 m/s]
+=== Motifs de balayage ===
+OK   VLP-16 : 289 350 tirs/s (16 lasers, cycle 55,296 us)  [28939 tirs / 100 ms]
+OK   Resolution azimutale 0,2 deg a 10 Hz  [0,1991 deg]
+OK   Anneaux tries par elevation (champ ring ROS)
+OK   Sous-echantillonnage stratifie : couverture uniforme (azimut et anneaux)  [secteurs 263-296, anneau min 622]
+OK   Livox rosace : couverture 20/68/93 % a 0,1/0,5/1 s (fiche)  [18/68/94 %]
+OK   Scanner terrestre : dome complet 360 deg x -55..+90 deg  [13140 tirs, 180 x 73]
+=== Geometrie, soleil, utilitaires ===
+OK   Soleil a midi a Los Santos : 79 deg en juin, 32 deg en decembre  [79,4 / 32,5]
+OK   Le soleil se leve a l'est  [(0,966, -0,158, 0,206)]
+OK   Distorsion de mouvement sans compensation = deplacement pendant le tour  [2,000 m]
+OK   Intersection rayon / nuage ellipsoidal  [4 .. 6]
+OK   Conversion demi-flottant (GPU)
+OK   Hash joaat (modeles GTA)  [B779A091]
+OK   Correspondance materiaux GTA -> optique
+=== Performance ===
+OK   Cout du modele par tir negligeable devant une sonde GTA (30-80 us mesures en jeu)  [0,67 us]
+
+TOUS LES TESTS PASSENT (53)

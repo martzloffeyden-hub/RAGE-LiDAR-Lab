@@ -1,0 +1,22 @@
+{
+  "bone_count": 2,
+  "proxy_count": 2,
+  "render_parts": 2,
+  "pose_translation_m": 0.12,
+  "pose_rotation_deg": 18,
+  "render": {
+    "max_rest_error_m": 0.0,
+    "max_error_m": 1.1944189326376765e-07,
+    "max_motion_m": 0.13122174811850265
+  },
+  "chassis": {
+    "max_rest_error_m": 1.8254226565260752e-06,
+    "max_error_m": 0.0,
+    "max_motion_m": 0.0
+  },
+  "lab_knuckle": {
+    "max_rest_error_m": 1.8179722005593564e-06,
+    "max_error_m": 1.2128666487410446e-07,
+    "max_motion_m": 0.13122139192133395
+  }
+}

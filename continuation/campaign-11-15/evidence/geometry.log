@@ -1,0 +1,5 @@
+PASS two layers, independent meshes, immutable views, topology and LOD, partial failures, clocks
+PASS four retained readers and deterministic backpressure
+PASS dense layer consolidation after failed collision staging
+PASS 512 generations reused across four tracing threads
+PASS SoftBody x64 endpoints optical=4.02 m collision=3.965 m, retained view outlived owner

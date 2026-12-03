@@ -3,10 +3,24 @@
 An offline Windows x64 research lab for LiDAR, deformable vehicles and their interaction with a simulated host.
 
 - **Get started** · [Download the complete lab (ZIP)](https://github.com/martzloffeyden-hub/RAGE-LiDAR-Lab/archive/refs/heads/main.zip) · [Run it on Windows](#run-the-lab) · [Verify the build](#reproduce-offline)
-- **Explore** · [Latest results](#latest-results--december-3-2026) · [Figures](#visual-results) · [Benchmarks and data files](#benchmarks-and-data) · [Mission reports](#research-missions)
+- **Explore** · [Latest results](#latest-results) · [Figures](#visual-results) · [Benchmarks and data files](#benchmarks-and-data) · [Mission reports](#research-missions)
 - **Inspect** · [Code and technical guides](#code-and-documentation) · [Evidence and limits](#evidence-status) · [Changelog](CHANGELOG.md)
 
-## Latest results · December 3, 2026
+## Latest results
+
+Missions 11–15 close the offline campaign on December 4, 2026. The next investigation begins with measurements from the prepared story-mode pilot.
+
+| Result | Evidence |
+| --- | --- |
+| A moving synthetic target isolates an earlier sampled pose even with two later pending polls. The static control admits seven frames. | [Collision timing](continuation/campaign-11-15/mission-11.md) |
+| A visual LOD variant adds a 0.30 m marker with identical decoded physics metadata. The original fixtures include YFT and YTYP resources. | [LOD and streaming](continuation/campaign-11-15/mission-12.md) |
+| The host gate rejects four confirmations previously accepted after the evidence expired or changed. | [Native dynamics](continuation/campaign-11-15/mission-13.md) |
+| Contact collection is stable across all six fold permutations and preserves 108,392 distinct-layer cases. The candidate passes the SoftBody geometry exchange. | [Kernel and exchange](continuation/campaign-11-15/mission-14.md) |
+| The real SHVDN probe builds, a detached harness exercises complete and stalled captures, and the staged pilot has a predeclared test order. | [Validation](continuation/campaign-11-15/mission-15.md) · [Build the pilot](continuation/campaign-11-15/Build-Pilot.ps1) |
+
+[Campaign index and reproduction commands](continuation/campaign-11-15/README.md)
+
+### December 3 reference
 
 | Research advance | What the offline tests showed |
 | --- | --- |
@@ -16,7 +30,7 @@ An offline Windows x64 research lab for LiDAR, deformable vehicles and their int
 | **T-junction subdivision** | The test fixture went from **150 missed front returns per API to zero**. On the retained exports, **14 faces were split into 52** with their exact area and orientation preserved. |
 | **Native returns, firing and clocks** | The bridge now rejects stale hits after a failed batch. Across **5,760** firing windows, out-of-window firings went from **67,190 to zero**. All **53 physics checks** passed. The revised RAGE probe logs script ticks, RAGE frames, game milliseconds and host ticks separately. |
 
-The tests use offline fixtures and retained exports. A folded-edge fixture remains order-sensitive with implicit provenance. The timing model shows that collision execution can precede a pending poll. In-game measurement still needs to connect execution timing and impact attribution to a known collision fixture.
+The December 3 collector exhibits order dependence on the folded-edge fixture. The Mission 14 candidate resolves that witness. The timing model and the newer probe establish what a matched in-game capture can test.
 
 ### Reproduce the certified collector
 
@@ -62,6 +76,7 @@ Open the reports, measured data and counterexamples directly from this table.
 | LiDAR scans and mesh preparation | [Earlier benchmark notes](continuation/missions-01-05/README.md) · [Scan replay CSV](evidence/lidar-replay.csv) · [First-scan timings CSV](continuation/missions-01-05/lidar/evidence-catalog/first-scans.csv) · [Mesh revision timings CSV](continuation/missions-01-05/lidar/evidence-revisions/samples.csv) |
 | RAGE geometry audit | [Exact audit](continuation/mission-06/rage/GEOMETRY.md) · [Near-coplanar audit](continuation/mission-07/rage/GEOMETRY.md) · [Corrected counts JSON](continuation/mission-07/rage/evidence-geometry/aggregate.json) · [Near-overlap counts JSON](continuation/mission-07/rage/evidence-near/aggregate.json) |
 | December 3 validation | [Certified sweep](continuation/revision-2026-12-03/evidence/seam-check.json) · [Paired dense samples](continuation/revision-2026-12-03/evidence/dense-samples.csv) · [Symmetric audit](continuation/mission-09/evidence/summary.json) · [Exact contact census](continuation/mission-10/evidence/contacts.json) |
+| Final offline campaign | [Collision windows](continuation/campaign-11-15/evidence/temporal-qualification.json) · [LOD controls](continuation/campaign-11-15/evidence/fixture-matrix.csv) · [Host outcomes](continuation/campaign-11-15/evidence/host-after.csv) · [Paired timings](continuation/campaign-11-15/evidence/paired-samples.csv) |
 | RAGE collision windows | [Burst error model](continuation/mission-06/time/BURSTS.md) · [Qualified journals JSON](continuation/missions-01-05/time/fixtures.json) · [Burst replay JSON](continuation/mission-06/time/burst-results.json) |
 | SoftBody and hybrid physics | [SoftBody timing JSON](evidence/softbody-paired-replay.json) · [Mobile world controls CSV](hybrid/evidence/world-controls.csv) · [Host exchange latency CSV](hybrid/evidence/exchange-latency.csv) |
 | Interop, suspension and convoy | [Interop CSV](evidence/interop.csv) · [Quarter-car CSV](evidence/quarter-car.csv) · [Convoy results CSV](towing/planar.csv) |
@@ -75,6 +90,7 @@ Open the reports, measured data and counterexamples directly from this table.
 - **[Mission 09](continuation/mission-09/README.md)** · Symmetric overlap predicate and rational cross-check.
 - **[Mission 10](continuation/mission-10/README.md)** · Exact contact census, rigid identity and equal-range witnesses.
 - **[December revision](continuation/revision-2026-12-03/README.md)** · Certified interfaces, subdivision, managed corrections and clock-qualified telemetry.
+- **[Missions 11–15](continuation/campaign-11-15/README.md)** · Collision time, streamed proxies, native response, kernel verification and the story-mode validation pilot.
 - **[Claude’s independent audit](continuation/missions-01-05/CLAUDE_AUDIT.md)** · Optical, latency and temporal reanalyses with preserved counterexamples and replayable inputs.
 
 ## Code and documentation

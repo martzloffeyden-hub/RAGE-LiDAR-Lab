@@ -1,5 +1,7 @@
 # Offline reproduction and evidence
 
+The final offline campaign adds replayable collision and impulse captures, an exact-interface component build, paired timings and a real SHVDN pilot build. [Missions 11–15 commands and evidence](continuation/campaign-11-15/README.md#reproduce)
+
 Run from the repository root on Windows x64 with MinGW-w64 and Python on PATH. The baseline C# checks use the .NET Framework x64 compiler. Choose fresh output paths. The original snapshots preserve CRLF where those bytes form part of the evidence fingerprints.
 
 ## Run the research kit

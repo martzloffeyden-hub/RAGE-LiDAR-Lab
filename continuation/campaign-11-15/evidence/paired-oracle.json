@@ -1,0 +1,167 @@
+{
+  "passed": true,
+  "failures": [],
+  "totals": {
+    "duplicate/pulse/reference": {
+      "shots": 4096,
+      "optical_interfaces_1": 4096
+    },
+    "duplicate/pulse/world": {
+      "shots": 4096,
+      "optical_interfaces_1": 4096
+    },
+    "duplicate/pulse/hybrid": {
+      "shots": 4096,
+      "optical_interfaces_1": 4096
+    },
+    "duplicate/pulse/connected": {
+      "shots": 4096,
+      "optical_interfaces_1": 4096
+    },
+    "single/ray/reference": {
+      "shots": 4096,
+      "optical_interfaces_1": 4096
+    },
+    "single/ray/world": {
+      "shots": 4096,
+      "optical_interfaces_1": 4096
+    },
+    "single/ray/hybrid": {
+      "shots": 4096,
+      "optical_interfaces_1": 4096
+    },
+    "single/ray/connected": {
+      "shots": 4096,
+      "optical_interfaces_1": 4096
+    },
+    "thin2/pulse/reference": {
+      "shots": 4096,
+      "optical_interfaces_2": 4096
+    },
+    "thin2/pulse/world": {
+      "shots": 4096,
+      "optical_interfaces_2": 4096
+    },
+    "thin2/pulse/hybrid": {
+      "shots": 4096,
+      "optical_interfaces_2": 4096
+    },
+    "thin2/pulse/connected": {
+      "shots": 4096,
+      "optical_interfaces_2": 4096
+    },
+    "spaced2/pulse/reference": {
+      "shots": 4096,
+      "optical_interfaces_2": 4096
+    },
+    "spaced2/pulse/world": {
+      "shots": 4096,
+      "optical_interfaces_2": 4096
+    },
+    "spaced2/pulse/hybrid": {
+      "shots": 4096,
+      "optical_interfaces_2": 4096
+    },
+    "spaced2/pulse/connected": {
+      "shots": 4096,
+      "optical_interfaces_2": 4096
+    },
+    "duplicate/ray/reference": {
+      "shots": 4096,
+      "optical_interfaces_1": 4096
+    },
+    "duplicate/ray/world": {
+      "shots": 4096,
+      "optical_interfaces_1": 4096
+    },
+    "duplicate/ray/hybrid": {
+      "shots": 4096,
+      "optical_interfaces_1": 4096
+    },
+    "duplicate/ray/connected": {
+      "shots": 4096,
+      "optical_interfaces_1": 4096
+    },
+    "thin12/ray/reference": {
+      "shots": 4096,
+      "optical_interfaces_12": 4096
+    },
+    "thin12/ray/world": {
+      "shots": 4096,
+      "optical_interfaces_12": 4096
+    },
+    "thin12/ray/hybrid": {
+      "shots": 4096,
+      "optical_interfaces_12": 4096
+    },
+    "thin12/ray/connected": {
+      "shots": 4096,
+      "optical_interfaces_12": 4096
+    },
+    "thin2/ray/reference": {
+      "shots": 4096,
+      "optical_interfaces_2": 4096
+    },
+    "thin2/ray/world": {
+      "shots": 4096,
+      "optical_interfaces_2": 4096
+    },
+    "thin2/ray/hybrid": {
+      "shots": 4096,
+      "optical_interfaces_2": 4096
+    },
+    "thin2/ray/connected": {
+      "shots": 4096,
+      "optical_interfaces_2": 4096
+    },
+    "spaced2/ray/reference": {
+      "shots": 4096,
+      "optical_interfaces_2": 4096
+    },
+    "spaced2/ray/world": {
+      "shots": 4096,
+      "optical_interfaces_2": 4096
+    },
+    "spaced2/ray/hybrid": {
+      "shots": 4096,
+      "optical_interfaces_2": 4096
+    },
+    "spaced2/ray/connected": {
+      "shots": 4096,
+      "optical_interfaces_2": 4096
+    },
+    "thin12/pulse/reference": {
+      "shots": 4096,
+      "optical_interfaces_12": 4096
+    },
+    "thin12/pulse/world": {
+      "shots": 4096,
+      "optical_interfaces_12": 4096
+    },
+    "thin12/pulse/hybrid": {
+      "shots": 4096,
+      "optical_interfaces_12": 4096
+    },
+    "thin12/pulse/connected": {
+      "shots": 4096,
+      "optical_interfaces_12": 4096
+    },
+    "single/pulse/reference": {
+      "shots": 4096,
+      "optical_interfaces_1": 4096
+    },
+    "single/pulse/world": {
+      "shots": 4096,
+      "optical_interfaces_1": 4096
+    },
+    "single/pulse/hybrid": {
+      "shots": 4096,
+      "optical_interfaces_1": 4096
+    },
+    "single/pulse/connected": {
+      "shots": 4096,
+      "optical_interfaces_1": 4096
+    }
+  },
+  "witnesses": {}
+}

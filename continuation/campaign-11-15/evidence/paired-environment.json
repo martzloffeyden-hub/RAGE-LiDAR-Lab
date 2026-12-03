@@ -1,0 +1,16 @@
+{
+  "blocks": 48,
+  "probe_source": "a8f6bed0d1914cc75697570cf54baa866853fdc1dc85297c3671e2246c76d23b",
+  "analysis_source": "ad8a89a6a31dd407a9e307a4772c1d3338eca097891c9ffc343003af1772ac2b",
+  "runner": "245cf856ea8748ebcf03f5b37ef6a4f5ed866a890695c27e68cda53fe2c7832d",
+  "sample_labels": {
+    "reference": "december",
+    "world": "december_repeat",
+    "hybrid": "components_repeat",
+    "connected": "components"
+  },
+  "december_binary": "ed47dd89d120c864fe12c01ef46756ef5198db9c6f02395003a3096b29b54c75",
+  "components_binary": "2062d2765cd6ee3de9e22c8cefd121d88fa3fa3a7f3f9ba54886815b3cc57b59",
+  "timing_samples": "2f4c63dea30854cd7dc47875f8670e78341a751fe4e641fd2d6eeefd0e8c2067",
+  "observations": "a902a36676818cd42d3a1356f9b73bd7cbfa0a36960733c5a490d0c9d576feaf"
+}

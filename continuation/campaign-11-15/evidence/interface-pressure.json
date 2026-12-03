@@ -1,0 +1,482 @@
+{
+  "before": [
+    {
+      "case": "rotated_translated_retessellated",
+      "reversed": false,
+      "expected": 1,
+      "results": [
+        [
+          0,
+          1,
+          0.31640625
+        ],
+        [
+          0,
+          1,
+          0.31640625
+        ]
+      ]
+    },
+    {
+      "case": "rotated_translated_retessellated",
+      "reversed": true,
+      "expected": 1,
+      "results": [
+        [
+          0,
+          1,
+          0.31640625
+        ],
+        [
+          0,
+          1,
+          0.31640625
+        ]
+      ]
+    },
+    {
+      "case": "one_ulp_pose_difference",
+      "reversed": false,
+      "expected": 2,
+      "results": [
+        [
+          0,
+          1,
+          0.31640625
+        ],
+        [
+          0,
+          1,
+          0.31640625
+        ]
+      ]
+    },
+    {
+      "case": "one_ulp_pose_difference",
+      "reversed": true,
+      "expected": 2,
+      "results": [
+        [
+          0,
+          1,
+          0.31640625
+        ],
+        [
+          0,
+          1,
+          0.31640625
+        ]
+      ]
+    },
+    {
+      "case": "off_lattice_mesh_alias",
+      "reversed": false,
+      "expected": 1,
+      "results": [
+        [
+          0,
+          1,
+          0.31640625
+        ],
+        [
+          0,
+          1,
+          0.31640625
+        ]
+      ]
+    },
+    {
+      "case": "off_lattice_mesh_alias",
+      "reversed": true,
+      "expected": 1,
+      "results": [
+        [
+          0,
+          1,
+          0.31640625
+        ],
+        [
+          0,
+          1,
+          0.31640625
+        ]
+      ]
+    },
+    {
+      "case": "off_lattice_different_meshes",
+      "reversed": false,
+      "expected": 2,
+      "results": [
+        [
+          0,
+          1,
+          0.31640625
+        ],
+        [
+          0,
+          1,
+          0.31640625
+        ]
+      ]
+    },
+    {
+      "case": "off_lattice_different_meshes",
+      "reversed": true,
+      "expected": 2,
+      "results": [
+        [
+          0,
+          1,
+          0.31640625
+        ],
+        [
+          0,
+          1,
+          0.31640625
+        ]
+      ]
+    },
+    {
+      "case": "duplicate_pressure",
+      "reversed": false,
+      "expected": 1,
+      "results": [
+        [
+          0,
+          1,
+          0.5625
+        ],
+        [
+          0,
+          1,
+          0.5625
+        ]
+      ]
+    },
+    {
+      "case": "duplicate_pressure",
+      "reversed": true,
+      "expected": 1,
+      "results": [
+        [
+          0,
+          1,
+          0.5625
+        ],
+        [
+          0,
+          1,
+          0.5625
+        ]
+      ]
+    },
+    {
+      "case": "physical_contact_limit",
+      "reversed": false,
+      "expected": null,
+      "results": [
+        [
+          4,
+          0,
+          0
+        ],
+        [
+          4,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "case": "physical_contact_limit",
+      "reversed": true,
+      "expected": null,
+      "results": [
+        [
+          4,
+          0,
+          0
+        ],
+        [
+          4,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "case": "opaque_before_far_stack",
+      "reversed": false,
+      "expected": 0,
+      "results": [
+        [
+          0,
+          1,
+          16.0
+        ],
+        [
+          0,
+          1,
+          16.0
+        ]
+      ]
+    },
+    {
+      "case": "opaque_before_far_stack",
+      "reversed": true,
+      "expected": 0,
+      "results": [
+        [
+          0,
+          1,
+          16.0
+        ],
+        [
+          0,
+          1,
+          16.0
+        ]
+      ]
+    }
+  ],
+  "after": [
+    {
+      "case": "rotated_translated_retessellated",
+      "reversed": false,
+      "expected": 1,
+      "results": [
+        [
+          0,
+          1,
+          0.5625
+        ],
+        [
+          0,
+          1,
+          0.5625
+        ]
+      ]
+    },
+    {
+      "case": "rotated_translated_retessellated",
+      "reversed": true,
+      "expected": 1,
+      "results": [
+        [
+          0,
+          1,
+          0.5625
+        ],
+        [
+          0,
+          1,
+          0.5625
+        ]
+      ]
+    },
+    {
+      "case": "one_ulp_pose_difference",
+      "reversed": false,
+      "expected": 2,
+      "results": [
+        [
+          0,
+          1,
+          0.31640625
+        ],
+        [
+          0,
+          1,
+          0.31640625
+        ]
+      ]
+    },
+    {
+      "case": "one_ulp_pose_difference",
+      "reversed": true,
+      "expected": 2,
+      "results": [
+        [
+          0,
+          1,
+          0.31640625
+        ],
+        [
+          0,
+          1,
+          0.31640625
+        ]
+      ]
+    },
+    {
+      "case": "off_lattice_mesh_alias",
+      "reversed": false,
+      "expected": 1,
+      "results": [
+        [
+          0,
+          1,
+          0.5625
+        ],
+        [
+          0,
+          1,
+          0.5625
+        ]
+      ]
+    },
+    {
+      "case": "off_lattice_mesh_alias",
+      "reversed": true,
+      "expected": 1,
+      "results": [
+        [
+          0,
+          1,
+          0.5625
+        ],
+        [
+          0,
+          1,
+          0.5625
+        ]
+      ]
+    },
+    {
+      "case": "off_lattice_different_meshes",
+      "reversed": false,
+      "expected": 2,
+      "results": [
+        [
+          0,
+          1,
+          0.31640625
+        ],
+        [
+          0,
+          1,
+          0.31640625
+        ]
+      ]
+    },
+    {
+      "case": "off_lattice_different_meshes",
+      "reversed": true,
+      "expected": 2,
+      "results": [
+        [
+          0,
+          1,
+          0.31640625
+        ],
+        [
+          0,
+          1,
+          0.31640625
+        ]
+      ]
+    },
+    {
+      "case": "duplicate_pressure",
+      "reversed": false,
+      "expected": 1,
+      "results": [
+        [
+          0,
+          1,
+          0.5625
+        ],
+        [
+          0,
+          1,
+          0.5625
+        ]
+      ]
+    },
+    {
+      "case": "duplicate_pressure",
+      "reversed": true,
+      "expected": 1,
+      "results": [
+        [
+          0,
+          1,
+          0.5625
+        ],
+        [
+          0,
+          1,
+          0.5625
+        ]
+      ]
+    },
+    {
+      "case": "physical_contact_limit",
+      "reversed": false,
+      "expected": null,
+      "results": [
+        [
+          4,
+          0,
+          0
+        ],
+        [
+          4,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "case": "physical_contact_limit",
+      "reversed": true,
+      "expected": null,
+      "results": [
+        [
+          4,
+          0,
+          0
+        ],
+        [
+          4,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "case": "opaque_before_far_stack",
+      "reversed": false,
+      "expected": 0,
+      "results": [
+        [
+          0,
+          1,
+          16.0
+        ],
+        [
+          0,
+          1,
+          16.0
+        ]
+      ]
+    },
+    {
+      "case": "opaque_before_far_stack",
+      "reversed": true,
+      "expected": 0,
+      "results": [
+        [
+          0,
+          1,
+          16.0
+        ],
+        [
+          0,
+          1,
+          16.0
+        ]
+      ]
+    }
+  ]
+}

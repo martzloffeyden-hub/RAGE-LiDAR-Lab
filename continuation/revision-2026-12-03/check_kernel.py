@@ -18,7 +18,7 @@ class Group(c.Structure):
     _fields_ = [(name, c.c_uint32) for name in ("instance", "surface", "group")]
 
 
-def mixed_order(dll, output):
+def mixed_order(dll, output, expected_implicit=(1, 2)):
     # One planar overlap and a fold meet at the same indexed edge. The intended
     # source labels for this fixture designate the tilted face as a separate layer.
     points = [*api.sheet(1), (-1,0,1), (1,0,1), (0,1,1), (0,-1,1.125), *api.sheet(4)]
@@ -52,7 +52,7 @@ def mixed_order(dll, output):
             rows.append(observation)
         finally:
             dll.lv_destroy(scene)
-    assert {r["implicit"] for r in rows} == {1,2} and {r["declared"] for r in rows} == {2}
+    assert {r["implicit"] for r in rows} == set(expected_implicit) and {r["declared"] for r in rows} == {2}
     (output / "mixed-order.json").write_text(json.dumps(rows, indent=2)+"\n", encoding="utf-8")
     return Counter(row["implicit"] for row in rows)
 
@@ -140,6 +140,7 @@ def main():
     parser = argparse.ArgumentParser(description="Exercise the new collection semantics and replay seam oracles.")
     parser.add_argument("build", type=Path)
     parser.add_argument("--controls-only", action="store_true")
+    parser.add_argument("--connected", action="store_true", help="Expect the Mission 14 interface closure.")
     args = parser.parse_args()
     output = args.build.resolve()
     kernel = output / "lidar_lab.dll"
@@ -147,7 +148,7 @@ def main():
     assert sha(kernel) == env["binary"]
     dll = api.kernel(kernel)
     cases = controls(dll, output)
-    pressure = mixed_order(dll, output)
+    pressure = mixed_order(dll, output, (1,) if args.connected else (1, 2))
     print("C ABI grouping observations", cases, "mixed implicit layer counts", dict(pressure), flush=True)
     if args.controls_only:
         return

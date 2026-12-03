@@ -1,0 +1,7 @@
+id,slot,mode,event,tick,frame0,ms0,h0,frame1,ms1,h1,ignore,status,hit,entity,material,x,y,z,nx,ny,nz
+0,root,sync,issue,7,7,112,720,7,112,721,55,issued,0,0,0,,,,,,
+0,root,sync,poll,7,7,112,722,7,112,723,55,Ready,1,18,4,0.6526136363636363,0.08,0.05,-1,0,0
+0,root,async,issue,7,7,112,724,7,112,725,55,issued,0,0,0,,,,,,
+0,root,async,poll,8,8,128,810,8,128,811,55,NotReady,0,0,0,,,,,,
+0,root,async,poll,9,9,144,910,9,144,911,55,NotReady,0,0,0,,,,,,
+0,root,async,poll,10,10,160,1010,10,160,1011,55,Ready,1,18,4,0.5526136363636364,0.08,0.05,-1,0,0

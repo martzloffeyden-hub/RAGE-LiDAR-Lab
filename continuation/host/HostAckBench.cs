@@ -231,7 +231,42 @@ internal static unsafe class HostAckBench
         }
     }
 
-    private static int Main()
+    private static void ConfirmFreshness(bool legacy)
+    {
+        for (int i = 0; i < 5; ++i)
+        using (var f = new Fixture())
+        {
+            Hy.Window offer;
+            Hy.Impulse command;
+            Check(f.Prepare(10*Ms, out offer, out command) == Hy.Ok, "freshness prepare");
+            Check(f.Gate.Issue(offer, f.Capture(10*Ms), command, Calibration, 10*Ms) == AckState.Pending,
+                  "freshness issue");
+            var dv = new WorldVector(-1,0,0);
+            var dw = new WorldVector(0,0,1);
+            Check(f.Gate.Observe(offer.Token, Sample(11*Ms, dv, dw, Basis, Identity), 11*Ms, Zero, Zero, true)
+                  == AckState.AwaitingExternal, "match before delayed commit");
+            if (i == 0)
+                Is(f.Gate.ConfirmExternal(offer.Token, 32*Ms, true), legacy ? AckState.Applied : AckState.Uncertain,
+                   "expired_observation_before_commit");
+            else
+            {
+                var invalid = i == 1 ? Sample(14*Ms, dv, dw, Basis, Identity, true) :
+                              i == 2 ? Sample(14*Ms, Zero, Zero, Basis, Identity) :
+                              i == 3 ? Sample(14*Ms, dv, dw, Basis, new RageLease(77, 5, 27, 900)) :
+                                       Sample(14*Ms, dv, dw, Basis, Identity);
+                var check = f.Gate.Observe(offer.Token, invalid, 14*Ms, Zero, Zero, true);
+                Is(check, legacy || i == 4 ? AckState.AwaitingExternal : AckState.Uncertain,
+                   new[] {"", "observe_collision_after_match", "observe_response_reversed",
+                          "observe_lease_reused", "observe_fresh_match"}[i]);
+                Is(f.Gate.ConfirmExternal(offer.Token, 33*Ms, true),
+                   legacy || i == 4 ? AckState.Applied : AckState.Ignored,
+                   new[] {"", "collision_after_match", "response_reversed", "lease_reused_after_match",
+                          "fresh_matching_observation"}[i]);
+            }
+        }
+    }
+
+    private static int Main(string[] args)
     {
         try
         {
@@ -242,6 +277,7 @@ internal static unsafe class HostAckBench
             DeadlineAndWrongBasis();
             CancelAndEmpty();
             Ambiguities();
+            ConfirmFreshness(args.Length == 1 && args[0] == "legacy");
             return 0;
         }
         catch (Exception e) { Console.Error.WriteLine(e.Message); return 1; }

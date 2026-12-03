@@ -1,5 +1,7 @@
 # Hybrid simulation foundation
 
+The final offline campaign exercises the connected-interface kernel through the deformable geometry exchange and verifies a stricter acknowledgement gate. [Native response](continuation/campaign-11-15/mission-13.md) · [Hybrid verification](continuation/campaign-11-15/mission-14.md)
+
 The [continuation](CONTINUATION.md) adds persistent planar support, whole-scan publication and a host acknowledgement gate to these contracts.
 
 The host supplies observed rigid motion and can accept an impulse request. External solvers own their deformable state. Geometry consumers use immutable, time-stamped frames. The executable fixtures cover each boundary and a path from a mock host through two mobile SoftBody instances to time-sliced LiDAR. GTA V integration remains a separate runtime test.

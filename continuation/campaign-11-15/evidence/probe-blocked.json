@@ -1,0 +1,25 @@
+{
+  "model": "lab_articulated_proxy",
+  "run_status": [
+    "begin",
+    "pending_at_drain_limit"
+  ],
+  "issue_to_ready_host_ms": {
+    "sync": {
+      "n": 7,
+      "p50": 0.0019,
+      "p95": 0.0041,
+      "p99": 0.0041
+    }
+  },
+  "availability": {
+    "async/unresolved": 7,
+    "sync/Ready": 7
+  },
+  "seen_generations": 2,
+  "by_mode_ray_attribution": {
+    "async/root/unqualified": 7,
+    "sync/root/fixture_hit": 7
+  },
+  "operator_marks": 1
+}
