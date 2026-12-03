@@ -67,6 +67,40 @@ The point cloud uses the native synthetic urban benchmark. The charts read versi
 python -B figures/render.py lidar/build/dense-motion.ply build/figures
 ```
 
+## Missions 08-10 and the December revision
+
+Use Python 3.12, MinGW-w64 and, for the exact geometry programs, NumPy and SciPy. These commands start from the repository root and use fresh output directories. The managed checks use the Windows x64 .NET Framework compiler.
+
+~~~powershell
+$r = 'continuation/revision-2026-12-03'
+python -B continuation/mission-08/bench.py build/mission-08
+python -B continuation/mission-09/run.py build/mission-09-check --self-check
+python -B continuation/mission-10/study.py build/mission-10-check --controls-only
+python -B "$r/build_kernel.py" build/certified
+python -B "$r/check_kernel.py" build/certified
+python -B "$r/dense_replay.py" build/certified build/certified-dense
+python -B "$r/junctions.py" build/junctions-check --self-check
+python -B "$r/qualify_shape_log.py" build/window-qualification.json
+python -B "$r/verify_managed.py" build/managed
+~~~
+
+Mission 08 builds the released variants with the same staging helper used by Mission 07. The archived baseline evidence still identifies its original generator and compiler. The checks use 48 paired timing blocks by default. **--blocks 4** verifies the workload and oracle in a shorter run. Keep other local builds and processes quiet during wall-time measurements.
+
+The managed verification defaults to the firing, recorder and physics controls. **--legacy-rules** accepts the original LiDAR rules source for the historical comparison. **--native-abi** accepts the retained LiDAR Core binary for the compiled stub check. **--shvdn3** builds the RAGE telemetry and runs its clock-state checks. **--shvdn3**, **--shvdn2** and **--lemon-ui** together request the full mod build. Pass the corresponding separately held DLL paths. The original managed receipt records the isolated tests and the compilation scope. [Latest report](continuation/revision-2026-12-03/README.md)
+
+## Private corpus replays
+
+The corpus-level run requires the privately retained OBJ and manifest directory as **build/private/exports**, the Mission 05 index as **build/private/mesh-audit.json**, and the retained Mission 07 per-export folders as **build/private/mission-07/evidence-near** and **build/private/mission-07/evidence-triage**. Those folders contain the original CSV and JSON records alongside their aggregates. Use copies from the same historical run. The public release provides the corpus aggregates, analytic fixtures and code.
+
+~~~powershell
+python -B continuation/mission-09/run.py build/mission-09
+python -B continuation/mission-09/check.py build/mission-09 --library build/mission-09/symmetric.dll
+python -B continuation/mission-10/study.py build/mission-10
+python -B continuation/revision-2026-12-03/junctions.py build/junctions
+~~~
+
+Use the public Mission 08 build before the native portion of Mission 10. The audit verifies the prior index and source signatures before using the corpus. [Public analytic and exact-control results](continuation/mission-09/README.md)
+
 ## Static exported geometry
 
 The audit programs and aggregate outputs are public. The articulated range comparison and the full exact and near-coplanar geometry runs require the corresponding separately held input exports. The exact-geometry synthetic self-check runs without those inputs.

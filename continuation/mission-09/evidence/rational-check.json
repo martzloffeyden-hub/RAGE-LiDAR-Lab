@@ -1,0 +1,19 @@
+{
+  "sampled": 1633,
+  "strata": {
+    "kept": 576,
+    "gained": 355,
+    "lost/no_area": 337,
+    "lost/sliver": 320,
+    "lost/gap": 45
+  },
+  "stage_disagreements": {},
+  "decision_disagreements": [],
+  "max_metric_deltas": {
+    "area": 6.994405055138486e-15,
+    "width": 1.2274903316011887e-14,
+    "gap": 2.979387569990166e-15
+  },
+  "oracle_sha256": "d7c73584ac7813b4ae4a746a66fe1cf78ade3a9456e1e7e9607e47b1cb67f46e",
+  "checker_sha256": "6a996e0a4e2f81bdac552349f6e18d5b7fcba20a14bcfb03a34bee81eb927728"
+}

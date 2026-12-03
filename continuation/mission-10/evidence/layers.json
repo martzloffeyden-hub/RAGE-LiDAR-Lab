@@ -1,0 +1,248 @@
+{
+  "observations": 64,
+  "cases": {
+    "exact_alias": {
+      "expected": 1,
+      "exact_ranges": [
+        "1",
+        "1"
+      ],
+      "observed": {
+        "reference": [
+          1,
+          0
+        ],
+        "world": [
+          1,
+          0
+        ],
+        "hybrid": [
+          1,
+          0
+        ],
+        "hybrid_f32": [
+          1,
+          0
+        ]
+      }
+    },
+    "parallel_3_9mm": {
+      "expected": 2,
+      "exact_ranges": [
+        "1",
+        "257/256"
+      ],
+      "observed": {
+        "reference": [
+          2,
+          0
+        ],
+        "world": [
+          2,
+          0
+        ],
+        "hybrid": [
+          2,
+          0
+        ],
+        "hybrid_f32": [
+          2,
+          0
+        ]
+      }
+    },
+    "parallel_sub_ulp32": {
+      "expected": 2,
+      "exact_ranges": [
+        "1",
+        "67108865/67108864"
+      ],
+      "observed": {
+        "reference": [
+          2,
+          0
+        ],
+        "world": [
+          2,
+          0
+        ],
+        "hybrid": [
+          2,
+          0
+        ],
+        "hybrid_f32": [
+          1,
+          0
+        ]
+      }
+    },
+    "parallel_within_f64_budget": {
+      "expected": 2,
+      "exact_ranges": [
+        "1",
+        "1125899906842625/1125899906842624"
+      ],
+      "observed": {
+        "reference": [
+          2,
+          0
+        ],
+        "world": [
+          2,
+          0
+        ],
+        "hybrid": [
+          1,
+          0
+        ],
+        "hybrid_f32": [
+          1,
+          0
+        ]
+      }
+    },
+    "parallel_transitive_chain": {
+      "expected": 3,
+      "exact_ranges": [
+        "1",
+        "4194305/4194304",
+        "2097153/2097152"
+      ],
+      "observed": {
+        "reference": [
+          3,
+          0
+        ],
+        "world": [
+          3,
+          0
+        ],
+        "hybrid": [
+          3,
+          0
+        ],
+        "hybrid_f32": [
+          1,
+          16
+        ]
+      }
+    },
+    "crossing_equal_range": {
+      "expected": 2,
+      "exact_ranges": [
+        "1",
+        "1"
+      ],
+      "observed": {
+        "reference": [
+          2,
+          0
+        ],
+        "world": [
+          1,
+          0
+        ],
+        "hybrid": [
+          1,
+          0
+        ],
+        "hybrid_f32": [
+          1,
+          0
+        ]
+      },
+      "isolated_ranges_binary64": {
+        "reference": [
+          "0x1.0000000000000p+0",
+          "0x1.fffffffffffffp-1"
+        ],
+        "world": [
+          "0x1.0000000000000p+0",
+          "0x1.0000000000000p+0"
+        ],
+        "hybrid": [
+          "0x1.0000000000000p+0",
+          "0x1.0000000000000p+0"
+        ],
+        "hybrid_f32": [
+          "0x1.0000000000000p+0",
+          "0x1.0000000000000p+0"
+        ]
+      }
+    },
+    "crossing_separate_ranges": {
+      "expected": 2,
+      "exact_ranges": [
+        "1",
+        "1025/1024"
+      ],
+      "observed": {
+        "reference": [
+          2,
+          0
+        ],
+        "world": [
+          2,
+          0
+        ],
+        "hybrid": [
+          2,
+          0
+        ],
+        "hybrid_f32": [
+          2,
+          0
+        ]
+      }
+    },
+    "crossing_above_angle_limit": {
+      "expected": 2,
+      "exact_ranges": [
+        "1",
+        "1"
+      ],
+      "observed": {
+        "reference": [
+          1,
+          0
+        ],
+        "world": [
+          1,
+          0
+        ],
+        "hybrid": [
+          1,
+          0
+        ],
+        "hybrid_f32": [
+          1,
+          0
+        ]
+      },
+      "isolated_ranges_binary64": {
+        "reference": [
+          "0x1.0000000000000p+0",
+          "0x1.0000000000000p+0"
+        ],
+        "world": [
+          "0x1.0000000000000p+0",
+          "0x1.0000000000000p+0"
+        ],
+        "hybrid": [
+          "0x1.0000000000000p+0",
+          "0x1.0000000000000p+0"
+        ],
+        "hybrid_f32": [
+          "0x1.0000000000000p+0",
+          "0x1.0000000000000p+0"
+        ]
+      }
+    }
+  },
+  "binaries": {
+    "reference": "dc95b9d453b63219b840152b9888ff54d8bd1e0d81a55ba00a82c1de0ca1a7e0",
+    "world": "14ad3ff423f4d777b7a630aef8862b5d07c9d6d30e18119964400c561d6d028f",
+    "hybrid": "401c6fb0acb5e342147f8aad8a07fb6d40945463e4b06df1784a8d2facd18822",
+    "hybrid_f32": "e01461263a2abc0de3b3a58c8dc457d54d8a50527513c4c7ea4b903c058c6a9d"
+  }
+}

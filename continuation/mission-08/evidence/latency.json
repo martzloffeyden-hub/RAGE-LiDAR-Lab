@@ -1,0 +1,622 @@
+{
+  "single/ray": {
+    "reference": {
+      "median_ms": 6.06085,
+      "p95_ms": 9.569754999999999,
+      "paired_delta_ms": 0.0,
+      "paired_delta_ci95_ms": [
+        0.0,
+        0.0
+      ],
+      "paired_thread_cycles_pct": 0.0,
+      "paired_delta_without_slowest_wall_per_cycle_ms": 0.0,
+      "paired_delta_first_half_ms": 0.0,
+      "paired_delta_second_half_ms": 0.0,
+      "paired_delta_vs_world_ms": -1.1431,
+      "paired_thread_cycles_vs_world_pct": -16.31864119247397
+    },
+    "world": {
+      "median_ms": 7.420450000000001,
+      "p95_ms": 11.495999999999999,
+      "paired_delta_ms": 1.1430999999999996,
+      "paired_delta_ci95_ms": [
+        0.7614999999999998,
+        1.6414500000000003
+      ],
+      "paired_thread_cycles_pct": 19.528374797087466,
+      "paired_delta_without_slowest_wall_per_cycle_ms": 1.1430999999999996,
+      "paired_delta_first_half_ms": 1.4711499999999997,
+      "paired_delta_second_half_ms": 0.7803500000000003,
+      "paired_delta_vs_world_ms": 0.0,
+      "paired_thread_cycles_vs_world_pct": 0.0
+    },
+    "hybrid": {
+      "median_ms": 7.73845,
+      "p95_ms": 10.181575,
+      "paired_delta_ms": 1.3763,
+      "paired_delta_ci95_ms": [
+        0.7189000000000001,
+        2.1387
+      ],
+      "paired_thread_cycles_pct": 25.7073858479413,
+      "paired_delta_without_slowest_wall_per_cycle_ms": 1.3763,
+      "paired_delta_first_half_ms": 1.3763,
+      "paired_delta_second_half_ms": 1.2955500000000004,
+      "paired_delta_vs_world_ms": 0.32065,
+      "paired_thread_cycles_vs_world_pct": 5.355117666750154
+    },
+    "hybrid_f32": {
+      "median_ms": 7.734999999999999,
+      "p95_ms": 11.312409999999998,
+      "paired_delta_ms": 1.8001999999999998,
+      "paired_delta_ci95_ms": [
+        1.1885499999999998,
+        2.5397999999999996
+      ],
+      "paired_thread_cycles_pct": 30.33573342215966,
+      "paired_delta_without_slowest_wall_per_cycle_ms": 1.5121999999999995,
+      "paired_delta_first_half_ms": 1.6878000000000002,
+      "paired_delta_second_half_ms": 1.8611999999999993,
+      "paired_delta_vs_world_ms": 0.24114999999999998,
+      "paired_thread_cycles_vs_world_pct": 8.24104566827163
+    }
+  },
+  "single/pulse": {
+    "reference": {
+      "median_ms": 6.0402000000000005,
+      "p95_ms": 8.845479999999998,
+      "paired_delta_ms": 0.0,
+      "paired_delta_ci95_ms": [
+        0.0,
+        0.0
+      ],
+      "paired_thread_cycles_pct": 0.0,
+      "paired_delta_without_slowest_wall_per_cycle_ms": 0.0,
+      "paired_delta_first_half_ms": 0.0,
+      "paired_delta_second_half_ms": 0.0,
+      "paired_delta_vs_world_ms": -1.3994,
+      "paired_thread_cycles_vs_world_pct": -17.178712100150673
+    },
+    "world": {
+      "median_ms": 7.79405,
+      "p95_ms": 10.437595,
+      "paired_delta_ms": 1.3994,
+      "paired_delta_ci95_ms": [
+        0.42069999999999963,
+        1.7924000000000007
+      ],
+      "paired_thread_cycles_pct": 20.741922610241204,
+      "paired_delta_without_slowest_wall_per_cycle_ms": 1.5382499999999997,
+      "paired_delta_first_half_ms": 1.6162999999999994,
+      "paired_delta_second_half_ms": 0.47174999999999967,
+      "paired_delta_vs_world_ms": 0.0,
+      "paired_thread_cycles_vs_world_pct": 0.0
+    },
+    "hybrid": {
+      "median_ms": 7.259,
+      "p95_ms": 10.900749999999999,
+      "paired_delta_ms": 1.0375999999999999,
+      "paired_delta_ci95_ms": [
+        0.7498999999999993,
+        1.4585999999999997
+      ],
+      "paired_thread_cycles_pct": 18.556324791136714,
+      "paired_delta_without_slowest_wall_per_cycle_ms": 0.8989499999999997,
+      "paired_delta_first_half_ms": 1.2121999999999993,
+      "paired_delta_second_half_ms": 0.8584499999999999,
+      "paired_delta_vs_world_ms": 0.10565000000000001,
+      "paired_thread_cycles_vs_world_pct": -0.1614748343511052
+    },
+    "hybrid_f32": {
+      "median_ms": 8.23575,
+      "p95_ms": 11.240905,
+      "paired_delta_ms": 2.2891499999999994,
+      "paired_delta_ci95_ms": [
+        1.5569999999999995,
+        3.0980499999999997
+      ],
+      "paired_thread_cycles_pct": 34.61057086384404,
+      "paired_delta_without_slowest_wall_per_cycle_ms": 2.2369999999999997,
+      "paired_delta_first_half_ms": 2.1560000000000006,
+      "paired_delta_second_half_ms": 2.6045000000000003,
+      "paired_delta_vs_world_ms": 1.02905,
+      "paired_thread_cycles_vs_world_pct": 11.059263978720823
+    }
+  },
+  "duplicate/ray": {
+    "reference": {
+      "median_ms": 10.29005,
+      "p95_ms": 14.08761,
+      "paired_delta_ms": 0.0,
+      "paired_delta_ci95_ms": [
+        0.0,
+        0.0
+      ],
+      "paired_thread_cycles_pct": 0.0,
+      "paired_delta_without_slowest_wall_per_cycle_ms": 0.0,
+      "paired_delta_first_half_ms": 0.0,
+      "paired_delta_second_half_ms": 0.0,
+      "paired_delta_vs_world_ms": -2.6704,
+      "paired_thread_cycles_vs_world_pct": -20.855032911391554
+    },
+    "world": {
+      "median_ms": 12.1845,
+      "p95_ms": 19.241089999999996,
+      "paired_delta_ms": 2.6704,
+      "paired_delta_ci95_ms": [
+        1.7573999999999987,
+        3.3817000000000004
+      ],
+      "paired_thread_cycles_pct": 26.359653553196072,
+      "paired_delta_without_slowest_wall_per_cycle_ms": 2.6704,
+      "paired_delta_first_half_ms": 2.5578000000000003,
+      "paired_delta_second_half_ms": 2.8252500000000005,
+      "paired_delta_vs_world_ms": 0.0,
+      "paired_thread_cycles_vs_world_pct": 0.0
+    },
+    "hybrid": {
+      "median_ms": 13.322600000000001,
+      "p95_ms": 17.138550000000002,
+      "paired_delta_ms": 2.378899999999999,
+      "paired_delta_ci95_ms": [
+        1.78715,
+        2.7380999999999993
+      ],
+      "paired_thread_cycles_pct": 21.90793233575592,
+      "paired_delta_without_slowest_wall_per_cycle_ms": 2.1877500000000003,
+      "paired_delta_first_half_ms": 2.530800000000001,
+      "paired_delta_second_half_ms": 2.0683500000000006,
+      "paired_delta_vs_world_ms": 0.39495,
+      "paired_thread_cycles_vs_world_pct": 4.800294154505414
+    },
+    "hybrid_f32": {
+      "median_ms": 13.170300000000001,
+      "p95_ms": 17.073465,
+      "paired_delta_ms": 2.5401500000000006,
+      "paired_delta_ci95_ms": [
+        1.1900000000000004,
+        3.2691999999999997
+      ],
+      "paired_thread_cycles_pct": 26.570718866374943,
+      "paired_delta_without_slowest_wall_per_cycle_ms": 2.5401500000000006,
+      "paired_delta_first_half_ms": 2.5892000000000004,
+      "paired_delta_second_half_ms": 2.152099999999999,
+      "paired_delta_vs_world_ms": 0.47835,
+      "paired_thread_cycles_vs_world_pct": 4.036316012556407
+    }
+  },
+  "duplicate/pulse": {
+    "reference": {
+      "median_ms": 10.8004,
+      "p95_ms": 15.162799999999999,
+      "paired_delta_ms": 0.0,
+      "paired_delta_ci95_ms": [
+        0.0,
+        0.0
+      ],
+      "paired_thread_cycles_pct": 0.0,
+      "paired_delta_without_slowest_wall_per_cycle_ms": 0.0,
+      "paired_delta_first_half_ms": 0.0,
+      "paired_delta_second_half_ms": 0.0,
+      "paired_delta_vs_world_ms": -1.1611500000000001,
+      "paired_thread_cycles_vs_world_pct": -10.28386419878024
+    },
+    "world": {
+      "median_ms": 12.40465,
+      "p95_ms": 17.331405,
+      "paired_delta_ms": 1.1611500000000001,
+      "paired_delta_ci95_ms": [
+        0.9204999999999997,
+        1.5459000000000005
+      ],
+      "paired_thread_cycles_pct": 11.463931903674462,
+      "paired_delta_without_slowest_wall_per_cycle_ms": 1.2369000000000003,
+      "paired_delta_first_half_ms": 1.1521999999999997,
+      "paired_delta_second_half_ms": 1.1611500000000001,
+      "paired_delta_vs_world_ms": 0.0,
+      "paired_thread_cycles_vs_world_pct": 0.0
+    },
+    "hybrid": {
+      "median_ms": 12.39885,
+      "p95_ms": 16.084945,
+      "paired_delta_ms": 2.1259499999999996,
+      "paired_delta_ci95_ms": [
+        0.5333987499999994,
+        3.0641
+      ],
+      "paired_thread_cycles_pct": 20.438291102975093,
+      "paired_delta_without_slowest_wall_per_cycle_ms": 2.1259499999999996,
+      "paired_delta_first_half_ms": 2.1259499999999996,
+      "paired_delta_second_half_ms": 2.1561499999999993,
+      "paired_delta_vs_world_ms": 0.19675,
+      "paired_thread_cycles_vs_world_pct": 2.0244462333762647
+    },
+    "hybrid_f32": {
+      "median_ms": 13.3601,
+      "p95_ms": 17.11306,
+      "paired_delta_ms": 2.6677500000000007,
+      "paired_delta_ci95_ms": [
+        2.0372000000000003,
+        3.4498000000000015
+      ],
+      "paired_thread_cycles_pct": 29.459625318255167,
+      "paired_delta_without_slowest_wall_per_cycle_ms": 2.6677500000000007,
+      "paired_delta_first_half_ms": 3.389899999999999,
+      "paired_delta_second_half_ms": 2.3683999999999994,
+      "paired_delta_vs_world_ms": 1.6125,
+      "paired_thread_cycles_vs_world_pct": 16.87555806340194
+    }
+  },
+  "spaced2/ray": {
+    "reference": {
+      "median_ms": 8.758299999999998,
+      "p95_ms": 12.12278,
+      "paired_delta_ms": 0.0,
+      "paired_delta_ci95_ms": [
+        0.0,
+        0.0
+      ],
+      "paired_thread_cycles_pct": 0.0,
+      "paired_delta_without_slowest_wall_per_cycle_ms": 0.0,
+      "paired_delta_first_half_ms": 0.0,
+      "paired_delta_second_half_ms": 0.0,
+      "paired_delta_vs_world_ms": -1.5498500000000002,
+      "paired_thread_cycles_vs_world_pct": -13.428138821266987
+    },
+    "world": {
+      "median_ms": 10.4864,
+      "p95_ms": 13.19,
+      "paired_delta_ms": 1.5498500000000002,
+      "paired_delta_ci95_ms": [
+        0.5265000000000004,
+        2.004549999999999
+      ],
+      "paired_thread_cycles_pct": 15.511801100895417,
+      "paired_delta_without_slowest_wall_per_cycle_ms": 1.5765499999999992,
+      "paired_delta_first_half_ms": 1.803749999999999,
+      "paired_delta_second_half_ms": 1.3945499999999997,
+      "paired_delta_vs_world_ms": 0.0,
+      "paired_thread_cycles_vs_world_pct": 0.0
+    },
+    "hybrid": {
+      "median_ms": 10.9931,
+      "p95_ms": 17.28091,
+      "paired_delta_ms": 1.4233500000000001,
+      "paired_delta_ci95_ms": [
+        1.1574999999999993,
+        1.8852324999999994
+      ],
+      "paired_thread_cycles_pct": 15.19957399188151,
+      "paired_delta_without_slowest_wall_per_cycle_ms": 1.4233500000000001,
+      "paired_delta_first_half_ms": 1.6776999999999993,
+      "paired_delta_second_half_ms": 1.1574999999999993,
+      "paired_delta_vs_world_ms": 0.13455,
+      "paired_thread_cycles_vs_world_pct": 1.1610600098948654
+    },
+    "hybrid_f32": {
+      "median_ms": 10.992,
+      "p95_ms": 15.737369999999999,
+      "paired_delta_ms": 1.97335,
+      "paired_delta_ci95_ms": [
+        1.3671000000000006,
+        3.1777999999999995
+      ],
+      "paired_thread_cycles_pct": 22.641210067782723,
+      "paired_delta_without_slowest_wall_per_cycle_ms": 1.97335,
+      "paired_delta_first_half_ms": 2.6955999999999993,
+      "paired_delta_second_half_ms": 1.6850999999999994,
+      "paired_delta_vs_world_ms": 0.9793000000000001,
+      "paired_thread_cycles_vs_world_pct": 9.690838478233887
+    }
+  },
+  "spaced2/pulse": {
+    "reference": {
+      "median_ms": 9.299299999999999,
+      "p95_ms": 14.2397,
+      "paired_delta_ms": 0.0,
+      "paired_delta_ci95_ms": [
+        0.0,
+        0.0
+      ],
+      "paired_thread_cycles_pct": 0.0,
+      "paired_delta_without_slowest_wall_per_cycle_ms": 0.0,
+      "paired_delta_first_half_ms": 0.0,
+      "paired_delta_second_half_ms": 0.0,
+      "paired_delta_vs_world_ms": -1.18385,
+      "paired_thread_cycles_vs_world_pct": -10.969224557451035
+    },
+    "world": {
+      "median_ms": 10.91725,
+      "p95_ms": 13.921025,
+      "paired_delta_ms": 1.1838500000000005,
+      "paired_delta_ci95_ms": [
+        0.5435862500000002,
+        2.0490500000000003
+      ],
+      "paired_thread_cycles_pct": 12.32072293591273,
+      "paired_delta_without_slowest_wall_per_cycle_ms": 1.2797999999999998,
+      "paired_delta_first_half_ms": 1.8647,
+      "paired_delta_second_half_ms": 1.0337500000000004,
+      "paired_delta_vs_world_ms": 0.0,
+      "paired_thread_cycles_vs_world_pct": 0.0
+    },
+    "hybrid": {
+      "median_ms": 10.8165,
+      "p95_ms": 14.642814999999999,
+      "paired_delta_ms": 1.1225000000000005,
+      "paired_delta_ci95_ms": [
+        0.3815999999999997,
+        1.9695
+      ],
+      "paired_thread_cycles_pct": 13.1696652459114,
+      "paired_delta_without_slowest_wall_per_cycle_ms": 1.1576000000000004,
+      "paired_delta_first_half_ms": 1.6216499999999994,
+      "paired_delta_second_half_ms": 0.32984999999999953,
+      "paired_delta_vs_world_ms": -0.1215,
+      "paired_thread_cycles_vs_world_pct": -0.987122709319177
+    },
+    "hybrid_f32": {
+      "median_ms": 11.4525,
+      "p95_ms": 15.678035,
+      "paired_delta_ms": 2.3309,
+      "paired_delta_ci95_ms": [
+        1.5795999999999992,
+        2.645999999999999
+      ],
+      "paired_thread_cycles_pct": 22.11638805084959,
+      "paired_delta_without_slowest_wall_per_cycle_ms": 2.3309,
+      "paired_delta_first_half_ms": 2.4612500000000006,
+      "paired_delta_second_half_ms": 2.3309,
+      "paired_delta_vs_world_ms": 1.01865,
+      "paired_thread_cycles_vs_world_pct": 8.961908647813976
+    }
+  },
+  "thin2/ray": {
+    "reference": {
+      "median_ms": 7.5232,
+      "p95_ms": 13.078194999999997,
+      "paired_delta_ms": 0.0,
+      "paired_delta_ci95_ms": [
+        0.0,
+        0.0
+      ],
+      "paired_thread_cycles_pct": 0.0,
+      "paired_delta_without_slowest_wall_per_cycle_ms": 0.0,
+      "paired_delta_first_half_ms": 0.0,
+      "paired_delta_second_half_ms": 0.0,
+      "paired_delta_vs_world_ms": -1.49305,
+      "paired_thread_cycles_vs_world_pct": -16.31703652546841
+    },
+    "world": {
+      "median_ms": 9.85975,
+      "p95_ms": 13.45102,
+      "paired_delta_ms": 1.4930500000000002,
+      "paired_delta_ci95_ms": [
+        0.7714999999999996,
+        2.0248
+      ],
+      "paired_thread_cycles_pct": 19.502044928632777,
+      "paired_delta_without_slowest_wall_per_cycle_ms": 1.6317499999999998,
+      "paired_delta_first_half_ms": 1.83135,
+      "paired_delta_second_half_ms": 0.7894499999999995,
+      "paired_delta_vs_world_ms": 0.0,
+      "paired_thread_cycles_vs_world_pct": 0.0
+    },
+    "hybrid": {
+      "median_ms": 9.6081,
+      "p95_ms": 14.239855,
+      "paired_delta_ms": 1.8367999999999989,
+      "paired_delta_ci95_ms": [
+        0.48409999999999975,
+        2.4298499999999996
+      ],
+      "paired_thread_cycles_pct": 22.30968435348094,
+      "paired_delta_without_slowest_wall_per_cycle_ms": 1.343,
+      "paired_delta_first_half_ms": 2.0562,
+      "paired_delta_second_half_ms": 0.8426999999999993,
+      "paired_delta_vs_world_ms": 0.12475,
+      "paired_thread_cycles_vs_world_pct": -0.10276410004108616
+    },
+    "hybrid_f32": {
+      "median_ms": 10.1928,
+      "p95_ms": 16.896814999999993,
+      "paired_delta_ms": 2.1476499999999996,
+      "paired_delta_ci95_ms": [
+        1.0330000000000004,
+        3.543000000000001
+      ],
+      "paired_thread_cycles_pct": 24.93237976912458,
+      "paired_delta_without_slowest_wall_per_cycle_ms": 1.8310999999999993,
+      "paired_delta_first_half_ms": 2.1745,
+      "paired_delta_second_half_ms": 2.0281499999999992,
+      "paired_delta_vs_world_ms": 0.3804,
+      "paired_thread_cycles_vs_world_pct": 3.999197841949975
+    }
+  },
+  "thin2/pulse": {
+    "reference": {
+      "median_ms": 9.9199,
+      "p95_ms": 11.762765,
+      "paired_delta_ms": 0.0,
+      "paired_delta_ci95_ms": [
+        0.0,
+        0.0
+      ],
+      "paired_thread_cycles_pct": 0.0,
+      "paired_delta_without_slowest_wall_per_cycle_ms": 0.0,
+      "paired_delta_first_half_ms": 0.0,
+      "paired_delta_second_half_ms": 0.0,
+      "paired_delta_vs_world_ms": -1.39795,
+      "paired_thread_cycles_vs_world_pct": -11.496929150383112
+    },
+    "world": {
+      "median_ms": 10.863199999999999,
+      "p95_ms": 15.700529999999999,
+      "paired_delta_ms": 1.3979500000000007,
+      "paired_delta_ci95_ms": [
+        0.20570000000000022,
+        2.291400000000001
+      ],
+      "paired_thread_cycles_pct": 12.990738645975409,
+      "paired_delta_without_slowest_wall_per_cycle_ms": 1.3854000000000006,
+      "paired_delta_first_half_ms": 1.5482000000000005,
+      "paired_delta_second_half_ms": 1.0006000000000004,
+      "paired_delta_vs_world_ms": 0.0,
+      "paired_thread_cycles_vs_world_pct": 0.0
+    },
+    "hybrid": {
+      "median_ms": 11.1887,
+      "p95_ms": 17.96958,
+      "paired_delta_ms": 2.080700000000001,
+      "paired_delta_ci95_ms": [
+        1.3385499999999997,
+        2.902100000000001
+      ],
+      "paired_thread_cycles_pct": 22.916131362952175,
+      "paired_delta_without_slowest_wall_per_cycle_ms": 1.958800000000001,
+      "paired_delta_first_half_ms": 1.3385499999999997,
+      "paired_delta_second_half_ms": 2.4748,
+      "paired_delta_vs_world_ms": 0.8644499999999999,
+      "paired_thread_cycles_vs_world_pct": 9.326853925222188
+    },
+    "hybrid_f32": {
+      "median_ms": 11.23115,
+      "p95_ms": 15.50858,
+      "paired_delta_ms": 1.9669500000000006,
+      "paired_delta_ci95_ms": [
+        1.0229,
+        2.64775
+      ],
+      "paired_thread_cycles_pct": 17.832875432747443,
+      "paired_delta_without_slowest_wall_per_cycle_ms": 1.7756999999999996,
+      "paired_delta_first_half_ms": 1.8439499999999995,
+      "paired_delta_second_half_ms": 1.9669500000000006,
+      "paired_delta_vs_world_ms": 0.99275,
+      "paired_thread_cycles_vs_world_pct": 10.253677962438957
+    }
+  },
+  "thin12/ray": {
+    "reference": {
+      "median_ms": 26.2053,
+      "p95_ms": 36.075625,
+      "paired_delta_ms": 0.0,
+      "paired_delta_ci95_ms": [
+        0.0,
+        0.0
+      ],
+      "paired_thread_cycles_pct": 0.0,
+      "paired_delta_without_slowest_wall_per_cycle_ms": 0.0,
+      "paired_delta_first_half_ms": 0.0,
+      "paired_delta_second_half_ms": 0.0,
+      "paired_delta_vs_world_ms": -3.4481,
+      "paired_thread_cycles_vs_world_pct": -12.11714674778523
+    },
+    "world": {
+      "median_ms": 29.8679,
+      "p95_ms": 39.06087,
+      "paired_delta_ms": 3.4481,
+      "paired_delta_ci95_ms": [
+        2.3593074999999972,
+        4.3702000000000005
+      ],
+      "paired_thread_cycles_pct": 13.788633693205343,
+      "paired_delta_without_slowest_wall_per_cycle_ms": 3.6371,
+      "paired_delta_first_half_ms": 3.7837500000000013,
+      "paired_delta_second_half_ms": 3.05795,
+      "paired_delta_vs_world_ms": 0.0,
+      "paired_thread_cycles_vs_world_pct": 0.0
+    },
+    "hybrid": {
+      "median_ms": 30.4861,
+      "p95_ms": 42.40522,
+      "paired_delta_ms": 5.835000000000001,
+      "paired_delta_ci95_ms": [
+        3.7672000000000008,
+        6.783700000000001
+      ],
+      "paired_thread_cycles_pct": 19.940501070737326,
+      "paired_delta_without_slowest_wall_per_cycle_ms": 6.080450000000001,
+      "paired_delta_first_half_ms": 5.835000000000001,
+      "paired_delta_second_half_ms": 5.199950000000001,
+      "paired_delta_vs_world_ms": 1.6182500000000002,
+      "paired_thread_cycles_vs_world_pct": 4.385730345026273
+    },
+    "hybrid_f32": {
+      "median_ms": 32.3842,
+      "p95_ms": 42.45032,
+      "paired_delta_ms": 5.8664000000000005,
+      "paired_delta_ci95_ms": [
+        4.048699999999997,
+        7.1263999999999985
+      ],
+      "paired_thread_cycles_pct": 20.67297846067211,
+      "paired_delta_without_slowest_wall_per_cycle_ms": 5.36665,
+      "paired_delta_first_half_ms": 5.769300000000001,
+      "paired_delta_second_half_ms": 5.8664000000000005,
+      "paired_delta_vs_world_ms": 1.79105,
+      "paired_thread_cycles_vs_world_pct": 6.521140746295339
+    }
+  },
+  "thin12/pulse": {
+    "reference": {
+      "median_ms": 28.284799999999997,
+      "p95_ms": 35.604544999999995,
+      "paired_delta_ms": 0.0,
+      "paired_delta_ci95_ms": [
+        0.0,
+        0.0
+      ],
+      "paired_thread_cycles_pct": 0.0,
+      "paired_delta_without_slowest_wall_per_cycle_ms": 0.0,
+      "paired_delta_first_half_ms": 0.0,
+      "paired_delta_second_half_ms": 0.0,
+      "paired_delta_vs_world_ms": -1.6047,
+      "paired_thread_cycles_vs_world_pct": -4.9488667300907565
+    },
+    "world": {
+      "median_ms": 29.95695,
+      "p95_ms": 37.192479999999996,
+      "paired_delta_ms": 1.6047000000000011,
+      "paired_delta_ci95_ms": [
+        0.21390000000000242,
+        3.2958000000000034
+      ],
+      "paired_thread_cycles_pct": 5.206562535910808,
+      "paired_delta_without_slowest_wall_per_cycle_ms": 1.6047000000000011,
+      "paired_delta_first_half_ms": 1.5809500000000032,
+      "paired_delta_second_half_ms": 2.576550000000001,
+      "paired_delta_vs_world_ms": 0.0,
+      "paired_thread_cycles_vs_world_pct": 0.0
+    },
+    "hybrid": {
+      "median_ms": 30.7852,
+      "p95_ms": 44.58894999999999,
+      "paired_delta_ms": 3.059850000000001,
+      "paired_delta_ci95_ms": [
+        1.0487000000000037,
+        5.276100000000003
+      ],
+      "paired_thread_cycles_pct": 13.25013011338031,
+      "paired_delta_without_slowest_wall_per_cycle_ms": 2.9170500000000015,
+      "paired_delta_first_half_ms": 4.6575500000000005,
+      "paired_delta_second_half_ms": 1.5615000000000006,
+      "paired_delta_vs_world_ms": 2.71605,
+      "paired_thread_cycles_vs_world_pct": 8.838370022761088
+    },
+    "hybrid_f32": {
+      "median_ms": 32.90375,
+      "p95_ms": 42.176375,
+      "paired_delta_ms": 4.3660499999999995,
+      "paired_delta_ci95_ms": [
+        3.353300000000001,
+        5.5921
+      ],
+      "paired_thread_cycles_pct": 16.173239604263077,
+      "paired_delta_without_slowest_wall_per_cycle_ms": 4.513250000000001,
+      "paired_delta_first_half_ms": 4.012700000000001,
+      "paired_delta_second_half_ms": 5.110950000000001,
+      "paired_delta_vs_world_ms": 2.7317,
+      "paired_thread_cycles_vs_world_pct": 9.4388722222001
+    }
+  }
+}

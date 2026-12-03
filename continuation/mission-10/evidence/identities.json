@@ -1,0 +1,178 @@
+{
+  "by_export": [
+    {
+      "id": 1,
+      "kind": "collision",
+      "fingerprint": "16275e44caa854beb9ef78c5585833f3c1b4ba12208b1e05216c5b9c44b06493",
+      "vertices": 8,
+      "faces": 12,
+      "tied_frames": 8
+    },
+    {
+      "id": 2,
+      "kind": "optical",
+      "fingerprint": "56ead5eb8c7944624f834ca6d3eb3a5248f30b5b7a831a429434fb480eb6586f",
+      "vertices": 8,
+      "faces": 6,
+      "tied_frames": 2
+    },
+    {
+      "id": 3,
+      "kind": "optical",
+      "fingerprint": "38dac95815feb3901d7207206fd4b4d5ed8d3930871a769ffd9e4721bc6de9b1",
+      "vertices": 6,
+      "faces": 4,
+      "tied_frames": 4
+    },
+    {
+      "id": 4,
+      "kind": "collision",
+      "fingerprint": "78e71936a18a1956689966cd031892a98e8c447ff41bb168fcdf8ea52c27cc9b",
+      "vertices": 416,
+      "faces": 624,
+      "tied_frames": 1
+    },
+    {
+      "id": 5,
+      "kind": "optical",
+      "fingerprint": "c94589401e5c015075cee0c300102c3f95bb4901df2480b96b8f0a33b55612a4",
+      "vertices": 400,
+      "faces": 603,
+      "tied_frames": 1
+    },
+    {
+      "id": 6,
+      "kind": "optical",
+      "fingerprint": "00c81537b5f9d5f237d48b751d97739c3654310230b6f732618e18b5cf25e362",
+      "vertices": 193,
+      "faces": 282,
+      "tied_frames": 1
+    },
+    {
+      "id": 7,
+      "kind": "collision",
+      "fingerprint": "1c30deb3af094b283d1bc34b0c442d01d85eb19730439b198c3fbc36dfcb9f29",
+      "vertices": 743,
+      "faces": 1334,
+      "tied_frames": 1
+    },
+    {
+      "id": 8,
+      "kind": "optical",
+      "fingerprint": "491bf9a286489956781e8fe23337a8448e17d78dac2031ab20615fb83d0c408b",
+      "vertices": 261401,
+      "faces": 466654,
+      "tied_frames": 1
+    },
+    {
+      "id": 9,
+      "kind": "optical",
+      "fingerprint": "491bf9a286489956781e8fe23337a8448e17d78dac2031ab20615fb83d0c408b",
+      "vertices": 261401,
+      "faces": 466654,
+      "tied_frames": 1
+    },
+    {
+      "id": 10,
+      "kind": "collision",
+      "fingerprint": "144b1e8f654eeff7aa926eb5f91d070d1f00f833be2a70373c09fa365bdd36a4",
+      "vertices": 16,
+      "faces": 28,
+      "tied_frames": 1
+    },
+    {
+      "id": 11,
+      "kind": "optical",
+      "fingerprint": "92dd7095658ba8a32559a286ddbbea9d5226612613dd9d844444b51bc7f723e2",
+      "vertices": 226,
+      "faces": 448,
+      "tied_frames": 1
+    },
+    {
+      "id": 12,
+      "kind": "collision",
+      "fingerprint": "3a01e402162c0bcb1739f82e81b9961b11674bf8dff419bedd154bf99de9059b",
+      "vertices": 16,
+      "faces": 28,
+      "tied_frames": 4
+    },
+    {
+      "id": 13,
+      "kind": "optical",
+      "fingerprint": "1916dd5e33eae0d29ff8929ff6449bdc1d431b4763d25d3829f60fe276c31442",
+      "vertices": 226,
+      "faces": 448,
+      "tied_frames": 4
+    },
+    {
+      "id": 14,
+      "kind": "collision",
+      "fingerprint": "4d44599404b7f171bbb214ab67210e40d3abe127700bdb9bd591f73ff79f10b8",
+      "vertices": 16521,
+      "faces": 24568,
+      "tied_frames": 1
+    },
+    {
+      "id": 15,
+      "kind": "collision",
+      "fingerprint": "66484ea92d35e917edbb966f7060540946c165c6a1b75c64fce1ee1e6b4b0337",
+      "vertices": 27663,
+      "faces": 38750,
+      "tied_frames": 1
+    },
+    {
+      "id": 16,
+      "kind": "collision",
+      "fingerprint": "28915886d7b57ea7a177cb80e9c043e4a15c33ed31e1ada604544bc01ac08e76",
+      "vertices": 285,
+      "faces": 288,
+      "tied_frames": 1
+    },
+    {
+      "id": 17,
+      "kind": "collision",
+      "fingerprint": "1f0e7ecf4e6e2e234156ee2a26a696ce534fcd3d746f49d115778aab3583acdd",
+      "vertices": 721,
+      "faces": 1352,
+      "tied_frames": 1
+    },
+    {
+      "id": 18,
+      "kind": "optical",
+      "fingerprint": "445ad215888e51684e5aee64d9ff0f1add242a46a3e77863c80eea91ea156aaa",
+      "vertices": 132777,
+      "faces": 234991,
+      "tied_frames": 1
+    }
+  ],
+  "groups": 17,
+  "certificates": [
+    {
+      "reference": 8,
+      "other": 9,
+      "rotation": [
+        [
+          "1",
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "1",
+          "0"
+        ],
+        [
+          "0",
+          "0",
+          "1"
+        ]
+      ],
+      "translation": [
+        "0",
+        "0",
+        "0"
+      ]
+    }
+  ],
+  "same_size_pairs": 3
+}

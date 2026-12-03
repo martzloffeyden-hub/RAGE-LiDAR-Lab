@@ -1,0 +1,19 @@
+# December 3, 2026 · Certified interfaces and RAGE timing
+
+This revision brings the Mission 08–10 measurements and the subsequent native, managed and geometry controls into the offline research kit. The certified-interface collector builds from the Mission 05 source snapshot. It accepts exact planar certificates on a bounded lattice, checks indexed shared boundaries and supports explicit provenance groups.
+
+| Work | What the tests show |
+| --- | --- |
+| Equal-range contacts | The collector preserves both interfaces on all **108,392** oracle shots with two distinct layers. It also preserves the two crossing interfaces at **7.13 degrees**. The C ABI suite checks 144 grouping observations, including failed table replacement and refit. [Sweep](evidence/seam-check.json) · [Group checks](evidence/group-controls.json) |
+| Collector cost | Across 48 paired blocks per scene and API, the median paired cost on twelve fine layers is **+3.43 ms per 4,096-ray lot** against the reference, with a 95% interval of +2.53 to +4.01 ms. Each of the 40,960 revised-collector oracle observations has the expected attenuation. [Timings](evidence/dense-samples.csv) · [Intervals](evidence/dense-latency.json) · [Oracle](evidence/dense-oracle.json) |
+| T junctions | The synthetic fixture goes from **150 missed front returns per API to zero** after subdivision. Splitting certified long edges on the retained exports replaces **14 original faces with 52**, with exact area and orientation preservation. This covers 22 witnessed splits in the recorded export contents, 19 after geometric deduplication. [Junction aggregate](evidence/junctions.json) |
+| Managed mod boundary | A failed native batch can leave a stale hit in the caller's buffer. The public source checks the returned count and status before consuming it. In 5,760 firing windows, out-of-window firings go from **67,190 to zero**. The recorder controls cover paired PCD/TUM writes and a forced write failure. [Native ABI check](evidence/native-abi.log) · [Before](evidence/clock-before.log) · [After](evidence/managed-checks.log) |
+| RAGE observation | The public probe records script ticks, RAGE frames, game milliseconds and host ticks around submission and result reads. In the 504 synthetic timing histories, treating the last pending observation as an execution lower bound would exclude **126** permitted executions. [Timing oracle](evidence/window-qualification.json) · [Clock controls](evidence/probe-clock.log) · [Static wrapper evidence](evidence/rea-boundaries.json) |
+
+## Limits and next measurements
+
+In a mixed folded-edge and planar-overlap fixture, implicit collection retains one interface for two insertion orders and two interfaces for the other four. Declared provenance yields two in all six permutations. Arbitrary rotations, off-lattice placement and binary32-rounded overlap remain open in the certified collector. The [full counterexamples](evidence/seam-check.json) include the retained failures. [Permutation record](evidence/mixed-order.json)
+
+The next RAGE experiment correlates the query, observed readiness and captured collision geometry on a controlled fixture. The engine's execution phase, streaming/LOD attribution, internal scheduling and native impulse calibration still require story-mode observations. Static data and the synthetic timing model scope the experiment. [Runtime validation plan](../../GTA_VALIDATION.md)
+
+The managed controls run independently of GTA V. Compilation of the complete mod requires the separately obtained ScriptHookVDotNet and LemonUI references. Evidence receipts record the original lab runs. Source fingerprints in them refer to those runs, while the repository manifest verifies the publication copy. [Reproduction commands](../../REPRODUCE.md#missions-08-10-and-the-december-revision)

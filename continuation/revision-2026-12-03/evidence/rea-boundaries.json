@@ -1,0 +1,156 @@
+{
+  "tool_version": "6.8.0",
+  "provenance": "Local copies, target-free static inspection",
+  "executable": {
+    "evidence_id": "ev_dac02f57a552348ee8cd9edf627f1b6fc3aef22ca0a93f276beae32a3f617692",
+    "sha256": "677e4e355cfbdb13273b1d992407e3c261b3a108dc4dd5c8a0c4c1da651802e5",
+    "bytes": 47467128,
+    "format": "pe32-plus",
+    "imports": 34,
+    "imported_functions": 448,
+    "delay_descriptors": 0,
+    "issues": []
+  },
+  "clock": {
+    "evidence_id": "ev_417b6a67d84d384edd61b535bb3fcf05b79ba7da4c92f040c152823615bee768",
+    "identity": {
+      "sha256": "3b2cd1a998d278f584c287bb05bbe14d1699ce0e4f117b62038f25fa19427951",
+      "assembly": "3.7.0.188",
+      "mvid": "a32dbbac-1878-4fa9-b84b-f2b122acb91d"
+    },
+    "methods": [
+      {
+        "name": "get_GameTime",
+        "token": "0x06000a2e",
+        "code_hash": "7e316fb1f299c4d37ffc44d26103f8b9344458fe48d246faf0aa28d0b5c23689",
+        "native_literals": [
+          {
+            "offset": 0,
+            "hash": "0x9CD27B0045628463"
+          }
+        ],
+        "calls": [
+          {
+            "offset": 9,
+            "member": "Call"
+          }
+        ]
+      },
+      {
+        "name": "get_FrameCount",
+        "token": "0x06000a31",
+        "code_hash": "6096e9078da16b03b2bef11a02d1349edacf6c2c652f8ed8e64d9b9a0348e6ae",
+        "native_literals": [
+          {
+            "offset": 0,
+            "hash": "0xFC8202EFC642E6F2"
+          }
+        ],
+        "calls": [
+          {
+            "offset": 9,
+            "member": "Call"
+          }
+        ]
+      },
+      {
+        "name": "get_LastFrameTime",
+        "token": "0x06000a33",
+        "code_hash": "82d30909453fe8c81f5e0945d96c40d15b5f3e8462718e9874fa8eef515d3008",
+        "native_literals": [
+          {
+            "offset": 0,
+            "hash": "0x15C40837039FFAF7"
+          }
+        ],
+        "calls": [
+          {
+            "offset": 9,
+            "member": "Call"
+          }
+        ]
+      },
+      {
+        "name": "get_IsPaused",
+        "token": "0x06000a47",
+        "code_hash": "eedb20d4bcc616817dd9c31444c0aaa3ce474c7b34b3df4b9159de8ac9f434dc",
+        "native_literals": [
+          {
+            "offset": 0,
+            "hash": "0xB0034A223497FFCB"
+          }
+        ],
+        "calls": [
+          {
+            "offset": 9,
+            "member": "Call"
+          }
+        ]
+      }
+    ],
+    "limitations": [
+      "Assembly file-backed CIL. Values and calls observed statically. Native execution and time of contact-state sampling are unobserved."
+    ]
+  },
+  "shape": {
+    "evidence_id": "ev_fba021e3bc1a30139cd336d2c1dae10fbd95af62a390f18c4641863cb282b7de",
+    "identity": {
+      "sha256": "3b2cd1a998d278f584c287bb05bbe14d1699ce0e4f117b62038f25fa19427951",
+      "assembly": "3.7.0.188",
+      "mvid": "a32dbbac-1878-4fa9-b84b-f2b122acb91d"
+    },
+    "methods": [
+      {
+        "name": "StartTestLOSProbe",
+        "token": "0x06000b22",
+        "code_hash": "427899fb9050415adb059a97a57f61e83815c0fd8990cecc06d573fd0556e77b",
+        "native_literals": [
+          {
+            "offset": 0,
+            "hash": "0x7EE9F5D83DD4F90E"
+          }
+        ],
+        "calls": [
+          {
+            "offset": 111,
+            "member": "Call"
+          }
+        ]
+      },
+      {
+        "name": "get_IsRequestFailed",
+        "token": "0x06000b30",
+        "code_hash": "0a081eef337acd9fa8599e70858c655ff1586e309cd1883f8062659d7f5c2887",
+        "native_literals": [],
+        "calls": []
+      },
+      {
+        "name": "GetResultIncludingMaterial",
+        "token": "0x06000b33",
+        "code_hash": "b4c9f3907899957b1d4da85441fe6181c41484e949bd8059b8282bae9b1753e8",
+        "native_literals": [
+          {
+            "offset": 0,
+            "hash": "0x65287525D951F6BE"
+          }
+        ],
+        "calls": [
+          {
+            "offset": 60,
+            "member": "Call"
+          }
+        ]
+      },
+      {
+        "name": "GetResultIncludingMaterial",
+        "token": "0x06000b34",
+        "code_hash": "e343ecf434a407b84fa604e373425f377327f1ae29771b55a0a362ce4e0d0e92",
+        "native_literals": [],
+        "calls": []
+      }
+    ],
+    "limitations": [
+      "Assembly file-backed CIL. Values and calls observed statically. Native execution and time of contact-state sampling are unobserved."
+    ]
+  }
+}

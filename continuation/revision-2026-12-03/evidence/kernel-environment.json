@@ -1,0 +1,31 @@
+{
+  "baseline": {
+    "lidar/lidar_lab.cpp": "b5937ac3a9a46e7d5330fbefb52c63ae5db02817bc84c34d8988c14a58b1ba45",
+    "lidar/lidar_lab.h": "e6d431341cd7ce2243e0aad399f8b2fd111189ece0b1a3506beed06b6e10b32b",
+    "lidar/contacts.inc": "f515430b9ab276ce524e94a57373a8cb82e8fa5cf5fc64a7c3611c6ba32305dc",
+    "lidar/watertight.inc": "35183bc405ca2518eb5977c96adccd5be52ea029c77227643ed879cdb890902a",
+    "lab_counts.h": "4f0588d918433b7c9a069ba2e4e991dc599d662b89dd4804a64aeb4f213d5146",
+    "sah_partition.inc": "a40a2e41d29aa87320778d37efee29e344f4fe66bcc22bcc18f6877e09768628"
+  },
+  "sources": {
+    "lidar/contacts.inc": "a2311dd9d44e3970cd59ed8bb36996eb34c136e8a2cc0e578bc7986114886cba",
+    "lidar/lidar_lab.cpp": "192196b2e702b65dcb948850c37b314636712c00ea7ca02aa91abbd7b4701a22",
+    "lidar/lidar_lab.h": "793d014c0066dc5c2ed0b43a01d424c56c105209a65250fb00c25af77abaac03",
+    "lidar/support.inc": "3d4c2591b787f02476322b7fd58725c671f94f08734caeeea5b0680700f3fbf6",
+    "lidar/watertight.inc": "603bbaf084bbe5a47c22331abe67561018c44cb52f797bb0fbaa447ccece77c1",
+    "lidar/world_plane.inc": "2d7f72f20d4d6bfff4233cedbc8863cf73da4cf6dc4e35391e0646357916d0df"
+  },
+  "build_recipe": "6f063dc294c277a384d9c6c2616f89b0f4530521bff560ffb55613a1f73fdaea",
+  "build_flags": [
+    "-std=c++20",
+    "-O3",
+    "-Wall",
+    "-Wextra",
+    "-Werror",
+    "-ffp-contract=off",
+    "-static-libstdc++",
+    "-static-libgcc"
+  ],
+  "binary": "b869388a96d556a1e5dad2c6435e2e1f96b5d9e2446a06fb0d78baf5becbc0e1",
+  "compiler": "g++ (MinGW-W64 x86_64-ucrt-posix-seh, built by Brecht Sanders, r3) 16.2.0"
+}
