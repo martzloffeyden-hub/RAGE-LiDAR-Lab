@@ -4,7 +4,8 @@ RAGE-LiDAR-Lab is an offline Windows x64 research project on Grand Theft Auto V 
 
 The repository includes original synthetic fixtures, source code and benchmark data. The GTA V story-mode pilot is staged for future runtime measurements. See [Evidence status](#evidence-status) for the scope of the offline findings.
 
-- **Research overview** · [Project site (English)](https://rage-lidar-lab.martzloffeyden.chatgpt.site/) · [Présentation en français](https://rage-lidar-lab.martzloffeyden.chatgpt.site/fr/) · [Versioned offline campaign](https://github.com/martzloffeyden-hub/RAGE-LiDAR-Lab/releases/tag/offline-missions-01-15) · [Citation metadata](CITATION.cff) · [Discoverability audit and benchmark](discoverability/README.md)
+- **Research guides** · [GTA V and RAGE collision evidence](RAGE.md) · [Synthetic LiDAR](lidar/LIDAR.md) · [Deformable vehicle physics](softbody/SOFTBODY.md) · [Hybrid simulation](HYBRID.md)
+- **Cite and measure** · [Versioned offline campaign](https://github.com/martzloffeyden-hub/RAGE-LiDAR-Lab/releases/tag/offline-missions-01-15) · [Citation metadata](CITATION.cff) · [GitHub discoverability audit and benchmark](discoverability/README.md)
 
 - **Get started** · [Download the complete lab (ZIP)](https://github.com/martzloffeyden-hub/RAGE-LiDAR-Lab/archive/refs/heads/main.zip) · [Run it on Windows](#run-the-lab) · [Verify the build](#reproduce-offline)
 - **Explore** · [Latest results](#latest-results) · [Figures](#visual-results) · [Benchmarks and data files](#benchmarks-and-data) · [Mission reports](#research-missions)
