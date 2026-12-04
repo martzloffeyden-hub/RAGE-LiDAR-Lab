@@ -1,13 +1,15 @@
 # RAGE-LiDAR-Lab
 
-RAGE-LiDAR-Lab is an offline Windows x64 research project on Grand Theft Auto V (GTA V) and the Rockstar Advanced Game Engine (RAGE). Its reproducible prototypes cover synthetic LiDAR on moving triangle meshes, deformable vehicle physics, continuous collision detection, and hybrid coupling to a simulated physics host.
+> Independent research project on GTA V and the Rockstar Advanced Game Engine. Not affiliated with Rockstar Games or Take-Two Interactive. No game assets are redistributed: the `.yft` and `.ytyp` files under `continuation/campaign-11-15/fixtures/` are synthetic fixtures produced by this lab.
+
+**A game engine is easy to render and hard to measure.** This lab turns Grand Theft Auto V (GTA V) and the Rockstar Advanced Game Engine (RAGE) into a reproducible test bench: synthetic LiDAR on moving triangle meshes, deformable vehicle physics, continuous collision detection, and hybrid coupling to a simulated physics host. Every result below is tied to a fixture, a test and a data file you can rerun offline on Windows x64.
 
 The repository includes original synthetic fixtures, source code and benchmark data. The GTA V story-mode pilot is staged for future runtime measurements. See [Evidence status](#evidence-status) for the scope of the offline findings.
 
 - **Research guides** · [GTA V and RAGE collision evidence](RAGE.md) · [Synthetic LiDAR](lidar/LIDAR.md) · [Deformable vehicle physics](softbody/SOFTBODY.md) · [Hybrid simulation](HYBRID.md)
 - **Cite and measure** · [Versioned offline campaign](https://github.com/martzloffeyden-hub/RAGE-LiDAR-Lab/releases/tag/offline-missions-01-15) · [Citation metadata](CITATION.cff) · [GitHub discoverability audit and benchmark](discoverability/README.md)
 
-- **Get started** · [Download the complete lab (ZIP)](https://github.com/martzloffeyden-hub/RAGE-LiDAR-Lab/archive/refs/heads/main.zip) · [Run it on Windows](#run-the-lab) · [Verify the build](#reproduce-offline)
+- **Get started** · [Download the complete lab (ZIP)](https://github.com/martzloffeyden-hub/RAGE-LiDAR-Lab/archive/refs/heads/main.zip) · [Playable counterpart: GTA-LIDAR](https://github.com/martzloffeyden-hub/GTA-LIDAR) · [Run it on Windows](#run-the-lab) · [Verify the build](#reproduce-offline)
 - **Explore** · [Latest results](#latest-results) · [Figures](#visual-results) · [Benchmarks and data files](#benchmarks-and-data) · [Mission reports](#research-missions)
 - **Inspect** · [Code and technical guides](#code-and-documentation) · [Evidence and limits](#evidence-status) · [Changelog](CHANGELOG.md)
 
@@ -109,6 +111,18 @@ Open the reports, measured data and counterexamples directly from this table.
 | RAGE analysis | [Collision-window solver](continuation/missions-01-05/time/collision_runs.py) · [Exact mesh audit](continuation/mission-06/rage/mesh_junctions.py) · [Near-coplanar audit](continuation/mission-07/rage/near_audit.py) · [RAGE guide](RAGE.md) |
 | Interop and suspension | [Interop probe](bridge/InteropProbe.cs) · [Quarter-car model](suspension/quarter_car.cpp) · [Integration guide](INTEGRATION.md) |
 | Convoy | [Native chain model](towing/tow_chain.cpp) · [Convoy report](towing/TOWING.md) |
+
+## Related work
+
+Three open projects solve adjacent problems on GTA V. This lab differs in what it measures: the sensor model and the collision/physics layer, shipped as fixtures and tests rather than as a dataset or a plugin.
+
+| Project | What it provides | What this lab adds |
+|---|---|---|
+| [PreSIL](https://arxiv.org/abs/1906.08889) (Hurl et al., 2019) | A synthetic image and LiDAR dataset captured in GTA V for autonomous-driving perception | A sensor model you run yourself, with per-shot physics and echo ground truth |
+| [LiDAR-GTA-V](https://github.com/UsmanJafri/LiDAR-GTA-V) | A plugin that exports a labelled LiDAR point cloud from the game world | Link budget, multi-echo, material reflectance, and the gap between collision and visual geometry |
+| [A-virtual-LiDAR-for-DeepGTAV](https://github.com/gdpinchina/A-virtual-LiDAR-for-DeepGTAV) | An early virtual LiDAR for the DeepGTAV driving platform, since deprecated | A maintained harness with versioned fixtures and automated checks |
+
+The point is not to replace them. It is to give a reader the numbers behind a claim, in a form that can be re-run.
 
 ## Evidence status
 
