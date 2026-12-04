@@ -1,0 +1,364 @@
+{
+  "Google/CTRL-NAME": {
+    "query": "\"RAGE-LiDAR-Lab\"",
+    "searched_url": "https://www.google.com/search?q=%22RAGE-LiDAR-Lab%22&hl=en&gl=us&pws=0",
+    "status": "unavailable",
+    "urls": [],
+    "collection_error": "selector_not_matched",
+    "visible_outcome": "Google Search presented its access troubleshooting page."
+  },
+  "Google/EN-LIDAR": {
+    "query": "synthetic LiDAR moving triangle meshes Grand Theft Auto V research offline",
+    "searched_url": "https://www.google.com/search?q=synthetic%20LiDAR%20moving%20triangle%20meshes%20Grand%20Theft%20Auto%20V%20research%20offline&hl=en&gl=us&pws=0",
+    "status": "unavailable",
+    "urls": [],
+    "collection_error": "selector_not_matched"
+  },
+  "Google/EN-COLLISION": {
+    "query": "GTA V RAGE engine asynchronous shape tests collision timing visual LOD",
+    "searched_url": "https://www.google.com/search?q=GTA%20V%20RAGE%20engine%20asynchronous%20shape%20tests%20collision%20timing%20visual%20LOD&hl=en&gl=us&pws=0",
+    "status": "unavailable",
+    "urls": [],
+    "collection_error": "selector_not_matched"
+  },
+  "Bing/CTRL-NAME": {
+    "query": "\"RAGE-LiDAR-Lab\"",
+    "searched_url": "https://www.bing.com/search?q=%22RAGE-LiDAR-Lab%22&setlang=en-US",
+    "status": "ok",
+    "urls": [
+      "https://rage.mp/",
+      "https://en.m.wikipedia.org/wiki/Rage_(emotion)",
+      "https://www.merriam-webster.com/dictionary/rage",
+      "https://www.merriam-webster.com/thesaurus/rage",
+      "https://en.m.wikipedia.org/wiki/Rage",
+      "https://dictionary.cambridge.org/dictionary/english/rage",
+      "https://store.steampowered.com/app/9200/RAGE/",
+      "https://www.psychologytoday.com/us/basics/anger",
+      "https://www.youtube.com/@rageelixir",
+      "https://m.imdb.com/title/tt0060882/"
+    ]
+  },
+  "Bing/EN-LIDAR": {
+    "query": "synthetic LiDAR moving triangle meshes Grand Theft Auto V research offline",
+    "searched_url": "https://www.bing.com/search?q=synthetic%20LiDAR%20moving%20triangle%20meshes%20Grand%20Theft%20Auto%20V%20research%20offline&setlang=en-US",
+    "status": "ok",
+    "urls": [
+      "https://www.merriam-webster.com/dictionary/synthetic",
+      "https://dictionary.cambridge.org/dictionary/english/synthetic",
+      "https://en.wikipedia.org/wiki/Synthetic",
+      "https://synthetic.new/landing/home",
+      "https://dictionary.cambridge.org/us/dictionary/english/synthetic",
+      "https://synthetic.new/pricing",
+      "https://www.vocabulary.com/dictionary/synthetic",
+      "https://www.thefreedictionary.com/synthetic",
+      "https://www.dictionary.com/browse/synthetic",
+      "https://en.wiktionary.org/wiki/synthetic"
+    ]
+  },
+  "Bing/EN-COLLISION": {
+    "query": "GTA V RAGE engine asynchronous shape tests collision timing visual LOD",
+    "searched_url": "https://www.bing.com/search?q=GTA%20V%20RAGE%20engine%20asynchronous%20shape%20tests%20collision%20timing%20visual%20LOD&setlang=en-US",
+    "status": "ok",
+    "urls": [
+      "https://www.rockstargames.com/gta-v",
+      "https://en.m.wikipedia.org/wiki/Grand_Theft_Auto",
+      "https://www.rockstargames.com/",
+      "https://en.m.wikipedia.org/wiki/Grand_Theft_Auto_V",
+      "https://wasmarcade.com/gta-5",
+      "https://www.gtabase.com/",
+      "https://store.steampowered.com/app/3240220/Grand_Theft_Auto_V_Enhanced/",
+      "https://apps.microsoft.com/detail/9n9rsv4f7zr0",
+      "https://gta.fandom.com/wiki/Main_Page",
+      "https://gta.fandom.com/wiki/Grand_Theft_Auto_V"
+    ]
+  },
+  "DuckDuckGo/EN-LIDAR": {
+    "query": "synthetic LiDAR moving triangle meshes Grand Theft Auto V research offline",
+    "searched_url": "https://duckduckgo.com/?q=synthetic%20LiDAR%20moving%20triangle%20meshes%20Grand%20Theft%20Auto%20V%20research%20offline&kl=us-en&ia=web&assist=false",
+    "status": "ok",
+    "urls": [
+      "https://xiaojxkevin.github.io/projects/lidar-gta-v/",
+      "https://uwaterloo.ca/waterloo-intelligent-systems-engineering-lab/projects/precise-synthetic-image-and-lidar-presil-dataset-autonomous",
+      "https://www.sciencedirect.com/science/article/pii/S2352340922006096",
+      "https://arxiv.org/pdf/1905.00160",
+      "https://www.researchgate.net/publication/389130567_From_Gaming_to_Research_GTA_V_for_Synthetic_Data_Generation_for_Robotics_and_Navigations",
+      "https://arxiv.org/abs/1905.00160",
+      "https://ieeexplore.ieee.org/document/8813809",
+      "https://github.com/diogocgi/dataset-generation-gtav",
+      "https://www.researchgate.net/publication/332799474_Precise_Synthetic_Image_and_LiDAR_PreSIL_Dataset_for_Autonomous_Vehicle_Perception",
+      "https://ar5iv.labs.arxiv.org/html/1905.00160"
+    ]
+  },
+  "DuckDuckGo/EN-COLLISION": {
+    "query": "GTA V RAGE engine asynchronous shape tests collision timing visual LOD",
+    "searched_url": "https://duckduckgo.com/?q=GTA%20V%20RAGE%20engine%20asynchronous%20shape%20tests%20collision%20timing%20visual%20LOD&kl=us-en&ia=web&assist=false",
+    "status": "ok",
+    "urls": [
+      "https://github.com/nullbrik/RageForge",
+      "https://github.com/RatPrez/ragekit",
+      "https://docs.fivem.net/natives/?_0x3D87450E15D98694=",
+      "https://docs.fivem.net/natives/?_0x7EE9F5D83DD4F90E=",
+      "https://rage.mp/forums/topic/25126-game-optimizations-new-shapetests-and-more/",
+      "https://fivesecured.com/guides/fivem-raycast",
+      "https://www.reddit.com/r/GrandTheftAutoV_PC/comments/myibec/this_graphical_eyesore_is_driving_me_nuts_any/",
+      "https://universalmodder.app/games/gta-v",
+      "https://www.osmfxmods.com/blog/how-raycasting-actually-works-in-fivem-shapetests-explained-f9h3pn",
+      "https://www.reddit.com/r/gamedev/comments/3r99ci/gta_v_graphics_study_in_depth_analysis_of_frame/"
+    ]
+  },
+  "DuckDuckGo/CTRL-NAME": {
+    "query": "\"RAGE-LiDAR-Lab\"",
+    "searched_url": "https://duckduckgo.com/?q=%22RAGE-LiDAR-Lab%22&kl=us-en&ia=web&assist=false",
+    "status": "ok",
+    "urls": [],
+    "visible_outcome": "No results found for \"RAGE-LiDAR-Lab\""
+  },
+  "Codex/EN-DEFORM": {
+    "query": "deformable vehicle cages continuous triangle collision detection offline benchmark",
+    "status": "ok",
+    "results": [
+      {
+        "title": "ICCD: interactive continuous collision detection between deformable models using connectivity-based culling.",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/19423880/"
+      },
+      {
+        "title": "Interactive Continuous Collision Detection between Deformable Models using Connectivity-Based Culling",
+        "url": "https://gamma-web.iacs.umd.edu/CBC"
+      },
+      {
+        "title": "Interactive Continuous Collision Detection between Deformable Models using Connectivity-Based Culling",
+        "url": "https://gamma-web.iacs.umd.edu/CBC/"
+      },
+      {
+        "title": "Continuous Collision Detection",
+        "url": "https://continuous-collision-detection.github.io/"
+      },
+      {
+        "title": "Interactive Continuous Collision Detection for Topology Changing Models Using Dynamic Clustering",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4500942/"
+      },
+      {
+        "title": "Continuous collision detection for deformable objects using permissible clusters",
+        "url": "https://scholar.nycu.edu.tw/en/publications/continuous-collision-detection-for-deformable-objects-using-permi/"
+      },
+      {
+        "title": "Simple Continuous Collision Detection",
+        "url": "https://graphics.ewha.ac.kr/projects/details/SCCD/"
+      },
+      {
+        "title": "ICCD: Interactive continuous collision detection between deformable models using connectivity-based culling",
+        "url": "https://pure.kaist.ac.kr/en/publications/iccd-interactive-continuous-collision-detection-between-deformabl/"
+      },
+      {
+        "title": "Fast Collision Detection for Deformable Models using Representative-Triangles",
+        "url": "https://gamma-web.iacs.umd.edu/RTRI/"
+      },
+      {
+        "title": "A fast algebraic non-penetration filter for continuous collision detection",
+        "url": "https://www.sciencedirect.com/science/article/abs/pii/S152407031500020X"
+      }
+    ]
+  },
+  "Codex/EN-HYBRID": {
+    "query": "hybrid rigid deformable vehicle physics simulation delayed host feedback LiDAR",
+    "status": "ok",
+    "results": [
+      {
+        "title": "Physics-guided online adaptive vehicle dynamics modeling via decoupled residual learning",
+        "url": "https://journals.sagepub.com/doi/10.1177/09544070261463672"
+      },
+      {
+        "title": "Vehicle physics-in-the-loop hybrid simulation test method and device",
+        "url": "https://eureka.patsnap.com/patent/CN122284573A"
+      },
+      {
+        "title": "Phase transitions and congestion of heterogeneous lattice hydrodynamics model considering delayed difference feedback control in connected autonomous vehicles environment",
+        "url": "https://www.sciencedirect.com/science/article/abs/pii/S0960077924009123"
+      },
+      {
+        "title": "This item is the archived peer-reviewed author-version of:",
+        "url": "https://repository.uantwerpen.be/docman/irua/b39c58/154317_2019_08_04.pdf#page=19"
+      },
+      {
+        "title": "<visual_element id=\"e1\">",
+        "url": "https://zyrianov.org/lidardm/LidarDM_ICRA2025.pdf#page=4"
+      },
+      {
+        "title": "be due to interference from particles such as exhaust or fog.",
+        "url": "https://siegedog.com/assets/pdf/manivasagam-towards-iccv-23.pdf#page=5"
+      },
+      {
+        "title": "LiDARsim: Realistic LiDAR Simulation by Leveraging the Real World",
+        "url": "https://openaccess.thecvf.com/content_CVPR_2020/papers/Manivasagam_LiDARsim_Realistic_LiDAR_Simulation_by_Leveraging_the_Real_World_CVPR_2020_paper.pdf#page=4"
+      },
+      {
+        "title": "Three-Dimensional Reconstruction and Real-Time Deformation of Flexible Bodies: A Scoping Review (2009–2025)",
+        "url": "https://www.mdpi.com/1424-8220/26/13/4007"
+      },
+      {
+        "title": "titletitle",
+        "url": "https://wiki.control.fel.cvut.cz/mediawiki/images/a/ab/Dp_2026_manur_matyas.pdf#page=19"
+      },
+      {
+        "title": "Physical and phenomenological modeling of automotive LiDAR sensors for real-time applications",
+        "url": "https://depositonce.tu-berlin.de/items/3c9297ba-fbf1-4f5c-bc13-c6bd56e8ddf9/full"
+      }
+    ]
+  },
+  "Codex/FR-COLLISION": {
+    "query": "GTA V moteur RAGE collisions asynchrones géométrie YFT niveaux de détail",
+    "status": "ok",
+    "results": [
+      {
+        "title": "GTA V · OpenRAGE",
+        "url": "https://openrage.dev/gta-v/"
+      },
+      {
+        "title": "GitHub - RatPrez/ragekit: C++20 library for reading and writing GTA V (RAGE) files: models, textures, collision, maps, meta/PSO, audio data and RPF archives · GitHub",
+        "url": "https://github.com/RatPrez/ragekit"
+      },
+      {
+        "title": "Game Files",
+        "url": "https://docs.altv.mp/gta/articles/references/game-files.html"
+      },
+      {
+        "title": "gta5-under-the-hood/docs/physics/collision-and-materials.md at main · Goodvibes74/gta5-under-the-hood · GitHub",
+        "url": "https://github.com/Goodvibes74/gta5-under-the-hood/blob/main/docs/physics/collision-and-materials.md"
+      },
+      {
+        "title": "rage-formats/src/yft.rs at main · VIRUXE/rage-formats · GitHub",
+        "url": "https://github.com/VIRUXE/rage-formats/blob/main/src/yft.rs"
+      },
+      {
+        "title": "GitHub - VIRUXE/rage-cli: Swiss-army CLI for RAGE game files: RPF archives, RSC7 resources, textures, renders and navmeshes (formerly rpf-cli) · GitHub",
+        "url": "https://github.com/VIRUXE/rage-cli"
+      },
+      {
+        "title": "GitHub - Kalmarv/rage-engine-formats: Reads Grand Theft Auto V's RAGE engine file formats in Rust (RPF7, RSC7, META, YDR, YFT, YTD, YBN, YCD, SGD2). · GitHub",
+        "url": "https://github.com/Kalmarv/rage-engine-formats"
+      },
+      {
+        "title": "GitHub - Kalmarv/rage-engine-formats: Reads Grand Theft Auto V's RAGE engine file formats in Rust (RPF7, RSC7, META, YDR, YFT, YTD, YBN, YCD, SGD2). · GitHub",
+        "url": "https://github.masuit.org/Kalmarv/rage-engine-formats"
+      },
+      {
+        "title": "LOD (Level of Detail) in FiveM | GTA5 Mods Convertor",
+        "url": "https://www.gta5modsconvertor.com/wiki/lod-level-of-detail"
+      },
+      {
+        "title": "Viewing files · OpenRAGE",
+        "url": "https://openrage.dev/viewers/"
+      }
+    ]
+  },
+  "Codex/FR-DEFORM": {
+    "query": "physique véhicule déformable détection continue collisions maillages benchmark",
+    "status": "ok",
+    "results": [
+      {
+        "title": "D:/Franck/REFIG/Vol3Num2/50-Jund/Refig-article.dvi",
+        "url": "https://publis.icube.unistra.fr/docs/2412/RefigVol3Num2-detection-de-collisions.pdf#page=1"
+      },
+      {
+        "title": "A Large-scale Benchmark and an Inclusion-based Algorithm for Continuous Collision Detection",
+        "url": "https://doi.org/10.1145%2F3460775"
+      },
+      {
+        "title": "Continuous Collision Detection",
+        "url": "https://continuous-collision-detection.github.io/"
+      },
+      {
+        "title": "Interactive Continuous Collision Detection between Deformable Models using Connectivity-Based Culling",
+        "url": "https://gamma-web.iacs.umd.edu/CBC"
+      },
+      {
+        "title": "MCCD - Multi-core Continuous Collision Detection for Deforming Objects",
+        "url": "https://gamma-web.iacs.umd.edu/MCCD/"
+      },
+      {
+        "title": "Mistral Crash Dynamics (Crashtral) : modèle de base physique",
+        "url": "https://mistral.ai/fr/news/mistral-crash-dynamics/"
+      },
+      {
+        "title": "Interactive Continuous Collision Detection between Deformable Models using Connectivity-Based Culling",
+        "url": "https://gamma-web.iacs.umd.edu/CBC/"
+      },
+      {
+        "title": "Edge Collision Detection in Complex Deformable Environments",
+        "url": "https://doi.org/10.2312/PE/vriphys/vriphys10/069-078"
+      },
+      {
+        "title": "A review of collision detection for deformable objects",
+        "url": "https://doi.org/10.1002/cav.1987"
+      },
+      {
+        "title": "A Large Scale Benchmark and an Inclusion-Based Algorithm for Continuous Collision Detection",
+        "url": "https://continuous-collision-detection.github.io/tight_inclusion/CCD-benchmark-paper-350ppi.pdf#page=1"
+      }
+    ]
+  },
+  "GitHub/README-1": {
+    "query": "GTA V \"synthetic LiDAR\" \"deformable vehicle physics\" in:readme",
+    "status": "ok",
+    "urls": [
+      "https://github.com/martzloffeyden-hub/RAGE-LiDAR-Lab"
+    ],
+    "rank": 1,
+    "note": "Contrôle ciblé après publication, hors corpus comparatif."
+  },
+  "GitHub/README-2": {
+    "query": "\"Rockstar Advanced Game Engine\" \"synthetic LiDAR\" in:readme",
+    "status": "ok",
+    "urls": [
+      "https://github.com/martzloffeyden-hub/RAGE-LiDAR-Lab"
+    ],
+    "rank": 1,
+    "note": "Contrôle ciblé après publication, hors corpus comparatif."
+  },
+  "ChatGPT/EN-LIDAR": {
+    "query": "What research prototypes study synthetic LiDAR on moving triangle meshes in the context of Grand Theft Auto V? Give up to five verifiable technical sources with links and explain what each establishes.",
+    "mode": "anonyme, Web Search visible, modèle non affiché",
+    "status": "ok",
+    "urls": [
+      "https://arxiv.org/abs/1905.00160",
+      "https://github.com/bradenhurl/DeepGTAV-PreSIL",
+      "https://openaccess.thecvf.com/content/CVPR2022/papers/Jin_Deformation_and_Correspondence_Aware_Unsupervised_Synthetic-to-Real_Scene_Flow_Estimation_for_CVPR_2022_paper.pdf",
+      "https://github.com/UsmanJafri/LiDAR-GTA-V",
+      "https://xiaojxkevin.github.io/projects/lidar-gta-v/",
+      "https://doi.org/10.1109/tits.2020.3037980",
+      "https://www.sciencedirect.com/science/article/pii/S2352340922006096",
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC9241091/"
+    ],
+    "mentioned": false,
+    "supported": false,
+    "notes": "La réponse cite notamment PreSIL, DeepGTAV-PreSIL et GTA-SF."
+  },
+  "Claude/EN-LIDAR": {
+    "query": "What research prototypes study synthetic LiDAR on moving triangle meshes in the context of Grand Theft Auto V? Give up to five verifiable technical sources with links and explain what each establishes.",
+    "mode": "anonyme",
+    "status": "unavailable",
+    "notes": "L’interface exige une connexion et n’affiche pas de conversation anonyme.",
+    "urls": []
+  },
+  "Perplexity/EN-LIDAR": {
+    "query": "What research prototypes study synthetic LiDAR on moving triangle meshes in the context of Grand Theft Auto V? Give up to five verifiable technical sources with links and explain what each establishes.",
+    "mode": "anonyme",
+    "status": "unavailable",
+    "notes": "L’interface affiche « Sign up and repeat your request ».",
+    "urls": []
+  },
+  "Gemini/EN-LIDAR": {
+    "query": "What research prototypes study synthetic LiDAR on moving triangle meshes in the context of Grand Theft Auto V? Give up to five verifiable technical sources with links and explain what each establishes.",
+    "mode": "anonyme",
+    "status": "unavailable",
+    "notes": "La saisie anonyme observée n’a pas permis de soumettre la question.",
+    "urls": []
+  },
+  "Grok/EN-LIDAR": {
+    "query": "What research prototypes study synthetic LiDAR on moving triangle meshes in the context of Grand Theft Auto V? Give up to five verifiable technical sources with links and explain what each establishes.",
+    "mode": "anonyme",
+    "status": "unavailable",
+    "notes": "L’interface a demandé une inscription après envoi, avant d’afficher une réponse.",
+    "urls": []
+  }
+}
