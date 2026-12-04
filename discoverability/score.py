@@ -11,7 +11,7 @@ from urllib.parse import urlsplit
 
 
 GITHUB_PATH = "/martzloffeyden-hub/rage-lidar-lab"
-PAGES = "https://martzloffeyden-hub.github.io/RAGE-LiDAR-Lab/"
+PUBLIC_SITE = "https://rage-lidar-lab.martzloffeyden.chatgpt.site/"
 BAND = {"web": 10, "assistant": None}
 
 
@@ -27,7 +27,7 @@ def under(url, root):
 
 
 def official(url, project_sites):
-    return any(under(url, root) for root in ("https://github.com" + GITHUB_PATH, PAGES, *project_sites))
+    return any(under(url, root) for root in ("https://github.com" + GITHUB_PATH, PUBLIC_SITE, *project_sites))
 
 
 def validate(row, ids):

@@ -31,3 +31,5 @@ python discoverability/score.py discoverability/baseline-2026-12-04.jsonl
 Le script calcule le taux de présence dans les dix premiers résultats organiques et le rang réciproque moyen à dix, avec un rang réciproque nul en cas d’absence. Pour les assistants, il compte les mentions, liens officiels et citations étayées. Les exécutions indisponibles restent visibles dans les effectifs et sortent des dénominateurs de classement. Pour un autre hébergement officiel confirmé, passer `--site URL`. Garder les contrôles nominaux hors de ce fichier de score.
 
 Sources et interprétation du premier relevé dans [l’audit du 4 décembre](AUDIT-2026-12-04.md) et [le journal de référence](baseline-sources-2026-12-04.json).
+
+Le fichier [post-publication-2026-12-04.jsonl](post-publication-2026-12-04.jsonl) contient les premiers contrôles directs sur des moteurs. Les modes et périodes sont conservés dans le fichier pour éviter d’attribuer à la publication des écarts dus aux services de collecte.
