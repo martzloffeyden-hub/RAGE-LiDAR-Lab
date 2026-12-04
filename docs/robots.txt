@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://rage-lidar-lab.martzloffeyden.chatgpt.site/sitemap.xml

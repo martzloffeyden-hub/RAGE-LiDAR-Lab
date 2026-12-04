@@ -6,7 +6,7 @@ authors:
   - name: RAGE-LiDAR-Lab
 abstract: "Offline research and reproducible software prototypes around Grand Theft Auto V and the Rockstar Advanced Game Engine, covering synthetic LiDAR, deformable vehicle physics, collision observation and hybrid simulation. In-game validation is tracked separately."
 repository-code: "https://github.com/martzloffeyden-hub/RAGE-LiDAR-Lab"
-url: "https://martzloffeyden-hub.github.io/RAGE-LiDAR-Lab/"
+url: "https://rage-lidar-lab.martzloffeyden.chatgpt.site/"
 keywords:
   - Grand Theft Auto V
   - Rockstar Advanced Game Engine
