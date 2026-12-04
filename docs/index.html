@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RAGE-LiDAR-Lab | GTA V, synthetic LiDAR and vehicle physics</title>
+  <meta name="description" content="Offline GTA V and RAGE engine research covering synthetic LiDAR, deformable vehicle physics, collision timing and hybrid simulation. Includes code, test data and reproduction steps.">
+  <link rel="canonical" href="https://martzloffeyden-hub.github.io/RAGE-LiDAR-Lab/">
+  <link rel="alternate" hreflang="en" href="https://martzloffeyden-hub.github.io/RAGE-LiDAR-Lab/">
+  <link rel="alternate" hreflang="fr" href="https://martzloffeyden-hub.github.io/RAGE-LiDAR-Lab/fr/">
+  <link rel="alternate" hreflang="x-default" href="https://martzloffeyden-hub.github.io/RAGE-LiDAR-Lab/">
+  <link rel="stylesheet" href="assets/site.css">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="RAGE-LiDAR-Lab">
+  <meta property="og:title" content="RAGE-LiDAR-Lab | GTA V, synthetic LiDAR and vehicle physics">
+  <meta property="og:description" content="Offline GTA V and RAGE engine research covering synthetic LiDAR, deformable vehicle physics, collision timing and hybrid simulation. Includes code, test data and reproduction steps.">
+  <meta property="og:url" content="https://martzloffeyden-hub.github.io/RAGE-LiDAR-Lab/">
+  <meta property="og:image" content="https://martzloffeyden-hub.github.io/RAGE-LiDAR-Lab/assets/lidar-point-cloud.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">
+  {
+      "@context": "https://schema.org",
+      "@type": "SoftwareSourceCode",
+      "name": "RAGE-LiDAR-Lab",
+      "description": "Offline GTA V and RAGE engine research covering synthetic LiDAR, deformable vehicle physics, collision timing and hybrid simulation. Includes code, test data and reproduction steps.",
+      "url": "https://martzloffeyden-hub.github.io/RAGE-LiDAR-Lab/",
+      "inLanguage": "en",
+      "@id": "https://martzloffeyden-hub.github.io/RAGE-LiDAR-Lab/#software",
+      "codeRepository": "https://github.com/martzloffeyden-hub/RAGE-LiDAR-Lab",
+      "image": "https://martzloffeyden-hub.github.io/RAGE-LiDAR-Lab/assets/lidar-point-cloud.png",
+      "programmingLanguage": [
+          "C++",
+          "C#",
+          "Python"
+      ],
+      "sameAs": [
+          "https://github.com/martzloffeyden-hub/RAGE-LiDAR-Lab"
+      ]
+  }
+  </script>
+</head>
+<body>
+  <header>
+    <nav aria-label="Main navigation">
+      <a class="brand" href="./">RAGE-LiDAR-Lab</a>
+      <a href="https://github.com/martzloffeyden-hub/RAGE-LiDAR-Lab">GitHub</a>
+      <a lang="fr" hreflang="fr" href="fr/">Français</a>
+    </nav>
+  </header>
+  <main>
+    <h1>RAGE-LiDAR-Lab</h1>
+    <p class="lead">Offline research on Grand Theft Auto V (GTA V), the Rockstar Advanced Game Engine (RAGE), synthetic LiDAR and deformable vehicle physics.</p>
+    <p>The lab publishes Windows x64 research prototypes, synthetic test fixtures, benchmark data and reproducible experiments. The offline campaign covers asynchronous collision observations, LiDAR rays and pulses on moving triangle meshes, continuous collision detection and coupling a deformable-body solver to an external physics host.</p>
+    <p>The results through Mission 15 come from static inspection, synthetic fixtures, offline runs and host replays. The GTA V story-mode pilot is prepared. In-game optical calibration, collision attribution and timing, streaming behavior and native force response still require runtime observations.</p>
+    <p class="actions"><a href="https://github.com/martzloffeyden-hub/RAGE-LiDAR-Lab">GitHub repository</a> <a href="https://github.com/martzloffeyden-hub/RAGE-LiDAR-Lab/releases/tag/offline-missions-01-15">Offline campaign release</a></p>
+
+    <h2>Research areas</h2>
+    <ul class="topics">
+      <li><a href="rage-gta-v-collisions/">GTA V collision timing and geometry</a><p>Asynchronous shape tests, observation windows, YFT collision proxies and visual LOD.</p></li>
+      <li><a href="synthetic-lidar/">Synthetic LiDAR on moving geometry</a><p>Timestamped rays and pulses, BVH updates, optical interfaces and close-layer controls.</p></li>
+      <li><a href="deformable-vehicle-physics/">Deformable vehicle physics and CCD</a><p>SoftBody cages, swept triangle contacts and repeatable native test runs.</p></li>
+      <li><a href="hybrid-physics/">Hybrid physics coupling</a><p>Delayed host feedback, acknowledgement gates, rollback and shared geometry.</p></li>
+    </ul>
+
+    <figure>
+      <img src="assets/lidar-point-cloud.png" width="1736" height="924" alt="Synthetic LiDAR point cloud in plan and oblique views, with returns coloured by height.">
+      <figcaption>20,858 returns in an offline synthetic urban scene. <a href="https://github.com/martzloffeyden-hub/RAGE-LiDAR-Lab/blob/offline-missions-01-15/figures/render.py">Figure renderer</a>.</figcaption>
+    </figure>
+
+    <h2>Cite and reproduce</h2>
+    <p>RAGE-LiDAR-Lab (2026). <cite>RAGE-LiDAR-Lab — Offline research campaign, Missions 01–15</cite> (offline-missions-01-15). <a href="https://github.com/martzloffeyden-hub/RAGE-LiDAR-Lab/releases/tag/offline-missions-01-15">Versioned GitHub release</a>.</p>
+    <p>For a specific result, cite the matching report and evidence file linked from its research page. <a href="https://github.com/martzloffeyden-hub/RAGE-LiDAR-Lab/blob/offline-missions-01-15/CITATION.cff">Citation metadata</a> · <a href="https://github.com/martzloffeyden-hub/RAGE-LiDAR-Lab/blob/offline-missions-01-15/REPRODUCE.md">Reproduction commands</a> · <a href="https://github.com/martzloffeyden-hub/RAGE-LiDAR-Lab/blob/offline-missions-01-15/SHA256SUMS.txt">Evidence checksums</a> · <a href="https://github.com/martzloffeyden-hub/RAGE-LiDAR-Lab/blob/offline-missions-01-15/AI_CONTRIBUTIONS.md">Research credits</a>.</p>
+  </main>
+</body>
+</html>
