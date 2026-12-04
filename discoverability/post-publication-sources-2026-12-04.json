@@ -360,5 +360,15 @@
     "status": "unavailable",
     "notes": "L’interface a demandé une inscription après envoi, avant d’afficher une réponse.",
     "urls": []
+  },
+  "ChatGPT/CTRL-NAME": {
+    "query": "Recherche sur le Web le dépôt GitHub nommé exactement RAGE-LiDAR-Lab. Donne l’URL exacte du dépôt et la source qui permet de la vérifier. Si tu ne peux pas le vérifier, dis-le.",
+    "mode": "Session anonyme. La réponse indique qu’une recherche Web a été effectuée.",
+    "status": "ok",
+    "urls": [
+      "https://github.com/search?q=RAGE-LiDAR-Lab&type=repositories"
+    ],
+    "repository_found": false,
+    "note": "La réponse n’a ni fourni l’URL du dépôt ni cité une source qui l’identifie. Contrôle nominal hors corpus aveugle."
   }
 }
