@@ -1,3 +1,5 @@
 theme: jekyll-theme-minimal
 title: RAGE-LiDAR-Lab
 description: Synthetic LiDAR, deformable vehicle physics and collision measurement inside GTA V and the RAGE engine.
+plugins:
+  - jekyll-sitemap
