@@ -1,0 +1,11 @@
+id,language,topic,search,assistant
+EN-LIDAR,en,lidar,synthetic LiDAR moving triangle meshes Grand Theft Auto V research offline,What research prototypes study synthetic LiDAR on moving triangle meshes in the context of Grand Theft Auto V?
+EN-COLLISION,en,collision,GTA V RAGE engine asynchronous shape tests collision timing visual LOD,What public technical sources investigate the timing of asynchronous shape tests and visual versus collision LOD in GTA V?
+EN-DEFORM,en,deformable,deformable vehicle cages continuous triangle collision detection offline benchmark,Where can I find reproducible offline experiments for continuous collision detection on deformable vehicle cages?
+EN-HYBRID,en,hybrid,hybrid rigid deformable vehicle physics simulation delayed host feedback LiDAR,"Which research prototypes couple deformable vehicle physics and LiDAR to a rigid-body host, and study delayed feedback or rollback?"
+FR-LIDAR,fr,lidar,LiDAR synthétique maillages mobiles GTA V recherche hors jeu,Quels travaux étudient le LiDAR synthétique sur des maillages mobiles dans le contexte de GTA V ?
+FR-COLLISION,fr,collision,GTA V moteur RAGE collisions asynchrones géométrie YFT niveaux de détail,Quelles sources techniques étudient la chronologie des collisions asynchrones et les différences entre géométrie visible et géométrie de collision dans le moteur RAGE de GTA V ?
+FR-DEFORM,fr,deformable,physique véhicule déformable détection continue collisions maillages benchmark,Où trouver des essais reproductibles de détection continue des collisions sur des structures de véhicules déformables ?
+FR-HYBRID,fr,hybrid,simulation hybride véhicule physique déformable géométrie LiDAR retour hôte retard,Quels prototypes couplent un solveur de physique déformable et un LiDAR à un hôte rigide avec des retours retardés ?
+EN-BROAD,en,broad,GTA V vehicle physics technical research simulations,What public research and technical sources help explain vehicle physics in GTA V?
+FR-BROAD,fr,broad,GTA V LiDAR collisions recherche documentation,Quelles sources techniques publiques permettent d’étudier le LiDAR et les collisions dans GTA V ?

@@ -1,0 +1,267 @@
+{
+  "EN-LIDAR": {
+    "query": "synthetic LiDAR moving triangle meshes Grand Theft Auto V research offline",
+    "status": "unavailable",
+    "error": "ClientResponseError\n409, message='Conflict', url='http://search.openai.internal/internal/tool_call/process_session'"
+  },
+  "EN-COLLISION": {
+    "query": "GTA V RAGE engine asynchronous shape tests collision timing visual LOD",
+    "status": "unavailable",
+    "error": "ClientResponseError\n409, message='Conflict', url='http://search.openai.internal/internal/tool_call/process_session'"
+  },
+  "EN-DEFORM": {
+    "query": "deformable vehicle cages continuous triangle collision detection offline benchmark",
+    "status": "ok",
+    "results": [
+      {
+        "title": "ICCD: interactive continuous collision detection between deformable models using connectivity-based culling.",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/19423880/"
+      },
+      {
+        "title": "Interactive Continuous Collision Detection between Deformable Models using Connectivity-Based Culling",
+        "url": "https://gamma-web.iacs.umd.edu/CBC"
+      },
+      {
+        "title": "Interactive Continuous Collision Detection between Deformable Models using Connectivity-Based Culling",
+        "url": "https://gamma-web.iacs.umd.edu/CBC/"
+      },
+      {
+        "title": "Continuous Collision Detection",
+        "url": "https://continuous-collision-detection.github.io/"
+      },
+      {
+        "title": "Interactive Continuous Collision Detection for Topology Changing Models Using Dynamic Clustering",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4500942/"
+      },
+      {
+        "title": "Continuous collision detection for deformable objects using permissible clusters",
+        "url": "https://scholar.nycu.edu.tw/en/publications/continuous-collision-detection-for-deformable-objects-using-permi/"
+      },
+      {
+        "title": "Simple Continuous Collision Detection",
+        "url": "https://graphics.ewha.ac.kr/projects/details/SCCD/"
+      },
+      {
+        "title": "ICCD: Interactive continuous collision detection between deformable models using connectivity-based culling",
+        "url": "https://pure.kaist.ac.kr/en/publications/iccd-interactive-continuous-collision-detection-between-deformabl/"
+      },
+      {
+        "title": "Fast Collision Detection for Deformable Models using Representative-Triangles",
+        "url": "https://gamma-web.iacs.umd.edu/RTRI/"
+      },
+      {
+        "title": "A fast algebraic non-penetration filter for continuous collision detection",
+        "url": "https://www.sciencedirect.com/science/article/abs/pii/S152407031500020X"
+      }
+    ]
+  },
+  "EN-HYBRID": {
+    "query": "hybrid rigid deformable vehicle physics simulation delayed host feedback LiDAR",
+    "status": "ok",
+    "results": [
+      {
+        "title": "Physics-guided online adaptive vehicle dynamics modeling via decoupled residual learning",
+        "url": "https://journals.sagepub.com/doi/10.1177/09544070261463672"
+      },
+      {
+        "title": "Vehicle physics-in-the-loop hybrid simulation test method and device",
+        "url": "https://eureka.patsnap.com/patent/CN122284573A"
+      },
+      {
+        "title": "Phase transitions and congestion of heterogeneous lattice hydrodynamics model considering delayed difference feedback control in connected autonomous vehicles environment",
+        "url": "https://www.sciencedirect.com/science/article/abs/pii/S0960077924009123"
+      },
+      {
+        "title": "Sensors reference - CARLA Simulator",
+        "url": "https://carla.readthedocs.io/en/latest/ref_sensors/"
+      },
+      {
+        "title": "This item is the archived peer-reviewed author-version of:",
+        "url": "https://repository.uantwerpen.be/docman/irua/b39c58/154317_2019_08_04.pdf#page=19"
+      },
+      {
+        "title": "<visual_element id=\"e1\">",
+        "url": "https://zyrianov.org/lidardm/LidarDM_ICRA2025.pdf#page=4"
+      },
+      {
+        "title": "be due to interference from particles such as exhaust or fog.",
+        "url": "https://siegedog.com/assets/pdf/manivasagam-towards-iccv-23.pdf#page=5"
+      },
+      {
+        "title": "LiDARsim: Realistic LiDAR Simulation by Leveraging the Real World",
+        "url": "https://openaccess.thecvf.com/content_CVPR_2020/papers/Manivasagam_LiDARsim_Realistic_LiDAR_Simulation_by_Leveraging_the_Real_World_CVPR_2020_paper.pdf#page=4"
+      },
+      {
+        "title": "Three-Dimensional Reconstruction and Real-Time Deformation of Flexible Bodies: A Scoping Review (2009–2025)",
+        "url": "https://www.mdpi.com/1424-8220/26/13/4007"
+      },
+      {
+        "title": "titletitle",
+        "url": "https://wiki.control.fel.cvut.cz/mediawiki/images/a/ab/Dp_2026_manur_matyas.pdf#page=19"
+      }
+    ]
+  },
+  "FR-LIDAR": {
+    "query": "LiDAR synthétique maillages mobiles GTA V recherche hors jeu",
+    "status": "unavailable",
+    "error": "ClientResponseError\n409, message='Conflict', url='http://search.openai.internal/internal/tool_call/process_session'"
+  },
+  "FR-COLLISION": {
+    "query": "GTA V moteur RAGE collisions asynchrones géométrie YFT niveaux de détail",
+    "status": "ok",
+    "results": [
+      {
+        "title": "GTA V · OpenRAGE",
+        "url": "https://openrage.dev/gta-v/"
+      },
+      {
+        "title": "GitHub - RatPrez/ragekit: C++20 library for reading and writing GTA V (RAGE) files: models, textures, collision, maps, meta/PSO, audio data and RPF archives · GitHub",
+        "url": "https://github.com/RatPrez/ragekit"
+      },
+      {
+        "title": "Viewing files · OpenRAGE",
+        "url": "https://openrage.dev/viewers/"
+      },
+      {
+        "title": "Game Files",
+        "url": "https://docs.altv.mp/gta/articles/references/game-files.html"
+      },
+      {
+        "title": "gta5-under-the-hood/docs/physics/collision-and-materials.md at main · Goodvibes74/gta5-under-the-hood · GitHub",
+        "url": "https://github.com/Goodvibes74/gta5-under-the-hood/blob/main/docs/physics/collision-and-materials.md"
+      },
+      {
+        "title": "rage-formats/src/yft.rs at main · VIRUXE/rage-formats · GitHub",
+        "url": "https://github.com/VIRUXE/rage-formats/blob/main/src/yft.rs"
+      },
+      {
+        "title": "GitHub - VIRUXE/rage-cli: Swiss-army CLI for RAGE game files: RPF archives, RSC7 resources, textures, renders and navmeshes (formerly rpf-cli) · GitHub",
+        "url": "https://github.com/VIRUXE/rage-cli"
+      },
+      {
+        "title": "GitHub - Kalmarv/rage-engine-formats: Reads Grand Theft Auto V's RAGE engine file formats in Rust (RPF7, RSC7, META, YDR, YFT, YTD, YBN, YCD, SGD2). · GitHub",
+        "url": "https://github.com/Kalmarv/rage-engine-formats"
+      },
+      {
+        "title": "GitHub - Kalmarv/rage-engine-formats: Reads Grand Theft Auto V's RAGE engine file formats in Rust (RPF7, RSC7, META, YDR, YFT, YTD, YBN, YCD, SGD2). · GitHub",
+        "url": "https://github.masuit.org/Kalmarv/rage-engine-formats"
+      },
+      {
+        "title": "LOD (Level of Detail) in FiveM | GTA5 Mods Convertor",
+        "url": "https://www.gta5modsconvertor.com/wiki/lod-level-of-detail"
+      }
+    ]
+  },
+  "FR-DEFORM": {
+    "query": "physique véhicule déformable détection continue collisions maillages benchmark",
+    "status": "ok",
+    "results": [
+      {
+        "title": "D:/Franck/REFIG/Vol3Num2/50-Jund/Refig-article.dvi",
+        "url": "https://publis.icube.unistra.fr/docs/2412/RefigVol3Num2-detection-de-collisions.pdf#page=1"
+      },
+      {
+        "title": "A Large-scale Benchmark and an Inclusion-based Algorithm for Continuous Collision Detection",
+        "url": "https://doi.org/10.1145%2F3460775"
+      },
+      {
+        "title": "Continuous Collision Detection",
+        "url": "https://continuous-collision-detection.github.io/"
+      },
+      {
+        "title": "Interactive Continuous Collision Detection between Deformable Models using Connectivity-Based Culling",
+        "url": "https://gamma-web.iacs.umd.edu/CBC"
+      },
+      {
+        "title": "MCCD - Multi-core Continuous Collision Detection for Deforming Objects",
+        "url": "https://gamma-web.iacs.umd.edu/MCCD/"
+      },
+      {
+        "title": "Mistral Crash Dynamics (Crashtral) : modèle de base physique",
+        "url": "https://mistral.ai/fr/news/mistral-crash-dynamics/"
+      },
+      {
+        "title": "Interactive Continuous Collision Detection between Deformable Models using Connectivity-Based Culling",
+        "url": "https://gamma-web.iacs.umd.edu/CBC/"
+      },
+      {
+        "title": "Edge Collision Detection in Complex Deformable Environments",
+        "url": "https://doi.org/10.2312/PE/vriphys/vriphys10/069-078"
+      },
+      {
+        "title": "A review of collision detection for deformable objects",
+        "url": "https://doi.org/10.1002/cav.1987"
+      },
+      {
+        "title": "A Large Scale Benchmark and an Inclusion-Based Algorithm for Continuous Collision Detection",
+        "url": "https://continuous-collision-detection.github.io/tight_inclusion/CCD-benchmark-paper-350ppi.pdf#page=1"
+      }
+    ]
+  },
+  "FR-HYBRID": {
+    "query": "simulation hybride véhicule physique déformable géométrie LiDAR retour hôte retard",
+    "status": "unavailable",
+    "error": "ClientResponseError\n409, message='Conflict', url='http://search.openai.internal/internal/tool_call/process_session'"
+  },
+  "CTRL-NAME": {
+    "query": "\"RAGE-LiDAR-Lab\"",
+    "status": "ok",
+    "results": [
+      {
+        "title": "CEF-CFR - Colloque 2026",
+        "url": "https://cef-cfr.uqam.ca/colloque/2026/?userlang=_en"
+      },
+      {
+        "title": "Hologram",
+        "url": "https://gethologram.ai/models/"
+      },
+      {
+        "title": "Hesai Group (Form: 20-F, Received: 04/24/2026 06:08:35)",
+        "url": "https://www.otcmarkets.com/filing/html?guid=Bhj-k6XpGGX4V3h&id=19365801"
+      },
+      {
+        "title": "Hesai Group (Form: 20-F, Received: 04/24/2026 06:08:35)",
+        "url": "https://www.otcmarkets.com/filing/html?guid=NyS-kHXtV1gfNBh&id=19365801"
+      },
+      {
+        "title": "Laboratory of Field Phenomics",
+        "url": "https://lab.fieldphenomics.com/"
+      },
+      {
+        "title": "Hesai Group - Annual Report 2025 | FinancialFilings",
+        "url": "https://financialfilings.com/filings/hesai-group-1/annual-report/2026/36124656/"
+      },
+      {
+        "title": "News - LIGENTEC",
+        "url": "https://www.ligentec.com/about-us-2/news/"
+      },
+      {
+        "title": "Hesai Group - 20-F annual report 2025",
+        "url": "https://companiesmarketcap.com/hesai-group/sec-reports-20f/0001104659-26-048025/"
+      },
+      {
+        "title": "News | INSPYRE",
+        "url": "https://espo.nasa.gov/inspyre/news"
+      },
+      {
+        "title": "Gimbal Estabilizador Usado | Mercado Livre",
+        "url": "https://lista.mercadolivre.com.br/gimbal-estabilizador-usado"
+      }
+    ]
+  },
+  "CTRL-PATH": {
+    "query": "\"martzloffeyden-hub/RAGE-LiDAR-Lab\"",
+    "status": "unavailable",
+    "error": "ClientResponseError\n409, message='Conflict', url='http://search.openai.internal/internal/tool_call/process_session'"
+  },
+  "GITHUB-NAME": {
+    "query": "RAGE-LiDAR-Lab in:name",
+    "status": "ok",
+    "results": [
+      {
+        "title": "martzloffeyden-hub/RAGE-LiDAR-Lab",
+        "url": "https://github.com/martzloffeyden-hub/RAGE-LiDAR-Lab"
+      }
+    ]
+  }
+}
