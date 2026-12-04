@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hybrid rigid and deformable physics simulation | RAGE-LiDAR-Lab</title>
+  <meta name="description" content="Offline hybrid simulation with an external rigid-body host, SoftBody, LiDAR, delayed feedback, rollback and separate optical and collision geometry.">
+  <link rel="canonical" href="https://martzloffeyden-hub.github.io/RAGE-LiDAR-Lab/hybrid-physics/">
+  <link rel="stylesheet" href="../assets/site.css">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="RAGE-LiDAR-Lab">
+  <meta property="og:title" content="Hybrid rigid and deformable physics simulation | RAGE-LiDAR-Lab">
+  <meta property="og:description" content="Offline hybrid simulation with an external rigid-body host, SoftBody, LiDAR, delayed feedback, rollback and separate optical and collision geometry.">
+  <meta property="og:url" content="https://martzloffeyden-hub.github.io/RAGE-LiDAR-Lab/hybrid-physics/">
+  <meta property="og:image" content="https://martzloffeyden-hub.github.io/RAGE-LiDAR-Lab/assets/lidar-point-cloud.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">
+  {
+      "@context": "https://schema.org",
+      "@type": "WebPage",
+      "name": "Hybrid rigid and deformable physics simulation | RAGE-LiDAR-Lab",
+      "description": "Offline hybrid simulation with an external rigid-body host, SoftBody, LiDAR, delayed feedback, rollback and separate optical and collision geometry.",
+      "url": "https://martzloffeyden-hub.github.io/RAGE-LiDAR-Lab/hybrid-physics/",
+      "inLanguage": "en",
+      "about": {
+          "@id": "https://martzloffeyden-hub.github.io/RAGE-LiDAR-Lab/#software"
+      }
+  }
+  </script>
+</head>
+<body>
+  <header>
+    <nav aria-label="Main navigation">
+      <a class="brand" href="../">RAGE-LiDAR-Lab</a>
+      <a href="https://github.com/martzloffeyden-hub/RAGE-LiDAR-Lab">GitHub</a>
+      <a lang="fr" hreflang="fr" href="../fr/">Français</a>
+    </nav>
+  </header>
+  <main>
+    <h1>Hybrid rigid and deformable physics simulation</h1>
+    <p class="lead">The hybrid prototype connects a native deformable-body simulation and synthetic LiDAR to a simulated external host. The experiments study delayed impulses, collision ownership and the committed geometry visible to the sensor.</p>
+    <h2>Delay, acknowledgement and rollback</h2>
+    <p>The two-mass control measures unstable full-gain corrections under delayed feedback. The project tests a single in-flight batch on the same model. Mission 13 exercises a host acknowledgement gate against stale and changed evidence in offline controls. A host whose side effects are uncertain needs reconciliation before the next commit. <a href="https://github.com/martzloffeyden-hub/RAGE-LiDAR-Lab/blob/offline-missions-01-15/HYBRID.md">Coupling model</a> · <a href="https://github.com/martzloffeyden-hub/RAGE-LiDAR-Lab/blob/offline-missions-01-15/hybrid/evidence/exchange-latency.csv">Delay sweep</a> · <a href="https://github.com/martzloffeyden-hub/RAGE-LiDAR-Lab/blob/offline-missions-01-15/continuation/campaign-11-15/mission-13.md">Acknowledgement tests</a>.</p>
+    <h2>Optical and physical geometry</h2>
+    <p>The exchange publishes optical and collision geometry together for the same committed frame while keeping their surfaces distinct. In Mission 14’s synthetic SoftBody witness, the checks report 4.020 m optical and 3.965 m collision. They also exercise rollback after failed collision staging and pinned readers. <a href="https://github.com/martzloffeyden-hub/RAGE-LiDAR-Lab/blob/offline-missions-01-15/continuation/campaign-11-15/mission-14.md">Geometry exchange results</a> · <a href="https://github.com/martzloffeyden-hub/RAGE-LiDAR-Lab/blob/offline-missions-01-15/continuation/campaign-11-15/evidence/geometry.log">Verification log</a>.</p>
+    <h2>RAGE integration status</h2>
+    <p>Contact authority, effective mass and timing of a live RAGE host remain runtime questions. The staged story-mode pilot defines native, observational and hybrid comparison arms. <a href="https://github.com/martzloffeyden-hub/RAGE-LiDAR-Lab/blob/offline-missions-01-15/continuation/campaign-11-15/mission-15.md">Runtime validation protocol</a>.</p>
+  </main>
+</body>
+</html>
