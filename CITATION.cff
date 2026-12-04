@@ -2,8 +2,10 @@ cff-version: 1.2.0
 message: "If you use this work, cite the software and the specific report or evidence file at the version you used."
 title: RAGE-LiDAR-Lab
 type: software
+license: MIT
 authors:
-  - name: RAGE-LiDAR-Lab
+  - name: martzloffeyden-hub
+    alias: RAGE-LiDAR-Lab
 abstract: "Offline research and reproducible software prototypes around Grand Theft Auto V and the Rockstar Advanced Game Engine, covering synthetic LiDAR, deformable vehicle physics, collision observation and hybrid simulation. In-game validation is tracked separately."
 repository-code: "https://github.com/martzloffeyden-hub/RAGE-LiDAR-Lab"
 url: "https://github.com/martzloffeyden-hub/RAGE-LiDAR-Lab"
