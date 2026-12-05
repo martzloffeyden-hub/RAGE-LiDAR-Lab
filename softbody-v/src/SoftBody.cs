@@ -742,6 +742,8 @@ namespace SoftBodyV
             costLogMax = Math.Max(costLogMax, ms);
             costLogSum += ms; costLogN++;
             stats[0] = enabled ? 1 : 0;
+            // Autorite sur la tole : quand la cage creuse les bosses, RealCrashV ne creuse pas les siennes (pas de cumul).
+            AppDomain.CurrentDomain.SetData("SoftBody.DentAuthority", enabled && S.Cage.Enabled && S.Dents);
             stats[1] = tracks.Count;
             stats[2] = bodies.Count;
             stats[4] = impacts;
@@ -772,6 +774,7 @@ namespace SoftBodyV
         private void OnAborted(object sender, EventArgs e)
         {
             try { RestoreAll(); } catch (Exception) { }
+            AppDomain.CurrentDomain.SetData("SoftBody.DentAuthority", false);
             Log("Arrete : carrosseries remises a neuf");
         }
 

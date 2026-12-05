@@ -58,6 +58,10 @@ To remove it, delete the two files. Settings live in `SoftBody.ini` and use a de
 
 Mod cost: median ~0.09 ms per frame. The p95 is 0.66–0.91 ms during the second of denting after a crash, and the worst frame is 2.4 ms.
 
+## Coexisting with other crash mods
+
+While its cage dents the sheet metal, SoftBody V publishes `SoftBody.DentAuthority = true` in the shared AppDomain (`AppDomain.CurrentDomain.SetData`). A crash mod that also calls `SET_VEHICLE_DAMAGE` should skip its own dents while that flag is set, otherwise both mods push the same panels. Measured at 50 km/h with RealCrashV: 69 cm at one corner without the rule, 46 cm with it (SoftBody alone: 41–45 cm). Switching SoftBody off with Ctrl+Alt+S clears the flag.
+
 ## Limits
 
 - One cage template (saloon profile) is stretched to each model's bounding box.
