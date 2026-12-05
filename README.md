@@ -4,18 +4,51 @@
 
 **A game engine is easy to render and hard to measure.** This lab turns Grand Theft Auto V (GTA V) and the Rockstar Advanced Game Engine (RAGE) into a reproducible test bench: synthetic LiDAR on moving triangle meshes, deformable vehicle physics, continuous collision detection, and hybrid coupling to a simulated physics host. Every result below is tied to a fixture, a test and a data file you can rerun offline on Windows x64.
 
-The repository includes original synthetic fixtures, source code and benchmark data. The GTA V story-mode pilot is staged for future runtime measurements. See [Evidence status](#evidence-status) for the scope of the offline findings.
+The repository includes original synthetic fixtures, source code and benchmark data. **On December 5, 2026 the story-mode pilot ran inside GTA V**: an automated Python-driven bench measured shape tests, pose timing, impulses, streaming, bone poses and native deformation in the live engine. [In-game results](in-game/README.md). Those measurements power **SoftBody V 2**, a playable BeamNG-style crash mod shipped in this repository. See [Evidence status](#evidence-status) for the scope of each finding.
 
 - **Research guides** · [GTA V and RAGE collision evidence](RAGE.md) · [Synthetic LiDAR](lidar/LIDAR.md) · [Deformable vehicle physics](softbody/SOFTBODY.md) · [Hybrid simulation](HYBRID.md)
 - **Cite and measure** · [Versioned offline campaign](https://github.com/martzloffeyden-hub/RAGE-LiDAR-Lab/releases/tag/offline-missions-01-15) · [Citation metadata](CITATION.cff) · [GitHub discoverability audit and benchmark](discoverability/README.md)
 
+- **Play** · [SoftBody V 2: BeamNG-style crashes for GTA V](softbody-v/README.md) · [Download SoftBody.dll](softbody-v/release/SoftBody.dll) · [SoftBody.ini](softbody-v/release/SoftBody.ini)
+- **Measured in game** · [December 5 in-game validation](in-game/README.md) · [Per-run reports](in-game/results/) · [In-game bench source](in-game/bench/)
 - **Get started** · [Download the complete lab (ZIP)](https://github.com/martzloffeyden-hub/RAGE-LiDAR-Lab/archive/refs/heads/main.zip) · [Playable counterpart: GTA-LIDAR](https://github.com/martzloffeyden-hub/GTA-LIDAR) · [Run it on Windows](#run-the-lab) · [Verify the build](#reproduce-offline)
 - **Explore** · [Latest results](#latest-results) · [Figures](#visual-results) · [Benchmarks and data files](#benchmarks-and-data) · [Mission reports](#research-missions)
 - **Inspect** · [Code and technical guides](#code-and-documentation) · [Evidence and limits](#evidence-status) · [Changelog](CHANGELOG.md)
 
+## SoftBody V 2 · BeamNG-style crashes in GTA V
+
+Each car gets a node-beam cage (63 nodes, 238 beams) at its first crash. A crash replays as a virtual crash of that cage, calibrated on Campbell's crush law (~55 cm at 56 km/h into a rigid wall). The cage then drives the car's parts, its sheet metal and its glass, latches and hinges. GTA keeps its collisions and the player is never harmed.
+
+| Crash in game (Blista into a frozen container) | 15 km/h | 30 km/h | 50 km/h |
+|---|---|---|---|
+| Cage front crush | 1.8 cm | 21 cm | 41 cm |
+| Front bumper pushed back | 0.5 cm | 12 cm | 31 cm |
+| Sheet metal depth (GTA alone at 50 km/h: 8–11 cm) | 3.9 cm | up to 57 cm | 45 cm |
+| Breakage | none | none | windscreen, bonnet latch |
+
+**Install:** copy [SoftBody.dll](softbody-v/release/SoftBody.dll) and [SoftBody.ini](softbody-v/release/SoftBody.ini) into `Grand Theft Auto V\scripts\` (ScriptHookVDotNet 3), then press Ctrl+Alt+S in story mode. [Full guide, settings and limits](softbody-v/README.md) · [Source](softbody-v/src/)
+
 ## Latest results
 
-Missions 11–15 close the offline campaign on December 4, 2026. The next investigation begins with measurements from the prepared story-mode pilot.
+### In-game validation · December 5, 2026
+
+The staged pilot ran in GTA V Legacy 1.0.3889.0 (story mode, offline, ScriptHookVDotNet 3.7). A C# agent executes protocols frame by frame; Python drives it, analyses the raw data and records a verdict per hypothesis.
+
+| Result measured in the live engine | Evidence |
+| --- | --- |
+| One script tick is exactly one RAGE frame (599/599). Game time and host clock agree within 1.2 ms. | [E0](in-game/README.md#measured-in-game) |
+| The async shape-test reserve holds **10 requests in flight**. A request is ready exactly one frame later and destroyed if not read then. Sync probes are refused when the reserve is full. | [E1](in-game/README.md#measured-in-game) |
+| Probes see the pose read in the same tick (**no pose lag**, 682/682). A miss writes only the hit flag. | [E2](in-game/README.md#measured-in-game) |
+| Native impulse gives **Δv = J/m** with handling mass, but **gain 0.5 when the frame lasts ≤ 1/60 s**. Doubling J fixes it (80/80). | [E3, E3b](in-game/README.md#measured-in-game) |
+| Static collision is streamed only within **400–700 m**. | [E4](in-game/README.md#measured-in-game) |
+| A bone pose moves one vehicle instance's rendering and persists. `SET_VEHICLE_DAMAGE` depth depends only on **damage × radius** (cap 27.3 cm). | [E5, E8](in-game/README.md#measured-in-game) |
+| The revised LiDAR V passes its 18-step in-game autotest. SoftBody V 1 and 2 are verified on controlled crashes. | [E6, E7, E9](in-game/README.md#measured-in-game) |
+
+[All in-game findings, open questions and consequences](in-game/README.md)
+
+### Offline campaign close · December 4, 2026
+
+Missions 11–15 closed the offline campaign and staged the story-mode pilot that ran on December 5.
 
 | Result | Evidence |
 | --- | --- |
@@ -111,6 +144,8 @@ Open the reports, measured data and counterexamples directly from this table.
 | RAGE analysis | [Collision-window solver](continuation/missions-01-05/time/collision_runs.py) · [Exact mesh audit](continuation/mission-06/rage/mesh_junctions.py) · [Near-coplanar audit](continuation/mission-07/rage/near_audit.py) · [RAGE guide](RAGE.md) |
 | Interop and suspension | [Interop probe](bridge/InteropProbe.cs) · [Quarter-car model](suspension/quarter_car.cpp) · [Integration guide](INTEGRATION.md) |
 | Convoy | [Native chain model](towing/tow_chain.cpp) · [Convoy report](towing/TOWING.md) |
+| In-game bench | [Python driver](in-game/bench/ragelab.py) · [Protocols](in-game/bench/ragelab/experiments.py) · [C# agent](in-game/bench/agent/Agent.cs) · [In-game guide](in-game/README.md) |
+| SoftBody V 2 (playable mod) | [Cage solver](softbody-v/src/CageRules.cs) · [Core solver](softbody-v/src/SoftBodyRules.cs) · [Game script](softbody-v/src/SoftBody.cs) · [Tests](softbody-v/tests/SoftBodyTests.cs) · [Mod guide](softbody-v/README.md) |
 
 ## Related work
 
@@ -128,7 +163,8 @@ The point is not to replace them. It is to give a reader the numbers behind a cl
 
 - **Confirmed offline.** The cold-scan and revision replays, conforming-seam controls, discrete collision inference and verified export aggregates are scoped to their recorded inputs. The corrected decimal geometry totals use [17 distinct geometries](continuation/mission-07/rage/GEOMETRY.md#distinct-geometries-and-corrected-mission-06-counts).
 - **Experimental.** The world-plane and tolerant-interface variants expose opposite errors on coincident and genuinely separate surfaces. The most tolerant variant merges 24,472 of the 108,392 exact two-interface rays in the sweep. [Tolerant collector experiments](continuation/mission-07/seams/SEAMS.md) · [Certified collector and remaining counterexamples](continuation/revision-2026-12-03/README.md#limits-and-next-measurements)
-- **Deferred in GTA V.** Collision attribution, execution timing, observed run lengths of errors and optical calibration still need runtime measurements. [Validation plan](GTA_VALIDATION.md)
+- **Measured in GTA V (December 5, 2026).** Shape-test admission and latency, pose timing, impulse units and the frame-time anomaly, streamed collision range, per-instance bone poses, native deformation and the LiDAR V autotest. [In-game results](in-game/README.md)
+- **Still open in GTA V.** The consumer that held one async slot early in the session, impulse gain above 33 ms frames, streaming focus, the city collision radius and whether collision follows a bone pose. Optical calibration still needs a dedicated capture. [Validation plan](GTA_VALIDATION.md)
 
 ## Reproduce offline
 
@@ -159,6 +195,6 @@ In five pairs from the clean source build, the median of the frame p95 for 16 ca
 
 </details>
 
-Blender, Sollumz, Ghidra and a separately acquired ScriptHookVDotNet reference are optional for the corresponding [RAGE and integration checks](RAGE.md). The offline verification driver runs lab-built executables. All validation during this research was offline. The [story-mode validation plan](GTA_VALIDATION.md) lists the outstanding runtime questions.
+Blender, Sollumz, Ghidra and a separately acquired ScriptHookVDotNet reference are optional for the corresponding [RAGE and integration checks](RAGE.md). The offline verification driver runs lab-built executables. The offline checks above run without the game. The in-game bench needs GTA V Legacy in story mode with ScriptHookV and ScriptHookVDotNet 3. [In-game guide](in-game/README.md) · [Story-mode validation plan](GTA_VALIDATION.md)
 
 [Step-by-step reproduction](REPRODUCE.md) · [File checksums](SHA256SUMS.txt) · [Research credits](AI_CONTRIBUTIONS.md)

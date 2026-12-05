@@ -1,0 +1,14 @@
+{
+  "name": "reproduction-2026-12-05",
+  "experiences": [
+    {"name": "horloge", "reps": 1},
+    {"name": "admission", "reps": 3, "params": {"site": "lsia"}},
+    {"name": "admission", "reps": 3, "params": {"site": "city", "arms": ["rafale64", "dix_par_tick_sans_lecture", "dix_par_tick_lecture", "sync_lus_64", "sync_non_lus_20", "sync_apres_plein"]}},
+    {"name": "age_pose", "reps": 1, "params": {"targets": ["voiture", "conteneur"]}},
+    {"name": "impulsion", "reps": 1},
+    {"name": "impulsion_fps", "reps": 1},
+    {"name": "impulsion_fps", "reps": 1, "params": {"compensate": true}},
+    {"name": "portee_collision", "reps": 1, "params": {"sites": ["desert"], "ticks": 450}},
+    {"name": "verite_portee", "reps": 1, "params": {"site": "desert"}}
+  ]
+}

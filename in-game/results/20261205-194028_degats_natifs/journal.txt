@@ -1,0 +1,7 @@
+19:40:29 scene  ok (0 ticks, 104 ms)
+19:40:30 teleport  ok (46 ticks, 1351 ms)
+19:40:30 scene  ok (0 ticks, 127 ms)
+19:40:44 [H8.1] La profondeur de deformation croit avec le degat de SET_VEHICLE_DAMAGE -> CONFIRMEE
+19:40:44 [H8.2] Avec DeformationDamageMultiplier = 0, SET_VEHICLE_DAMAGE ne deforme plus (le multiplicateur s'applique) -> CONFIRMEE
+19:40:44 delete  ok (0 ticks, 102 ms)
+19:40:44 scene  ok (0 ticks, 106 ms)

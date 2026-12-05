@@ -1,0 +1,7 @@
+19:43:35 scene  ok (0 ticks, 123 ms)
+19:43:37 teleport  ok (46 ticks, 1391 ms)
+19:43:37 scene  ok (0 ticks, 60 ms)
+19:43:59 [H8.0] SET_VEHICLE_DAMAGE deforme un vehicule immobile neuf (>= 1 cm lu par GET_VEHICLE_DEFORMATION_AT_POS) -> CONFIRMEE
+19:43:59 [H8.1] La profondeur de deformation croit avec le degat de SET_VEHICLE_DAMAGE -> NON TRANCHEE
+19:43:59 delete  ok (0 ticks, 84 ms)
+19:43:59 scene  ok (0 ticks, 112 ms)

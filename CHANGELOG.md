@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-05 — In-game validation and SoftBody V 2
+
+- Ran the story-mode pilot inside GTA V with an automated bench: a C# agent driven from Python, frame-by-frame protocols and recorded verdicts. [In-game results](in-game/README.md)
+- Measured the async shape-test reserve, pose timing, impulse units and the 1/60 s gain anomaly, the streamed collision range, per-instance bone poses and the `SET_VEHICLE_DAMAGE` response law.
+- Published SoftBody V 2, a playable BeamNG-style crash mod. It uses a node-beam cage calibrated on Campbell's crush law and drives bones, sheet-metal dents and breakage. It ships with 67 offline checks and in-game verification. [Mod guide](softbody-v/README.md)
+
 ## 2026-12-04 — Missions 11–15
 
 - Added clock-qualified paired shape-test logging and a trace reducer with explicit snapshot ambiguity.

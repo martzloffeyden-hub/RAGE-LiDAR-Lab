@@ -1,0 +1,106 @@
+{
+  "experience": "horloge",
+  "dossier": "<lab>/in-game\\resultats\\20261205-151853_horloge",
+  "hypotheses": [
+    {
+      "id": "H0.1",
+      "enonce": "Un tick de script SHVDN correspond exactement a une image RAGE (Game.FrameCount +1 par tick)",
+      "verdict": "CONFIRMEE",
+      "preuves": {
+        "ticks": 599,
+        "increments": [
+          {
+            "1": 599
+          }
+        ]
+      },
+      "portee": "en jeu"
+    }
+  ],
+  "mesures": {
+    "horloge": [
+      {
+        "ticks": 600,
+        "frames_per_tick": {
+          "1": 599
+        },
+        "frame_eq_native": true,
+        "host_ms": {
+          "n": 599,
+          "min": 16.2308,
+          "max": 59.305099999999996,
+          "mean": 34.35049115191987,
+          "p50": 34.1545,
+          "p95": 45.29637,
+          "p99": 52.56858999999997
+        },
+        "game_ms": {
+          "n": 599,
+          "min": 17.0,
+          "max": 63.0,
+          "mean": 34.425709515859765,
+          "p50": 34.0,
+          "p95": 46.0,
+          "p99": 56.0
+        },
+        "last_frame_time_ms": {
+          "n": 600,
+          "min": 17.3044,
+          "max": 62.95140000000001,
+          "mean": 34.423113070166664,
+          "p50": 34.225750000000005,
+          "p95": 45.98530011499998,
+          "p99": 56.03136899999999
+        },
+        "game_vs_host_ms_median_abs": 1.1991000000000014
+      }
+    ],
+    "duree_s": 21.08180284500122
+  },
+  "appels": [
+    {
+      "cmd": "clock",
+      "args": {
+        "ticks": 600,
+        "tag": "clock_0"
+      },
+      "ticks": 600,
+      "wall_ms": 20664.3617,
+      "start_frame": 5393,
+      "end_frame": 5993,
+      "local_dir": "20261205T141853Z_80333298_clock_0",
+      "result_keys": [
+        "local_dir",
+        "rows",
+        "run_dir"
+      ]
+    },
+    {
+      "cmd": "delete",
+      "args": {},
+      "ticks": 0,
+      "wall_ms": 5.270300000000001,
+      "start_frame": 5999,
+      "end_frame": 5999,
+      "result_keys": [
+        "deleted"
+      ]
+    },
+    {
+      "cmd": "scene",
+      "args": {
+        "lock": false
+      },
+      "ticks": 0,
+      "wall_ms": 9.4296,
+      "start_frame": 6003,
+      "end_frame": 6003,
+      "result_keys": [
+        "clock",
+        "lock",
+        "weather"
+      ]
+    }
+  ],
+  "notes": []
+}

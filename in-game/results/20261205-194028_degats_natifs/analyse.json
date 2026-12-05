@@ -1,0 +1,707 @@
+{
+  "experience": "degats_natifs",
+  "dossier": "<lab>/in-game\\resultats\\20261205-194028_degats_natifs",
+  "hypotheses": [
+    {
+      "id": "H8.1",
+      "enonce": "La profondeur de deformation croit avec le degat de SET_VEHICLE_DAMAGE",
+      "verdict": "CONFIRMEE",
+      "preuves": [
+        [
+          25.0,
+          0.0
+        ],
+        [
+          50.0,
+          0.0
+        ],
+        [
+          100.0,
+          0.0
+        ],
+        [
+          200.0,
+          0.0
+        ],
+        [
+          400.0,
+          0.0
+        ],
+        [
+          800.0,
+          0.0
+        ],
+        [
+          1600.0,
+          0.0005
+        ]
+      ],
+      "portee": "en jeu"
+    },
+    {
+      "id": "H8.2",
+      "enonce": "Avec DeformationDamageMultiplier = 0, SET_VEHICLE_DAMAGE ne deforme plus (le multiplicateur s'applique)",
+      "verdict": "CONFIRMEE",
+      "preuves": {
+        "max_m": 0.0,
+        "point_max": [
+          -0.7,
+          2.09,
+          -0.57
+        ],
+        "vecteur_max": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "points_1cm": 0,
+        "points": 196,
+        "au_point_m": 0.0,
+        "rayon_empreinte_m": 0.0,
+        "op": 14,
+        "degat": 400.0,
+        "rayon": 0.6,
+        "point": [
+          0.0,
+          2.0,
+          0.0
+        ],
+        "focus": true,
+        "mult": 0.0,
+        "mult_modele": 1.4,
+        "repetitions": 1,
+        "sante_caisse": [
+          1000.0,
+          1000.0
+        ]
+      },
+      "portee": "en jeu"
+    }
+  ],
+  "mesures": {
+    "degats_natifs": [
+      {
+        "max_m": 0.0,
+        "point_max": [
+          -0.7,
+          2.09,
+          -0.57
+        ],
+        "vecteur_max": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "points_1cm": 0,
+        "points": 196,
+        "au_point_m": 0.0,
+        "rayon_empreinte_m": 0.0,
+        "op": 0,
+        "degat": 25.0,
+        "rayon": 0.6,
+        "point": [
+          0.0,
+          2.0,
+          0.0
+        ],
+        "focus": true,
+        "mult": 1.4,
+        "mult_modele": 1.4,
+        "repetitions": 1,
+        "sante_caisse": [
+          1000.0,
+          1000.0
+        ]
+      },
+      {
+        "max_m": 0.0,
+        "point_max": [
+          -0.7,
+          2.09,
+          -0.57
+        ],
+        "vecteur_max": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "points_1cm": 0,
+        "points": 196,
+        "au_point_m": 0.0,
+        "rayon_empreinte_m": 0.0,
+        "op": 1,
+        "degat": 50.0,
+        "rayon": 0.6,
+        "point": [
+          0.0,
+          2.0,
+          0.0
+        ],
+        "focus": true,
+        "mult": 1.4,
+        "mult_modele": 1.4,
+        "repetitions": 1,
+        "sante_caisse": [
+          1000.0,
+          1000.0
+        ]
+      },
+      {
+        "max_m": 0.0,
+        "point_max": [
+          -0.7,
+          2.09,
+          -0.57
+        ],
+        "vecteur_max": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "points_1cm": 0,
+        "points": 196,
+        "au_point_m": 0.0,
+        "rayon_empreinte_m": 0.0,
+        "op": 2,
+        "degat": 100.0,
+        "rayon": 0.6,
+        "point": [
+          0.0,
+          2.0,
+          0.0
+        ],
+        "focus": true,
+        "mult": 1.4,
+        "mult_modele": 1.4,
+        "repetitions": 1,
+        "sante_caisse": [
+          1000.0,
+          1000.0
+        ]
+      },
+      {
+        "max_m": 0.0,
+        "point_max": [
+          -0.7,
+          2.09,
+          -0.57
+        ],
+        "vecteur_max": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "points_1cm": 0,
+        "points": 196,
+        "au_point_m": 0.0,
+        "rayon_empreinte_m": 0.0,
+        "op": 3,
+        "degat": 200.0,
+        "rayon": 0.6,
+        "point": [
+          0.0,
+          2.0,
+          0.0
+        ],
+        "focus": true,
+        "mult": 1.4,
+        "mult_modele": 1.4,
+        "repetitions": 1,
+        "sante_caisse": [
+          1000.0,
+          1000.0
+        ]
+      },
+      {
+        "max_m": 0.0,
+        "point_max": [
+          -0.7,
+          2.09,
+          -0.57
+        ],
+        "vecteur_max": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "points_1cm": 0,
+        "points": 196,
+        "au_point_m": 0.0,
+        "rayon_empreinte_m": 0.0,
+        "op": 4,
+        "degat": 400.0,
+        "rayon": 0.6,
+        "point": [
+          0.0,
+          2.0,
+          0.0
+        ],
+        "focus": true,
+        "mult": 1.4,
+        "mult_modele": 1.4,
+        "repetitions": 1,
+        "sante_caisse": [
+          1000.0,
+          1000.0
+        ]
+      },
+      {
+        "max_m": 0.0,
+        "point_max": [
+          -0.7,
+          2.09,
+          -0.57
+        ],
+        "vecteur_max": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "points_1cm": 0,
+        "points": 196,
+        "au_point_m": 0.0,
+        "rayon_empreinte_m": 0.0,
+        "op": 5,
+        "degat": 800.0,
+        "rayon": 0.6,
+        "point": [
+          0.0,
+          2.0,
+          0.0
+        ],
+        "focus": true,
+        "mult": 1.4,
+        "mult_modele": 1.4,
+        "repetitions": 1,
+        "sante_caisse": [
+          1000.0,
+          1000.0
+        ]
+      },
+      {
+        "max_m": 0.0005,
+        "point_max": [
+          -0.0,
+          2.09,
+          0.13
+        ],
+        "vecteur_max": [
+          0.0,
+          -0.0005,
+          0.0
+        ],
+        "points_1cm": 0,
+        "points": 196,
+        "au_point_m": 0.0005,
+        "rayon_empreinte_m": 0.15,
+        "op": 6,
+        "degat": 1600.0,
+        "rayon": 0.6,
+        "point": [
+          0.0,
+          2.0,
+          0.0
+        ],
+        "focus": true,
+        "mult": 1.4,
+        "mult_modele": 1.4,
+        "repetitions": 1,
+        "sante_caisse": [
+          1000.0,
+          1000.0
+        ]
+      },
+      {
+        "max_m": 0.0,
+        "point_max": [
+          -0.7,
+          2.09,
+          -0.57
+        ],
+        "vecteur_max": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "points_1cm": 0,
+        "points": 196,
+        "au_point_m": 0.0,
+        "rayon_empreinte_m": 0.0,
+        "op": 7,
+        "degat": 400.0,
+        "rayon": 0.3,
+        "point": [
+          0.0,
+          2.0,
+          0.0
+        ],
+        "focus": true,
+        "mult": 1.4,
+        "mult_modele": 1.4,
+        "repetitions": 1,
+        "sante_caisse": [
+          1000.0,
+          1000.0
+        ]
+      },
+      {
+        "max_m": 0.0,
+        "point_max": [
+          -0.7,
+          2.09,
+          -0.57
+        ],
+        "vecteur_max": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "points_1cm": 0,
+        "points": 196,
+        "au_point_m": 0.0,
+        "rayon_empreinte_m": 0.0,
+        "op": 8,
+        "degat": 400.0,
+        "rayon": 1.2,
+        "point": [
+          0.0,
+          2.0,
+          0.0
+        ],
+        "focus": true,
+        "mult": 1.4,
+        "mult_modele": 1.4,
+        "repetitions": 1,
+        "sante_caisse": [
+          1000.0,
+          1000.0
+        ]
+      },
+      {
+        "max_m": 0.0,
+        "point_max": [
+          -0.7,
+          2.09,
+          -0.57
+        ],
+        "vecteur_max": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "points_1cm": 0,
+        "points": 196,
+        "au_point_m": 0.0,
+        "rayon_empreinte_m": 0.0,
+        "op": 9,
+        "degat": 400.0,
+        "rayon": 0.6,
+        "point": [
+          0.0,
+          1.4,
+          0.6
+        ],
+        "focus": true,
+        "mult": 1.4,
+        "mult_modele": 1.4,
+        "repetitions": 1,
+        "sante_caisse": [
+          1000.0,
+          1000.0
+        ]
+      },
+      {
+        "max_m": 0.0,
+        "point_max": [
+          -0.7,
+          2.09,
+          -0.57
+        ],
+        "vecteur_max": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "points_1cm": 0,
+        "points": 196,
+        "au_point_m": 0.0,
+        "rayon_empreinte_m": 0.0,
+        "op": 10,
+        "degat": 400.0,
+        "rayon": 0.6,
+        "point": [
+          -0.9,
+          0.3,
+          0.2
+        ],
+        "focus": true,
+        "mult": 1.4,
+        "mult_modele": 1.4,
+        "repetitions": 1,
+        "sante_caisse": [
+          1000.0,
+          1000.0
+        ]
+      },
+      {
+        "max_m": 0.0,
+        "point_max": [
+          -0.7,
+          2.09,
+          -0.57
+        ],
+        "vecteur_max": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "points_1cm": 0,
+        "points": 196,
+        "au_point_m": 0.0,
+        "rayon_empreinte_m": 0.0,
+        "op": 11,
+        "degat": 400.0,
+        "rayon": 0.6,
+        "point": [
+          0.0,
+          -0.3,
+          1.0
+        ],
+        "focus": true,
+        "mult": 1.4,
+        "mult_modele": 1.4,
+        "repetitions": 1,
+        "sante_caisse": [
+          1000.0,
+          1000.0
+        ]
+      },
+      {
+        "max_m": 0.0,
+        "point_max": [
+          -0.7,
+          2.09,
+          -0.57
+        ],
+        "vecteur_max": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "points_1cm": 0,
+        "points": 196,
+        "au_point_m": 0.0,
+        "rayon_empreinte_m": 0.0,
+        "op": 12,
+        "degat": 400.0,
+        "rayon": 0.6,
+        "point": [
+          0.0,
+          2.0,
+          0.0
+        ],
+        "focus": false,
+        "mult": 1.4,
+        "mult_modele": 1.4,
+        "repetitions": 1,
+        "sante_caisse": [
+          1000.0,
+          1000.0
+        ]
+      },
+      {
+        "max_m": 0.0,
+        "point_max": [
+          -0.7,
+          2.09,
+          -0.57
+        ],
+        "vecteur_max": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "points_1cm": 0,
+        "points": 196,
+        "au_point_m": 0.0,
+        "rayon_empreinte_m": 0.0,
+        "op": 13,
+        "degat": 200.0,
+        "rayon": 0.6,
+        "point": [
+          0.0,
+          2.0,
+          0.0
+        ],
+        "focus": true,
+        "mult": 1.4,
+        "mult_modele": 1.4,
+        "repetitions": 2,
+        "sante_caisse": [
+          1000.0,
+          1000.0
+        ]
+      },
+      {
+        "max_m": 0.0,
+        "point_max": [
+          -0.7,
+          2.09,
+          -0.57
+        ],
+        "vecteur_max": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "points_1cm": 0,
+        "points": 196,
+        "au_point_m": 0.0,
+        "rayon_empreinte_m": 0.0,
+        "op": 14,
+        "degat": 400.0,
+        "rayon": 0.6,
+        "point": [
+          0.0,
+          2.0,
+          0.0
+        ],
+        "focus": true,
+        "mult": 0.0,
+        "mult_modele": 1.4,
+        "repetitions": 1,
+        "sante_caisse": [
+          1000.0,
+          1000.0
+        ]
+      },
+      {
+        "max_m": 0.0,
+        "point_max": [
+          -0.7,
+          2.09,
+          -0.57
+        ],
+        "vecteur_max": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "points_1cm": 0,
+        "points": 196,
+        "au_point_m": 0.0,
+        "rayon_empreinte_m": 0.0,
+        "op": 15,
+        "degat": 400.0,
+        "rayon": 0.6,
+        "point": [
+          0.0,
+          2.0,
+          0.0
+        ],
+        "focus": true,
+        "mult": 1.0,
+        "mult_modele": 1.4,
+        "repetitions": 1,
+        "sante_caisse": [
+          1000.0,
+          1000.0
+        ]
+      }
+    ],
+    "duree_s": 15.550294637680054
+  },
+  "appels": [
+    {
+      "cmd": "scene",
+      "args": {
+        "lock": true,
+        "population_off": true,
+        "wanted_off": true,
+        "invincible": true,
+        "weather": "EXTRASUNNY"
+      },
+      "ticks": 0,
+      "wall_ms": 11.9115,
+      "start_frame": 54785,
+      "end_frame": 54785,
+      "result_keys": [
+        "clock",
+        "lock",
+        "weather"
+      ]
+    },
+    {
+      "cmd": "teleport",
+      "args": {
+        "pos": [
+          -1450.0,
+          -2900.0,
+          13.9
+        ],
+        "heading": 0.0,
+        "timeout_ticks": 1200,
+        "settle_ticks": 30,
+        "snap_ground": true
+      },
+      "ticks": 46,
+      "wall_ms": 1208.1522,
+      "start_frame": 54789,
+      "end_frame": 54835,
+      "result_keys": [
+        "collision_tick",
+        "ground_found",
+        "ground_z",
+        "player",
+        "scene_tick"
+      ]
+    },
+    {
+      "cmd": "scene",
+      "args": {
+        "clear_radius": 150.0,
+        "clear_at": [
+          -1450,
+          -2900,
+          14.944438934326172
+        ]
+      },
+      "ticks": 0,
+      "wall_ms": 0.3531,
+      "start_frame": 54839,
+      "end_frame": 54839,
+      "result_keys": [
+        "clock",
+        "lock",
+        "weather"
+      ]
+    },
+    {
+      "cmd": "delete",
+      "args": {},
+      "ticks": 0,
+      "wall_ms": 3.4399,
+      "start_frame": 55368,
+      "end_frame": 55368,
+      "result_keys": [
+        "deleted"
+      ]
+    },
+    {
+      "cmd": "scene",
+      "args": {
+        "lock": false
+      },
+      "ticks": 0,
+      "wall_ms": 1.3125,
+      "start_frame": 55372,
+      "end_frame": 55372,
+      "result_keys": [
+        "clock",
+        "lock",
+        "weather"
+      ]
+    }
+  ],
+  "notes": []
+}

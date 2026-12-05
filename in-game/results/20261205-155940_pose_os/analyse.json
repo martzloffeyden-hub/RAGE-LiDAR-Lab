@@ -1,0 +1,173 @@
+{
+  "experience": "pose_os",
+  "dossier": "<lab>/in-game\\resultats\\20261205-155940_pose_os",
+  "hypotheses": [
+    {
+      "id": "H5.1",
+      "enonce": "Une pose d'os (PoseMatrix) posee sur un vehicule ne modifie pas son jumeau du meme modele (effet par instance)",
+      "verdict": "CONFIRMEE",
+      "portee": "en jeu",
+      "preuves": {
+        "capot_veh0_m43": "0.107 -> 0.557 (+0.45 m)",
+        "veh1_m43": "0.107 constant",
+        "ticks": "150 par phase, 2 modes"
+      }
+    },
+    {
+      "id": "H5.2",
+      "enonce": "La pose persiste sans etre reappliquee a chaque image (mode 'once')",
+      "verdict": "CONFIRMEE",
+      "portee": "en jeu",
+      "preuves": {
+        "mode_once_m43_phase_posee": "0.557 sur 150/150 ticks"
+      }
+    },
+    {
+      "id": "H5.3",
+      "enonce": "Le rendu suit la pose de l'os, uniquement sur le vehicule pose, et revient a l'identique a la remise en etat",
+      "verdict": "CONFIRMEE",
+      "portee": "en jeu (captures d'ecran)",
+      "preuves": {
+        "pixels_modifies_>40_vehicule_pose": [
+          17282,
+          17295
+        ],
+        "vehicule_jumeau_mode_once": 43,
+        "apres_remise_en_etat": [
+          11,
+          8
+        ]
+      }
+    },
+    {
+      "id": "H5.4",
+      "enonce": "La collision suit la pose de l'os",
+      "verdict": "NON TRANCHEE",
+      "portee": "en jeu",
+      "preuves": {
+        "impacts_rayons_verticaux": "z = 13.919 identique dans les 3 phases sur les deux vehicules (450/450)",
+        "limite": "les rayons semblent toucher le bas de caisse et non le dessus du capot : geometrie de sonde a refaire"
+      }
+    }
+  ],
+  "mesures": {
+    "pose_os": {
+      "every_tick": [
+        {
+          "dir": "<lab>/in-game\\resultats\\20261205-155940_pose_os\\raw\\20261205T145944Z_82780594_bonnet_every_tick_r0",
+          "shots": {
+            "baseline": "<lab>/in-game\\resultats\\20261205-155940_pose_os\\bonnet_every_tick_r0_baseline.png",
+            "posed": "<lab>/in-game\\resultats\\20261205-155940_pose_os\\bonnet_every_tick_r0_posed.png",
+            "restored": "<lab>/in-game\\resultats\\20261205-155940_pose_os\\bonnet_every_tick_r0_restored.png"
+          },
+          "bone_index": 1
+        }
+      ],
+      "once": [
+        {
+          "dir": "<lab>/in-game\\resultats\\20261205-155940_pose_os\\raw\\20261205T150001Z_82780595_bonnet_once_r0",
+          "shots": {
+            "restored": "<lab>/in-game\\resultats\\20261205-155940_pose_os\\bonnet_once_r0_restored.png",
+            "baseline": "<lab>/in-game\\resultats\\20261205-155940_pose_os\\bonnet_once_r0_baseline.png",
+            "posed": "<lab>/in-game\\resultats\\20261205-155940_pose_os\\bonnet_once_r0_posed.png"
+          },
+          "bone_index": 1
+        }
+      ]
+    },
+    "duree_s": 35.96527600288391
+  },
+  "appels": [
+    {
+      "cmd": "scene",
+      "args": {
+        "lock": true,
+        "population_off": true,
+        "wanted_off": true,
+        "invincible": true,
+        "weather": "EXTRASUNNY"
+      },
+      "ticks": 0,
+      "wall_ms": 0.083,
+      "start_frame": 83282,
+      "end_frame": 83282,
+      "result_keys": [
+        "clock",
+        "lock",
+        "weather"
+      ]
+    },
+    {
+      "cmd": "teleport",
+      "args": {
+        "pos": [
+          -1450.0,
+          -2900.0,
+          13.9
+        ],
+        "heading": 0.0,
+        "timeout_ticks": 1200,
+        "settle_ticks": 30,
+        "snap_ground": true
+      },
+      "ticks": 46,
+      "wall_ms": 1361.855,
+      "start_frame": 83283,
+      "end_frame": 83329,
+      "result_keys": [
+        "collision_tick",
+        "ground_found",
+        "ground_z",
+        "player",
+        "scene_tick"
+      ]
+    },
+    {
+      "cmd": "scene",
+      "args": {
+        "clear_radius": 150.0,
+        "clear_at": [
+          -1450,
+          -2900,
+          14.944438934326172
+        ]
+      },
+      "ticks": 0,
+      "wall_ms": 0.6044,
+      "start_frame": 83331,
+      "end_frame": 83331,
+      "result_keys": [
+        "clock",
+        "lock",
+        "weather"
+      ]
+    },
+    {
+      "cmd": "delete",
+      "args": {},
+      "ticks": 0,
+      "wall_ms": 0.0587,
+      "start_frame": 84366,
+      "end_frame": 84366,
+      "result_keys": [
+        "deleted"
+      ]
+    },
+    {
+      "cmd": "scene",
+      "args": {
+        "lock": false
+      },
+      "ticks": 0,
+      "wall_ms": 0.1522,
+      "start_frame": 84370,
+      "end_frame": 84370,
+      "result_keys": [
+        "clock",
+        "lock",
+        "weather"
+      ]
+    }
+  ],
+  "notes": []
+}

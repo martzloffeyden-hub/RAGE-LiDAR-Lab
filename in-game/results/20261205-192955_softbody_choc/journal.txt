@@ -1,0 +1,15 @@
+19:29:55 scene  ok (0 ticks, 120 ms)
+19:29:56 teleport  ok (46 ticks, 1278 ms)
+19:29:56 scene  ok (0 ticks, 112 ms)
+19:31:02 [H7.1] SoftBody V detecte chaque choc controle (compteur de chocs publie en hausse) -> CONFIRMEE
+19:31:02 [H7.0] Temoin sans mod : le moteur ne deplace pas lui-meme les os de carrosserie (< 5 mm) -> CONFIRMEE
+19:31:02 [H7.2a] Choc frontal : l'avant (pare-chocs AV, capot) se deforme plus que l'arriere et les portes AR -> CONFIRMEE
+19:31:02 [H7.3] La deformation frontale croit avec la vitesse (15 < 30 < 50 km/h) -> CONFIRMEE
+19:31:02 [H7.2b] Choc lateral : les portes du cote heurte (conducteur) se deforment plus que celles de l'autre cote -> CONFIRMEE
+19:31:02 [H7.2c] Choc arriere : pare-chocs AR et coffre du vehicule heurte plus deformes que son avant -> CONFIRMEE
+19:31:02 [H7.4] La deformation tient apres le choc : derive < 1 mm sur les 60 derniers ticks (os ecrases par le jeu rendus au jeu) -> CONFIRMEE
+19:31:02 [H7.7] Deformation plastique visible : le vehicule lance a >= 30 km/h garde au moins 1 cm (ou 1 deg) de deformation -> CONFIRMEE
+19:31:02 [H7.5] Vibration amortie visible : au moins un os oscille (>= 2 changements de sens) apres le choc -> CONFIRMEE
+19:31:02 [H7.6] Budget : cout du mod par image p95 < 0,5 ms et max < 2 ms pendant les chocs -> REFUTEE
+19:31:02 delete  ok (0 ticks, 134 ms)
+19:31:02 scene  ok (0 ticks, 129 ms)

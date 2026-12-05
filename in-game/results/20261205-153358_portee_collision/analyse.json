@@ -1,0 +1,1656 @@
+{
+  "experience": "portee_collision",
+  "dossier": "<lab>/in-game\\resultats\\20261205-153358_portee_collision",
+  "hypotheses": [
+    {
+      "id": "H4.1-city",
+      "enonce": "La collision statique n'est disponible que dans un rayon borne autour du joueur (chaud, joueur au centre)",
+      "verdict": "REFUTEE",
+      "preuves": {
+        "fraction_touchee_par_rayon_m": {
+          "25.0": 1.0,
+          "50.0": 1.0,
+          "100.0": 1.0,
+          "150.0": 1.0,
+          "200.0": 1.0,
+          "250.0": 1.0,
+          "300.0": 1.0,
+          "400.0": 1.0,
+          "500.0": 1.0,
+          "700.0": NaN,
+          "1000.0": NaN,
+          "1500.0": 1.0
+        },
+        "R90_m": 1500.0
+      },
+      "portee": "en jeu"
+    },
+    {
+      "id": "H4.2-city",
+      "enonce": "Apres teleportation, la collision proche (<=100 m) atteint 90 % en moins de 2 s (echantillons de 15 ticks)",
+      "verdict": "CONFIRMEE",
+      "preuves": {
+        "echantillon_90pc_par_rayon (x15 ticks)": {
+          "25.0": 0,
+          "50.0": 0,
+          "100.0": 0,
+          "150.0": 0,
+          "200.0": 0,
+          "250.0": 0,
+          "300.0": 0,
+          "400.0": 0,
+          "500.0": 0,
+          "700.0": null,
+          "1000.0": null,
+          "1500.0": 0
+        },
+        "debut": {
+          "25.0": 16,
+          "50.0": 16,
+          "100.0": 16,
+          "150.0": 16,
+          "200.0": 16,
+          "250.0": 16,
+          "300.0": 16,
+          "400.0": 11,
+          "500.0": 2,
+          "700.0": 0,
+          "1000.0": 0,
+          "1500.0": 1
+        }
+      },
+      "portee": "en jeu"
+    },
+    {
+      "id": "H4.3-city",
+      "enonce": "SET_FOCUS_POS_AND_VEL deplace le centre de streaming de la collision (joueur a l'ecart)",
+      "verdict": "NON TRANCHEE",
+      "preuves": {
+        "focus": {
+          "25.0": 1.0,
+          "50.0": 1.0,
+          "100.0": 1.0,
+          "150.0": 1.0,
+          "200.0": 1.0,
+          "250.0": 1.0,
+          "300.0": 1.0,
+          "400.0": 1.0,
+          "500.0": 1.0,
+          "700.0": NaN,
+          "1000.0": NaN,
+          "1500.0": 1.0
+        },
+        "sans_focus": {
+          "25.0": 1.0,
+          "50.0": 1.0,
+          "100.0": 1.0,
+          "150.0": 1.0,
+          "200.0": 1.0,
+          "250.0": 1.0,
+          "300.0": 1.0,
+          "400.0": 1.0,
+          "500.0": 1.0,
+          "700.0": NaN,
+          "1000.0": NaN,
+          "1500.0": 1.0
+        }
+      },
+      "portee": "en jeu"
+    },
+    {
+      "id": "H4.4-city",
+      "enonce": "GET_GROUND_Z_FOR_3D_COORD reussit exactement la ou un rayon vertical touche (meme collision)",
+      "verdict": "CONFIRMEE",
+      "preuves": {
+        "(sol, rayon) par rayon": {
+          "25.0": [
+            16,
+            16
+          ],
+          "50.0": [
+            16,
+            16
+          ],
+          "100.0": [
+            16,
+            16
+          ],
+          "150.0": [
+            16,
+            16
+          ],
+          "200.0": [
+            16,
+            16
+          ],
+          "250.0": [
+            16,
+            16
+          ],
+          "300.0": [
+            16,
+            16
+          ],
+          "400.0": [
+            11,
+            11
+          ],
+          "500.0": [
+            2,
+            2
+          ],
+          "700.0": [
+            0,
+            0
+          ],
+          "1000.0": [
+            0,
+            0
+          ],
+          "1500.0": [
+            1,
+            1
+          ]
+        }
+      },
+      "portee": "en jeu"
+    },
+    {
+      "id": "H4.1-desert",
+      "enonce": "La collision statique n'est disponible que dans un rayon borne autour du joueur (chaud, joueur au centre)",
+      "verdict": "REFUTEE",
+      "preuves": {
+        "fraction_touchee_par_rayon_m": {
+          "25.0": 1.0,
+          "50.0": 1.0,
+          "100.0": 1.0,
+          "150.0": 1.0,
+          "200.0": 1.0,
+          "250.0": 1.0,
+          "300.0": 1.0,
+          "400.0": 1.0,
+          "500.0": NaN,
+          "700.0": NaN,
+          "1000.0": NaN,
+          "1500.0": NaN
+        },
+        "R90_m": 400.0
+      },
+      "portee": "en jeu"
+    },
+    {
+      "id": "H4.2-desert",
+      "enonce": "Apres teleportation, la collision proche (<=100 m) atteint 90 % en moins de 2 s (echantillons de 15 ticks)",
+      "verdict": "CONFIRMEE",
+      "preuves": {
+        "echantillon_90pc_par_rayon (x15 ticks)": {
+          "25.0": 1,
+          "50.0": 1,
+          "100.0": 1,
+          "150.0": 1,
+          "200.0": 1,
+          "250.0": 1,
+          "300.0": 1,
+          "400.0": 1,
+          "500.0": null,
+          "700.0": null,
+          "1000.0": null,
+          "1500.0": null
+        },
+        "debut": {
+          "25.0": 0,
+          "50.0": 0,
+          "100.0": 0,
+          "150.0": 0,
+          "200.0": 0,
+          "250.0": 0,
+          "300.0": 0,
+          "400.0": 0,
+          "500.0": 0,
+          "700.0": 0,
+          "1000.0": 0,
+          "1500.0": 0
+        }
+      },
+      "portee": "en jeu"
+    },
+    {
+      "id": "H4.3-desert",
+      "enonce": "SET_FOCUS_POS_AND_VEL deplace le centre de streaming de la collision (joueur a l'ecart)",
+      "verdict": "NON TRANCHEE",
+      "preuves": {
+        "focus": {
+          "25.0": 1.0,
+          "50.0": 1.0,
+          "100.0": 1.0,
+          "150.0": 1.0,
+          "200.0": 1.0,
+          "250.0": 1.0,
+          "300.0": 1.0,
+          "400.0": 1.0,
+          "500.0": NaN,
+          "700.0": NaN,
+          "1000.0": NaN,
+          "1500.0": NaN
+        },
+        "sans_focus": {
+          "25.0": 1.0,
+          "50.0": 1.0,
+          "100.0": 1.0,
+          "150.0": 1.0,
+          "200.0": 1.0,
+          "250.0": 1.0,
+          "300.0": 1.0,
+          "400.0": 1.0,
+          "500.0": NaN,
+          "700.0": NaN,
+          "1000.0": NaN,
+          "1500.0": NaN
+        }
+      },
+      "portee": "en jeu"
+    },
+    {
+      "id": "H4.4-desert",
+      "enonce": "GET_GROUND_Z_FOR_3D_COORD reussit exactement la ou un rayon vertical touche (meme collision)",
+      "verdict": "CONFIRMEE",
+      "preuves": {
+        "(sol, rayon) par rayon": {
+          "25.0": [
+            16,
+            16
+          ],
+          "50.0": [
+            16,
+            16
+          ],
+          "100.0": [
+            16,
+            16
+          ],
+          "150.0": [
+            16,
+            16
+          ],
+          "200.0": [
+            9,
+            9
+          ],
+          "250.0": [
+            6,
+            6
+          ],
+          "300.0": [
+            4,
+            4
+          ],
+          "400.0": [
+            1,
+            1
+          ],
+          "500.0": [
+            0,
+            0
+          ],
+          "700.0": [
+            0,
+            0
+          ],
+          "1000.0": [
+            0,
+            0
+          ],
+          "1500.0": [
+            0,
+            0
+          ]
+        }
+      },
+      "portee": "en jeu"
+    }
+  ],
+  "mesures": {
+    "portee_collision_dirs": {
+      "city": [
+        {
+          "froid": "<lab>/in-game\\resultats\\20261205-153358_portee_collision\\raw\\20261205T143403Z_81238037_city_froid_r0",
+          "chaud": "<lab>/in-game\\resultats\\20261205-153358_portee_collision\\raw\\20261205T143414Z_81238038_city_chaud_r0",
+          "focus": "<lab>/in-game\\resultats\\20261205-153358_portee_collision\\raw\\20261205T143419Z_81238042_city_focus_r0",
+          "loin": "<lab>/in-game\\resultats\\20261205-153358_portee_collision\\raw\\20261205T143427Z_81238043_city_loin_r0"
+        }
+      ],
+      "desert": [
+        {
+          "froid": "<lab>/in-game\\resultats\\20261205-153358_portee_collision\\raw\\20261205T143432Z_81238047_desert_froid_r0",
+          "chaud": "<lab>/in-game\\resultats\\20261205-153358_portee_collision\\raw\\20261205T143445Z_81238048_desert_chaud_r0",
+          "focus": "<lab>/in-game\\resultats\\20261205-153358_portee_collision\\raw\\20261205T143451Z_81238052_desert_focus_r0",
+          "loin": "<lab>/in-game\\resultats\\20261205-153358_portee_collision\\raw\\20261205T143459Z_81238053_desert_loin_r0"
+        }
+      ]
+    },
+    "portee_collision": {
+      "city": [
+        {
+          "froid": {
+            "25.0": {
+              "reference": 16,
+              "fin": 16,
+              "debut": 16,
+              "sol_fin": 16,
+              "echantillon_90pc": 0
+            },
+            "50.0": {
+              "reference": 16,
+              "fin": 16,
+              "debut": 16,
+              "sol_fin": 16,
+              "echantillon_90pc": 0
+            },
+            "100.0": {
+              "reference": 16,
+              "fin": 16,
+              "debut": 16,
+              "sol_fin": 16,
+              "echantillon_90pc": 0
+            },
+            "150.0": {
+              "reference": 16,
+              "fin": 16,
+              "debut": 16,
+              "sol_fin": 16,
+              "echantillon_90pc": 0
+            },
+            "200.0": {
+              "reference": 16,
+              "fin": 16,
+              "debut": 16,
+              "sol_fin": 16,
+              "echantillon_90pc": 0
+            },
+            "250.0": {
+              "reference": 16,
+              "fin": 16,
+              "debut": 16,
+              "sol_fin": 16,
+              "echantillon_90pc": 0
+            },
+            "300.0": {
+              "reference": 16,
+              "fin": 16,
+              "debut": 16,
+              "sol_fin": 16,
+              "echantillon_90pc": 0
+            },
+            "400.0": {
+              "reference": 11,
+              "fin": 11,
+              "debut": 11,
+              "sol_fin": 11,
+              "echantillon_90pc": 0
+            },
+            "500.0": {
+              "reference": 2,
+              "fin": 2,
+              "debut": 2,
+              "sol_fin": 2,
+              "echantillon_90pc": 0
+            },
+            "700.0": {
+              "reference": 0,
+              "fin": 0,
+              "debut": 0,
+              "sol_fin": 0,
+              "echantillon_90pc": null
+            },
+            "1000.0": {
+              "reference": 0,
+              "fin": 0,
+              "debut": 0,
+              "sol_fin": 0,
+              "echantillon_90pc": null
+            },
+            "1500.0": {
+              "reference": 1,
+              "fin": 1,
+              "debut": 1,
+              "sol_fin": 1,
+              "echantillon_90pc": 0
+            }
+          },
+          "chaud": {
+            "25.0": {
+              "reference": 16,
+              "fin": 16,
+              "debut": 16,
+              "sol_fin": 16,
+              "echantillon_90pc": 0
+            },
+            "50.0": {
+              "reference": 16,
+              "fin": 16,
+              "debut": 16,
+              "sol_fin": 16,
+              "echantillon_90pc": 0
+            },
+            "100.0": {
+              "reference": 16,
+              "fin": 16,
+              "debut": 16,
+              "sol_fin": 16,
+              "echantillon_90pc": 0
+            },
+            "150.0": {
+              "reference": 16,
+              "fin": 16,
+              "debut": 16,
+              "sol_fin": 16,
+              "echantillon_90pc": 0
+            },
+            "200.0": {
+              "reference": 16,
+              "fin": 16,
+              "debut": 16,
+              "sol_fin": 16,
+              "echantillon_90pc": 0
+            },
+            "250.0": {
+              "reference": 16,
+              "fin": 16,
+              "debut": 16,
+              "sol_fin": 16,
+              "echantillon_90pc": 0
+            },
+            "300.0": {
+              "reference": 16,
+              "fin": 16,
+              "debut": 16,
+              "sol_fin": 16,
+              "echantillon_90pc": 0
+            },
+            "400.0": {
+              "reference": 11,
+              "fin": 11,
+              "debut": 11,
+              "sol_fin": 11,
+              "echantillon_90pc": 0
+            },
+            "500.0": {
+              "reference": 2,
+              "fin": 2,
+              "debut": 2,
+              "sol_fin": 2,
+              "echantillon_90pc": 0
+            },
+            "700.0": {
+              "reference": 0,
+              "fin": 0,
+              "debut": 0,
+              "sol_fin": 0,
+              "echantillon_90pc": null
+            },
+            "1000.0": {
+              "reference": 0,
+              "fin": 0,
+              "debut": 0,
+              "sol_fin": 0,
+              "echantillon_90pc": null
+            },
+            "1500.0": {
+              "reference": 1,
+              "fin": 1,
+              "debut": 1,
+              "sol_fin": 1,
+              "echantillon_90pc": 0
+            }
+          },
+          "focus": {
+            "25.0": {
+              "reference": 16,
+              "fin": 16,
+              "debut": 16,
+              "sol_fin": 16,
+              "echantillon_90pc": 0
+            },
+            "50.0": {
+              "reference": 16,
+              "fin": 16,
+              "debut": 16,
+              "sol_fin": 16,
+              "echantillon_90pc": 0
+            },
+            "100.0": {
+              "reference": 16,
+              "fin": 16,
+              "debut": 16,
+              "sol_fin": 16,
+              "echantillon_90pc": 0
+            },
+            "150.0": {
+              "reference": 16,
+              "fin": 16,
+              "debut": 16,
+              "sol_fin": 16,
+              "echantillon_90pc": 0
+            },
+            "200.0": {
+              "reference": 16,
+              "fin": 16,
+              "debut": 16,
+              "sol_fin": 16,
+              "echantillon_90pc": 0
+            },
+            "250.0": {
+              "reference": 16,
+              "fin": 16,
+              "debut": 16,
+              "sol_fin": 16,
+              "echantillon_90pc": 0
+            },
+            "300.0": {
+              "reference": 16,
+              "fin": 16,
+              "debut": 16,
+              "sol_fin": 16,
+              "echantillon_90pc": 0
+            },
+            "400.0": {
+              "reference": 11,
+              "fin": 11,
+              "debut": 11,
+              "sol_fin": 11,
+              "echantillon_90pc": 0
+            },
+            "500.0": {
+              "reference": 2,
+              "fin": 2,
+              "debut": 2,
+              "sol_fin": 2,
+              "echantillon_90pc": 0
+            },
+            "700.0": {
+              "reference": 0,
+              "fin": 0,
+              "debut": 0,
+              "sol_fin": 0,
+              "echantillon_90pc": null
+            },
+            "1000.0": {
+              "reference": 0,
+              "fin": 0,
+              "debut": 0,
+              "sol_fin": 0,
+              "echantillon_90pc": null
+            },
+            "1500.0": {
+              "reference": 1,
+              "fin": 1,
+              "debut": 1,
+              "sol_fin": 1,
+              "echantillon_90pc": 0
+            }
+          },
+          "loin": {
+            "25.0": {
+              "reference": 16,
+              "fin": 16,
+              "debut": 16,
+              "sol_fin": 16,
+              "echantillon_90pc": 0
+            },
+            "50.0": {
+              "reference": 16,
+              "fin": 16,
+              "debut": 16,
+              "sol_fin": 16,
+              "echantillon_90pc": 0
+            },
+            "100.0": {
+              "reference": 16,
+              "fin": 16,
+              "debut": 16,
+              "sol_fin": 16,
+              "echantillon_90pc": 0
+            },
+            "150.0": {
+              "reference": 16,
+              "fin": 16,
+              "debut": 16,
+              "sol_fin": 16,
+              "echantillon_90pc": 0
+            },
+            "200.0": {
+              "reference": 16,
+              "fin": 16,
+              "debut": 16,
+              "sol_fin": 16,
+              "echantillon_90pc": 0
+            },
+            "250.0": {
+              "reference": 16,
+              "fin": 16,
+              "debut": 16,
+              "sol_fin": 16,
+              "echantillon_90pc": 0
+            },
+            "300.0": {
+              "reference": 16,
+              "fin": 16,
+              "debut": 16,
+              "sol_fin": 16,
+              "echantillon_90pc": 0
+            },
+            "400.0": {
+              "reference": 11,
+              "fin": 11,
+              "debut": 11,
+              "sol_fin": 11,
+              "echantillon_90pc": 0
+            },
+            "500.0": {
+              "reference": 2,
+              "fin": 2,
+              "debut": 2,
+              "sol_fin": 2,
+              "echantillon_90pc": 0
+            },
+            "700.0": {
+              "reference": 0,
+              "fin": 0,
+              "debut": 0,
+              "sol_fin": 0,
+              "echantillon_90pc": null
+            },
+            "1000.0": {
+              "reference": 0,
+              "fin": 0,
+              "debut": 0,
+              "sol_fin": 0,
+              "echantillon_90pc": null
+            },
+            "1500.0": {
+              "reference": 1,
+              "fin": 1,
+              "debut": 1,
+              "sol_fin": 1,
+              "echantillon_90pc": 0
+            }
+          }
+        }
+      ],
+      "desert": [
+        {
+          "froid": {
+            "25.0": {
+              "reference": 16,
+              "fin": 16,
+              "debut": 0,
+              "sol_fin": 16,
+              "echantillon_90pc": 1
+            },
+            "50.0": {
+              "reference": 16,
+              "fin": 16,
+              "debut": 0,
+              "sol_fin": 16,
+              "echantillon_90pc": 1
+            },
+            "100.0": {
+              "reference": 16,
+              "fin": 16,
+              "debut": 0,
+              "sol_fin": 16,
+              "echantillon_90pc": 1
+            },
+            "150.0": {
+              "reference": 16,
+              "fin": 16,
+              "debut": 0,
+              "sol_fin": 16,
+              "echantillon_90pc": 1
+            },
+            "200.0": {
+              "reference": 9,
+              "fin": 9,
+              "debut": 0,
+              "sol_fin": 9,
+              "echantillon_90pc": 1
+            },
+            "250.0": {
+              "reference": 6,
+              "fin": 6,
+              "debut": 0,
+              "sol_fin": 6,
+              "echantillon_90pc": 1
+            },
+            "300.0": {
+              "reference": 4,
+              "fin": 4,
+              "debut": 0,
+              "sol_fin": 4,
+              "echantillon_90pc": 1
+            },
+            "400.0": {
+              "reference": 1,
+              "fin": 1,
+              "debut": 0,
+              "sol_fin": 1,
+              "echantillon_90pc": 1
+            },
+            "500.0": {
+              "reference": 0,
+              "fin": 0,
+              "debut": 0,
+              "sol_fin": 0,
+              "echantillon_90pc": null
+            },
+            "700.0": {
+              "reference": 0,
+              "fin": 0,
+              "debut": 0,
+              "sol_fin": 0,
+              "echantillon_90pc": null
+            },
+            "1000.0": {
+              "reference": 0,
+              "fin": 0,
+              "debut": 0,
+              "sol_fin": 0,
+              "echantillon_90pc": null
+            },
+            "1500.0": {
+              "reference": 0,
+              "fin": 0,
+              "debut": 0,
+              "sol_fin": 0,
+              "echantillon_90pc": null
+            }
+          },
+          "chaud": {
+            "25.0": {
+              "reference": 16,
+              "fin": 16,
+              "debut": 16,
+              "sol_fin": 16,
+              "echantillon_90pc": 0
+            },
+            "50.0": {
+              "reference": 16,
+              "fin": 16,
+              "debut": 16,
+              "sol_fin": 16,
+              "echantillon_90pc": 0
+            },
+            "100.0": {
+              "reference": 16,
+              "fin": 16,
+              "debut": 16,
+              "sol_fin": 16,
+              "echantillon_90pc": 0
+            },
+            "150.0": {
+              "reference": 16,
+              "fin": 16,
+              "debut": 16,
+              "sol_fin": 16,
+              "echantillon_90pc": 0
+            },
+            "200.0": {
+              "reference": 9,
+              "fin": 9,
+              "debut": 9,
+              "sol_fin": 9,
+              "echantillon_90pc": 0
+            },
+            "250.0": {
+              "reference": 6,
+              "fin": 6,
+              "debut": 6,
+              "sol_fin": 6,
+              "echantillon_90pc": 0
+            },
+            "300.0": {
+              "reference": 4,
+              "fin": 4,
+              "debut": 4,
+              "sol_fin": 4,
+              "echantillon_90pc": 0
+            },
+            "400.0": {
+              "reference": 1,
+              "fin": 1,
+              "debut": 1,
+              "sol_fin": 1,
+              "echantillon_90pc": 0
+            },
+            "500.0": {
+              "reference": 0,
+              "fin": 0,
+              "debut": 0,
+              "sol_fin": 0,
+              "echantillon_90pc": null
+            },
+            "700.0": {
+              "reference": 0,
+              "fin": 0,
+              "debut": 0,
+              "sol_fin": 0,
+              "echantillon_90pc": null
+            },
+            "1000.0": {
+              "reference": 0,
+              "fin": 0,
+              "debut": 0,
+              "sol_fin": 0,
+              "echantillon_90pc": null
+            },
+            "1500.0": {
+              "reference": 0,
+              "fin": 0,
+              "debut": 0,
+              "sol_fin": 0,
+              "echantillon_90pc": null
+            }
+          },
+          "focus": {
+            "25.0": {
+              "reference": 16,
+              "fin": 16,
+              "debut": 16,
+              "sol_fin": 16,
+              "echantillon_90pc": 0
+            },
+            "50.0": {
+              "reference": 16,
+              "fin": 16,
+              "debut": 16,
+              "sol_fin": 16,
+              "echantillon_90pc": 0
+            },
+            "100.0": {
+              "reference": 16,
+              "fin": 16,
+              "debut": 16,
+              "sol_fin": 16,
+              "echantillon_90pc": 0
+            },
+            "150.0": {
+              "reference": 16,
+              "fin": 16,
+              "debut": 16,
+              "sol_fin": 16,
+              "echantillon_90pc": 0
+            },
+            "200.0": {
+              "reference": 9,
+              "fin": 9,
+              "debut": 9,
+              "sol_fin": 9,
+              "echantillon_90pc": 0
+            },
+            "250.0": {
+              "reference": 6,
+              "fin": 6,
+              "debut": 6,
+              "sol_fin": 6,
+              "echantillon_90pc": 0
+            },
+            "300.0": {
+              "reference": 4,
+              "fin": 4,
+              "debut": 4,
+              "sol_fin": 4,
+              "echantillon_90pc": 0
+            },
+            "400.0": {
+              "reference": 1,
+              "fin": 1,
+              "debut": 1,
+              "sol_fin": 1,
+              "echantillon_90pc": 0
+            },
+            "500.0": {
+              "reference": 0,
+              "fin": 0,
+              "debut": 0,
+              "sol_fin": 0,
+              "echantillon_90pc": null
+            },
+            "700.0": {
+              "reference": 0,
+              "fin": 0,
+              "debut": 0,
+              "sol_fin": 0,
+              "echantillon_90pc": null
+            },
+            "1000.0": {
+              "reference": 0,
+              "fin": 0,
+              "debut": 0,
+              "sol_fin": 0,
+              "echantillon_90pc": null
+            },
+            "1500.0": {
+              "reference": 0,
+              "fin": 0,
+              "debut": 0,
+              "sol_fin": 0,
+              "echantillon_90pc": null
+            }
+          },
+          "loin": {
+            "25.0": {
+              "reference": 16,
+              "fin": 16,
+              "debut": 16,
+              "sol_fin": 16,
+              "echantillon_90pc": 0
+            },
+            "50.0": {
+              "reference": 16,
+              "fin": 16,
+              "debut": 16,
+              "sol_fin": 16,
+              "echantillon_90pc": 0
+            },
+            "100.0": {
+              "reference": 16,
+              "fin": 16,
+              "debut": 16,
+              "sol_fin": 16,
+              "echantillon_90pc": 0
+            },
+            "150.0": {
+              "reference": 16,
+              "fin": 16,
+              "debut": 16,
+              "sol_fin": 16,
+              "echantillon_90pc": 0
+            },
+            "200.0": {
+              "reference": 9,
+              "fin": 9,
+              "debut": 9,
+              "sol_fin": 9,
+              "echantillon_90pc": 0
+            },
+            "250.0": {
+              "reference": 6,
+              "fin": 6,
+              "debut": 6,
+              "sol_fin": 6,
+              "echantillon_90pc": 0
+            },
+            "300.0": {
+              "reference": 4,
+              "fin": 4,
+              "debut": 4,
+              "sol_fin": 4,
+              "echantillon_90pc": 0
+            },
+            "400.0": {
+              "reference": 1,
+              "fin": 1,
+              "debut": 1,
+              "sol_fin": 1,
+              "echantillon_90pc": 0
+            },
+            "500.0": {
+              "reference": 0,
+              "fin": 0,
+              "debut": 0,
+              "sol_fin": 0,
+              "echantillon_90pc": null
+            },
+            "700.0": {
+              "reference": 0,
+              "fin": 0,
+              "debut": 0,
+              "sol_fin": 0,
+              "echantillon_90pc": null
+            },
+            "1000.0": {
+              "reference": 0,
+              "fin": 0,
+              "debut": 0,
+              "sol_fin": 0,
+              "echantillon_90pc": null
+            },
+            "1500.0": {
+              "reference": 0,
+              "fin": 0,
+              "debut": 0,
+              "sol_fin": 0,
+              "echantillon_90pc": null
+            }
+          }
+        }
+      ]
+    },
+    "duree_s": 66.13794922828674
+  },
+  "appels": [
+    {
+      "cmd": "scene",
+      "args": {
+        "lock": true,
+        "population_off": true,
+        "wanted_off": true,
+        "invincible": true,
+        "weather": "EXTRASUNNY"
+      },
+      "ticks": 0,
+      "wall_ms": 0.0468,
+      "start_frame": 42532,
+      "end_frame": 42532,
+      "result_keys": [
+        "clock",
+        "lock",
+        "weather"
+      ]
+    },
+    {
+      "cmd": "teleport",
+      "args": {
+        "pos": [
+          -200.0,
+          6400.0,
+          31.0
+        ],
+        "heading": 0.0,
+        "timeout_ticks": 1200,
+        "settle_ticks": 30,
+        "snap_ground": true
+      },
+      "ticks": 164,
+      "wall_ms": 4785.6036,
+      "start_frame": 42537,
+      "end_frame": 42701,
+      "result_keys": [
+        "collision_tick",
+        "ground_found",
+        "ground_z",
+        "player",
+        "scene_tick"
+      ]
+    },
+    {
+      "cmd": "scene",
+      "args": {
+        "clear_radius": 150.0,
+        "clear_at": [
+          -200,
+          6400,
+          32.86249923706055
+        ]
+      },
+      "ticks": 0,
+      "wall_ms": 4.0922,
+      "start_frame": 42703,
+      "end_frame": 42703,
+      "result_keys": [
+        "clock",
+        "lock",
+        "weather"
+      ]
+    },
+    {
+      "cmd": "stream_range",
+      "args": {
+        "tag": "city_froid_r0",
+        "center": [
+          195.0,
+          -935.0,
+          30.7
+        ],
+        "radii": [
+          25,
+          50,
+          100,
+          150,
+          200,
+          250,
+          300,
+          400,
+          500,
+          700,
+          1000,
+          1500
+        ],
+        "azimuths": 16,
+        "player_pos": [
+          195.0,
+          -935.0,
+          32.7
+        ],
+        "ticks": 450,
+        "sample_every": 15,
+        "flags": 1
+      },
+      "ticks": 450,
+      "wall_ms": 11098.581100000001,
+      "start_frame": 42704,
+      "end_frame": 43154,
+      "local_dir": "20261205T143403Z_81238037_city_froid_r0",
+      "result_keys": [
+        "local_dir",
+        "rows",
+        "run_dir",
+        "samples"
+      ]
+    },
+    {
+      "cmd": "stream_range",
+      "args": {
+        "tag": "city_chaud_r0",
+        "center": [
+          195.0,
+          -935.0,
+          30.7
+        ],
+        "radii": [
+          25,
+          50,
+          100,
+          150,
+          200,
+          250,
+          300,
+          400,
+          500,
+          700,
+          1000,
+          1500
+        ],
+        "azimuths": 16,
+        "ticks": 120,
+        "sample_every": 30,
+        "flags": 1
+      },
+      "ticks": 120,
+      "wall_ms": 2814.4729,
+      "start_frame": 43158,
+      "end_frame": 43278,
+      "local_dir": "20261205T143414Z_81238038_city_chaud_r0",
+      "result_keys": [
+        "local_dir",
+        "rows",
+        "run_dir",
+        "samples"
+      ]
+    },
+    {
+      "cmd": "scene",
+      "args": {
+        "lock": true,
+        "population_off": true,
+        "wanted_off": true,
+        "invincible": true,
+        "weather": "EXTRASUNNY"
+      },
+      "ticks": 0,
+      "wall_ms": 0.1532,
+      "start_frame": 43283,
+      "end_frame": 43283,
+      "result_keys": [
+        "clock",
+        "lock",
+        "weather"
+      ]
+    },
+    {
+      "cmd": "teleport",
+      "args": {
+        "pos": [
+          -200.0,
+          6400.0,
+          31.0
+        ],
+        "heading": 0.0,
+        "timeout_ticks": 1200,
+        "settle_ticks": 30,
+        "snap_ground": true
+      },
+      "ticks": 56,
+      "wall_ms": 1637.0791000000002,
+      "start_frame": 43286,
+      "end_frame": 43342,
+      "result_keys": [
+        "collision_tick",
+        "ground_found",
+        "ground_z",
+        "player",
+        "scene_tick"
+      ]
+    },
+    {
+      "cmd": "scene",
+      "args": {
+        "clear_radius": 150.0,
+        "clear_at": [
+          -200,
+          6400,
+          32.86249923706055
+        ]
+      },
+      "ticks": 0,
+      "wall_ms": 2.2181,
+      "start_frame": 43345,
+      "end_frame": 43345,
+      "result_keys": [
+        "clock",
+        "lock",
+        "weather"
+      ]
+    },
+    {
+      "cmd": "stream_range",
+      "args": {
+        "tag": "city_focus_r0",
+        "center": [
+          195.0,
+          -935.0,
+          30.7
+        ],
+        "radii": [
+          25,
+          50,
+          100,
+          150,
+          200,
+          250,
+          300,
+          400,
+          500,
+          700,
+          1000,
+          1500
+        ],
+        "azimuths": 16,
+        "focus": [
+          195.0,
+          -935.0,
+          30.7
+        ],
+        "ticks": 450,
+        "sample_every": 15,
+        "flags": 1
+      },
+      "ticks": 450,
+      "wall_ms": 7464.2641,
+      "start_frame": 43349,
+      "end_frame": 43799,
+      "local_dir": "20261205T143419Z_81238042_city_focus_r0",
+      "result_keys": [
+        "local_dir",
+        "rows",
+        "run_dir",
+        "samples"
+      ]
+    },
+    {
+      "cmd": "stream_range",
+      "args": {
+        "tag": "city_loin_r0",
+        "center": [
+          195.0,
+          -935.0,
+          30.7
+        ],
+        "radii": [
+          25,
+          50,
+          100,
+          150,
+          200,
+          250,
+          300,
+          400,
+          500,
+          700,
+          1000,
+          1500
+        ],
+        "azimuths": 16,
+        "ticks": 120,
+        "sample_every": 30,
+        "flags": 1
+      },
+      "ticks": 120,
+      "wall_ms": 3446.0325000000003,
+      "start_frame": 43800,
+      "end_frame": 43920,
+      "local_dir": "20261205T143427Z_81238043_city_loin_r0",
+      "result_keys": [
+        "local_dir",
+        "rows",
+        "run_dir",
+        "samples"
+      ]
+    },
+    {
+      "cmd": "scene",
+      "args": {
+        "lock": true,
+        "population_off": true,
+        "wanted_off": true,
+        "invincible": true,
+        "weather": "EXTRASUNNY"
+      },
+      "ticks": 0,
+      "wall_ms": 0.1942,
+      "start_frame": 43924,
+      "end_frame": 43924,
+      "result_keys": [
+        "clock",
+        "lock",
+        "weather"
+      ]
+    },
+    {
+      "cmd": "teleport",
+      "args": {
+        "pos": [
+          -200.0,
+          6400.0,
+          31.0
+        ],
+        "heading": 0.0,
+        "timeout_ticks": 1200,
+        "settle_ticks": 30,
+        "snap_ground": true
+      },
+      "ticks": 49,
+      "wall_ms": 1472.0148000000002,
+      "start_frame": 43928,
+      "end_frame": 43977,
+      "result_keys": [
+        "collision_tick",
+        "ground_found",
+        "ground_z",
+        "player",
+        "scene_tick"
+      ]
+    },
+    {
+      "cmd": "scene",
+      "args": {
+        "clear_radius": 150.0,
+        "clear_at": [
+          -200,
+          6400,
+          32.86249923706055
+        ]
+      },
+      "ticks": 0,
+      "wall_ms": 6.5609,
+      "start_frame": 43980,
+      "end_frame": 43980,
+      "result_keys": [
+        "clock",
+        "lock",
+        "weather"
+      ]
+    },
+    {
+      "cmd": "stream_range",
+      "args": {
+        "tag": "desert_froid_r0",
+        "center": [
+          1700.0,
+          3300.0,
+          41.0
+        ],
+        "radii": [
+          25,
+          50,
+          100,
+          150,
+          200,
+          250,
+          300,
+          400,
+          500,
+          700,
+          1000,
+          1500
+        ],
+        "azimuths": 16,
+        "player_pos": [
+          1700.0,
+          3300.0,
+          43.0
+        ],
+        "ticks": 450,
+        "sample_every": 15,
+        "flags": 1
+      },
+      "ticks": 450,
+      "wall_ms": 13288.595500000001,
+      "start_frame": 43981,
+      "end_frame": 44431,
+      "local_dir": "20261205T143432Z_81238047_desert_froid_r0",
+      "result_keys": [
+        "local_dir",
+        "rows",
+        "run_dir",
+        "samples"
+      ]
+    },
+    {
+      "cmd": "stream_range",
+      "args": {
+        "tag": "desert_chaud_r0",
+        "center": [
+          1700.0,
+          3300.0,
+          41.0
+        ],
+        "radii": [
+          25,
+          50,
+          100,
+          150,
+          200,
+          250,
+          300,
+          400,
+          500,
+          700,
+          1000,
+          1500
+        ],
+        "azimuths": 16,
+        "ticks": 120,
+        "sample_every": 30,
+        "flags": 1
+      },
+      "ticks": 120,
+      "wall_ms": 3467.88,
+      "start_frame": 44435,
+      "end_frame": 44555,
+      "local_dir": "20261205T143445Z_81238048_desert_chaud_r0",
+      "result_keys": [
+        "local_dir",
+        "rows",
+        "run_dir",
+        "samples"
+      ]
+    },
+    {
+      "cmd": "scene",
+      "args": {
+        "lock": true,
+        "population_off": true,
+        "wanted_off": true,
+        "invincible": true,
+        "weather": "EXTRASUNNY"
+      },
+      "ticks": 0,
+      "wall_ms": 0.14400000000000002,
+      "start_frame": 44559,
+      "end_frame": 44559,
+      "result_keys": [
+        "clock",
+        "lock",
+        "weather"
+      ]
+    },
+    {
+      "cmd": "teleport",
+      "args": {
+        "pos": [
+          -200.0,
+          6400.0,
+          31.0
+        ],
+        "heading": 0.0,
+        "timeout_ticks": 1200,
+        "settle_ticks": 30,
+        "snap_ground": true
+      },
+      "ticks": 55,
+      "wall_ms": 1765.4128,
+      "start_frame": 44564,
+      "end_frame": 44619,
+      "result_keys": [
+        "collision_tick",
+        "ground_found",
+        "ground_z",
+        "player",
+        "scene_tick"
+      ]
+    },
+    {
+      "cmd": "scene",
+      "args": {
+        "clear_radius": 150.0,
+        "clear_at": [
+          -200,
+          6400,
+          32.86249923706055
+        ]
+      },
+      "ticks": 0,
+      "wall_ms": 4.1731,
+      "start_frame": 44621,
+      "end_frame": 44621,
+      "result_keys": [
+        "clock",
+        "lock",
+        "weather"
+      ]
+    },
+    {
+      "cmd": "stream_range",
+      "args": {
+        "tag": "desert_focus_r0",
+        "center": [
+          1700.0,
+          3300.0,
+          41.0
+        ],
+        "radii": [
+          25,
+          50,
+          100,
+          150,
+          200,
+          250,
+          300,
+          400,
+          500,
+          700,
+          1000,
+          1500
+        ],
+        "azimuths": 16,
+        "focus": [
+          1700.0,
+          3300.0,
+          41.0
+        ],
+        "ticks": 450,
+        "sample_every": 15,
+        "flags": 1
+      },
+      "ticks": 450,
+      "wall_ms": 8037.9592,
+      "start_frame": 44625,
+      "end_frame": 45075,
+      "local_dir": "20261205T143451Z_81238052_desert_focus_r0",
+      "result_keys": [
+        "local_dir",
+        "rows",
+        "run_dir",
+        "samples"
+      ]
+    },
+    {
+      "cmd": "stream_range",
+      "args": {
+        "tag": "desert_loin_r0",
+        "center": [
+          1700.0,
+          3300.0,
+          41.0
+        ],
+        "radii": [
+          25,
+          50,
+          100,
+          150,
+          200,
+          250,
+          300,
+          400,
+          500,
+          700,
+          1000,
+          1500
+        ],
+        "azimuths": 16,
+        "ticks": 120,
+        "sample_every": 30,
+        "flags": 1
+      },
+      "ticks": 120,
+      "wall_ms": 3886.8118000000004,
+      "start_frame": 45080,
+      "end_frame": 45200,
+      "local_dir": "20261205T143459Z_81238053_desert_loin_r0",
+      "result_keys": [
+        "local_dir",
+        "rows",
+        "run_dir",
+        "samples"
+      ]
+    },
+    {
+      "cmd": "delete",
+      "args": {},
+      "ticks": 0,
+      "wall_ms": 0.0325,
+      "start_frame": 45219,
+      "end_frame": 45219,
+      "result_keys": [
+        "deleted"
+      ]
+    },
+    {
+      "cmd": "scene",
+      "args": {
+        "lock": false
+      },
+      "ticks": 0,
+      "wall_ms": 0.2167,
+      "start_frame": 45223,
+      "end_frame": 45223,
+      "result_keys": [
+        "clock",
+        "lock",
+        "weather"
+      ]
+    }
+  ],
+  "notes": []
+}

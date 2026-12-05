@@ -1,0 +1,12 @@
+20:15:49 scene  ok (0 ticks, 84 ms)
+20:15:50 teleport  ok (46 ticks, 1233 ms)
+20:15:50 scene  ok (0 ticks, 59 ms)
+20:16:56 [H9.1] Chaque choc controle lance un crash virtuel de la cage, avec sondes d'empreinte -> CONFIRMEE
+20:16:56 [H9.2] Ecrasement avant de la cage croissant et dans la bande de Campbell a 50 km/h (0,25-0,70 m ; contact reel ~44-49 km/h) -> CONFIRMEE
+20:16:56 [H9.3] Tole : deformation lue par GET_VEHICLE_DEFORMATION_AT_POS nettement plus profonde avec le mod (>= 1,5x, >= 15 cm) a 50 km/h -> CONFIRMEE
+20:16:56 [H9.4] Os : le pare-chocs avant recule avec la cage (>= 15 cm a 50 km/h) -> CONFIRMEE
+20:16:56 [H9.5] Casses facon BeamNG a 50 km/h (vitre, serrure ou charniere), aucune a 15 km/h -> CONFIRMEE
+20:16:56 [H9.6] Budget v2 : cout du mod p95 < 0,6 ms et max < 3 ms par image pendant les chocs -> REFUTEE
+20:16:56 [H9.7] La deformation tient apres le choc (derive des pare-chocs et du coffre < 1 mm sur les 60 derniers ticks) -> CONFIRMEE
+20:16:56 delete  ok (0 ticks, 60 ms)
+20:16:56 scene  ok (0 ticks, 63 ms)

@@ -1,0 +1,8 @@
+15:45:11 deploy <lab>/in-game\installations\20261205-154510_lidarv-rev20261203
+15:47:49 restore ini: [('restored', 'scripts\\LidarV.ini')]
+15:47:49 [H6.1] La revision du 3 decembre se charge en jeu et termine les 18 etapes de l'autotest sans exception -> CONFIRMEE
+15:47:49 [H6.2] Chaque etape active de la revision a 100 % de sondes valides (lots synchrones complets) -> CONFIRMEE
+15:47:49 [H6.3] Le benchmark asynchrone revise ne compte plus de resultat detruit comme pret : lances = valides, invalides = 0 -> CONFIRMEE
+15:47:49 [H6.4] Pas de regression de debit : mediane du rapport tirs/s (revision / 24 novembre) >= 0,8 sur les etapes communes -> REFUTEE
+15:47:49 delete  ok (0 ticks, 197 ms)
+15:47:49 scene  ok (0 ticks, 126 ms)

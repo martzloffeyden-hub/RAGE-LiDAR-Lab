@@ -1,0 +1,8 @@
+15:31:31 scene  ok (0 ticks, 82 ms)
+15:31:32 teleport  ok (46 ticks, 1213 ms)
+15:31:33 scene  ok (0 ticks, 104 ms)
+15:31:46 impulse fps_ciel_r0 ok (840 ticks, 13580 ms)
+15:32:00 impulse fps_sol_r0 ok (840 ticks, 13615 ms)
+15:32:00 [H3.7] Une impulsion native ne transmet que la moitie de J/m quand l'image dure moins de 16,7 ms (un seul sous-pas physique) -> REFUTEE
+15:32:00 delete  ok (0 ticks, 108 ms)
+15:32:00 scene  ok (0 ticks, 59 ms)

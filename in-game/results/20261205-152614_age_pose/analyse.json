@@ -1,0 +1,2220 @@
+{
+  "experience": "age_pose",
+  "dossier": "<lab>/in-game\\resultats\\20261205-152614_age_pose",
+  "hypotheses": [
+    {
+      "id": "H2.1",
+      "enonce": "Sonde synchrone emise apres SET_ENTITY_COORDS : elle voit la pose posee dans le meme tick (dt=0)",
+      "verdict": "CONFIRMEE",
+      "preuves": {
+        "dt": {
+          "0": 335
+        },
+        "n": 335,
+        "wilson": [
+          0.9886625491084918,
+          0.9999999999999999
+        ]
+      },
+      "portee": "en jeu"
+    },
+    {
+      "id": "H2.2",
+      "enonce": "Sonde asynchrone emise apres le deplacement : le resultat (lu au tick suivant) correspond a la pose du tick d'emission (dt=0)",
+      "verdict": "CONFIRMEE",
+      "preuves": {
+        "dt": {
+          "0": 335
+        },
+        "n": 335,
+        "wilson": [
+          0.9886625491084918,
+          0.9999999999999999
+        ]
+      },
+      "portee": "en jeu"
+    },
+    {
+      "id": "H2.3",
+      "enonce": "Sonde synchrone emise AVANT le deplacement du tick : elle voit la pose precedente (dt=-1)",
+      "verdict": "CONFIRMEE",
+      "preuves": {
+        "dt": {
+          "-1": 114
+        },
+        "n": 114,
+        "wilson": [
+          0.9674003068525885,
+          1.0
+        ]
+      },
+      "portee": "en jeu"
+    },
+    {
+      "id": "H2.4",
+      "enonce": "Sonde asynchrone emise AVANT le deplacement du tick : elle est evaluee sur l'etat de fin de tick (dt=0) et non a l'emission (dt=-1)",
+      "verdict": "CONFIRMEE",
+      "preuves": {
+        "dt": {
+          "-1": 5,
+          "0": 108
+        },
+        "n": 113,
+        "wilson": [
+          0.90058093130631,
+          0.9809544122699507
+        ]
+      },
+      "portee": "en jeu"
+    },
+    {
+      "id": "H2.5",
+      "enonce": "Mouvement physique (vitesse) : la sonde synchrone voit la pose lue par le script au meme tick (dt=0)",
+      "verdict": "CONFIRMEE",
+      "preuves": {
+        "dt": {
+          "0": 341
+        },
+        "n": 341,
+        "wilson": [
+          0.9888598127372102,
+          0.9999999999999999
+        ]
+      },
+      "portee": "en jeu"
+    },
+    {
+      "id": "H2.6",
+      "enonce": "Mouvement physique (vitesse) : la sonde asynchrone voit la pose du tick d'emission (dt=0), pas celle du tick de lecture",
+      "verdict": "CONFIRMEE",
+      "preuves": {
+        "dt": {
+          "0": 341
+        },
+        "n": 341,
+        "wilson": [
+          0.9888598127372102,
+          0.9999999999999999
+        ]
+      },
+      "portee": "en jeu"
+    }
+  ],
+  "mesures": {
+    "age_pose": {
+      "voiture": {
+        "statique": [
+          {
+            "tolerance_m": 0.01,
+            "bruit_statique_m": 0.0,
+            "dt_unique": {},
+            "residu_m": {},
+            "sans_pose": {},
+            "ambigus": {
+              "sync": 65,
+              "async": 65
+            },
+            "impacts_ecrits": 199,
+            "statut_impact_ecrit": {
+              "2/0/1": 597,
+              "2/1/15": 199
+            },
+            "probes": 800,
+            "hits_target": 199
+          }
+        ],
+        "cinematique_approche": [
+          {
+            "tolerance_m": 0.01,
+            "bruit_statique_m": 0.0,
+            "dt_unique": {
+              "sync": {
+                "0": 55
+              },
+              "async": {
+                "0": 55
+              }
+            },
+            "residu_m": {
+              "sync": {
+                "n": 55,
+                "min": 0.0,
+                "max": 0.0,
+                "mean": 0.0,
+                "p50": 0.0,
+                "p95": 0.0
+              },
+              "async": {
+                "n": 55,
+                "min": 0.0,
+                "max": 0.0,
+                "mean": 0.0,
+                "p50": 0.0,
+                "p95": 0.0
+              }
+            },
+            "sans_pose": {
+              "sync": 2,
+              "async": 2
+            },
+            "ambigus": {
+              "sync": 8,
+              "async": 8
+            },
+            "impacts_ecrits": 199,
+            "statut_impact_ecrit": {
+              "2/0/1": 597,
+              "2/1/15": 199
+            },
+            "probes": 800,
+            "hits_target": 199
+          }
+        ],
+        "cinematique_eloigne": [
+          {
+            "tolerance_m": 0.01,
+            "bruit_statique_m": 0.0,
+            "dt_unique": {
+              "sync": {
+                "0": 54
+              },
+              "async": {
+                "0": 54
+              }
+            },
+            "residu_m": {
+              "sync": {
+                "n": 54,
+                "min": 0.0,
+                "max": 0.0,
+                "mean": 0.0,
+                "p50": 0.0,
+                "p95": 0.0
+              },
+              "async": {
+                "n": 54,
+                "min": 0.0,
+                "max": 0.0,
+                "mean": 0.0,
+                "p50": 0.0,
+                "p95": 0.0
+              }
+            },
+            "sans_pose": {
+              "sync": 3,
+              "async": 3
+            },
+            "ambigus": {
+              "sync": 8,
+              "async": 8
+            },
+            "impacts_ecrits": 199,
+            "statut_impact_ecrit": {
+              "2/0/1": 597,
+              "2/1/15": 199
+            },
+            "probes": 800,
+            "hits_target": 199
+          }
+        ],
+        "cinematique_sonde_avant": [
+          {
+            "tolerance_m": 0.01,
+            "bruit_statique_m": 0.0,
+            "dt_unique": {
+              "sync": {
+                "-1": 56
+              },
+              "async": {
+                "0": 52,
+                "-1": 4
+              }
+            },
+            "residu_m": {
+              "sync": {
+                "n": 56,
+                "min": 0.0,
+                "max": 0.0,
+                "mean": 0.0,
+                "p50": 0.0,
+                "p95": 0.0
+              },
+              "async": {
+                "n": 56,
+                "min": 0.0,
+                "max": 0.0,
+                "mean": 0.0,
+                "p50": 0.0,
+                "p95": 0.0
+              }
+            },
+            "sans_pose": {
+              "async": 2,
+              "sync": 2
+            },
+            "ambigus": {
+              "sync": 7,
+              "async": 7
+            },
+            "impacts_ecrits": 199,
+            "statut_impact_ecrit": {
+              "2/0/1": 597,
+              "2/1/15": 199
+            },
+            "probes": 800,
+            "hits_target": 199
+          }
+        ],
+        "cinematique_libre": [
+          {
+            "tolerance_m": 0.01,
+            "bruit_statique_m": 0.0,
+            "dt_unique": {
+              "sync": {
+                "0": 55
+              },
+              "async": {
+                "0": 55
+              }
+            },
+            "residu_m": {
+              "sync": {
+                "n": 55,
+                "min": 0.0,
+                "max": 0.0,
+                "mean": 0.0,
+                "p50": 0.0,
+                "p95": 0.0
+              },
+              "async": {
+                "n": 55,
+                "min": 0.0,
+                "max": 0.0,
+                "mean": 0.0,
+                "p50": 0.0,
+                "p95": 0.0
+              }
+            },
+            "sans_pose": {
+              "sync": 2,
+              "async": 2
+            },
+            "ambigus": {
+              "sync": 8,
+              "async": 8
+            },
+            "impacts_ecrits": 199,
+            "statut_impact_ecrit": {
+              "2/0/1": 597,
+              "2/1/15": 199
+            },
+            "probes": 800,
+            "hits_target": 199
+          }
+        ],
+        "vitesse_8": [
+          {
+            "tolerance_m": 0.01,
+            "bruit_statique_m": 0.0,
+            "dt_unique": {
+              "sync": {
+                "0": 56
+              },
+              "async": {
+                "0": 56
+              }
+            },
+            "residu_m": {
+              "sync": {
+                "n": 56,
+                "min": 0.0,
+                "max": 6.000000007588824e-05,
+                "mean": 9.464285710691911e-06,
+                "p50": 0.0,
+                "p95": 5.000000010113581e-05
+              },
+              "async": {
+                "n": 56,
+                "min": 0.0,
+                "max": 6.000000007588824e-05,
+                "mean": 9.464285710691911e-06,
+                "p50": 0.0,
+                "p95": 5.000000010113581e-05
+              }
+            },
+            "sans_pose": {
+              "sync": 2,
+              "async": 2
+            },
+            "ambigus": {
+              "sync": 7,
+              "async": 7
+            },
+            "impacts_ecrits": 199,
+            "statut_impact_ecrit": {
+              "2/0/1": 597,
+              "2/1/15": 199
+            },
+            "probes": 800,
+            "hits_target": 199
+          }
+        ],
+        "vitesse_20": [
+          {
+            "tolerance_m": 0.01,
+            "bruit_statique_m": 0.0,
+            "dt_unique": {
+              "sync": {
+                "0": 58
+              },
+              "async": {
+                "0": 58
+              }
+            },
+            "residu_m": {
+              "sync": {
+                "n": 58,
+                "min": 0.0,
+                "max": 6.000000007588824e-05,
+                "mean": 7.758620685747481e-06,
+                "p50": 0.0,
+                "p95": 5.149999990408104e-05
+              },
+              "async": {
+                "n": 58,
+                "min": 0.0,
+                "max": 6.000000007588824e-05,
+                "mean": 7.758620685747481e-06,
+                "p50": 0.0,
+                "p95": 5.149999990408104e-05
+              }
+            },
+            "sans_pose": {},
+            "ambigus": {
+              "sync": 7,
+              "async": 7
+            },
+            "impacts_ecrits": 199,
+            "statut_impact_ecrit": {
+              "2/0/1": 597,
+              "2/1/15": 199
+            },
+            "probes": 800,
+            "hits_target": 199
+          }
+        ],
+        "vitesse_m20": [
+          {
+            "tolerance_m": 0.01,
+            "bruit_statique_m": 0.0,
+            "dt_unique": {
+              "sync": {
+                "0": 53
+              },
+              "async": {
+                "0": 53
+              }
+            },
+            "residu_m": {
+              "sync": {
+                "n": 53,
+                "min": 0.0,
+                "max": 6.000000007588824e-05,
+                "mean": 8.301886801523066e-06,
+                "p50": 0.0,
+                "p95": 4.400000011628434e-05
+              },
+              "async": {
+                "n": 53,
+                "min": 0.0,
+                "max": 6.000000007588824e-05,
+                "mean": 8.301886801523066e-06,
+                "p50": 0.0,
+                "p95": 4.400000011628434e-05
+              }
+            },
+            "sans_pose": {
+              "sync": 5,
+              "async": 5
+            },
+            "ambigus": {
+              "sync": 7,
+              "async": 7
+            },
+            "impacts_ecrits": 199,
+            "statut_impact_ecrit": {
+              "2/0/1": 597,
+              "2/1/15": 199
+            },
+            "probes": 800,
+            "hits_target": 199
+          }
+        ]
+      },
+      "conteneur": {
+        "statique": [
+          {
+            "tolerance_m": 0.01,
+            "bruit_statique_m": 0.0,
+            "dt_unique": {},
+            "residu_m": {},
+            "sans_pose": {},
+            "ambigus": {
+              "sync": 65,
+              "async": 65
+            },
+            "impacts_ecrits": 199,
+            "statut_impact_ecrit": {
+              "2/0/1": 597,
+              "2/1/15": 199
+            },
+            "probes": 800,
+            "hits_target": 199
+          }
+        ],
+        "cinematique_approche": [
+          {
+            "tolerance_m": 0.01,
+            "bruit_statique_m": 0.0,
+            "dt_unique": {
+              "sync": {
+                "0": 57
+              },
+              "async": {
+                "0": 57
+              }
+            },
+            "residu_m": {
+              "sync": {
+                "n": 57,
+                "min": 0.0,
+                "max": 0.0,
+                "mean": 0.0,
+                "p50": 0.0,
+                "p95": 0.0
+              },
+              "async": {
+                "n": 57,
+                "min": 0.0,
+                "max": 0.0,
+                "mean": 0.0,
+                "p50": 0.0,
+                "p95": 0.0
+              }
+            },
+            "sans_pose": {},
+            "ambigus": {
+              "sync": 8,
+              "async": 8
+            },
+            "impacts_ecrits": 199,
+            "statut_impact_ecrit": {
+              "2/0/1": 597,
+              "2/1/15": 199
+            },
+            "probes": 800,
+            "hits_target": 199
+          }
+        ],
+        "cinematique_eloigne": [
+          {
+            "tolerance_m": 0.01,
+            "bruit_statique_m": 0.0,
+            "dt_unique": {
+              "sync": {
+                "0": 57
+              },
+              "async": {
+                "0": 57
+              }
+            },
+            "residu_m": {
+              "sync": {
+                "n": 57,
+                "min": 0.0,
+                "max": 0.0,
+                "mean": 0.0,
+                "p50": 0.0,
+                "p95": 0.0
+              },
+              "async": {
+                "n": 57,
+                "min": 0.0,
+                "max": 0.0,
+                "mean": 0.0,
+                "p50": 0.0,
+                "p95": 0.0
+              }
+            },
+            "sans_pose": {},
+            "ambigus": {
+              "sync": 8,
+              "async": 8
+            },
+            "impacts_ecrits": 199,
+            "statut_impact_ecrit": {
+              "2/0/1": 597,
+              "2/1/15": 199
+            },
+            "probes": 800,
+            "hits_target": 199
+          }
+        ],
+        "cinematique_sonde_avant": [
+          {
+            "tolerance_m": 0.01,
+            "bruit_statique_m": 0.0,
+            "dt_unique": {
+              "sync": {
+                "-1": 58
+              },
+              "async": {
+                "0": 56,
+                "-1": 1
+              }
+            },
+            "residu_m": {
+              "sync": {
+                "n": 58,
+                "min": 0.0,
+                "max": 0.0,
+                "mean": 0.0,
+                "p50": 0.0,
+                "p95": 0.0
+              },
+              "async": {
+                "n": 57,
+                "min": 0.0,
+                "max": 0.0,
+                "mean": 0.0,
+                "p50": 0.0,
+                "p95": 0.0
+              }
+            },
+            "sans_pose": {},
+            "ambigus": {
+              "async": 8,
+              "sync": 7
+            },
+            "impacts_ecrits": 199,
+            "statut_impact_ecrit": {
+              "2/0/1": 597,
+              "2/1/15": 199
+            },
+            "probes": 800,
+            "hits_target": 199
+          }
+        ],
+        "cinematique_libre": [
+          {
+            "tolerance_m": 0.01,
+            "bruit_statique_m": 0.0,
+            "dt_unique": {
+              "sync": {
+                "0": 57
+              },
+              "async": {
+                "0": 57
+              }
+            },
+            "residu_m": {
+              "sync": {
+                "n": 57,
+                "min": 0.0,
+                "max": 0.0,
+                "mean": 0.0,
+                "p50": 0.0,
+                "p95": 0.0
+              },
+              "async": {
+                "n": 57,
+                "min": 0.0,
+                "max": 0.0,
+                "mean": 0.0,
+                "p50": 0.0,
+                "p95": 0.0
+              }
+            },
+            "sans_pose": {},
+            "ambigus": {
+              "sync": 8,
+              "async": 8
+            },
+            "impacts_ecrits": 199,
+            "statut_impact_ecrit": {
+              "2/0/1": 597,
+              "2/1/15": 199
+            },
+            "probes": 800,
+            "hits_target": 199
+          }
+        ],
+        "vitesse_8": [
+          {
+            "tolerance_m": 0.01,
+            "bruit_statique_m": 0.0,
+            "dt_unique": {
+              "sync": {
+                "0": 58
+              },
+              "async": {
+                "0": 58
+              }
+            },
+            "residu_m": {
+              "sync": {
+                "n": 58,
+                "min": 0.0,
+                "max": 0.0001700000000255386,
+                "mean": 8.293103443802778e-05,
+                "p50": 0.00011999999981071596,
+                "p95": 0.00013149999989536806
+              },
+              "async": {
+                "n": 58,
+                "min": 0.0,
+                "max": 0.0001700000000255386,
+                "mean": 8.293103443802778e-05,
+                "p50": 0.00011999999981071596,
+                "p95": 0.00013149999989536806
+              }
+            },
+            "sans_pose": {},
+            "ambigus": {
+              "sync": 7,
+              "async": 7
+            },
+            "impacts_ecrits": 199,
+            "statut_impact_ecrit": {
+              "2/0/1": 597,
+              "2/1/15": 199
+            },
+            "probes": 800,
+            "hits_target": 199
+          }
+        ],
+        "vitesse_20": [
+          {
+            "tolerance_m": 0.01,
+            "bruit_statique_m": 0.0,
+            "dt_unique": {
+              "sync": {
+                "0": 58
+              },
+              "async": {
+                "0": 58
+              }
+            },
+            "residu_m": {
+              "sync": {
+                "n": 58,
+                "min": 0.0,
+                "max": 0.0001199999999244028,
+                "mean": 1.6896551834367436e-05,
+                "p50": 2.2737367544323206e-13,
+                "p95": 0.00010000000000900399
+              },
+              "async": {
+                "n": 58,
+                "min": 0.0,
+                "max": 0.0001199999999244028,
+                "mean": 1.6896551834367436e-05,
+                "p50": 2.2737367544323206e-13,
+                "p95": 0.00010000000000900399
+              }
+            },
+            "sans_pose": {},
+            "ambigus": {
+              "sync": 7,
+              "async": 7
+            },
+            "impacts_ecrits": 199,
+            "statut_impact_ecrit": {
+              "2/0/1": 597,
+              "2/1/15": 199
+            },
+            "probes": 800,
+            "hits_target": 199
+          }
+        ],
+        "vitesse_m20": [
+          {
+            "tolerance_m": 0.01,
+            "bruit_statique_m": 0.0,
+            "dt_unique": {
+              "sync": {
+                "0": 58
+              },
+              "async": {
+                "0": 58
+              }
+            },
+            "residu_m": {
+              "sync": {
+                "n": 58,
+                "min": 0.0,
+                "max": 0.00018000000000029104,
+                "mean": 7.534482758807105e-05,
+                "p50": 0.0001199999999244028,
+                "p95": 0.0001629999998158382
+              },
+              "async": {
+                "n": 58,
+                "min": 0.0,
+                "max": 0.00018000000000029104,
+                "mean": 7.534482758807105e-05,
+                "p50": 0.0001199999999244028,
+                "p95": 0.0001629999998158382
+              }
+            },
+            "sans_pose": {},
+            "ambigus": {
+              "sync": 7,
+              "async": 7
+            },
+            "impacts_ecrits": 199,
+            "statut_impact_ecrit": {
+              "2/0/1": 597,
+              "2/1/15": 199
+            },
+            "probes": 800,
+            "hits_target": 199
+          }
+        ]
+      }
+    },
+    "duree_s": 48.32147574424744
+  },
+  "appels": [
+    {
+      "cmd": "scene",
+      "args": {
+        "lock": true,
+        "population_off": true,
+        "wanted_off": true,
+        "invincible": true,
+        "weather": "EXTRASUNNY"
+      },
+      "ticks": 0,
+      "wall_ms": 7.734,
+      "start_frame": 21217,
+      "end_frame": 21217,
+      "result_keys": [
+        "clock",
+        "lock",
+        "weather"
+      ]
+    },
+    {
+      "cmd": "teleport",
+      "args": {
+        "pos": [
+          -1336.0,
+          -3044.0,
+          13.9
+        ],
+        "heading": 0.0,
+        "timeout_ticks": 1200,
+        "settle_ticks": 30,
+        "snap_ground": true
+      },
+      "ticks": 47,
+      "wall_ms": 1298.1180000000002,
+      "start_frame": 21222,
+      "end_frame": 21269,
+      "result_keys": [
+        "collision_tick",
+        "ground_found",
+        "ground_z",
+        "player",
+        "scene_tick"
+      ]
+    },
+    {
+      "cmd": "scene",
+      "args": {
+        "clear_radius": 150.0,
+        "clear_at": [
+          -1336,
+          -3044,
+          14.944438934326172
+        ]
+      },
+      "ticks": 0,
+      "wall_ms": 0.6874,
+      "start_frame": 21272,
+      "end_frame": 21272,
+      "result_keys": [
+        "clock",
+        "lock",
+        "weather"
+      ]
+    },
+    {
+      "cmd": "pose_age",
+      "args": {
+        "tag": "voiture_statique_r0",
+        "target": {
+          "kind": "vehicle",
+          "model": "blista",
+          "pos": [
+            -1296.0,
+            -3044,
+            17.444438934326172
+          ],
+          "rot": [
+            0,
+            0,
+            90.0
+          ],
+          "invincible": true,
+          "frozen": true
+        },
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "static_ticks": 30,
+        "move_ticks": 60,
+        "tail_ticks": 10,
+        "ray_from": 80.0,
+        "ray_len": 160.0,
+        "rays": [
+          [
+            -0.4,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.4,
+            0.0
+          ],
+          [
+            0.0,
+            0.4
+          ]
+        ],
+        "flags": 511,
+        "motion": "static"
+      },
+      "ticks": 100,
+      "wall_ms": 2960.0996,
+      "start_frame": 21276,
+      "end_frame": 21376,
+      "local_dir": "20261205T142616Z_80774226_voiture_statique_r0",
+      "result_keys": [
+        "axis",
+        "hits_target",
+        "local_dir",
+        "model_load_ticks",
+        "probes",
+        "ready",
+        "run_dir",
+        "start",
+        "t0",
+        "target"
+      ]
+    },
+    {
+      "cmd": "wait",
+      "args": {
+        "ticks": 5
+      },
+      "ticks": 5,
+      "wall_ms": 119.0172,
+      "start_frame": 21383,
+      "end_frame": 21388,
+      "result_keys": [
+        "ticks"
+      ]
+    },
+    {
+      "cmd": "pose_age",
+      "args": {
+        "tag": "voiture_cinematique_approche_r0",
+        "target": {
+          "kind": "vehicle",
+          "model": "blista",
+          "pos": [
+            -1296.0,
+            -3044,
+            17.444438934326172
+          ],
+          "rot": [
+            0,
+            0,
+            90.0
+          ],
+          "invincible": true,
+          "frozen": true
+        },
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "static_ticks": 30,
+        "move_ticks": 60,
+        "tail_ticks": 10,
+        "ray_from": 80.0,
+        "ray_len": 160.0,
+        "rays": [
+          [
+            -0.4,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.4,
+            0.0
+          ],
+          [
+            0.0,
+            0.4
+          ]
+        ],
+        "flags": 511,
+        "motion": "kinematic",
+        "step_m": 0.25
+      },
+      "ticks": 100,
+      "wall_ms": 2882.7251,
+      "start_frame": 21389,
+      "end_frame": 21489,
+      "local_dir": "20261205T142619Z_80774228_voiture_cinematique_approche_r0",
+      "result_keys": [
+        "axis",
+        "hits_target",
+        "local_dir",
+        "model_load_ticks",
+        "probes",
+        "ready",
+        "run_dir",
+        "start",
+        "t0",
+        "target"
+      ]
+    },
+    {
+      "cmd": "wait",
+      "args": {
+        "ticks": 5
+      },
+      "ticks": 5,
+      "wall_ms": 121.4564,
+      "start_frame": 21494,
+      "end_frame": 21499,
+      "result_keys": [
+        "ticks"
+      ]
+    },
+    {
+      "cmd": "pose_age",
+      "args": {
+        "tag": "voiture_cinematique_eloigne_r0",
+        "target": {
+          "kind": "vehicle",
+          "model": "blista",
+          "pos": [
+            -1296.0,
+            -3044,
+            17.444438934326172
+          ],
+          "rot": [
+            0,
+            0,
+            90.0
+          ],
+          "invincible": true,
+          "frozen": true
+        },
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "static_ticks": 30,
+        "move_ticks": 60,
+        "tail_ticks": 10,
+        "ray_from": 80.0,
+        "ray_len": 160.0,
+        "rays": [
+          [
+            -0.4,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.4,
+            0.0
+          ],
+          [
+            0.0,
+            0.4
+          ]
+        ],
+        "flags": 511,
+        "motion": "kinematic",
+        "step_m": -0.25
+      },
+      "ticks": 100,
+      "wall_ms": 2854.6652,
+      "start_frame": 21503,
+      "end_frame": 21603,
+      "local_dir": "20261205T142622Z_80774230_voiture_cinematique_eloigne_r0",
+      "result_keys": [
+        "axis",
+        "hits_target",
+        "local_dir",
+        "model_load_ticks",
+        "probes",
+        "ready",
+        "run_dir",
+        "start",
+        "t0",
+        "target"
+      ]
+    },
+    {
+      "cmd": "wait",
+      "args": {
+        "ticks": 5
+      },
+      "ticks": 5,
+      "wall_ms": 127.85770000000001,
+      "start_frame": 21609,
+      "end_frame": 21614,
+      "result_keys": [
+        "ticks"
+      ]
+    },
+    {
+      "cmd": "pose_age",
+      "args": {
+        "tag": "voiture_cinematique_sonde_avant_r0",
+        "target": {
+          "kind": "vehicle",
+          "model": "blista",
+          "pos": [
+            -1296.0,
+            -3044,
+            17.444438934326172
+          ],
+          "rot": [
+            0,
+            0,
+            90.0
+          ],
+          "invincible": true,
+          "frozen": true
+        },
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "static_ticks": 30,
+        "move_ticks": 60,
+        "tail_ticks": 10,
+        "ray_from": 80.0,
+        "ray_len": 160.0,
+        "rays": [
+          [
+            -0.4,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.4,
+            0.0
+          ],
+          [
+            0.0,
+            0.4
+          ]
+        ],
+        "flags": 511,
+        "motion": "kinematic",
+        "step_m": 0.25,
+        "probe_before_move": true
+      },
+      "ticks": 100,
+      "wall_ms": 2902.7025000000003,
+      "start_frame": 21617,
+      "end_frame": 21717,
+      "local_dir": "20261205T142626Z_80774232_voiture_cinematique_sonde_avant_r0",
+      "result_keys": [
+        "axis",
+        "hits_target",
+        "local_dir",
+        "model_load_ticks",
+        "probes",
+        "ready",
+        "run_dir",
+        "start",
+        "t0",
+        "target"
+      ]
+    },
+    {
+      "cmd": "wait",
+      "args": {
+        "ticks": 5
+      },
+      "ticks": 5,
+      "wall_ms": 118.4679,
+      "start_frame": 21722,
+      "end_frame": 21727,
+      "result_keys": [
+        "ticks"
+      ]
+    },
+    {
+      "cmd": "pose_age",
+      "args": {
+        "tag": "voiture_cinematique_libre_r0",
+        "target": {
+          "kind": "vehicle",
+          "model": "blista",
+          "pos": [
+            -1296.0,
+            -3044,
+            17.444438934326172
+          ],
+          "rot": [
+            0,
+            0,
+            90.0
+          ],
+          "invincible": true,
+          "frozen": true
+        },
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "static_ticks": 30,
+        "move_ticks": 60,
+        "tail_ticks": 10,
+        "ray_from": 80.0,
+        "ray_len": 160.0,
+        "rays": [
+          [
+            -0.4,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.4,
+            0.0
+          ],
+          [
+            0.0,
+            0.4
+          ]
+        ],
+        "flags": 511,
+        "motion": "kinematic_free",
+        "step_m": 0.25
+      },
+      "ticks": 100,
+      "wall_ms": 2871.3778,
+      "start_frame": 21730,
+      "end_frame": 21830,
+      "local_dir": "20261205T142629Z_80774234_voiture_cinematique_libre_r0",
+      "result_keys": [
+        "axis",
+        "hits_target",
+        "local_dir",
+        "model_load_ticks",
+        "probes",
+        "ready",
+        "run_dir",
+        "start",
+        "t0",
+        "target"
+      ]
+    },
+    {
+      "cmd": "wait",
+      "args": {
+        "ticks": 5
+      },
+      "ticks": 5,
+      "wall_ms": 127.2613,
+      "start_frame": 21835,
+      "end_frame": 21840,
+      "result_keys": [
+        "ticks"
+      ]
+    },
+    {
+      "cmd": "pose_age",
+      "args": {
+        "tag": "voiture_vitesse_8_r0",
+        "target": {
+          "kind": "vehicle",
+          "model": "blista",
+          "pos": [
+            -1296.0,
+            -3044,
+            17.444438934326172
+          ],
+          "rot": [
+            0,
+            0,
+            90.0
+          ],
+          "invincible": true,
+          "frozen": true,
+          "gravity": false
+        },
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "static_ticks": 30,
+        "move_ticks": 60,
+        "tail_ticks": 10,
+        "ray_from": 80.0,
+        "ray_len": 160.0,
+        "rays": [
+          [
+            -0.4,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.4,
+            0.0
+          ],
+          [
+            0.0,
+            0.4
+          ]
+        ],
+        "flags": 511,
+        "motion": "velocity",
+        "speed": 8.0
+      },
+      "ticks": 100,
+      "wall_ms": 2923.6337000000003,
+      "start_frame": 21842,
+      "end_frame": 21942,
+      "local_dir": "20261205T142632Z_80774236_voiture_vitesse_8_r0",
+      "result_keys": [
+        "axis",
+        "hits_target",
+        "local_dir",
+        "model_load_ticks",
+        "probes",
+        "ready",
+        "run_dir",
+        "start",
+        "t0",
+        "target"
+      ]
+    },
+    {
+      "cmd": "wait",
+      "args": {
+        "ticks": 5
+      },
+      "ticks": 5,
+      "wall_ms": 116.71300000000001,
+      "start_frame": 21947,
+      "end_frame": 21952,
+      "result_keys": [
+        "ticks"
+      ]
+    },
+    {
+      "cmd": "pose_age",
+      "args": {
+        "tag": "voiture_vitesse_20_r0",
+        "target": {
+          "kind": "vehicle",
+          "model": "blista",
+          "pos": [
+            -1296.0,
+            -3044,
+            17.444438934326172
+          ],
+          "rot": [
+            0,
+            0,
+            90.0
+          ],
+          "invincible": true,
+          "frozen": true,
+          "gravity": false
+        },
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "static_ticks": 30,
+        "move_ticks": 60,
+        "tail_ticks": 10,
+        "ray_from": 80.0,
+        "ray_len": 160.0,
+        "rays": [
+          [
+            -0.4,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.4,
+            0.0
+          ],
+          [
+            0.0,
+            0.4
+          ]
+        ],
+        "flags": 511,
+        "motion": "velocity",
+        "speed": 20.0
+      },
+      "ticks": 100,
+      "wall_ms": 2880.9812,
+      "start_frame": 21955,
+      "end_frame": 22055,
+      "local_dir": "20261205T142635Z_80774238_voiture_vitesse_20_r0",
+      "result_keys": [
+        "axis",
+        "hits_target",
+        "local_dir",
+        "model_load_ticks",
+        "probes",
+        "ready",
+        "run_dir",
+        "start",
+        "t0",
+        "target"
+      ]
+    },
+    {
+      "cmd": "wait",
+      "args": {
+        "ticks": 5
+      },
+      "ticks": 5,
+      "wall_ms": 127.6611,
+      "start_frame": 22060,
+      "end_frame": 22065,
+      "result_keys": [
+        "ticks"
+      ]
+    },
+    {
+      "cmd": "pose_age",
+      "args": {
+        "tag": "voiture_vitesse_m20_r0",
+        "target": {
+          "kind": "vehicle",
+          "model": "blista",
+          "pos": [
+            -1296.0,
+            -3044,
+            17.444438934326172
+          ],
+          "rot": [
+            0,
+            0,
+            90.0
+          ],
+          "invincible": true,
+          "frozen": true,
+          "gravity": false
+        },
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "static_ticks": 30,
+        "move_ticks": 60,
+        "tail_ticks": 10,
+        "ray_from": 80.0,
+        "ray_len": 160.0,
+        "rays": [
+          [
+            -0.4,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.4,
+            0.0
+          ],
+          [
+            0.0,
+            0.4
+          ]
+        ],
+        "flags": 511,
+        "motion": "velocity",
+        "speed": -20.0
+      },
+      "ticks": 100,
+      "wall_ms": 2905.2107,
+      "start_frame": 22066,
+      "end_frame": 22166,
+      "local_dir": "20261205T142639Z_80774240_voiture_vitesse_m20_r0",
+      "result_keys": [
+        "axis",
+        "hits_target",
+        "local_dir",
+        "model_load_ticks",
+        "probes",
+        "ready",
+        "run_dir",
+        "start",
+        "t0",
+        "target"
+      ]
+    },
+    {
+      "cmd": "wait",
+      "args": {
+        "ticks": 5
+      },
+      "ticks": 5,
+      "wall_ms": 81.7847,
+      "start_frame": 22169,
+      "end_frame": 22174,
+      "result_keys": [
+        "ticks"
+      ]
+    },
+    {
+      "cmd": "pose_age",
+      "args": {
+        "tag": "conteneur_statique_r0",
+        "target": {
+          "kind": "prop",
+          "model": "prop_container_01a",
+          "dynamic": true,
+          "pos": [
+            -1296.0,
+            -3044,
+            17.444438934326172
+          ],
+          "rot": [
+            0,
+            0,
+            90.0
+          ],
+          "invincible": true,
+          "frozen": true
+        },
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "static_ticks": 30,
+        "move_ticks": 60,
+        "tail_ticks": 10,
+        "ray_from": 80.0,
+        "ray_len": 160.0,
+        "rays": [
+          [
+            -0.4,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.4,
+            0.0
+          ],
+          [
+            0.0,
+            0.4
+          ]
+        ],
+        "flags": 511,
+        "motion": "static"
+      },
+      "ticks": 100,
+      "wall_ms": 2922.2488000000003,
+      "start_frame": 22177,
+      "end_frame": 22277,
+      "local_dir": "20261205T142642Z_80774242_conteneur_statique_r0",
+      "result_keys": [
+        "axis",
+        "hits_target",
+        "local_dir",
+        "model_load_ticks",
+        "probes",
+        "ready",
+        "run_dir",
+        "start",
+        "t0",
+        "target"
+      ]
+    },
+    {
+      "cmd": "wait",
+      "args": {
+        "ticks": 5
+      },
+      "ticks": 5,
+      "wall_ms": 120.33080000000001,
+      "start_frame": 22282,
+      "end_frame": 22287,
+      "result_keys": [
+        "ticks"
+      ]
+    },
+    {
+      "cmd": "pose_age",
+      "args": {
+        "tag": "conteneur_cinematique_approche_r0",
+        "target": {
+          "kind": "prop",
+          "model": "prop_container_01a",
+          "dynamic": true,
+          "pos": [
+            -1296.0,
+            -3044,
+            17.444438934326172
+          ],
+          "rot": [
+            0,
+            0,
+            90.0
+          ],
+          "invincible": true,
+          "frozen": true
+        },
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "static_ticks": 30,
+        "move_ticks": 60,
+        "tail_ticks": 10,
+        "ray_from": 80.0,
+        "ray_len": 160.0,
+        "rays": [
+          [
+            -0.4,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.4,
+            0.0
+          ],
+          [
+            0.0,
+            0.4
+          ]
+        ],
+        "flags": 511,
+        "motion": "kinematic",
+        "step_m": 0.25
+      },
+      "ticks": 100,
+      "wall_ms": 2666.0266,
+      "start_frame": 22290,
+      "end_frame": 22390,
+      "local_dir": "20261205T142645Z_80774244_conteneur_cinematique_approche_r0",
+      "result_keys": [
+        "axis",
+        "hits_target",
+        "local_dir",
+        "model_load_ticks",
+        "probes",
+        "ready",
+        "run_dir",
+        "start",
+        "t0",
+        "target"
+      ]
+    },
+    {
+      "cmd": "wait",
+      "args": {
+        "ticks": 5
+      },
+      "ticks": 5,
+      "wall_ms": 91,
+      "start_frame": 22395,
+      "end_frame": 22400,
+      "result_keys": [
+        "ticks"
+      ]
+    },
+    {
+      "cmd": "pose_age",
+      "args": {
+        "tag": "conteneur_cinematique_eloigne_r0",
+        "target": {
+          "kind": "prop",
+          "model": "prop_container_01a",
+          "dynamic": true,
+          "pos": [
+            -1296.0,
+            -3044,
+            17.444438934326172
+          ],
+          "rot": [
+            0,
+            0,
+            90.0
+          ],
+          "invincible": true,
+          "frozen": true
+        },
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "static_ticks": 30,
+        "move_ticks": 60,
+        "tail_ticks": 10,
+        "ray_from": 80.0,
+        "ray_len": 160.0,
+        "rays": [
+          [
+            -0.4,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.4,
+            0.0
+          ],
+          [
+            0.0,
+            0.4
+          ]
+        ],
+        "flags": 511,
+        "motion": "kinematic",
+        "step_m": -0.25
+      },
+      "ticks": 100,
+      "wall_ms": 2107.876,
+      "start_frame": 22403,
+      "end_frame": 22503,
+      "local_dir": "20261205T142648Z_80774246_conteneur_cinematique_eloigne_r0",
+      "result_keys": [
+        "axis",
+        "hits_target",
+        "local_dir",
+        "model_load_ticks",
+        "probes",
+        "ready",
+        "run_dir",
+        "start",
+        "t0",
+        "target"
+      ]
+    },
+    {
+      "cmd": "wait",
+      "args": {
+        "ticks": 5
+      },
+      "ticks": 5,
+      "wall_ms": 84.1135,
+      "start_frame": 22508,
+      "end_frame": 22513,
+      "result_keys": [
+        "ticks"
+      ]
+    },
+    {
+      "cmd": "pose_age",
+      "args": {
+        "tag": "conteneur_cinematique_sonde_avant_r0",
+        "target": {
+          "kind": "prop",
+          "model": "prop_container_01a",
+          "dynamic": true,
+          "pos": [
+            -1296.0,
+            -3044,
+            17.444438934326172
+          ],
+          "rot": [
+            0,
+            0,
+            90.0
+          ],
+          "invincible": true,
+          "frozen": true
+        },
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "static_ticks": 30,
+        "move_ticks": 60,
+        "tail_ticks": 10,
+        "ray_from": 80.0,
+        "ray_len": 160.0,
+        "rays": [
+          [
+            -0.4,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.4,
+            0.0
+          ],
+          [
+            0.0,
+            0.4
+          ]
+        ],
+        "flags": 511,
+        "motion": "kinematic",
+        "step_m": 0.25,
+        "probe_before_move": true
+      },
+      "ticks": 100,
+      "wall_ms": 2069.9024,
+      "start_frame": 22518,
+      "end_frame": 22618,
+      "local_dir": "20261205T142650Z_80774248_conteneur_cinematique_sonde_avant_r0",
+      "result_keys": [
+        "axis",
+        "hits_target",
+        "local_dir",
+        "model_load_ticks",
+        "probes",
+        "ready",
+        "run_dir",
+        "start",
+        "t0",
+        "target"
+      ]
+    },
+    {
+      "cmd": "wait",
+      "args": {
+        "ticks": 5
+      },
+      "ticks": 5,
+      "wall_ms": 76.57770000000001,
+      "start_frame": 22623,
+      "end_frame": 22628,
+      "result_keys": [
+        "ticks"
+      ]
+    },
+    {
+      "cmd": "pose_age",
+      "args": {
+        "tag": "conteneur_cinematique_libre_r0",
+        "target": {
+          "kind": "prop",
+          "model": "prop_container_01a",
+          "dynamic": true,
+          "pos": [
+            -1296.0,
+            -3044,
+            17.444438934326172
+          ],
+          "rot": [
+            0,
+            0,
+            90.0
+          ],
+          "invincible": true,
+          "frozen": true
+        },
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "static_ticks": 30,
+        "move_ticks": 60,
+        "tail_ticks": 10,
+        "ray_from": 80.0,
+        "ray_len": 160.0,
+        "rays": [
+          [
+            -0.4,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.4,
+            0.0
+          ],
+          [
+            0.0,
+            0.4
+          ]
+        ],
+        "flags": 511,
+        "motion": "kinematic_free",
+        "step_m": 0.25
+      },
+      "ticks": 100,
+      "wall_ms": 2114.7534,
+      "start_frame": 22632,
+      "end_frame": 22732,
+      "local_dir": "20261205T142653Z_80774250_conteneur_cinematique_libre_r0",
+      "result_keys": [
+        "axis",
+        "hits_target",
+        "local_dir",
+        "model_load_ticks",
+        "probes",
+        "ready",
+        "run_dir",
+        "start",
+        "t0",
+        "target"
+      ]
+    },
+    {
+      "cmd": "wait",
+      "args": {
+        "ticks": 5
+      },
+      "ticks": 5,
+      "wall_ms": 82.0262,
+      "start_frame": 22737,
+      "end_frame": 22742,
+      "result_keys": [
+        "ticks"
+      ]
+    },
+    {
+      "cmd": "pose_age",
+      "args": {
+        "tag": "conteneur_vitesse_8_r0",
+        "target": {
+          "kind": "prop",
+          "model": "prop_container_01a",
+          "dynamic": true,
+          "pos": [
+            -1296.0,
+            -3044,
+            17.444438934326172
+          ],
+          "rot": [
+            0,
+            0,
+            90.0
+          ],
+          "invincible": true,
+          "frozen": true
+        },
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "static_ticks": 30,
+        "move_ticks": 60,
+        "tail_ticks": 10,
+        "ray_from": 80.0,
+        "ray_len": 160.0,
+        "rays": [
+          [
+            -0.4,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.4,
+            0.0
+          ],
+          [
+            0.0,
+            0.4
+          ]
+        ],
+        "flags": 511,
+        "motion": "velocity",
+        "speed": 8.0
+      },
+      "ticks": 100,
+      "wall_ms": 2071.5366,
+      "start_frame": 22747,
+      "end_frame": 22847,
+      "local_dir": "20261205T142655Z_80774252_conteneur_vitesse_8_r0",
+      "result_keys": [
+        "axis",
+        "hits_target",
+        "local_dir",
+        "model_load_ticks",
+        "probes",
+        "ready",
+        "run_dir",
+        "start",
+        "t0",
+        "target"
+      ]
+    },
+    {
+      "cmd": "wait",
+      "args": {
+        "ticks": 5
+      },
+      "ticks": 5,
+      "wall_ms": 87.58210000000001,
+      "start_frame": 22852,
+      "end_frame": 22857,
+      "result_keys": [
+        "ticks"
+      ]
+    },
+    {
+      "cmd": "pose_age",
+      "args": {
+        "tag": "conteneur_vitesse_20_r0",
+        "target": {
+          "kind": "prop",
+          "model": "prop_container_01a",
+          "dynamic": true,
+          "pos": [
+            -1296.0,
+            -3044,
+            17.444438934326172
+          ],
+          "rot": [
+            0,
+            0,
+            90.0
+          ],
+          "invincible": true,
+          "frozen": true
+        },
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "static_ticks": 30,
+        "move_ticks": 60,
+        "tail_ticks": 10,
+        "ray_from": 80.0,
+        "ray_len": 160.0,
+        "rays": [
+          [
+            -0.4,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.4,
+            0.0
+          ],
+          [
+            0.0,
+            0.4
+          ]
+        ],
+        "flags": 511,
+        "motion": "velocity",
+        "speed": 20.0
+      },
+      "ticks": 100,
+      "wall_ms": 2035.6337,
+      "start_frame": 22861,
+      "end_frame": 22961,
+      "local_dir": "20261205T142657Z_80774254_conteneur_vitesse_20_r0",
+      "result_keys": [
+        "axis",
+        "hits_target",
+        "local_dir",
+        "model_load_ticks",
+        "probes",
+        "ready",
+        "run_dir",
+        "start",
+        "t0",
+        "target"
+      ]
+    },
+    {
+      "cmd": "wait",
+      "args": {
+        "ticks": 5
+      },
+      "ticks": 5,
+      "wall_ms": 86.09920000000001,
+      "start_frame": 22966,
+      "end_frame": 22971,
+      "result_keys": [
+        "ticks"
+      ]
+    },
+    {
+      "cmd": "pose_age",
+      "args": {
+        "tag": "conteneur_vitesse_m20_r0",
+        "target": {
+          "kind": "prop",
+          "model": "prop_container_01a",
+          "dynamic": true,
+          "pos": [
+            -1296.0,
+            -3044,
+            17.444438934326172
+          ],
+          "rot": [
+            0,
+            0,
+            90.0
+          ],
+          "invincible": true,
+          "frozen": true
+        },
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "static_ticks": 30,
+        "move_ticks": 60,
+        "tail_ticks": 10,
+        "ray_from": 80.0,
+        "ray_len": 160.0,
+        "rays": [
+          [
+            -0.4,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.4,
+            0.0
+          ],
+          [
+            0.0,
+            0.4
+          ]
+        ],
+        "flags": 511,
+        "motion": "velocity",
+        "speed": -20.0
+      },
+      "ticks": 100,
+      "wall_ms": 2093.1843,
+      "start_frame": 22975,
+      "end_frame": 23075,
+      "local_dir": "20261205T142700Z_80774256_conteneur_vitesse_m20_r0",
+      "result_keys": [
+        "axis",
+        "hits_target",
+        "local_dir",
+        "model_load_ticks",
+        "probes",
+        "ready",
+        "run_dir",
+        "start",
+        "t0",
+        "target"
+      ]
+    },
+    {
+      "cmd": "wait",
+      "args": {
+        "ticks": 5
+      },
+      "ticks": 5,
+      "wall_ms": 77.18390000000001,
+      "start_frame": 23079,
+      "end_frame": 23084,
+      "result_keys": [
+        "ticks"
+      ]
+    },
+    {
+      "cmd": "delete",
+      "args": {},
+      "ticks": 0,
+      "wall_ms": 2.9134,
+      "start_frame": 23088,
+      "end_frame": 23088,
+      "result_keys": [
+        "deleted"
+      ]
+    },
+    {
+      "cmd": "scene",
+      "args": {
+        "lock": false
+      },
+      "ticks": 0,
+      "wall_ms": 0.6597000000000001,
+      "start_frame": 23093,
+      "end_frame": 23093,
+      "result_keys": [
+        "clock",
+        "lock",
+        "weather"
+      ]
+    }
+  ],
+  "notes": []
+}

@@ -1,0 +1,794 @@
+{
+  "experience": "verite_portee",
+  "dossier": "<lab>/in-game\\resultats\\20261205-153544_verite_portee",
+  "hypotheses": [
+    {
+      "id": "H4.5-desert",
+      "enonce": "Aux rayons [700, 1000] m, une geometrie existe sur place mais n'est pas intersectee depuis le centre (collision non chargee a distance)",
+      "verdict": "CONFIRMEE",
+      "preuves": {
+        "points": 8,
+        "geometrie_sur_place": 7,
+        "absente_depuis_centre": 7
+      },
+      "portee": "en jeu"
+    }
+  ],
+  "mesures": {
+    "verite": [
+      {
+        "rayon": 700,
+        "azimut": 0,
+        "x": 2400.0,
+        "y": 3300.0,
+        "depuis_centre": false,
+        "sur_place": true,
+        "z_sur_place": 46.91497802734375,
+        "sol_trouve": true
+      },
+      {
+        "rayon": 700,
+        "azimut": 4,
+        "x": 1700.0,
+        "y": 4000.0,
+        "depuis_centre": false,
+        "sur_place": true,
+        "z_sur_place": 26.53692626953125,
+        "sol_trouve": false
+      },
+      {
+        "rayon": 700,
+        "azimut": 8,
+        "x": 1000.0,
+        "y": 3300.0,
+        "depuis_centre": false,
+        "sur_place": true,
+        "z_sur_place": 39.41802978515625,
+        "sol_trouve": true
+      },
+      {
+        "rayon": 700,
+        "azimut": 12,
+        "x": 1699.9999999999998,
+        "y": 2600.0,
+        "depuis_centre": false,
+        "sur_place": true,
+        "z_sur_place": 44.56488037109375,
+        "sol_trouve": true
+      },
+      {
+        "rayon": 1000,
+        "azimut": 0,
+        "x": 2680.7852804032304,
+        "y": 3495.090322016128,
+        "depuis_centre": false,
+        "sur_place": true,
+        "z_sur_place": 60.525634765625,
+        "sol_trouve": true
+      },
+      {
+        "rayon": 1000,
+        "azimut": 4,
+        "x": 1504.909677983872,
+        "y": 4280.78528040323,
+        "depuis_centre": false,
+        "sur_place": false,
+        "z_sur_place": null,
+        "sol_trouve": false
+      },
+      {
+        "rayon": 1000,
+        "azimut": 8,
+        "x": 719.2147195967696,
+        "y": 3104.9096779838715,
+        "depuis_centre": false,
+        "sur_place": true,
+        "z_sur_place": 43.18603515625,
+        "sol_trouve": true
+      },
+      {
+        "rayon": 1000,
+        "azimut": 12,
+        "x": 1895.0903220161283,
+        "y": 2319.2147195967696,
+        "depuis_centre": false,
+        "sur_place": true,
+        "z_sur_place": 53.58502197265625,
+        "sol_trouve": true
+      }
+    ],
+    "duree_s": 14.804721593856812
+  },
+  "appels": [
+    {
+      "cmd": "scene",
+      "args": {
+        "lock": true,
+        "population_off": true,
+        "wanted_off": true,
+        "invincible": true,
+        "weather": "EXTRASUNNY"
+      },
+      "ticks": 0,
+      "wall_ms": 0.1158,
+      "start_frame": 46486,
+      "end_frame": 46486,
+      "result_keys": [
+        "clock",
+        "lock",
+        "weather"
+      ]
+    },
+    {
+      "cmd": "teleport",
+      "args": {
+        "pos": [
+          1700.0,
+          3300.0,
+          41.0
+        ],
+        "heading": 0.0,
+        "timeout_ticks": 1200,
+        "settle_ticks": 30,
+        "snap_ground": true
+      },
+      "ticks": 83,
+      "wall_ms": 2276.7018000000003,
+      "start_frame": 46489,
+      "end_frame": 46572,
+      "result_keys": [
+        "collision_tick",
+        "ground_found",
+        "ground_z",
+        "player",
+        "scene_tick"
+      ]
+    },
+    {
+      "cmd": "scene",
+      "args": {
+        "clear_radius": 150.0,
+        "clear_at": [
+          1700,
+          3300,
+          42.1475944519043
+        ]
+      },
+      "ticks": 0,
+      "wall_ms": 4.0374,
+      "start_frame": 46573,
+      "end_frame": 46573,
+      "result_keys": [
+        "clock",
+        "lock",
+        "weather"
+      ]
+    },
+    {
+      "cmd": "rays",
+      "args": {
+        "rays": [
+          {
+            "from": [
+              2400.0,
+              3300.0,
+              600.0
+            ],
+            "to": [
+              2400.0,
+              3300.0,
+              -250.0
+            ],
+            "flags": 1
+          },
+          {
+            "from": [
+              1700.0,
+              4000.0,
+              600.0
+            ],
+            "to": [
+              1700.0,
+              4000.0,
+              -250.0
+            ],
+            "flags": 1
+          },
+          {
+            "from": [
+              1000.0,
+              3300.0,
+              600.0
+            ],
+            "to": [
+              1000.0,
+              3300.0,
+              -250.0
+            ],
+            "flags": 1
+          },
+          {
+            "from": [
+              1699.9999999999998,
+              2600.0,
+              600.0
+            ],
+            "to": [
+              1699.9999999999998,
+              2600.0,
+              -250.0
+            ],
+            "flags": 1
+          },
+          {
+            "from": [
+              2680.7852804032304,
+              3495.090322016128,
+              600.0
+            ],
+            "to": [
+              2680.7852804032304,
+              3495.090322016128,
+              -250.0
+            ],
+            "flags": 1
+          },
+          {
+            "from": [
+              1504.909677983872,
+              4280.78528040323,
+              600.0
+            ],
+            "to": [
+              1504.909677983872,
+              4280.78528040323,
+              -250.0
+            ],
+            "flags": 1
+          },
+          {
+            "from": [
+              719.2147195967696,
+              3104.9096779838715,
+              600.0
+            ],
+            "to": [
+              719.2147195967696,
+              3104.9096779838715,
+              -250.0
+            ],
+            "flags": 1
+          },
+          {
+            "from": [
+              1895.0903220161283,
+              2319.2147195967696,
+              600.0
+            ],
+            "to": [
+              1895.0903220161283,
+              2319.2147195967696,
+              -250.0
+            ],
+            "flags": 1
+          }
+        ],
+        "mode": "sync"
+      },
+      "ticks": 0,
+      "wall_ms": 7.6019000000000005,
+      "start_frame": 46574,
+      "end_frame": 46574,
+      "result_keys": [
+        "results"
+      ]
+    },
+    {
+      "cmd": "teleport",
+      "args": {
+        "pos": [
+          2400.0,
+          3300.0,
+          300.0
+        ],
+        "timeout_ticks": 900,
+        "settle_ticks": 20,
+        "snap_ground": true
+      },
+      "ticks": 36,
+      "wall_ms": 997.1534,
+      "start_frame": 46575,
+      "end_frame": 46611,
+      "result_keys": [
+        "collision_tick",
+        "ground_found",
+        "ground_z",
+        "player",
+        "scene_tick"
+      ]
+    },
+    {
+      "cmd": "rays",
+      "args": {
+        "rays": [
+          {
+            "from": [
+              2400.0,
+              3300.0,
+              600.0
+            ],
+            "to": [
+              2400.0,
+              3300.0,
+              -250.0
+            ],
+            "flags": 1
+          }
+        ],
+        "mode": "sync"
+      },
+      "ticks": 0,
+      "wall_ms": 0.6015,
+      "start_frame": 46613,
+      "end_frame": 46613,
+      "result_keys": [
+        "results"
+      ]
+    },
+    {
+      "cmd": "teleport",
+      "args": {
+        "pos": [
+          1700.0,
+          4000.0,
+          300.0
+        ],
+        "timeout_ticks": 900,
+        "settle_ticks": 20,
+        "snap_ground": true
+      },
+      "ticks": 40,
+      "wall_ms": 1016.2030000000001,
+      "start_frame": 46618,
+      "end_frame": 46658,
+      "result_keys": [
+        "collision_tick",
+        "ground_found",
+        "ground_z",
+        "player",
+        "scene_tick"
+      ]
+    },
+    {
+      "cmd": "rays",
+      "args": {
+        "rays": [
+          {
+            "from": [
+              1700.0,
+              4000.0,
+              600.0
+            ],
+            "to": [
+              1700.0,
+              4000.0,
+              -250.0
+            ],
+            "flags": 1
+          }
+        ],
+        "mode": "sync"
+      },
+      "ticks": 0,
+      "wall_ms": 0.2134,
+      "start_frame": 46662,
+      "end_frame": 46662,
+      "result_keys": [
+        "results"
+      ]
+    },
+    {
+      "cmd": "teleport",
+      "args": {
+        "pos": [
+          1000.0,
+          3300.0,
+          300.0
+        ],
+        "timeout_ticks": 900,
+        "settle_ticks": 20,
+        "snap_ground": true
+      },
+      "ticks": 36,
+      "wall_ms": 975.2183,
+      "start_frame": 46666,
+      "end_frame": 46702,
+      "result_keys": [
+        "collision_tick",
+        "ground_found",
+        "ground_z",
+        "player",
+        "scene_tick"
+      ]
+    },
+    {
+      "cmd": "rays",
+      "args": {
+        "rays": [
+          {
+            "from": [
+              1000.0,
+              3300.0,
+              600.0
+            ],
+            "to": [
+              1000.0,
+              3300.0,
+              -250.0
+            ],
+            "flags": 1
+          }
+        ],
+        "mode": "sync"
+      },
+      "ticks": 0,
+      "wall_ms": 0.1316,
+      "start_frame": 46704,
+      "end_frame": 46704,
+      "result_keys": [
+        "results"
+      ]
+    },
+    {
+      "cmd": "teleport",
+      "args": {
+        "pos": [
+          1699.9999999999998,
+          2600.0,
+          300.0
+        ],
+        "timeout_ticks": 900,
+        "settle_ticks": 20,
+        "snap_ground": true
+      },
+      "ticks": 39,
+      "wall_ms": 986.5332000000001,
+      "start_frame": 46709,
+      "end_frame": 46748,
+      "result_keys": [
+        "collision_tick",
+        "ground_found",
+        "ground_z",
+        "player",
+        "scene_tick"
+      ]
+    },
+    {
+      "cmd": "rays",
+      "args": {
+        "rays": [
+          {
+            "from": [
+              1699.9999999999998,
+              2600.0,
+              600.0
+            ],
+            "to": [
+              1699.9999999999998,
+              2600.0,
+              -250.0
+            ],
+            "flags": 1
+          }
+        ],
+        "mode": "sync"
+      },
+      "ticks": 0,
+      "wall_ms": 0.6001000000000001,
+      "start_frame": 46751,
+      "end_frame": 46751,
+      "result_keys": [
+        "results"
+      ]
+    },
+    {
+      "cmd": "teleport",
+      "args": {
+        "pos": [
+          2680.7852804032304,
+          3495.090322016128,
+          300.0
+        ],
+        "timeout_ticks": 900,
+        "settle_ticks": 20,
+        "snap_ground": true
+      },
+      "ticks": 40,
+      "wall_ms": 1146.9726,
+      "start_frame": 46755,
+      "end_frame": 46795,
+      "result_keys": [
+        "collision_tick",
+        "ground_found",
+        "ground_z",
+        "player",
+        "scene_tick"
+      ]
+    },
+    {
+      "cmd": "rays",
+      "args": {
+        "rays": [
+          {
+            "from": [
+              2680.7852804032304,
+              3495.090322016128,
+              600.0
+            ],
+            "to": [
+              2680.7852804032304,
+              3495.090322016128,
+              -250.0
+            ],
+            "flags": 1
+          }
+        ],
+        "mode": "sync"
+      },
+      "ticks": 0,
+      "wall_ms": 0.5646,
+      "start_frame": 46796,
+      "end_frame": 46796,
+      "result_keys": [
+        "results"
+      ]
+    },
+    {
+      "cmd": "teleport",
+      "args": {
+        "pos": [
+          1504.909677983872,
+          4280.78528040323,
+          300.0
+        ],
+        "timeout_ticks": 900,
+        "settle_ticks": 20,
+        "snap_ground": true
+      },
+      "ticks": 41,
+      "wall_ms": 1217.0597,
+      "start_frame": 46801,
+      "end_frame": 46842,
+      "result_keys": [
+        "collision_tick",
+        "ground_found",
+        "ground_z",
+        "player",
+        "scene_tick"
+      ]
+    },
+    {
+      "cmd": "rays",
+      "args": {
+        "rays": [
+          {
+            "from": [
+              1504.909677983872,
+              4280.78528040323,
+              600.0
+            ],
+            "to": [
+              1504.909677983872,
+              4280.78528040323,
+              -250.0
+            ],
+            "flags": 1
+          }
+        ],
+        "mode": "sync"
+      },
+      "ticks": 0,
+      "wall_ms": 0.1044,
+      "start_frame": 46844,
+      "end_frame": 46844,
+      "result_keys": [
+        "results"
+      ]
+    },
+    {
+      "cmd": "teleport",
+      "args": {
+        "pos": [
+          719.2147195967696,
+          3104.9096779838715,
+          300.0
+        ],
+        "timeout_ticks": 900,
+        "settle_ticks": 20,
+        "snap_ground": true
+      },
+      "ticks": 38,
+      "wall_ms": 1065.3875,
+      "start_frame": 46848,
+      "end_frame": 46886,
+      "result_keys": [
+        "collision_tick",
+        "ground_found",
+        "ground_z",
+        "player",
+        "scene_tick"
+      ]
+    },
+    {
+      "cmd": "rays",
+      "args": {
+        "rays": [
+          {
+            "from": [
+              719.2147195967696,
+              3104.9096779838715,
+              600.0
+            ],
+            "to": [
+              719.2147195967696,
+              3104.9096779838715,
+              -250.0
+            ],
+            "flags": 1
+          }
+        ],
+        "mode": "sync"
+      },
+      "ticks": 0,
+      "wall_ms": 0.2841,
+      "start_frame": 46888,
+      "end_frame": 46888,
+      "result_keys": [
+        "results"
+      ]
+    },
+    {
+      "cmd": "teleport",
+      "args": {
+        "pos": [
+          1895.0903220161283,
+          2319.2147195967696,
+          300.0
+        ],
+        "timeout_ticks": 900,
+        "settle_ticks": 20,
+        "snap_ground": true
+      },
+      "ticks": 38,
+      "wall_ms": 967.4043,
+      "start_frame": 46893,
+      "end_frame": 46931,
+      "result_keys": [
+        "collision_tick",
+        "ground_found",
+        "ground_z",
+        "player",
+        "scene_tick"
+      ]
+    },
+    {
+      "cmd": "rays",
+      "args": {
+        "rays": [
+          {
+            "from": [
+              1895.0903220161283,
+              2319.2147195967696,
+              600.0
+            ],
+            "to": [
+              1895.0903220161283,
+              2319.2147195967696,
+              -250.0
+            ],
+            "flags": 1
+          }
+        ],
+        "mode": "sync"
+      },
+      "ticks": 0,
+      "wall_ms": 0.3018,
+      "start_frame": 46935,
+      "end_frame": 46935,
+      "result_keys": [
+        "results"
+      ]
+    },
+    {
+      "cmd": "scene",
+      "args": {
+        "lock": true,
+        "population_off": true,
+        "wanted_off": true,
+        "invincible": true,
+        "weather": "EXTRASUNNY"
+      },
+      "ticks": 0,
+      "wall_ms": 0.1246,
+      "start_frame": 46940,
+      "end_frame": 46940,
+      "result_keys": [
+        "clock",
+        "lock",
+        "weather"
+      ]
+    },
+    {
+      "cmd": "teleport",
+      "args": {
+        "pos": [
+          1700.0,
+          3300.0,
+          41.0
+        ],
+        "heading": 0.0,
+        "timeout_ticks": 1200,
+        "settle_ticks": 30,
+        "snap_ground": true
+      },
+      "ticks": 53,
+      "wall_ms": 1478.1248,
+      "start_frame": 46945,
+      "end_frame": 46998,
+      "result_keys": [
+        "collision_tick",
+        "ground_found",
+        "ground_z",
+        "player",
+        "scene_tick"
+      ]
+    },
+    {
+      "cmd": "scene",
+      "args": {
+        "clear_radius": 150.0,
+        "clear_at": [
+          1700,
+          3300,
+          42.1475944519043
+        ]
+      },
+      "ticks": 0,
+      "wall_ms": 2.1505,
+      "start_frame": 47002,
+      "end_frame": 47002,
+      "result_keys": [
+        "clock",
+        "lock",
+        "weather"
+      ]
+    },
+    {
+      "cmd": "delete",
+      "args": {},
+      "ticks": 0,
+      "wall_ms": 0.013000000000000001,
+      "start_frame": 47003,
+      "end_frame": 47003,
+      "result_keys": [
+        "deleted"
+      ]
+    },
+    {
+      "cmd": "scene",
+      "args": {
+        "lock": false
+      },
+      "ticks": 0,
+      "wall_ms": 0.081,
+      "start_frame": 47005,
+      "end_frame": 47005,
+      "result_keys": [
+        "clock",
+        "lock",
+        "weather"
+      ]
+    }
+  ],
+  "notes": []
+}
