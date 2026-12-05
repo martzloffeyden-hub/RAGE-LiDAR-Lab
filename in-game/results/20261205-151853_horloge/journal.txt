@@ -1,0 +1,4 @@
+15:19:14 clock clock_0 ok (600 ticks, 20749 ms)
+15:19:14 [H0.1] Un tick de script SHVDN correspond exactement a une image RAGE (Game.FrameCount +1 par tick) -> CONFIRMEE
+15:19:14 delete  ok (0 ticks, 113 ms)
+15:19:14 scene  ok (0 ticks, 137 ms)

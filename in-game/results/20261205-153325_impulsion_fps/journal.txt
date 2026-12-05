@@ -1,0 +1,8 @@
+15:33:25 scene  ok (0 ticks, 128 ms)
+15:33:26 teleport  ok (46 ticks, 1165 ms)
+15:33:26 scene  ok (0 ticks, 60 ms)
+15:33:37 impulse fps_sol_r0 ok (640 ticks, 10353 ms)
+15:33:37 [H3.7b] Le gain d'impulsion vaut exactement 0,5 si GET_FRAME_TIME du tick <= 1/60 s et 1,0 au-dela -> CONFIRMEE
+15:33:37 [H3.7] Une impulsion native ne transmet que la moitie de J/m quand l'image dure moins de 16,7 ms (un seul sous-pas physique) -> NON TRANCHEE
+15:33:37 delete  ok (0 ticks, 108 ms)
+15:33:37 scene  ok (0 ticks, 105 ms)

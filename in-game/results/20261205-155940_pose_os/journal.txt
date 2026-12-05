@@ -1,0 +1,5 @@
+15:59:40 scene  ok (0 ticks, 89 ms)
+15:59:42 teleport  ok (46 ticks, 1438 ms)
+15:59:42 scene  ok (0 ticks, 61 ms)
+16:00:16 delete  ok (0 ticks, 61 ms)
+16:00:16 scene  ok (0 ticks, 122 ms)

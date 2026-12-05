@@ -1,0 +1,1067 @@
+{
+  "experience": "softbody_choc",
+  "dossier": "<lab>/in-game\\resultats\\20261205-192955_softbody_choc",
+  "hypotheses": [
+    {
+      "id": "H7.1",
+      "enonce": "SoftBody V detecte chaque choc controle (compteur de chocs publie en hausse)",
+      "verdict": "CONFIRMEE",
+      "preuves": {
+        "frontal_15": 1,
+        "frontal_30": 1,
+        "frontal_50": 1,
+        "lateral_40": 4,
+        "arriere_30": 2
+      },
+      "portee": "en jeu"
+    },
+    {
+      "id": "H7.0",
+      "enonce": "Temoin sans mod : le moteur ne deplace pas lui-meme les os de carrosserie (< 5 mm)",
+      "verdict": "CONFIRMEE",
+      "preuves": {
+        "0:bonnet": 0.0001,
+        "0:boot": 0.0,
+        "0:door_dside_f": 0.0,
+        "0:door_pside_f": 0.0,
+        "0:bumper_f": 0.0,
+        "0:bumper_r": 0.0
+      },
+      "portee": "en jeu"
+    },
+    {
+      "id": "H7.2a",
+      "enonce": "Choc frontal : l'avant (pare-chocs AV, capot) se deforme plus que l'arriere et les portes AR",
+      "verdict": "CONFIRMEE",
+      "preuves": {
+        "avant": {
+          "frontal_15": 0.0025,
+          "frontal_30": 0.036,
+          "frontal_50": 0.06670000000000001
+        },
+        "arriere": {
+          "frontal_15": 0.0,
+          "frontal_30": 0.0,
+          "frontal_50": 0.0
+        }
+      },
+      "portee": "en jeu"
+    },
+    {
+      "id": "H7.3",
+      "enonce": "La deformation frontale croit avec la vitesse (15 < 30 < 50 km/h)",
+      "verdict": "CONFIRMEE",
+      "preuves": {
+        "frontal_15": 0.0025,
+        "frontal_30": 0.036,
+        "frontal_50": 0.06670000000000001
+      },
+      "portee": "en jeu"
+    },
+    {
+      "id": "H7.2b",
+      "enonce": "Choc lateral : les portes du cote heurte (conducteur) se deforment plus que celles de l'autre cote",
+      "verdict": "CONFIRMEE",
+      "preuves": {
+        "cote_heurte": 0.0146,
+        "autre_cote": 0.0
+      },
+      "portee": "en jeu"
+    },
+    {
+      "id": "H7.2c",
+      "enonce": "Choc arriere : pare-chocs AR et coffre du vehicule heurte plus deformes que son avant",
+      "verdict": "CONFIRMEE",
+      "preuves": {
+        "arriere": 0.0286,
+        "avant": 0.0
+      },
+      "portee": "en jeu"
+    },
+    {
+      "id": "H7.4",
+      "enonce": "La deformation tient apres le choc : derive < 1 mm sur les 60 derniers ticks (os ecrases par le jeu rendus au jeu)",
+      "verdict": "CONFIRMEE",
+      "preuves": {
+        "derive_mm": {
+          "frontal_15": 0.0,
+          "frontal_30": 0.0,
+          "frontal_50": 0.0,
+          "lateral_40": 0.0,
+          "arriere_30": 0.0
+        },
+        "poses_ecrasees_par_le_jeu": {
+          "frontal_15": 0,
+          "frontal_30": 0,
+          "frontal_50": 2,
+          "lateral_40": 4,
+          "arriere_30": 4
+        }
+      },
+      "portee": "en jeu"
+    },
+    {
+      "id": "H7.7",
+      "enonce": "Deformation plastique visible : le vehicule lance a >= 30 km/h garde au moins 1 cm (ou 1 deg) de deformation",
+      "verdict": "CONFIRMEE",
+      "preuves": {
+        "vehicule_lance": {
+          "frontal_15": 0.0025,
+          "frontal_30": 0.036,
+          "frontal_50": 0.06670000000000001,
+          "lateral_40": 0.0132,
+          "arriere_30": 0.0288
+        },
+        "vehicule_heurte": {
+          "lateral_40": 0.0146,
+          "arriere_30": 0.0286
+        }
+      },
+      "portee": "en jeu"
+    },
+    {
+      "id": "H7.5",
+      "enonce": "Vibration amortie visible : au moins un os oscille (>= 2 changements de sens) apres le choc",
+      "verdict": "CONFIRMEE",
+      "preuves": {
+        "frontal_15": 2,
+        "frontal_30": 4,
+        "frontal_50": 3,
+        "lateral_40": 5,
+        "arriere_30": 3
+      },
+      "portee": "en jeu"
+    },
+    {
+      "id": "H7.6",
+      "enonce": "Budget : cout du mod par image p95 < 0,5 ms et max < 2 ms pendant les chocs",
+      "verdict": "REFUTEE",
+      "preuves": {
+        "frontal_15": {
+          "n": 239,
+          "min": 0.0123,
+          "max": 10.1614,
+          "mean": 0.12854560669456067,
+          "p50": 0.0545,
+          "p95": 0.21299999999999994,
+          "p100": 10.1614
+        },
+        "frontal_30": {
+          "n": 239,
+          "min": 0.0117,
+          "max": 1.9914,
+          "mean": 0.09328619246861924,
+          "p50": 0.0613,
+          "p95": 0.21400999999999995,
+          "p100": 1.9914
+        },
+        "frontal_50": {
+          "n": 239,
+          "min": 0.0125,
+          "max": 0.9092,
+          "mean": 0.07659121338912134,
+          "p50": 0.0489,
+          "p95": 0.2014,
+          "p100": 0.9092
+        },
+        "lateral_40": {
+          "n": 239,
+          "min": 0.013300000000000001,
+          "max": 0.9237000000000001,
+          "mean": 0.11385313807531382,
+          "p50": 0.0699,
+          "p95": 0.32559999999999995,
+          "p100": 0.9237000000000001
+        },
+        "arriere_30": {
+          "n": 239,
+          "min": 0.0142,
+          "max": 0.5723,
+          "mean": 0.09370836820083683,
+          "p50": 0.056900000000000006,
+          "p95": 0.3081399999999999,
+          "p100": 0.5723
+        }
+      },
+      "portee": "en jeu"
+    }
+  ],
+  "mesures": {
+    "softbody": {
+      "frontal_50_sans_mod": {
+        "ticks": 333,
+        "impact": true,
+        "vitesse_contact_kmh": 43.8,
+        "chocs_detectes": 0,
+        "mod_actif": false,
+        "cout_ms_crash": {
+          "n": 239,
+          "min": 0.0015,
+          "max": 0.028,
+          "mean": 0.00727489539748954,
+          "p50": 0.0063,
+          "p95": 0.014559999999999997,
+          "p100": 0.028
+        },
+        "image_ms_crash": {
+          "n": 239,
+          "min": 12.22,
+          "max": 66.66667,
+          "mean": 24.494782479916317,
+          "p50": 24.0133,
+          "p95": 34.04522
+        },
+        "cout_ms_idle": {
+          "n": 60,
+          "min": 0.0023,
+          "max": 0.0167,
+          "mean": 0.008115,
+          "p50": 0.0076500000000000005,
+          "p95": 0.014110000000000001,
+          "p100": 0.0167
+        },
+        "image_ms_idle": {
+          "n": 60,
+          "min": 10.5238,
+          "max": 49.2419,
+          "mean": 23.680091871666665,
+          "p50": 22.9645505,
+          "p95": 33.032084999999995
+        },
+        "reecritures": 0,
+        "couplages": 0,
+        "images_courtes": 10,
+        "os": {
+          "0:bonnet": {
+            "repos_stable_mm": 0.0,
+            "crete_m": 0.0001,
+            "finale_m": 0.0001,
+            "angle_final_deg": 2.86,
+            "angle_crete_deg": 2.86,
+            "derive_fin_mm": 0.0,
+            "oscillations": 0
+          },
+          "0:boot": {
+            "repos_stable_mm": 0.0,
+            "crete_m": 0.0,
+            "finale_m": 0.0,
+            "angle_final_deg": 0.0,
+            "angle_crete_deg": 0.0,
+            "derive_fin_mm": 0.0,
+            "oscillations": 0
+          },
+          "0:door_dside_f": {
+            "repos_stable_mm": 0.0,
+            "crete_m": 0.0,
+            "finale_m": 0.0,
+            "angle_final_deg": 0.0,
+            "angle_crete_deg": 0.0,
+            "derive_fin_mm": 0.0,
+            "oscillations": 0
+          },
+          "0:door_pside_f": {
+            "repos_stable_mm": 0.0,
+            "crete_m": 0.0,
+            "finale_m": 0.0,
+            "angle_final_deg": 0.0,
+            "angle_crete_deg": 0.0,
+            "derive_fin_mm": 0.0,
+            "oscillations": 0
+          },
+          "0:bumper_f": {
+            "repos_stable_mm": 0.0,
+            "crete_m": 0.0,
+            "finale_m": 0.0,
+            "angle_final_deg": 0.0,
+            "angle_crete_deg": 0.0,
+            "derive_fin_mm": 0.0,
+            "oscillations": 0
+          },
+          "0:bumper_r": {
+            "repos_stable_mm": 0.0,
+            "crete_m": 0.0,
+            "finale_m": 0.0,
+            "angle_final_deg": 0.0,
+            "angle_crete_deg": 0.0,
+            "derive_fin_mm": 0.0,
+            "oscillations": 0
+          }
+        },
+        "os_presents": [
+          "0:bonnet",
+          "0:boot",
+          "0:door_dside_f",
+          "0:door_pside_f",
+          "0:bumper_f",
+          "0:bumper_r"
+        ],
+        "mod_charge": true,
+        "capture": "<lab>/in-game\\resultats\\20261205-192955_softbody_choc\\frontal_50_sans_mod.png"
+      },
+      "frontal_15": {
+        "ticks": 427,
+        "impact": true,
+        "vitesse_contact_kmh": 12.7,
+        "chocs_detectes": 1,
+        "mod_actif": true,
+        "cout_ms_crash": {
+          "n": 239,
+          "min": 0.0123,
+          "max": 10.1614,
+          "mean": 0.12854560669456067,
+          "p50": 0.0545,
+          "p95": 0.21299999999999994,
+          "p100": 10.1614
+        },
+        "image_ms_crash": {
+          "n": 239,
+          "min": 13.014900500000001,
+          "max": 44.47389999999999,
+          "mean": 23.091090118410044,
+          "p50": 22.5737,
+          "p95": 30.54060999999997
+        },
+        "cout_ms_idle": {
+          "n": 60,
+          "min": 0.0103,
+          "max": 0.1617,
+          "mean": 0.041754999999999994,
+          "p50": 0.032350000000000004,
+          "p95": 0.10646999999999998,
+          "p100": 0.1617
+        },
+        "image_ms_idle": {
+          "n": 60,
+          "min": 13.4247,
+          "max": 40.8506021,
+          "mean": 22.292630098333333,
+          "p50": 21.893949999999997,
+          "p95": 27.65308999999998
+        },
+        "reecritures": 0,
+        "couplages": 3,
+        "images_courtes": 13,
+        "os": {
+          "0:bonnet": {
+            "repos_stable_mm": 0.0,
+            "crete_m": 0.0136,
+            "finale_m": 0.0002,
+            "angle_final_deg": 0.05,
+            "angle_crete_deg": 2.82,
+            "derive_fin_mm": 0.0,
+            "oscillations": 2
+          },
+          "0:boot": {
+            "repos_stable_mm": 0.0,
+            "crete_m": 0.0019,
+            "finale_m": 0.0,
+            "angle_final_deg": 0.0,
+            "angle_crete_deg": 0.0,
+            "derive_fin_mm": 0.0,
+            "oscillations": 0
+          },
+          "0:door_dside_f": {
+            "repos_stable_mm": 0.0,
+            "crete_m": 0.0022,
+            "finale_m": 0.0,
+            "angle_final_deg": 0.0,
+            "angle_crete_deg": 0.0,
+            "derive_fin_mm": 0.0,
+            "oscillations": 0
+          },
+          "0:door_pside_f": {
+            "repos_stable_mm": 0.0,
+            "crete_m": 0.0022,
+            "finale_m": 0.0,
+            "angle_final_deg": 0.0,
+            "angle_crete_deg": 0.0,
+            "derive_fin_mm": 0.0,
+            "oscillations": 0
+          },
+          "0:bumper_f": {
+            "repos_stable_mm": 0.0,
+            "crete_m": 0.026,
+            "finale_m": 0.0012,
+            "angle_final_deg": 0.13,
+            "angle_crete_deg": 0.15,
+            "derive_fin_mm": 0.0,
+            "oscillations": 2
+          },
+          "0:bumper_r": {
+            "repos_stable_mm": 0.0,
+            "crete_m": 0.001,
+            "finale_m": 0.0,
+            "angle_final_deg": 0.0,
+            "angle_crete_deg": 0.0,
+            "derive_fin_mm": 0.0,
+            "oscillations": 0
+          }
+        },
+        "os_presents": [
+          "0:bonnet",
+          "0:boot",
+          "0:door_dside_f",
+          "0:door_pside_f",
+          "0:bumper_f",
+          "0:bumper_r"
+        ],
+        "mod_charge": true,
+        "capture": "<lab>/in-game\\resultats\\20261205-192955_softbody_choc\\frontal_15.png"
+      },
+      "frontal_30": {
+        "ticks": 362,
+        "impact": true,
+        "vitesse_contact_kmh": 26.1,
+        "chocs_detectes": 1,
+        "mod_actif": true,
+        "cout_ms_crash": {
+          "n": 239,
+          "min": 0.0117,
+          "max": 1.9914,
+          "mean": 0.09328619246861924,
+          "p50": 0.0613,
+          "p95": 0.21400999999999995,
+          "p100": 1.9914
+        },
+        "image_ms_crash": {
+          "n": 239,
+          "min": 13.4729,
+          "max": 46.1935,
+          "mean": 23.190947865271973,
+          "p50": 22.7801,
+          "p95": 28.201829999999962
+        },
+        "cout_ms_idle": {
+          "n": 60,
+          "min": 0.012100000000000001,
+          "max": 0.1081,
+          "mean": 0.04231,
+          "p50": 0.03855,
+          "p95": 0.08456499999999999,
+          "p100": 0.1081
+        },
+        "image_ms_idle": {
+          "n": 60,
+          "min": 13.2543,
+          "max": 40.8465,
+          "mean": 22.472793406666668,
+          "p50": 22.4102,
+          "p95": 28.16794499999998
+        },
+        "reecritures": 0,
+        "couplages": 5,
+        "images_courtes": 12,
+        "os": {
+          "0:bonnet": {
+            "repos_stable_mm": 0.0,
+            "crete_m": 0.0275,
+            "finale_m": 0.0041,
+            "angle_final_deg": 3.19,
+            "angle_crete_deg": 5.74,
+            "derive_fin_mm": 0.0,
+            "oscillations": 4
+          },
+          "0:boot": {
+            "repos_stable_mm": 0.0,
+            "crete_m": 0.0028,
+            "finale_m": 0.0,
+            "angle_final_deg": 0.0,
+            "angle_crete_deg": 0.0,
+            "derive_fin_mm": 0.0,
+            "oscillations": 0
+          },
+          "0:door_dside_f": {
+            "repos_stable_mm": 0.0,
+            "crete_m": 0.0028,
+            "finale_m": 0.0,
+            "angle_final_deg": 0.0,
+            "angle_crete_deg": 0.0,
+            "derive_fin_mm": 0.0,
+            "oscillations": 0
+          },
+          "0:door_pside_f": {
+            "repos_stable_mm": 0.0,
+            "crete_m": 0.0028,
+            "finale_m": 0.0,
+            "angle_final_deg": 0.0,
+            "angle_crete_deg": 0.0,
+            "derive_fin_mm": 0.0,
+            "oscillations": 0
+          },
+          "0:bumper_f": {
+            "repos_stable_mm": 0.0,
+            "crete_m": 0.0576,
+            "finale_m": 0.0328,
+            "angle_final_deg": 0.17,
+            "angle_crete_deg": 0.18,
+            "derive_fin_mm": 0.0,
+            "oscillations": 3
+          },
+          "0:bumper_r": {
+            "repos_stable_mm": 0.0,
+            "crete_m": 0.0011,
+            "finale_m": 0.0,
+            "angle_final_deg": 0.0,
+            "angle_crete_deg": 0.0,
+            "derive_fin_mm": 0.0,
+            "oscillations": 0
+          }
+        },
+        "os_presents": [
+          "0:bonnet",
+          "0:boot",
+          "0:door_dside_f",
+          "0:door_pside_f",
+          "0:bumper_f",
+          "0:bumper_r"
+        ],
+        "mod_charge": true,
+        "capture": "<lab>/in-game\\resultats\\20261205-192955_softbody_choc\\frontal_30.png"
+      },
+      "frontal_50": {
+        "ticks": 337,
+        "impact": true,
+        "vitesse_contact_kmh": 43.7,
+        "chocs_detectes": 1,
+        "mod_actif": true,
+        "cout_ms_crash": {
+          "n": 239,
+          "min": 0.0125,
+          "max": 0.9092,
+          "mean": 0.07659121338912134,
+          "p50": 0.0489,
+          "p95": 0.2014,
+          "p100": 0.9092
+        },
+        "image_ms_crash": {
+          "n": 239,
+          "min": 11.7557,
+          "max": 66.66667,
+          "mean": 23.54857369330544,
+          "p50": 22.7912,
+          "p95": 33.38182
+        },
+        "cout_ms_idle": {
+          "n": 60,
+          "min": 0.0106,
+          "max": 0.2187,
+          "mean": 0.04813500000000001,
+          "p50": 0.0371,
+          "p95": 0.1163,
+          "p100": 0.2187
+        },
+        "image_ms_idle": {
+          "n": 60,
+          "min": 13.1837,
+          "max": 42.1707,
+          "mean": 22.632966725000003,
+          "p50": 22.0641,
+          "p95": 32.53294499999999
+        },
+        "reecritures": 2,
+        "couplages": 7,
+        "images_courtes": 13,
+        "os": {
+          "0:bonnet": {
+            "repos_stable_mm": 0.0,
+            "crete_m": 0.0425,
+            "finale_m": 0.0136,
+            "angle_final_deg": 2.86,
+            "angle_crete_deg": 2.86,
+            "derive_fin_mm": 0.0,
+            "oscillations": 3
+          },
+          "0:boot": {
+            "repos_stable_mm": 0.0,
+            "crete_m": 0.0047,
+            "finale_m": 0.0,
+            "angle_final_deg": 0.0,
+            "angle_crete_deg": 0.0,
+            "derive_fin_mm": 0.0,
+            "oscillations": 0
+          },
+          "0:door_dside_f": {
+            "repos_stable_mm": 0.0,
+            "crete_m": 0.006,
+            "finale_m": 0.0,
+            "angle_final_deg": 0.0,
+            "angle_crete_deg": 0.01,
+            "derive_fin_mm": 0.0,
+            "oscillations": 0
+          },
+          "0:door_pside_f": {
+            "repos_stable_mm": 0.0,
+            "crete_m": 0.006,
+            "finale_m": 0.0,
+            "angle_final_deg": 0.0,
+            "angle_crete_deg": 0.01,
+            "derive_fin_mm": 0.0,
+            "oscillations": 0
+          },
+          "0:bumper_f": {
+            "repos_stable_mm": 0.0,
+            "crete_m": 0.086,
+            "finale_m": 0.0666,
+            "angle_final_deg": 0.01,
+            "angle_crete_deg": 0.17,
+            "derive_fin_mm": 0.0,
+            "oscillations": 2
+          },
+          "0:bumper_r": {
+            "repos_stable_mm": 0.0,
+            "crete_m": 0.0027,
+            "finale_m": 0.0,
+            "angle_final_deg": 0.0,
+            "angle_crete_deg": 0.0,
+            "derive_fin_mm": 0.0,
+            "oscillations": 0
+          }
+        },
+        "os_presents": [
+          "0:bonnet",
+          "0:boot",
+          "0:door_dside_f",
+          "0:door_pside_f",
+          "0:bumper_f",
+          "0:bumper_r"
+        ],
+        "mod_charge": true,
+        "capture": "<lab>/in-game\\resultats\\20261205-192955_softbody_choc\\frontal_50.png"
+      },
+      "lateral_40": {
+        "ticks": 327,
+        "impact": true,
+        "vitesse_contact_kmh": 39.3,
+        "chocs_detectes": 4,
+        "mod_actif": true,
+        "cout_ms_crash": {
+          "n": 239,
+          "min": 0.013300000000000001,
+          "max": 0.9237000000000001,
+          "mean": 0.11385313807531382,
+          "p50": 0.0699,
+          "p95": 0.32559999999999995,
+          "p100": 0.9237000000000001
+        },
+        "image_ms_crash": {
+          "n": 239,
+          "min": 12.33,
+          "max": 43.1696,
+          "mean": 23.627793058995813,
+          "p50": 23.3019,
+          "p95": 30.361080209999994
+        },
+        "cout_ms_idle": {
+          "n": 60,
+          "min": 0.0123,
+          "max": 0.2258,
+          "mean": 0.04314333333333333,
+          "p50": 0.0324,
+          "p95": 0.10407499999999997,
+          "p100": 0.2258
+        },
+        "image_ms_idle": {
+          "n": 60,
+          "min": 13.8007,
+          "max": 38.1977,
+          "mean": 22.765953488333334,
+          "p50": 22.5508005,
+          "p95": 33.155269999999994
+        },
+        "reecritures": 4,
+        "couplages": 14,
+        "images_courtes": 12,
+        "os": {
+          "0:bonnet": {
+            "repos_stable_mm": 0.0,
+            "crete_m": 0.0062,
+            "finale_m": 0.0,
+            "angle_final_deg": 0.0,
+            "angle_crete_deg": 0.0,
+            "derive_fin_mm": 0.0,
+            "oscillations": 0
+          },
+          "0:boot": {
+            "repos_stable_mm": 0.0,
+            "crete_m": 0.0053,
+            "finale_m": 0.0,
+            "angle_final_deg": 0.0,
+            "angle_crete_deg": 0.0,
+            "derive_fin_mm": 0.0,
+            "oscillations": 1
+          },
+          "0:door_dside_f": {
+            "repos_stable_mm": 0.0,
+            "crete_m": 0.0263,
+            "finale_m": 0.0003,
+            "angle_final_deg": 1.43,
+            "angle_crete_deg": 1.43,
+            "derive_fin_mm": 0.0,
+            "oscillations": 4
+          },
+          "0:door_pside_f": {
+            "repos_stable_mm": 0.0,
+            "crete_m": 0.0099,
+            "finale_m": 0.0,
+            "angle_final_deg": 0.0,
+            "angle_crete_deg": 0.58,
+            "derive_fin_mm": 0.0,
+            "oscillations": 3
+          },
+          "0:bumper_f": {
+            "repos_stable_mm": 0.0,
+            "crete_m": 0.0019,
+            "finale_m": 0.0,
+            "angle_final_deg": 0.0,
+            "angle_crete_deg": 0.0,
+            "derive_fin_mm": 0.0,
+            "oscillations": 0
+          },
+          "0:bumper_r": {
+            "repos_stable_mm": 0.0,
+            "crete_m": 0.0019,
+            "finale_m": 0.0,
+            "angle_final_deg": 0.0,
+            "angle_crete_deg": 0.0,
+            "derive_fin_mm": 0.0,
+            "oscillations": 0
+          },
+          "1:bonnet": {
+            "repos_stable_mm": 0.0,
+            "crete_m": 0.0186,
+            "finale_m": 0.0002,
+            "angle_final_deg": 1.19,
+            "angle_crete_deg": 3.81,
+            "derive_fin_mm": 0.0,
+            "oscillations": 1
+          },
+          "1:boot": {
+            "repos_stable_mm": 0.0,
+            "crete_m": 0.0056,
+            "finale_m": 0.0,
+            "angle_final_deg": 0.0,
+            "angle_crete_deg": 0.0,
+            "derive_fin_mm": 0.0,
+            "oscillations": 1
+          },
+          "1:door_dside_f": {
+            "repos_stable_mm": 0.0,
+            "crete_m": 0.0074,
+            "finale_m": 0.0,
+            "angle_final_deg": 0.0,
+            "angle_crete_deg": 0.0,
+            "derive_fin_mm": 0.0,
+            "oscillations": 1
+          },
+          "1:door_pside_f": {
+            "repos_stable_mm": 0.0,
+            "crete_m": 0.0074,
+            "finale_m": 0.0,
+            "angle_final_deg": 0.0,
+            "angle_crete_deg": 0.0,
+            "derive_fin_mm": 0.0,
+            "oscillations": 1
+          },
+          "1:bumper_f": {
+            "repos_stable_mm": 0.0,
+            "crete_m": 0.0372,
+            "finale_m": 0.0132,
+            "angle_final_deg": 0.0,
+            "angle_crete_deg": 4.33,
+            "derive_fin_mm": 0.0,
+            "oscillations": 5
+          },
+          "1:bumper_r": {
+            "repos_stable_mm": 0.0,
+            "crete_m": 0.0043,
+            "finale_m": 0.0,
+            "angle_final_deg": 0.0,
+            "angle_crete_deg": 0.0,
+            "derive_fin_mm": 0.0,
+            "oscillations": 1
+          }
+        },
+        "os_presents": [
+          "0:bonnet",
+          "0:boot",
+          "0:door_dside_f",
+          "0:door_pside_f",
+          "0:bumper_f",
+          "0:bumper_r",
+          "1:bonnet",
+          "1:boot",
+          "1:door_dside_f",
+          "1:door_pside_f",
+          "1:bumper_f",
+          "1:bumper_r"
+        ],
+        "mod_charge": true,
+        "capture": "<lab>/in-game\\resultats\\20261205-192955_softbody_choc\\lateral_40.png"
+      },
+      "arriere_30": {
+        "ticks": 331,
+        "impact": true,
+        "vitesse_contact_kmh": 14.7,
+        "chocs_detectes": 2,
+        "mod_actif": true,
+        "cout_ms_crash": {
+          "n": 239,
+          "min": 0.0142,
+          "max": 0.5723,
+          "mean": 0.09370836820083683,
+          "p50": 0.056900000000000006,
+          "p95": 0.3081399999999999,
+          "p100": 0.5723
+        },
+        "image_ms_crash": {
+          "n": 239,
+          "min": 13.15,
+          "max": 46.8354,
+          "mean": 23.553490506694562,
+          "p50": 23.2497,
+          "p95": 29.547229999999995
+        },
+        "cout_ms_idle": {
+          "n": 60,
+          "min": 0.0145,
+          "max": 0.1602,
+          "mean": 0.047435,
+          "p50": 0.03835,
+          "p95": 0.09944499999999999,
+          "p100": 0.1602
+        },
+        "image_ms_idle": {
+          "n": 60,
+          "min": 12.2396005,
+          "max": 47.9302,
+          "mean": 22.832048486666665,
+          "p50": 22.256300000000003,
+          "p95": 26.68572113999998
+        },
+        "reecritures": 4,
+        "couplages": 8,
+        "images_courtes": 13,
+        "os": {
+          "0:bonnet": {
+            "repos_stable_mm": 0.0,
+            "crete_m": 0.0048,
+            "finale_m": 0.0,
+            "angle_final_deg": 0.0,
+            "angle_crete_deg": 0.0,
+            "derive_fin_mm": 0.0,
+            "oscillations": 0
+          },
+          "0:boot": {
+            "repos_stable_mm": 0.0,
+            "crete_m": 0.013,
+            "finale_m": 0.0,
+            "angle_final_deg": 2.86,
+            "angle_crete_deg": 2.86,
+            "derive_fin_mm": 0.0,
+            "oscillations": 1
+          },
+          "0:door_dside_f": {
+            "repos_stable_mm": 0.0,
+            "crete_m": 0.0054,
+            "finale_m": 0.0,
+            "angle_final_deg": 0.0,
+            "angle_crete_deg": 0.0,
+            "derive_fin_mm": 0.0,
+            "oscillations": 0
+          },
+          "0:door_pside_f": {
+            "repos_stable_mm": 0.0,
+            "crete_m": 0.0054,
+            "finale_m": 0.0,
+            "angle_final_deg": 0.0,
+            "angle_crete_deg": 0.0,
+            "derive_fin_mm": 0.0,
+            "oscillations": 0
+          },
+          "0:bumper_f": {
+            "repos_stable_mm": 0.0,
+            "crete_m": 0.0031,
+            "finale_m": 0.0,
+            "angle_final_deg": 0.0,
+            "angle_crete_deg": 0.0,
+            "derive_fin_mm": 0.0,
+            "oscillations": 0
+          },
+          "0:bumper_r": {
+            "repos_stable_mm": 0.0,
+            "crete_m": 0.0288,
+            "finale_m": 0.0045,
+            "angle_final_deg": 0.0,
+            "angle_crete_deg": 0.0,
+            "derive_fin_mm": 0.0,
+            "oscillations": 3
+          },
+          "1:bonnet": {
+            "repos_stable_mm": 0.0,
+            "crete_m": 0.0141,
+            "finale_m": 0.0002,
+            "angle_final_deg": 2.86,
+            "angle_crete_deg": 2.86,
+            "derive_fin_mm": 0.0,
+            "oscillations": 1
+          },
+          "1:boot": {
+            "repos_stable_mm": 0.0,
+            "crete_m": 0.0042,
+            "finale_m": 0.0,
+            "angle_final_deg": 0.0,
+            "angle_crete_deg": 0.0,
+            "derive_fin_mm": 0.0,
+            "oscillations": 0
+          },
+          "1:door_dside_f": {
+            "repos_stable_mm": 0.0,
+            "crete_m": 0.0056,
+            "finale_m": 0.0,
+            "angle_final_deg": 0.0,
+            "angle_crete_deg": 0.0,
+            "derive_fin_mm": 0.0,
+            "oscillations": 0
+          },
+          "1:door_pside_f": {
+            "repos_stable_mm": 0.0,
+            "crete_m": 0.0056,
+            "finale_m": 0.0,
+            "angle_final_deg": 0.0,
+            "angle_crete_deg": 0.0,
+            "derive_fin_mm": 0.0,
+            "oscillations": 0
+          },
+          "1:bumper_f": {
+            "repos_stable_mm": 0.0,
+            "crete_m": 0.0282,
+            "finale_m": 0.0039,
+            "angle_final_deg": 0.0,
+            "angle_crete_deg": 0.0,
+            "derive_fin_mm": 0.0,
+            "oscillations": 3
+          },
+          "1:bumper_r": {
+            "repos_stable_mm": 0.0,
+            "crete_m": 0.0032,
+            "finale_m": 0.0,
+            "angle_final_deg": 0.0,
+            "angle_crete_deg": 0.0,
+            "derive_fin_mm": 0.0,
+            "oscillations": 0
+          }
+        },
+        "os_presents": [
+          "0:bonnet",
+          "0:boot",
+          "0:door_dside_f",
+          "0:door_pside_f",
+          "0:bumper_f",
+          "0:bumper_r",
+          "1:bonnet",
+          "1:boot",
+          "1:door_dside_f",
+          "1:door_pside_f",
+          "1:bumper_f",
+          "1:bumper_r"
+        ],
+        "mod_charge": true,
+        "capture": "<lab>/in-game\\resultats\\20261205-192955_softbody_choc\\arriere_30.png"
+      }
+    },
+    "duree_s": 67.09897232055664
+  },
+  "appels": [
+    {
+      "cmd": "scene",
+      "args": {
+        "lock": true,
+        "population_off": true,
+        "wanted_off": true,
+        "invincible": true,
+        "weather": "EXTRASUNNY"
+      },
+      "ticks": 0,
+      "wall_ms": 7.212400000000001,
+      "start_frame": 43184,
+      "end_frame": 43184,
+      "result_keys": [
+        "clock",
+        "lock",
+        "weather"
+      ]
+    },
+    {
+      "cmd": "teleport",
+      "args": {
+        "pos": [
+          -1450.0,
+          -2900.0,
+          13.9
+        ],
+        "heading": 0.0,
+        "timeout_ticks": 1200,
+        "settle_ticks": 30,
+        "snap_ground": true
+      },
+      "ticks": 46,
+      "wall_ms": 1197.1208000000001,
+      "start_frame": 43186,
+      "end_frame": 43232,
+      "result_keys": [
+        "collision_tick",
+        "ground_found",
+        "ground_z",
+        "player",
+        "scene_tick"
+      ]
+    },
+    {
+      "cmd": "scene",
+      "args": {
+        "clear_radius": 150.0,
+        "clear_at": [
+          -1450,
+          -2900,
+          14.944438934326172
+        ]
+      },
+      "ticks": 0,
+      "wall_ms": 0.9106000000000001,
+      "start_frame": 43236,
+      "end_frame": 43236,
+      "result_keys": [
+        "clock",
+        "lock",
+        "weather"
+      ]
+    },
+    {
+      "cmd": "delete",
+      "args": {},
+      "ticks": 0,
+      "wall_ms": 0.045200000000000004,
+      "start_frame": 45985,
+      "end_frame": 45985,
+      "result_keys": [
+        "deleted"
+      ]
+    },
+    {
+      "cmd": "scene",
+      "args": {
+        "lock": false
+      },
+      "ticks": 0,
+      "wall_ms": 0.44730000000000003,
+      "start_frame": 45990,
+      "end_frame": 45990,
+      "result_keys": [
+        "clock",
+        "lock",
+        "weather"
+      ]
+    }
+  ],
+  "notes": []
+}

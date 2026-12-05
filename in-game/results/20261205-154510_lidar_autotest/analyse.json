@@ -1,0 +1,518 @@
+{
+  "experience": "lidar_autotest",
+  "dossier": "<lab>/in-game\\resultats\\20261205-154510_lidar_autotest",
+  "hypotheses": [
+    {
+      "id": "H6.1",
+      "enonce": "La revision du 3 decembre se charge en jeu et termine les 18 etapes de l'autotest sans exception",
+      "verdict": "CONFIRMEE",
+      "preuves": {
+        "etapes": 18,
+        "fin": true,
+        "erreurs": []
+      },
+      "portee": "en jeu"
+    },
+    {
+      "id": "H6.2",
+      "enonce": "Chaque etape active de la revision a 100 % de sondes valides (lots synchrones complets)",
+      "verdict": "CONFIRMEE",
+      "preuves": {
+        "sondes_ok_min": 100,
+        "n": 17
+      },
+      "portee": "en jeu"
+    },
+    {
+      "id": "H6.3",
+      "enonce": "Le benchmark asynchrone revise ne compte plus de resultat detruit comme pret : lances = valides, invalides = 0",
+      "verdict": "CONFIRMEE",
+      "preuves": {
+        "(lances, valides, invalides, non_resolus)": [
+          [
+            10,
+            10,
+            0,
+            0
+          ],
+          [
+            10,
+            10,
+            0,
+            0
+          ],
+          [
+            10,
+            10,
+            0,
+            0
+          ],
+          [
+            10,
+            10,
+            0,
+            0
+          ]
+        ],
+        "historique": [
+          "23:57:07 BENCH2 sync 1 sondes/image : 0.43 ms/image (432.4 us/sonde)",
+          "23:57:07 BENCH2 sync 8 sondes/image : 1.79 ms/image (223.3 us/sonde)",
+          "23:57:07 BENCH2 sync 32 sondes/image : 4.54 ms/image (141.7 us/sonde)",
+          "23:57:08 BENCH2 sync 128 sondes/image : 8.14 ms/image (63.6 us/sonde)"
+        ]
+      },
+      "portee": "en jeu"
+    },
+    {
+      "id": "H6.4",
+      "enonce": "Pas de regression de debit : mediane du rapport tirs/s (revision / 24 novembre) >= 0,8 sur les etapes communes",
+      "verdict": "REFUTEE",
+      "preuves": {
+        "rapport": {
+          "n": 17,
+          "min": 0.3396103896103896,
+          "max": 1.1885714285714286,
+          "mean": 0.7533865608227911,
+          "p50": 0.7655954631379962,
+          "p95": 1.0882234506837358,
+          "p99": 1.16850183299389
+        },
+        "etapes_communes": 18,
+        "ips_revision": {
+          "n": 18,
+          "min": 17.0,
+          "max": 36.0,
+          "mean": 25.555555555555557,
+          "p50": 25.0,
+          "p95": 34.3,
+          "p99": 35.66
+        },
+        "ips_historique": {
+          "n": 18,
+          "min": 16.0,
+          "max": 33.0,
+          "mean": 24.166666666666668,
+          "p50": 25.0,
+          "p95": 29.599999999999994,
+          "p99": 32.31999999999999
+        }
+      },
+      "portee": "en jeu"
+    }
+  ],
+  "mesures": {
+    "etapes_revision": {
+      "01_vlp16_a_pied_jour": {
+        "capteur": "VLP16",
+        "tirs_s": 523,
+        "pts_s": 333,
+        "sans_retour": 37.8,
+        "sondes_ok": 100,
+        "ips": 22
+      },
+      "02_vlp16_en_voiture": {
+        "capteur": "VLP16",
+        "tirs_s": 440,
+        "pts_s": 236,
+        "sans_retour": 46.4,
+        "sondes_ok": 100,
+        "ips": 36
+      },
+      "03_superposition_alignement": {
+        "capteur": "VLP16",
+        "tirs_s": 410,
+        "pts_s": 237,
+        "sans_retour": 42.1,
+        "sondes_ok": 100,
+        "ips": 25
+      },
+      "04_couleur_hauteur": {
+        "capteur": "VLP16",
+        "tirs_s": 648,
+        "pts_s": 345,
+        "sans_retour": 46.8,
+        "sondes_ok": 100,
+        "ips": 25
+      },
+      "05_ouster_os1_128": {
+        "capteur": "OS1",
+        "tirs_s": 424,
+        "pts_s": 251,
+        "sans_retour": 39.5,
+        "sondes_ok": 100,
+        "ips": 30
+      },
+      "06_velodyne_hdl64": {
+        "capteur": "HDL64",
+        "tirs_s": 379,
+        "pts_s": 282,
+        "sans_retour": 21.5,
+        "sondes_ok": 100,
+        "ips": 18
+      },
+      "07_livox_rosace": {
+        "capteur": "MID40",
+        "tirs_s": 447,
+        "pts_s": 341,
+        "sans_retour": 31.7,
+        "sondes_ok": 100,
+        "ips": 31
+      },
+      "08_fmcw_doppler": {
+        "capteur": "FMCW",
+        "tirs_s": 415,
+        "pts_s": 319,
+        "sans_retour": 23.1,
+        "sondes_ok": 100,
+        "ips": 30
+      },
+      "09_orage_type_echo": {
+        "capteur": "VLP16",
+        "tirs_s": 522,
+        "pts_s": 230,
+        "sans_retour": 55.9,
+        "sondes_ok": 100,
+        "ips": 25
+      },
+      "10_brouillard": {
+        "capteur": "VLP16",
+        "tirs_s": 416,
+        "pts_s": 220,
+        "sans_retour": 47.1,
+        "sondes_ok": 100,
+        "ips": 23
+      },
+      "11_nuit_claire": {
+        "capteur": "VLP16",
+        "tirs_s": 405,
+        "pts_s": 193,
+        "sans_retour": 52.4,
+        "sondes_ok": 100,
+        "ips": 22
+      },
+      "12_neige": {
+        "capteur": "VLP16",
+        "tirs_s": 414,
+        "pts_s": 268,
+        "sans_retour": 40.5,
+        "sondes_ok": 100,
+        "ips": 19
+      },
+      "13_sans_compensation": {
+        "capteur": "VLP16",
+        "tirs_s": 417,
+        "pts_s": 272,
+        "sans_retour": 34.7,
+        "sondes_ok": 100,
+        "ips": 17
+      },
+      "14_double_retour": {
+        "capteur": "VLP16",
+        "tirs_s": 393,
+        "pts_s": 161,
+        "sans_retour": 59.6,
+        "sondes_ok": 100,
+        "ips": 34
+      },
+      "15_cartographie": {
+        "capteur": "VLP16",
+        "tirs_s": 397,
+        "pts_s": 164,
+        "sans_retour": 61.1,
+        "sondes_ok": 100,
+        "ips": 24
+      },
+      "16_arret": {
+        "capteur": "VLP16",
+        "tirs_s": 372,
+        "pts_s": 157,
+        "sans_retour": 57.8,
+        "sondes_ok": 100,
+        "ips": 26
+      },
+      "17_station_terrestre": {
+        "capteur": "TLS",
+        "tirs_s": 9327,
+        "pts_s": 3626,
+        "sans_retour": 66.0,
+        "sondes_ok": 100,
+        "ips": 24
+      },
+      "18_fin": {
+        "capteur": "TLS",
+        "tirs_s": 0,
+        "pts_s": 0,
+        "sans_retour": 0.0,
+        "sondes_ok": 0,
+        "ips": 29
+      }
+    },
+    "etapes_historique": {
+      "01_vlp16_a_pied_jour": {
+        "capteur": "VLP16",
+        "tirs_s": 1540,
+        "pts_s": 832,
+        "sans_retour": 46.0,
+        "sondes_ok": 100,
+        "ips": 29
+      },
+      "02_vlp16_en_voiture": {
+        "capteur": "VLP16",
+        "tirs_s": 816,
+        "pts_s": 519,
+        "sans_retour": 36.4,
+        "sondes_ok": 100,
+        "ips": 22
+      },
+      "03_superposition_alignement": {
+        "capteur": "VLP16",
+        "tirs_s": 563,
+        "pts_s": 286,
+        "sans_retour": 49.1,
+        "sondes_ok": 100,
+        "ips": 26
+      },
+      "04_couleur_hauteur": {
+        "capteur": "VLP16",
+        "tirs_s": 644,
+        "pts_s": 278,
+        "sans_retour": 56.8,
+        "sondes_ok": 100,
+        "ips": 25
+      },
+      "05_ouster_os1_128": {
+        "capteur": "OS1",
+        "tirs_s": 478,
+        "pts_s": 295,
+        "sans_retour": 43.1,
+        "sondes_ok": 100,
+        "ips": 16
+      },
+      "06_velodyne_hdl64": {
+        "capteur": "HDL64",
+        "tirs_s": 475,
+        "pts_s": 373,
+        "sans_retour": 28.0,
+        "sondes_ok": 100,
+        "ips": 26
+      },
+      "07_livox_rosace": {
+        "capteur": "MID40",
+        "tirs_s": 549,
+        "pts_s": 355,
+        "sans_retour": 35.3,
+        "sondes_ok": 100,
+        "ips": 26
+      },
+      "08_fmcw_doppler": {
+        "capteur": "FMCW",
+        "tirs_s": 1158,
+        "pts_s": 855,
+        "sans_retour": 26.1,
+        "sondes_ok": 100,
+        "ips": 33
+      },
+      "09_orage_type_echo": {
+        "capteur": "VLP16",
+        "tirs_s": 491,
+        "pts_s": 241,
+        "sans_retour": 51.0,
+        "sondes_ok": 100,
+        "ips": 25
+      },
+      "10_brouillard": {
+        "capteur": "VLP16",
+        "tirs_s": 350,
+        "pts_s": 253,
+        "sans_retour": 27.7,
+        "sondes_ok": 100,
+        "ips": 20
+      },
+      "11_nuit_claire": {
+        "capteur": "VLP16",
+        "tirs_s": 529,
+        "pts_s": 312,
+        "sans_retour": 43.1,
+        "sondes_ok": 100,
+        "ips": 20
+      },
+      "12_neige": {
+        "capteur": "VLP16",
+        "tirs_s": 416,
+        "pts_s": 254,
+        "sans_retour": 38.8,
+        "sondes_ok": 100,
+        "ips": 26
+      },
+      "13_sans_compensation": {
+        "capteur": "VLP16",
+        "tirs_s": 797,
+        "pts_s": 419,
+        "sans_retour": 47.4,
+        "sondes_ok": 100,
+        "ips": 26
+      },
+      "14_double_retour": {
+        "capteur": "VLP16",
+        "tirs_s": 633,
+        "pts_s": 290,
+        "sans_retour": 55.0,
+        "sondes_ok": 100,
+        "ips": 26
+      },
+      "15_cartographie": {
+        "capteur": "VLP16",
+        "tirs_s": 537,
+        "pts_s": 429,
+        "sans_retour": 20.1,
+        "sondes_ok": 100,
+        "ips": 21
+      },
+      "16_arret": {
+        "capteur": "VLP16",
+        "tirs_s": 825,
+        "pts_s": 667,
+        "sans_retour": 19.1,
+        "sondes_ok": 100,
+        "ips": 22
+      },
+      "17_station_terrestre": {
+        "capteur": "TLS",
+        "tirs_s": 9421,
+        "pts_s": 4827,
+        "sans_retour": 48.8,
+        "sondes_ok": 100,
+        "ips": 23
+      },
+      "18_fin": {
+        "capteur": "TLS",
+        "tirs_s": 0,
+        "pts_s": 0,
+        "sans_retour": 0.0,
+        "sondes_ok": 0,
+        "ips": 23
+      }
+    },
+    "bench_revision": [
+      "15:45:32 BENCH options=0 flags=1 longueur=30m : 34.8 us/sonde, impacts 95/128, ok 128",
+      "15:45:32 BENCH options=0 flags=1 longueur=100m : 33.7 us/sonde, impacts 108/128, ok 128",
+      "15:45:32 BENCH options=0 flags=1 longueur=300m : 34.7 us/sonde, impacts 100/128, ok 128",
+      "15:45:32 BENCH options=0 flags=19 longueur=30m : 27.8 us/sonde, impacts 91/128, ok 128",
+      "15:45:33 BENCH options=0 flags=19 longueur=100m : 42.5 us/sonde, impacts 101/128, ok 128",
+      "15:45:33 BENCH options=0 flags=19 longueur=300m : 44.9 us/sonde, impacts 93/128, ok 128",
+      "15:45:33 BENCH options=0 flags=83 longueur=30m : 28.8 us/sonde, impacts 98/128, ok 128",
+      "15:45:33 BENCH options=0 flags=83 longueur=100m : 41.4 us/sonde, impacts 97/128, ok 128",
+      "15:45:33 BENCH options=0 flags=83 longueur=300m : 46.7 us/sonde, impacts 99/128, ok 128",
+      "15:45:33 BENCH options=0 flags=91 longueur=30m : 26.7 us/sonde, impacts 84/128, ok 128",
+      "15:45:33 BENCH options=0 flags=91 longueur=100m : 35.7 us/sonde, impacts 102/128, ok 128",
+      "15:45:33 BENCH options=0 flags=91 longueur=300m : 45.3 us/sonde, impacts 94/128, ok 128",
+      "15:45:33 BENCH options=0 flags=95 longueur=30m : 29.9 us/sonde, impacts 92/128, ok 128",
+      "15:45:33 BENCH options=0 flags=95 longueur=100m : 34.8 us/sonde, impacts 101/128, ok 128",
+      "15:45:33 BENCH options=0 flags=95 longueur=300m : 47.8 us/sonde, impacts 104/128, ok 128",
+      "15:45:33 BENCH options=0 flags=219 longueur=30m : 28.1 us/sonde, impacts 87/128, ok 128",
+      "15:45:33 BENCH options=0 flags=219 longueur=100m : 36.6 us/sonde, impacts 100/128, ok 128",
+      "15:45:33 BENCH options=0 flags=219 longueur=300m : 47.0 us/sonde, impacts 104/128, ok 128",
+      "15:45:33 BENCH options=0 flags=347 longueur=30m : 31.9 us/sonde, impacts 88/128, ok 128",
+      "15:45:33 BENCH options=0 flags=347 longueur=100m : 41.9 us/sonde, impacts 99/128, ok 128",
+      "15:45:33 BENCH options=0 flags=347 longueur=300m : 62.3 us/sonde, impacts 99/128, ok 128",
+      "15:45:33 BENCH options=0 flags=479 longueur=30m : 33.8 us/sonde, impacts 98/128, ok 128",
+      "15:45:33 BENCH options=0 flags=479 longueur=100m : 40.1 us/sonde, impacts 106/128, ok 128",
+      "15:45:33 BENCH options=0 flags=479 longueur=300m : 54.6 us/sonde, impacts 106/128, ok 128",
+      "15:45:33 BENCH options=0 flags=511 longueur=30m : 34.7 us/sonde, impacts 88/128, ok 128",
+      "15:45:33 BENCH options=0 flags=511 longueur=100m : 41.7 us/sonde, impacts 101/128, ok 128",
+      "15:45:33 BENCH options=0 flags=511 longueur=300m : 55.2 us/sonde, impacts 112/128, ok 128",
+      "15:45:33 BENCH options=7 flags=479 longueur=30m : 34.0 us/sonde, impacts 100/128, ok 128",
+      "15:45:33 BENCH options=7 flags=479 longueur=100m : 42.4 us/sonde, impacts 110/128, ok 128",
+      "15:45:33 BENCH options=7 flags=479 longueur=300m : 56.3 us/sonde, impacts 102/128, ok 128",
+      "15:45:33 BENCH2 sync 1 sondes/image : 0.42 ms/image (422.5 us/sonde), batches valides 8/8",
+      "15:45:34 BENCH2 sync 8 sondes/image : 2.51 ms/image (313.6 us/sonde), batches valides 8/8",
+      "15:45:34 BENCH2 sync 32 sondes/image : 7.36 ms/image (230.1 us/sonde), batches valides 8/8",
+      "15:45:34 BENCH2 sync 128 sondes/image : 12.27 ms/image (95.8 us/sonde), batches valides 8/8",
+      "15:45:35 BENCH2 sync 512 sondes/image : 30.56 ms/image (59.7 us/sonde), batches valides 8/8",
+      "15:45:35 BENCH2 async : 10/256 lances en 0.10 ms, valides=10, invalides=0, non resolus=0, images=1, collectes non qualifiees=0",
+      "15:45:35 BENCH2 async frame 1 valid=10",
+      "15:45:35 BENCH2 async : 10/256 lances en 0.07 ms, valides=10, invalides=0, non resolus=0, images=1, collectes non qualifiees=0",
+      "15:45:35 BENCH2 async frame 1 valid=10",
+      "15:45:35 BENCH2 async : 10/256 lances en 0.09 ms, valides=10, invalides=0, non resolus=0, images=1, collectes non qualifiees=0",
+      "15:45:35 BENCH2 async frame 1 valid=10",
+      "15:45:35 BENCH2 async : 10/256 lances en 0.07 ms, valides=10, invalides=0, non resolus=0, images=1, collectes non qualifiees=0",
+      "15:45:35 BENCH2 async frame 1 valid=10"
+    ],
+    "bench_historique": [
+      "23:57:07 BENCH2 sync 1 sondes/image : 0.43 ms/image (432.4 us/sonde)",
+      "23:57:07 BENCH2 sync 8 sondes/image : 1.79 ms/image (223.3 us/sonde)",
+      "23:57:07 BENCH2 sync 32 sondes/image : 4.54 ms/image (141.7 us/sonde)",
+      "23:57:08 BENCH2 sync 128 sondes/image : 8.14 ms/image (63.6 us/sonde)",
+      "23:57:08 BENCH2 sync 512 sondes/image : 30.43 ms/image (59.4 us/sonde)",
+      "23:57:08 BENCH2 async : 10/256 lances en 0.11 ms, resultats en 1 image(s)",
+      "23:57:08 BENCH2 async : 10/256 lances en 0.09 ms, resultats en 1 image(s)",
+      "23:57:08 BENCH2 async : 10/256 lances en 0.15 ms, resultats en 1 image(s)",
+      "23:57:08 BENCH2 async : 10/256 lances en 0.08 ms, resultats en 1 image(s)"
+    ],
+    "bench2_async": [
+      [
+        10,
+        10,
+        0,
+        0
+      ],
+      [
+        10,
+        10,
+        0,
+        0
+      ],
+      [
+        10,
+        10,
+        0,
+        0
+      ],
+      [
+        10,
+        10,
+        0,
+        0
+      ]
+    ],
+    "rapport_tirs_s_revision_sur_historique": {
+      "n": 17,
+      "min": 0.3396103896103896,
+      "max": 1.1885714285714286,
+      "mean": 0.7533865608227911,
+      "p50": 0.7655954631379962,
+      "p95": 1.0882234506837358,
+      "p99": 1.16850183299389
+    },
+    "duree_s": 158.93753838539124
+  },
+  "appels": [
+    {
+      "cmd": "delete",
+      "args": {},
+      "ticks": 0,
+      "wall_ms": 10.229600000000001,
+      "start_frame": 65416,
+      "end_frame": 65416,
+      "result_keys": [
+        "deleted"
+      ]
+    },
+    {
+      "cmd": "scene",
+      "args": {
+        "lock": false
+      },
+      "ticks": 0,
+      "wall_ms": 16.948600000000003,
+      "start_frame": 65419,
+      "end_frame": 65419,
+      "result_keys": [
+        "clock",
+        "lock",
+        "weather"
+      ]
+    }
+  ],
+  "notes": []
+}

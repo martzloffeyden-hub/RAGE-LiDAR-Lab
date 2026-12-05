@@ -1,0 +1,15 @@
+15:30:04 scene  ok (0 ticks, 77 ms)
+15:30:05 teleport  ok (46 ticks, 1094 ms)
+15:30:05 scene  ok (0 ticks, 79 ms)
+15:30:17 impulse voiture_r0 ok (540 ticks, 12550 ms)
+15:30:18 wait  ok (5 ticks, 219 ms)
+15:30:30 impulse camion_r0 ok (540 ticks, 12627 ms)
+15:30:31 wait  ok (5 ticks, 170 ms)
+15:30:31 [H3.1] Impulsion native (types 1 et 3, scaleByMass faux) : dv = J/m avec m = masse de handling (J en kg.m/s) -> REFUTEE
+15:30:31 [H3.2] scaleByMass vrai : dv = valeur passee (m/s), independamment de la masse -> CONFIRMEE
+15:30:31 [H3.3] La reponse n'est pas visible dans le tick de l'appel mais entierement au tick suivant -> CONFIRMEE
+15:30:31 [H3.4] Des decalages miroirs (+x/-x) produisent des vitesses de lacet opposees et egales ; les simulacres ne bougent pas -> REFUTEE
+15:30:31 [H3.5] Une force (types 0 et 2) est integree sur toute la duree de l'image (dv = F*dt_image/m) -> REFUTEE
+15:30:31 [H3.6] Une impulsion appliquee a l'origine de l'entite ne cree pas de rotation (origine = centre de masse) -> REFUTEE
+15:30:31 delete  ok (0 ticks, 83 ms)
+15:30:31 scene  ok (0 ticks, 129 ms)

@@ -1,0 +1,8 @@
+15:32:54 scene  ok (0 ticks, 137 ms)
+15:32:56 teleport  ok (46 ticks, 1244 ms)
+15:32:56 scene  ok (0 ticks, 131 ms)
+15:33:09 impulse fps_ciel_r0 ok (840 ticks, 13656 ms)
+15:33:23 impulse fps_sol_r0 ok (840 ticks, 13556 ms)
+15:33:23 [H3.8] Correction : doubler J quand GET_FRAME_TIME <= 1/60 s rend dv = J/m quelle que soit la duree d'image -> CONFIRMEE
+15:33:23 delete  ok (0 ticks, 108 ms)
+15:33:23 scene  ok (0 ticks, 105 ms)

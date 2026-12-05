@@ -1,0 +1,4139 @@
+{
+  "experience": "admission",
+  "dossier": "<lab>/in-game\\resultats\\20261205-151923_admission",
+  "hypotheses": [
+    {
+      "id": "H1.1",
+      "enonce": "Le moteur admet au plus 10 requetes asynchrones dans une meme image (rafales de 64 et 256)",
+      "verdict": "REFUTEE",
+      "preuves": {
+        "admises_rafale64": [
+          9,
+          9,
+          9
+        ],
+        "admises_rafale256": [
+          9,
+          9,
+          9
+        ]
+      },
+      "portee": "en jeu"
+    },
+    {
+      "id": "H1.2",
+      "enonce": "La limite est une reserve de requetes en vol (liberee a la lecture), pas un quota par image",
+      "verdict": "NON TRANCHEE",
+      "preuves": {
+        "sans_lecture_admises_par_tick": [
+          [
+            9,
+            0,
+            9,
+            0,
+            9,
+            0
+          ],
+          [
+            9,
+            0,
+            9,
+            0,
+            9,
+            0
+          ],
+          [
+            9,
+            0,
+            9,
+            0,
+            9,
+            0
+          ]
+        ],
+        "avec_lecture_admises_par_tick": [
+          [
+            9,
+            9,
+            9,
+            9,
+            9,
+            9
+          ],
+          [
+            9,
+            9,
+            9,
+            9,
+            9,
+            9
+          ],
+          [
+            9,
+            9,
+            9,
+            9,
+            9,
+            9
+          ]
+        ]
+      },
+      "portee": "en jeu"
+    },
+    {
+      "id": "H1.3",
+      "enonce": "Une requete asynchrone non lue pendant une image est detruite (statut 0 a la premiere lecture a l'age >= 2)",
+      "verdict": "CONFIRMEE",
+      "preuves": {
+        "premieres_lectures": {
+          "age0": {
+            "0,1": 24
+          },
+          "age1": {
+            "1,2": 24
+          },
+          "age2": {
+            "2,0": 24
+          },
+          "age3": {
+            "3,0": 24
+          },
+          "age5": {
+            "5,0": 24
+          }
+        },
+        "age1_pretes": [
+          24,
+          24
+        ],
+        "age2_detruites": [
+          24,
+          24
+        ],
+        "age3_detruites": [
+          24,
+          24
+        ]
+      },
+      "portee": "en jeu"
+    },
+    {
+      "id": "H1.4",
+      "enonce": "Les requetes synchrones restent admises quand la reserve asynchrone est pleine",
+      "verdict": "REFUTEE",
+      "preuves": {
+        "sync_admises_sur_8": [
+          0,
+          0,
+          0
+        ]
+      },
+      "portee": "en jeu"
+    },
+    {
+      "id": "H1.5",
+      "enonce": "Une requete asynchrone lue a chaque image est prete a l'age 1 (une image)",
+      "verdict": "CONFIRMEE",
+      "preuves": {
+        "latences": {
+          "1": 1836
+        },
+        "n": 1836,
+        "wilson_age1": [
+          0.9979119941629756,
+          0.9999999999999999
+        ]
+      },
+      "portee": "en jeu"
+    }
+  ],
+  "mesures": {
+    "admission": {
+      "rafale64": [
+        {
+          "admis_par_tick": [
+            9
+          ],
+          "emis_par_tick": [
+            64
+          ],
+          "finals": {
+            "async:ready": 9,
+            "async:refused": 55
+          },
+          "latence_ready_ticks": {
+            "1": 9
+          },
+          "premiere_lecture_(age,statut)": {
+            "1,2": 9
+          },
+          "handles_min_max": [
+            762626,
+            764674
+          ],
+          "handles_distincts": 9
+        },
+        {
+          "admis_par_tick": [
+            9
+          ],
+          "emis_par_tick": [
+            64
+          ],
+          "finals": {
+            "async:ready": 9,
+            "async:refused": 55
+          },
+          "latence_ready_ticks": {
+            "1": 9
+          },
+          "premiere_lecture_(age,statut)": {
+            "1,2": 9
+          },
+          "handles_min_max": [
+            438531,
+            631555
+          ],
+          "handles_distincts": 9
+        },
+        {
+          "admis_par_tick": [
+            9
+          ],
+          "emis_par_tick": [
+            64
+          ],
+          "finals": {
+            "async:ready": 9,
+            "async:refused": 55
+          },
+          "latence_ready_ticks": {
+            "1": 9
+          },
+          "premiere_lecture_(age,statut)": {
+            "1,2": 9
+          },
+          "handles_min_max": [
+            636163,
+            638211
+          ],
+          "handles_distincts": 9
+        }
+      ],
+      "rafale256": [
+        {
+          "admis_par_tick": [
+            9
+          ],
+          "emis_par_tick": [
+            256
+          ],
+          "finals": {
+            "async:ready": 9,
+            "async:refused": 247
+          },
+          "latence_ready_ticks": {
+            "1": 9
+          },
+          "premiere_lecture_(age,statut)": {
+            "1,2": 9
+          },
+          "handles_min_max": [
+            770562,
+            772610
+          ],
+          "handles_distincts": 9
+        },
+        {
+          "admis_par_tick": [
+            9
+          ],
+          "emis_par_tick": [
+            256
+          ],
+          "finals": {
+            "async:ready": 9,
+            "async:refused": 247
+          },
+          "latence_ready_ticks": {
+            "1": 9
+          },
+          "premiere_lecture_(age,statut)": {
+            "1,2": 9
+          },
+          "handles_min_max": [
+            420099,
+            623875
+          ],
+          "handles_distincts": 9
+        },
+        {
+          "admis_par_tick": [
+            9
+          ],
+          "emis_par_tick": [
+            256
+          ],
+          "finals": {
+            "async:ready": 9,
+            "async:refused": 247
+          },
+          "latence_ready_ticks": {
+            "1": 9
+          },
+          "premiere_lecture_(age,statut)": {
+            "1,2": 9
+          },
+          "handles_min_max": [
+            643075,
+            645123
+          ],
+          "handles_distincts": 9
+        }
+      ],
+      "rafale64_ciel": [
+        {
+          "admis_par_tick": [
+            9
+          ],
+          "emis_par_tick": [
+            64
+          ],
+          "finals": {
+            "async:ready": 9,
+            "async:refused": 55
+          },
+          "latence_ready_ticks": {
+            "1": 9
+          },
+          "premiere_lecture_(age,statut)": {
+            "1,2": 9
+          },
+          "handles_min_max": [
+            778242,
+            780290
+          ],
+          "handles_distincts": 9
+        },
+        {
+          "admis_par_tick": [
+            9
+          ],
+          "emis_par_tick": [
+            64
+          ],
+          "finals": {
+            "async:ready": 9,
+            "async:refused": 55
+          },
+          "latence_ready_ticks": {
+            "1": 9
+          },
+          "premiere_lecture_(age,statut)": {
+            "1,2": 9
+          },
+          "handles_min_max": [
+            595715,
+            617219
+          ],
+          "handles_distincts": 9
+        },
+        {
+          "admis_par_tick": [
+            9
+          ],
+          "emis_par_tick": [
+            64
+          ],
+          "finals": {
+            "async:ready": 9,
+            "async:refused": 55
+          },
+          "latence_ready_ticks": {
+            "1": 9
+          },
+          "premiere_lecture_(age,statut)": {
+            "1,2": 9
+          },
+          "handles_min_max": [
+            649987,
+            652035
+          ],
+          "handles_distincts": 9
+        }
+      ],
+      "dix_par_tick_sans_lecture": [
+        {
+          "admis_par_tick": [
+            9,
+            0,
+            9,
+            0,
+            9,
+            0
+          ],
+          "emis_par_tick": [
+            10,
+            10,
+            10,
+            10,
+            10,
+            10
+          ],
+          "finals": {
+            "async:nonexistent": 27,
+            "async:refused": 33
+          },
+          "latence_ready_ticks": {},
+          "premiere_lecture_(age,statut)": {
+            "8,0": 27
+          },
+          "handles_min_max": [
+            2307,
+            786178
+          ],
+          "handles_distincts": 27
+        },
+        {
+          "admis_par_tick": [
+            9,
+            0,
+            9,
+            0,
+            9,
+            0
+          ],
+          "emis_par_tick": [
+            10,
+            10,
+            10,
+            10,
+            10,
+            10
+          ],
+          "finals": {
+            "async:nonexistent": 27,
+            "async:refused": 33
+          },
+          "latence_ready_ticks": {},
+          "premiere_lecture_(age,statut)": {
+            "8,0": 27
+          },
+          "handles_min_max": [
+            600835,
+            608515
+          ],
+          "handles_distincts": 27
+        },
+        {
+          "admis_par_tick": [
+            9,
+            0,
+            9,
+            0,
+            9,
+            0
+          ],
+          "emis_par_tick": [
+            10,
+            10,
+            10,
+            10,
+            10,
+            10
+          ],
+          "finals": {
+            "async:nonexistent": 27,
+            "async:refused": 33
+          },
+          "latence_ready_ticks": {},
+          "premiere_lecture_(age,statut)": {
+            "8,0": 27
+          },
+          "handles_min_max": [
+            28163,
+            660995
+          ],
+          "handles_distincts": 27
+        }
+      ],
+      "dix_par_tick_lecture": [
+        {
+          "admis_par_tick": [
+            9,
+            9,
+            9,
+            9,
+            9,
+            9
+          ],
+          "emis_par_tick": [
+            10,
+            10,
+            10,
+            10,
+            10,
+            10
+          ],
+          "finals": {
+            "async:ready": 54,
+            "async:refused": 6
+          },
+          "latence_ready_ticks": {
+            "1": 54
+          },
+          "premiere_lecture_(age,statut)": {
+            "1,2": 54
+          },
+          "handles_min_max": [
+            3075,
+            152323
+          ],
+          "handles_distincts": 54
+        },
+        {
+          "admis_par_tick": [
+            9,
+            9,
+            9,
+            9,
+            9,
+            9
+          ],
+          "emis_par_tick": [
+            10,
+            10,
+            10,
+            10,
+            10,
+            10
+          ],
+          "finals": {
+            "async:ready": 54,
+            "async:refused": 6
+          },
+          "latence_ready_ticks": {
+            "1": 54
+          },
+          "premiere_lecture_(age,statut)": {
+            "1,2": 54
+          },
+          "handles_min_max": [
+            578307,
+            595459
+          ],
+          "handles_distincts": 54
+        },
+        {
+          "admis_par_tick": [
+            9,
+            9,
+            9,
+            9,
+            9,
+            9
+          ],
+          "emis_par_tick": [
+            10,
+            10,
+            10,
+            10,
+            10,
+            10
+          ],
+          "finals": {
+            "async:ready": 54,
+            "async:refused": 6
+          },
+          "latence_ready_ticks": {
+            "1": 54
+          },
+          "premiere_lecture_(age,statut)": {
+            "1,2": 54
+          },
+          "handles_min_max": [
+            47363,
+            684803
+          ],
+          "handles_distincts": 54
+        }
+      ],
+      "age0": [
+        {
+          "admis_par_tick": [
+            8
+          ],
+          "emis_par_tick": [
+            8
+          ],
+          "finals": {
+            "async:ready": 8
+          },
+          "latence_ready_ticks": {
+            "1": 8
+          },
+          "premiere_lecture_(age,statut)": {
+            "0,1": 8
+          },
+          "handles_min_max": [
+            157699,
+            159491
+          ],
+          "handles_distincts": 8
+        },
+        {
+          "admis_par_tick": [
+            8
+          ],
+          "emis_par_tick": [
+            8
+          ],
+          "finals": {
+            "async:ready": 8
+          },
+          "latence_ready_ticks": {
+            "1": 8
+          },
+          "premiere_lecture_(age,statut)": {
+            "0,1": 8
+          },
+          "handles_min_max": [
+            574211,
+            576003
+          ],
+          "handles_distincts": 8
+        },
+        {
+          "admis_par_tick": [
+            8
+          ],
+          "emis_par_tick": [
+            8
+          ],
+          "finals": {
+            "async:ready": 8
+          },
+          "latence_ready_ticks": {
+            "1": 8
+          },
+          "premiere_lecture_(age,statut)": {
+            "0,1": 8
+          },
+          "handles_min_max": [
+            14083,
+            688387
+          ],
+          "handles_distincts": 8
+        }
+      ],
+      "age1": [
+        {
+          "admis_par_tick": [
+            8
+          ],
+          "emis_par_tick": [
+            8
+          ],
+          "finals": {
+            "async:ready": 8
+          },
+          "latence_ready_ticks": {
+            "1": 8
+          },
+          "premiere_lecture_(age,statut)": {
+            "1,2": 8
+          },
+          "handles_min_max": [
+            164867,
+            166659
+          ],
+          "handles_distincts": 8
+        },
+        {
+          "admis_par_tick": [
+            8
+          ],
+          "emis_par_tick": [
+            8
+          ],
+          "finals": {
+            "async:ready": 8
+          },
+          "latence_ready_ticks": {
+            "1": 8
+          },
+          "premiere_lecture_(age,statut)": {
+            "1,2": 8
+          },
+          "handles_min_max": [
+            567299,
+            569347
+          ],
+          "handles_distincts": 8
+        },
+        {
+          "admis_par_tick": [
+            8
+          ],
+          "emis_par_tick": [
+            8
+          ],
+          "finals": {
+            "async:ready": 8
+          },
+          "latence_ready_ticks": {
+            "1": 8
+          },
+          "premiere_lecture_(age,statut)": {
+            "1,2": 8
+          },
+          "handles_min_max": [
+            662531,
+            692995
+          ],
+          "handles_distincts": 8
+        }
+      ],
+      "age2": [
+        {
+          "admis_par_tick": [
+            8
+          ],
+          "emis_par_tick": [
+            8
+          ],
+          "finals": {
+            "async:nonexistent": 8
+          },
+          "latence_ready_ticks": {},
+          "premiere_lecture_(age,statut)": {
+            "2,0": 8
+          },
+          "handles_min_max": [
+            171267,
+            173059
+          ],
+          "handles_distincts": 8
+        },
+        {
+          "admis_par_tick": [
+            8
+          ],
+          "emis_par_tick": [
+            8
+          ],
+          "finals": {
+            "async:nonexistent": 8
+          },
+          "latence_ready_ticks": {},
+          "premiere_lecture_(age,statut)": {
+            "2,0": 8
+          },
+          "handles_min_max": [
+            559363,
+            561667
+          ],
+          "handles_distincts": 8
+        },
+        {
+          "admis_par_tick": [
+            8
+          ],
+          "emis_par_tick": [
+            8
+          ],
+          "finals": {
+            "async:nonexistent": 8
+          },
+          "latence_ready_ticks": {},
+          "premiere_lecture_(age,statut)": {
+            "2,0": 8
+          },
+          "handles_min_max": [
+            698627,
+            700419
+          ],
+          "handles_distincts": 8
+        }
+      ],
+      "age3": [
+        {
+          "admis_par_tick": [
+            8
+          ],
+          "emis_par_tick": [
+            8
+          ],
+          "finals": {
+            "async:nonexistent": 8
+          },
+          "latence_ready_ticks": {},
+          "premiere_lecture_(age,statut)": {
+            "3,0": 8
+          },
+          "handles_min_max": [
+            157187,
+            179971
+          ],
+          "handles_distincts": 8
+        },
+        {
+          "admis_par_tick": [
+            8
+          ],
+          "emis_par_tick": [
+            8
+          ],
+          "finals": {
+            "async:nonexistent": 8
+          },
+          "latence_ready_ticks": {},
+          "premiere_lecture_(age,statut)": {
+            "3,0": 8
+          },
+          "handles_min_max": [
+            552963,
+            554755
+          ],
+          "handles_distincts": 8
+        },
+        {
+          "admis_par_tick": [
+            8
+          ],
+          "emis_par_tick": [
+            8
+          ],
+          "finals": {
+            "async:nonexistent": 8
+          },
+          "latence_ready_ticks": {},
+          "premiere_lecture_(age,statut)": {
+            "3,0": 8
+          },
+          "handles_min_max": [
+            705539,
+            707843
+          ],
+          "handles_distincts": 8
+        }
+      ],
+      "age5": [
+        {
+          "admis_par_tick": [
+            8
+          ],
+          "emis_par_tick": [
+            8
+          ],
+          "finals": {
+            "async:nonexistent": 8
+          },
+          "latence_ready_ticks": {},
+          "premiere_lecture_(age,statut)": {
+            "5,0": 8
+          },
+          "handles_min_max": [
+            186115,
+            187907
+          ],
+          "handles_distincts": 8
+        },
+        {
+          "admis_par_tick": [
+            8
+          ],
+          "emis_par_tick": [
+            8
+          ],
+          "finals": {
+            "async:nonexistent": 8
+          },
+          "latence_ready_ticks": {},
+          "premiere_lecture_(age,statut)": {
+            "5,0": 8
+          },
+          "handles_min_max": [
+            545283,
+            547075
+          ],
+          "handles_distincts": 8
+        },
+        {
+          "admis_par_tick": [
+            8
+          ],
+          "emis_par_tick": [
+            8
+          ],
+          "finals": {
+            "async:nonexistent": 8
+          },
+          "latence_ready_ticks": {},
+          "premiere_lecture_(age,statut)": {
+            "5,0": 8
+          },
+          "handles_min_max": [
+            19715,
+            21507
+          ],
+          "handles_distincts": 8
+        }
+      ],
+      "sync_apres_plein": [
+        {
+          "admis_par_tick": [
+            9
+          ],
+          "emis_par_tick": [
+            64
+          ],
+          "finals": {
+            "async:ready": 9,
+            "async:refused": 55,
+            "sync:refused": 8
+          },
+          "latence_ready_ticks": {
+            "1": 9
+          },
+          "premiere_lecture_(age,statut)": {
+            "1,2": 9
+          },
+          "handles_min_max": [
+            5891,
+            196099
+          ],
+          "handles_distincts": 9
+        },
+        {
+          "admis_par_tick": [
+            9
+          ],
+          "emis_par_tick": [
+            64
+          ],
+          "finals": {
+            "async:ready": 9,
+            "async:refused": 55,
+            "sync:refused": 8
+          },
+          "latence_ready_ticks": {
+            "1": 9
+          },
+          "premiere_lecture_(age,statut)": {
+            "1,2": 9
+          },
+          "handles_min_max": [
+            538115,
+            540419
+          ],
+          "handles_distincts": 9
+        },
+        {
+          "admis_par_tick": [
+            9
+          ],
+          "emis_par_tick": [
+            64
+          ],
+          "finals": {
+            "async:ready": 9,
+            "async:refused": 55,
+            "sync:refused": 8
+          },
+          "latence_ready_ticks": {
+            "1": 9
+          },
+          "premiere_lecture_(age,statut)": {
+            "1,2": 9
+          },
+          "handles_min_max": [
+            24323,
+            688899
+          ],
+          "handles_distincts": 9
+        }
+      ],
+      "soutenu16": [
+        {
+          "admis_par_tick": [
+            9,
+            9,
+            9,
+            9,
+            9,
+            9,
+            9,
+            9,
+            9,
+            9,
+            9,
+            9,
+            9,
+            9,
+            9,
+            9,
+            9,
+            9,
+            9,
+            9,
+            9,
+            9,
+            9,
+            9,
+            9,
+            9,
+            9,
+            9,
+            9,
+            9,
+            9,
+            9,
+            9,
+            9,
+            9,
+            9,
+            9,
+            9,
+            9,
+            9,
+            9,
+            9,
+            9,
+            9,
+            9,
+            9,
+            9,
+            9,
+            9,
+            9,
+            9,
+            9,
+            9,
+            9,
+            9,
+            9,
+            9,
+            9,
+            9,
+            9
+          ],
+          "emis_par_tick": [
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16
+          ],
+          "finals": {
+            "async:ready": 540,
+            "async:refused": 420
+          },
+          "latence_ready_ticks": {
+            "1": 540
+          },
+          "premiere_lecture_(age,statut)": {
+            "1,2": 540
+          },
+          "handles_min_max": [
+            2563,
+            353027
+          ],
+          "handles_distincts": 540
+        },
+        {
+          "admis_par_tick": [
+            9,
+            9,
+            9,
+            9,
+            9,
+            9,
+            9,
+            9,
+            9,
+            9,
+            9,
+            9,
+            9,
+            9,
+            9,
+            9,
+            9,
+            9,
+            9,
+            9,
+            9,
+            9,
+            9,
+            9,
+            9,
+            9,
+            9,
+            9,
+            9,
+            9,
+            9,
+            9,
+            9,
+            9,
+            9,
+            9,
+            9,
+            9,
+            9,
+            9,
+            9,
+            9,
+            9,
+            9,
+            9,
+            9,
+            9,
+            9,
+            9,
+            9,
+            9,
+            9,
+            9,
+            9,
+            9,
+            9,
+            9,
+            9,
+            9,
+            9
+          ],
+          "emis_par_tick": [
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16
+          ],
+          "finals": {
+            "async:ready": 540,
+            "async:refused": 420
+          },
+          "latence_ready_ticks": {
+            "1": 540
+          },
+          "premiere_lecture_(age,statut)": {
+            "1,2": 540
+          },
+          "handles_min_max": [
+            6915,
+            533507
+          ],
+          "handles_distincts": 540
+        },
+        {
+          "admis_par_tick": [
+            9,
+            9,
+            9,
+            9,
+            9,
+            9,
+            9,
+            9,
+            9,
+            9,
+            9,
+            9,
+            9,
+            9,
+            9,
+            9,
+            9,
+            9,
+            9,
+            9,
+            9,
+            9,
+            9,
+            9,
+            9,
+            9,
+            9,
+            9,
+            9,
+            9,
+            9,
+            9,
+            9,
+            9,
+            9,
+            9,
+            9,
+            9,
+            9,
+            9,
+            9,
+            9,
+            9,
+            9,
+            9,
+            9,
+            9,
+            9,
+            9,
+            9,
+            9,
+            9,
+            9,
+            9,
+            9,
+            9,
+            9,
+            9,
+            9,
+            9
+          ],
+          "emis_par_tick": [
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16
+          ],
+          "finals": {
+            "async:ready": 540,
+            "async:refused": 420
+          },
+          "latence_ready_ticks": {
+            "1": 540
+          },
+          "premiere_lecture_(age,statut)": {
+            "1,2": 540
+          },
+          "handles_min_max": [
+            515,
+            786179
+          ],
+          "handles_distincts": 540
+        }
+      ],
+      "lecture_puis_emission": [
+        {
+          "admis_par_tick": [
+            9,
+            9,
+            9
+          ],
+          "emis_par_tick": [
+            64,
+            64,
+            64
+          ],
+          "finals": {
+            "async:ready": 27,
+            "async:refused": 165
+          },
+          "latence_ready_ticks": {
+            "1": 27
+          },
+          "premiere_lecture_(age,statut)": {
+            "1,2": 27
+          },
+          "handles_min_max": [
+            2051,
+            364547
+          ],
+          "handles_distincts": 27
+        },
+        {
+          "admis_par_tick": [
+            9,
+            9,
+            9
+          ],
+          "emis_par_tick": [
+            64,
+            64,
+            64
+          ],
+          "finals": {
+            "async:ready": 27,
+            "async:refused": 165
+          },
+          "latence_ready_ticks": {
+            "1": 27
+          },
+          "premiere_lecture_(age,statut)": {
+            "1,2": 27
+          },
+          "handles_min_max": [
+            114947,
+            375811
+          ],
+          "handles_distincts": 27
+        },
+        {
+          "admis_par_tick": [
+            9,
+            9,
+            9
+          ],
+          "emis_par_tick": [
+            64,
+            64,
+            64
+          ],
+          "finals": {
+            "async:ready": 27,
+            "async:refused": 165
+          },
+          "latence_ready_ticks": {
+            "1": 27
+          },
+          "premiere_lecture_(age,statut)": {
+            "1,2": 27
+          },
+          "handles_min_max": [
+            114692,
+            150532
+          ],
+          "handles_distincts": 27
+        }
+      ]
+    },
+    "ordre": [
+      "rafale64",
+      "rafale256",
+      "rafale64_ciel",
+      "dix_par_tick_sans_lecture",
+      "dix_par_tick_lecture",
+      "age0",
+      "age1",
+      "age2",
+      "age3",
+      "age5",
+      "sync_apres_plein",
+      "soutenu16",
+      "lecture_puis_emission",
+      "lecture_puis_emission",
+      "soutenu16",
+      "sync_apres_plein",
+      "age5",
+      "age3",
+      "age2",
+      "age1",
+      "age0",
+      "dix_par_tick_lecture",
+      "dix_par_tick_sans_lecture",
+      "rafale64_ciel",
+      "rafale256",
+      "rafale64",
+      "rafale64",
+      "rafale256",
+      "rafale64_ciel",
+      "dix_par_tick_sans_lecture",
+      "dix_par_tick_lecture",
+      "age0",
+      "age1",
+      "age2",
+      "age3",
+      "age5",
+      "sync_apres_plein",
+      "soutenu16",
+      "lecture_puis_emission"
+    ],
+    "debit_soutenu_par_tick": [
+      9.0,
+      9.0,
+      9.0
+    ],
+    "duree_s": 32.01606345176697
+  },
+  "appels": [
+    {
+      "cmd": "scene",
+      "args": {
+        "lock": true,
+        "population_off": true,
+        "wanted_off": true,
+        "invincible": true,
+        "weather": "EXTRASUNNY"
+      },
+      "ticks": 0,
+      "wall_ms": 0.37620000000000003,
+      "start_frame": 6226,
+      "end_frame": 6226,
+      "result_keys": [
+        "clock",
+        "lock",
+        "weather"
+      ]
+    },
+    {
+      "cmd": "teleport",
+      "args": {
+        "pos": [
+          -1336.0,
+          -3044.0,
+          13.9
+        ],
+        "heading": 0.0,
+        "timeout_ticks": 1200,
+        "settle_ticks": 30,
+        "snap_ground": true
+      },
+      "ticks": 98,
+      "wall_ms": 2640.7403,
+      "start_frame": 6229,
+      "end_frame": 6327,
+      "result_keys": [
+        "collision_tick",
+        "ground_found",
+        "ground_z",
+        "player",
+        "scene_tick"
+      ]
+    },
+    {
+      "cmd": "scene",
+      "args": {
+        "clear_radius": 150.0,
+        "clear_at": [
+          -1336,
+          -3044,
+          14.944438934326172
+        ]
+      },
+      "ticks": 0,
+      "wall_ms": 1.792,
+      "start_frame": 6328,
+      "end_frame": 6328,
+      "result_keys": [
+        "clock",
+        "lock",
+        "weather"
+      ]
+    },
+    {
+      "cmd": "shape_schedule",
+      "args": {
+        "tag": "rafale64_r0",
+        "steps": [
+          {
+            "t": 0,
+            "async": 64
+          }
+        ],
+        "first_poll_age": 1,
+        "poll_every": 1,
+        "ticks": 1,
+        "order": "poll_first",
+        "ray_kind": "ground",
+        "flags": 1,
+        "limit_age": 40
+      },
+      "ticks": 2,
+      "wall_ms": 114.3936,
+      "start_frame": 6333,
+      "end_frame": 6335,
+      "local_dir": "20261205T141926Z_80363231_rafale64_r0",
+      "result_keys": [
+        "counts",
+        "local_dir",
+        "requests",
+        "run_dir"
+      ]
+    },
+    {
+      "cmd": "wait",
+      "args": {
+        "ticks": 10
+      },
+      "ticks": 10,
+      "wall_ms": 244.9001,
+      "start_frame": 6339,
+      "end_frame": 6349,
+      "result_keys": [
+        "ticks"
+      ]
+    },
+    {
+      "cmd": "shape_schedule",
+      "args": {
+        "tag": "rafale256_r0",
+        "steps": [
+          {
+            "t": 0,
+            "async": 256
+          }
+        ],
+        "first_poll_age": 1,
+        "poll_every": 1,
+        "ticks": 1,
+        "order": "poll_first",
+        "ray_kind": "ground",
+        "flags": 1,
+        "limit_age": 40
+      },
+      "ticks": 2,
+      "wall_ms": 103.5982,
+      "start_frame": 6350,
+      "end_frame": 6352,
+      "local_dir": "20261205T141927Z_80363233_rafale256_r0",
+      "result_keys": [
+        "counts",
+        "local_dir",
+        "requests",
+        "run_dir"
+      ]
+    },
+    {
+      "cmd": "wait",
+      "args": {
+        "ticks": 10
+      },
+      "ticks": 10,
+      "wall_ms": 280.7902,
+      "start_frame": 6356,
+      "end_frame": 6366,
+      "result_keys": [
+        "ticks"
+      ]
+    },
+    {
+      "cmd": "shape_schedule",
+      "args": {
+        "tag": "rafale64_ciel_r0",
+        "steps": [
+          {
+            "t": 0,
+            "async": 64
+          }
+        ],
+        "first_poll_age": 1,
+        "poll_every": 1,
+        "ticks": 1,
+        "order": "poll_first",
+        "ray_kind": "sky",
+        "flags": 1,
+        "limit_age": 40
+      },
+      "ticks": 2,
+      "wall_ms": 104.5087,
+      "start_frame": 6367,
+      "end_frame": 6369,
+      "local_dir": "20261205T141927Z_80363235_rafale64_ciel_r0",
+      "result_keys": [
+        "counts",
+        "local_dir",
+        "requests",
+        "run_dir"
+      ]
+    },
+    {
+      "cmd": "wait",
+      "args": {
+        "ticks": 10
+      },
+      "ticks": 10,
+      "wall_ms": 250.9447,
+      "start_frame": 6373,
+      "end_frame": 6383,
+      "result_keys": [
+        "ticks"
+      ]
+    },
+    {
+      "cmd": "shape_schedule",
+      "args": {
+        "tag": "dix_par_tick_sans_lecture_r0",
+        "steps": [
+          {
+            "t": 0,
+            "async": 10
+          },
+          {
+            "t": 1,
+            "async": 10
+          },
+          {
+            "t": 2,
+            "async": 10
+          },
+          {
+            "t": 3,
+            "async": 10
+          },
+          {
+            "t": 4,
+            "async": 10
+          },
+          {
+            "t": 5,
+            "async": 10
+          }
+        ],
+        "first_poll_age": 8,
+        "poll_every": 1,
+        "ticks": 6,
+        "order": "poll_first",
+        "ray_kind": "ground",
+        "flags": 1,
+        "limit_age": 40
+      },
+      "ticks": 13,
+      "wall_ms": 413.17150000000004,
+      "start_frame": 6385,
+      "end_frame": 6398,
+      "local_dir": "20261205T141928Z_80363237_dix_par_tick_sans_lecture_r0",
+      "result_keys": [
+        "counts",
+        "local_dir",
+        "requests",
+        "run_dir"
+      ]
+    },
+    {
+      "cmd": "wait",
+      "args": {
+        "ticks": 10
+      },
+      "ticks": 10,
+      "wall_ms": 278.4545,
+      "start_frame": 6402,
+      "end_frame": 6412,
+      "result_keys": [
+        "ticks"
+      ]
+    },
+    {
+      "cmd": "shape_schedule",
+      "args": {
+        "tag": "dix_par_tick_lecture_r0",
+        "steps": [
+          {
+            "t": 0,
+            "async": 10
+          },
+          {
+            "t": 1,
+            "async": 10
+          },
+          {
+            "t": 2,
+            "async": 10
+          },
+          {
+            "t": 3,
+            "async": 10
+          },
+          {
+            "t": 4,
+            "async": 10
+          },
+          {
+            "t": 5,
+            "async": 10
+          }
+        ],
+        "first_poll_age": 1,
+        "poll_every": 1,
+        "ticks": 6,
+        "order": "poll_first",
+        "ray_kind": "ground",
+        "flags": 1,
+        "limit_age": 40
+      },
+      "ticks": 7,
+      "wall_ms": 257.611,
+      "start_frame": 6416,
+      "end_frame": 6423,
+      "local_dir": "20261205T141929Z_80363239_dix_par_tick_lecture_r0",
+      "result_keys": [
+        "counts",
+        "local_dir",
+        "requests",
+        "run_dir"
+      ]
+    },
+    {
+      "cmd": "wait",
+      "args": {
+        "ticks": 10
+      },
+      "ticks": 10,
+      "wall_ms": 279.04560000000004,
+      "start_frame": 6427,
+      "end_frame": 6437,
+      "result_keys": [
+        "ticks"
+      ]
+    },
+    {
+      "cmd": "shape_schedule",
+      "args": {
+        "tag": "age0_r0",
+        "steps": [
+          {
+            "t": 0,
+            "async": 8
+          }
+        ],
+        "first_poll_age": 0,
+        "poll_every": 1,
+        "ticks": 1,
+        "order": "issue_first",
+        "ray_kind": "ground",
+        "flags": 1,
+        "limit_age": 40
+      },
+      "ticks": 2,
+      "wall_ms": 118.2625,
+      "start_frame": 6441,
+      "end_frame": 6443,
+      "local_dir": "20261205T141929Z_80363241_age0_r0",
+      "result_keys": [
+        "counts",
+        "local_dir",
+        "requests",
+        "run_dir"
+      ]
+    },
+    {
+      "cmd": "wait",
+      "args": {
+        "ticks": 10
+      },
+      "ticks": 10,
+      "wall_ms": 279.50530000000003,
+      "start_frame": 6447,
+      "end_frame": 6457,
+      "result_keys": [
+        "ticks"
+      ]
+    },
+    {
+      "cmd": "shape_schedule",
+      "args": {
+        "tag": "age1_r0",
+        "steps": [
+          {
+            "t": 0,
+            "async": 8
+          }
+        ],
+        "first_poll_age": 1,
+        "poll_every": 1,
+        "ticks": 1,
+        "order": "poll_first",
+        "ray_kind": "ground",
+        "flags": 1,
+        "limit_age": 40
+      },
+      "ticks": 2,
+      "wall_ms": 134.0395,
+      "start_frame": 6460,
+      "end_frame": 6462,
+      "local_dir": "20261205T141930Z_80363243_age1_r0",
+      "result_keys": [
+        "counts",
+        "local_dir",
+        "requests",
+        "run_dir"
+      ]
+    },
+    {
+      "cmd": "wait",
+      "args": {
+        "ticks": 10
+      },
+      "ticks": 10,
+      "wall_ms": 232.8933,
+      "start_frame": 6465,
+      "end_frame": 6475,
+      "result_keys": [
+        "ticks"
+      ]
+    },
+    {
+      "cmd": "shape_schedule",
+      "args": {
+        "tag": "age2_r0",
+        "steps": [
+          {
+            "t": 0,
+            "async": 8
+          }
+        ],
+        "first_poll_age": 2,
+        "poll_every": 1,
+        "ticks": 1,
+        "order": "poll_first",
+        "ray_kind": "ground",
+        "flags": 1,
+        "limit_age": 40
+      },
+      "ticks": 3,
+      "wall_ms": 150.7374,
+      "start_frame": 6477,
+      "end_frame": 6480,
+      "local_dir": "20261205T141931Z_80363245_age2_r0",
+      "result_keys": [
+        "counts",
+        "local_dir",
+        "requests",
+        "run_dir"
+      ]
+    },
+    {
+      "cmd": "wait",
+      "args": {
+        "ticks": 10
+      },
+      "ticks": 10,
+      "wall_ms": 242.2204,
+      "start_frame": 6483,
+      "end_frame": 6493,
+      "result_keys": [
+        "ticks"
+      ]
+    },
+    {
+      "cmd": "shape_schedule",
+      "args": {
+        "tag": "age3_r0",
+        "steps": [
+          {
+            "t": 0,
+            "async": 8
+          }
+        ],
+        "first_poll_age": 3,
+        "poll_every": 1,
+        "ticks": 1,
+        "order": "poll_first",
+        "ray_kind": "ground",
+        "flags": 1,
+        "limit_age": 40
+      },
+      "ticks": 4,
+      "wall_ms": 168.97910000000002,
+      "start_frame": 6494,
+      "end_frame": 6498,
+      "local_dir": "20261205T141931Z_80363247_age3_r0",
+      "result_keys": [
+        "counts",
+        "local_dir",
+        "requests",
+        "run_dir"
+      ]
+    },
+    {
+      "cmd": "wait",
+      "args": {
+        "ticks": 10
+      },
+      "ticks": 10,
+      "wall_ms": 268.54560000000004,
+      "start_frame": 6501,
+      "end_frame": 6511,
+      "result_keys": [
+        "ticks"
+      ]
+    },
+    {
+      "cmd": "shape_schedule",
+      "args": {
+        "tag": "age5_r0",
+        "steps": [
+          {
+            "t": 0,
+            "async": 8
+          }
+        ],
+        "first_poll_age": 5,
+        "poll_every": 1,
+        "ticks": 1,
+        "order": "poll_first",
+        "ray_kind": "ground",
+        "flags": 1,
+        "limit_age": 40
+      },
+      "ticks": 6,
+      "wall_ms": 224.99130000000002,
+      "start_frame": 6515,
+      "end_frame": 6521,
+      "local_dir": "20261205T141932Z_80363249_age5_r0",
+      "result_keys": [
+        "counts",
+        "local_dir",
+        "requests",
+        "run_dir"
+      ]
+    },
+    {
+      "cmd": "wait",
+      "args": {
+        "ticks": 10
+      },
+      "ticks": 10,
+      "wall_ms": 291.9787,
+      "start_frame": 6525,
+      "end_frame": 6535,
+      "result_keys": [
+        "ticks"
+      ]
+    },
+    {
+      "cmd": "shape_schedule",
+      "args": {
+        "tag": "sync_apres_plein_r0",
+        "steps": [
+          {
+            "t": 0,
+            "async": 64,
+            "sync": 8
+          }
+        ],
+        "first_poll_age": 1,
+        "poll_every": 1,
+        "ticks": 1,
+        "order": "poll_first",
+        "ray_kind": "ground",
+        "flags": 1,
+        "limit_age": 40
+      },
+      "ticks": 2,
+      "wall_ms": 113.4329,
+      "start_frame": 6537,
+      "end_frame": 6539,
+      "local_dir": "20261205T141933Z_80363251_sync_apres_plein_r0",
+      "result_keys": [
+        "counts",
+        "local_dir",
+        "requests",
+        "run_dir"
+      ]
+    },
+    {
+      "cmd": "wait",
+      "args": {
+        "ticks": 10
+      },
+      "ticks": 10,
+      "wall_ms": 285.9089,
+      "start_frame": 6543,
+      "end_frame": 6553,
+      "result_keys": [
+        "ticks"
+      ]
+    },
+    {
+      "cmd": "shape_schedule",
+      "args": {
+        "tag": "soutenu16_r0",
+        "steps": [
+          {
+            "t": 0,
+            "async": 16
+          },
+          {
+            "t": 1,
+            "async": 16
+          },
+          {
+            "t": 2,
+            "async": 16
+          },
+          {
+            "t": 3,
+            "async": 16
+          },
+          {
+            "t": 4,
+            "async": 16
+          },
+          {
+            "t": 5,
+            "async": 16
+          },
+          {
+            "t": 6,
+            "async": 16
+          },
+          {
+            "t": 7,
+            "async": 16
+          },
+          {
+            "t": 8,
+            "async": 16
+          },
+          {
+            "t": 9,
+            "async": 16
+          },
+          {
+            "t": 10,
+            "async": 16
+          },
+          {
+            "t": 11,
+            "async": 16
+          },
+          {
+            "t": 12,
+            "async": 16
+          },
+          {
+            "t": 13,
+            "async": 16
+          },
+          {
+            "t": 14,
+            "async": 16
+          },
+          {
+            "t": 15,
+            "async": 16
+          },
+          {
+            "t": 16,
+            "async": 16
+          },
+          {
+            "t": 17,
+            "async": 16
+          },
+          {
+            "t": 18,
+            "async": 16
+          },
+          {
+            "t": 19,
+            "async": 16
+          },
+          {
+            "t": 20,
+            "async": 16
+          },
+          {
+            "t": 21,
+            "async": 16
+          },
+          {
+            "t": 22,
+            "async": 16
+          },
+          {
+            "t": 23,
+            "async": 16
+          },
+          {
+            "t": 24,
+            "async": 16
+          },
+          {
+            "t": 25,
+            "async": 16
+          },
+          {
+            "t": 26,
+            "async": 16
+          },
+          {
+            "t": 27,
+            "async": 16
+          },
+          {
+            "t": 28,
+            "async": 16
+          },
+          {
+            "t": 29,
+            "async": 16
+          },
+          {
+            "t": 30,
+            "async": 16
+          },
+          {
+            "t": 31,
+            "async": 16
+          },
+          {
+            "t": 32,
+            "async": 16
+          },
+          {
+            "t": 33,
+            "async": 16
+          },
+          {
+            "t": 34,
+            "async": 16
+          },
+          {
+            "t": 35,
+            "async": 16
+          },
+          {
+            "t": 36,
+            "async": 16
+          },
+          {
+            "t": 37,
+            "async": 16
+          },
+          {
+            "t": 38,
+            "async": 16
+          },
+          {
+            "t": 39,
+            "async": 16
+          },
+          {
+            "t": 40,
+            "async": 16
+          },
+          {
+            "t": 41,
+            "async": 16
+          },
+          {
+            "t": 42,
+            "async": 16
+          },
+          {
+            "t": 43,
+            "async": 16
+          },
+          {
+            "t": 44,
+            "async": 16
+          },
+          {
+            "t": 45,
+            "async": 16
+          },
+          {
+            "t": 46,
+            "async": 16
+          },
+          {
+            "t": 47,
+            "async": 16
+          },
+          {
+            "t": 48,
+            "async": 16
+          },
+          {
+            "t": 49,
+            "async": 16
+          },
+          {
+            "t": 50,
+            "async": 16
+          },
+          {
+            "t": 51,
+            "async": 16
+          },
+          {
+            "t": 52,
+            "async": 16
+          },
+          {
+            "t": 53,
+            "async": 16
+          },
+          {
+            "t": 54,
+            "async": 16
+          },
+          {
+            "t": 55,
+            "async": 16
+          },
+          {
+            "t": 56,
+            "async": 16
+          },
+          {
+            "t": 57,
+            "async": 16
+          },
+          {
+            "t": 58,
+            "async": 16
+          },
+          {
+            "t": 59,
+            "async": 16
+          }
+        ],
+        "first_poll_age": 1,
+        "poll_every": 1,
+        "ticks": 60,
+        "order": "poll_first",
+        "ray_kind": "ground",
+        "flags": 1,
+        "limit_age": 40
+      },
+      "ticks": 61,
+      "wall_ms": 1836.029,
+      "start_frame": 6556,
+      "end_frame": 6617,
+      "local_dir": "20261205T141933Z_80363253_soutenu16_r0",
+      "result_keys": [
+        "counts",
+        "local_dir",
+        "requests",
+        "run_dir"
+      ]
+    },
+    {
+      "cmd": "wait",
+      "args": {
+        "ticks": 10
+      },
+      "ticks": 10,
+      "wall_ms": 226.37890000000002,
+      "start_frame": 6618,
+      "end_frame": 6628,
+      "result_keys": [
+        "ticks"
+      ]
+    },
+    {
+      "cmd": "shape_schedule",
+      "args": {
+        "tag": "lecture_puis_emission_r0",
+        "steps": [
+          {
+            "t": 0,
+            "async": 64
+          },
+          {
+            "t": 1,
+            "async": 64
+          },
+          {
+            "t": 2,
+            "async": 64
+          }
+        ],
+        "first_poll_age": 1,
+        "poll_every": 1,
+        "ticks": 3,
+        "order": "poll_first",
+        "ray_kind": "ground",
+        "flags": 1,
+        "limit_age": 40
+      },
+      "ticks": 4,
+      "wall_ms": 187.2828,
+      "start_frame": 6630,
+      "end_frame": 6634,
+      "local_dir": "20261205T141935Z_80363255_lecture_puis_emission_r0",
+      "result_keys": [
+        "counts",
+        "local_dir",
+        "requests",
+        "run_dir"
+      ]
+    },
+    {
+      "cmd": "wait",
+      "args": {
+        "ticks": 10
+      },
+      "ticks": 10,
+      "wall_ms": 292.3663,
+      "start_frame": 6638,
+      "end_frame": 6648,
+      "result_keys": [
+        "ticks"
+      ]
+    },
+    {
+      "cmd": "shape_schedule",
+      "args": {
+        "tag": "lecture_puis_emission_r1",
+        "steps": [
+          {
+            "t": 0,
+            "async": 64
+          },
+          {
+            "t": 1,
+            "async": 64
+          },
+          {
+            "t": 2,
+            "async": 64
+          }
+        ],
+        "first_poll_age": 1,
+        "poll_every": 1,
+        "ticks": 3,
+        "order": "poll_first",
+        "ray_kind": "ground",
+        "flags": 1,
+        "limit_age": 40
+      },
+      "ticks": 4,
+      "wall_ms": 169.02700000000002,
+      "start_frame": 6649,
+      "end_frame": 6653,
+      "local_dir": "20261205T141936Z_80363257_lecture_puis_emission_r1",
+      "result_keys": [
+        "counts",
+        "local_dir",
+        "requests",
+        "run_dir"
+      ]
+    },
+    {
+      "cmd": "wait",
+      "args": {
+        "ticks": 10
+      },
+      "ticks": 10,
+      "wall_ms": 263.1008,
+      "start_frame": 6657,
+      "end_frame": 6667,
+      "result_keys": [
+        "ticks"
+      ]
+    },
+    {
+      "cmd": "shape_schedule",
+      "args": {
+        "tag": "soutenu16_r1",
+        "steps": [
+          {
+            "t": 0,
+            "async": 16
+          },
+          {
+            "t": 1,
+            "async": 16
+          },
+          {
+            "t": 2,
+            "async": 16
+          },
+          {
+            "t": 3,
+            "async": 16
+          },
+          {
+            "t": 4,
+            "async": 16
+          },
+          {
+            "t": 5,
+            "async": 16
+          },
+          {
+            "t": 6,
+            "async": 16
+          },
+          {
+            "t": 7,
+            "async": 16
+          },
+          {
+            "t": 8,
+            "async": 16
+          },
+          {
+            "t": 9,
+            "async": 16
+          },
+          {
+            "t": 10,
+            "async": 16
+          },
+          {
+            "t": 11,
+            "async": 16
+          },
+          {
+            "t": 12,
+            "async": 16
+          },
+          {
+            "t": 13,
+            "async": 16
+          },
+          {
+            "t": 14,
+            "async": 16
+          },
+          {
+            "t": 15,
+            "async": 16
+          },
+          {
+            "t": 16,
+            "async": 16
+          },
+          {
+            "t": 17,
+            "async": 16
+          },
+          {
+            "t": 18,
+            "async": 16
+          },
+          {
+            "t": 19,
+            "async": 16
+          },
+          {
+            "t": 20,
+            "async": 16
+          },
+          {
+            "t": 21,
+            "async": 16
+          },
+          {
+            "t": 22,
+            "async": 16
+          },
+          {
+            "t": 23,
+            "async": 16
+          },
+          {
+            "t": 24,
+            "async": 16
+          },
+          {
+            "t": 25,
+            "async": 16
+          },
+          {
+            "t": 26,
+            "async": 16
+          },
+          {
+            "t": 27,
+            "async": 16
+          },
+          {
+            "t": 28,
+            "async": 16
+          },
+          {
+            "t": 29,
+            "async": 16
+          },
+          {
+            "t": 30,
+            "async": 16
+          },
+          {
+            "t": 31,
+            "async": 16
+          },
+          {
+            "t": 32,
+            "async": 16
+          },
+          {
+            "t": 33,
+            "async": 16
+          },
+          {
+            "t": 34,
+            "async": 16
+          },
+          {
+            "t": 35,
+            "async": 16
+          },
+          {
+            "t": 36,
+            "async": 16
+          },
+          {
+            "t": 37,
+            "async": 16
+          },
+          {
+            "t": 38,
+            "async": 16
+          },
+          {
+            "t": 39,
+            "async": 16
+          },
+          {
+            "t": 40,
+            "async": 16
+          },
+          {
+            "t": 41,
+            "async": 16
+          },
+          {
+            "t": 42,
+            "async": 16
+          },
+          {
+            "t": 43,
+            "async": 16
+          },
+          {
+            "t": 44,
+            "async": 16
+          },
+          {
+            "t": 45,
+            "async": 16
+          },
+          {
+            "t": 46,
+            "async": 16
+          },
+          {
+            "t": 47,
+            "async": 16
+          },
+          {
+            "t": 48,
+            "async": 16
+          },
+          {
+            "t": 49,
+            "async": 16
+          },
+          {
+            "t": 50,
+            "async": 16
+          },
+          {
+            "t": 51,
+            "async": 16
+          },
+          {
+            "t": 52,
+            "async": 16
+          },
+          {
+            "t": 53,
+            "async": 16
+          },
+          {
+            "t": 54,
+            "async": 16
+          },
+          {
+            "t": 55,
+            "async": 16
+          },
+          {
+            "t": 56,
+            "async": 16
+          },
+          {
+            "t": 57,
+            "async": 16
+          },
+          {
+            "t": 58,
+            "async": 16
+          },
+          {
+            "t": 59,
+            "async": 16
+          }
+        ],
+        "first_poll_age": 1,
+        "poll_every": 1,
+        "ticks": 60,
+        "order": "poll_first",
+        "ray_kind": "ground",
+        "flags": 1,
+        "limit_age": 40
+      },
+      "ticks": 61,
+      "wall_ms": 1774.3479,
+      "start_frame": 6670,
+      "end_frame": 6731,
+      "local_dir": "20261205T141937Z_80363259_soutenu16_r1",
+      "result_keys": [
+        "counts",
+        "local_dir",
+        "requests",
+        "run_dir"
+      ]
+    },
+    {
+      "cmd": "wait",
+      "args": {
+        "ticks": 10
+      },
+      "ticks": 10,
+      "wall_ms": 248.16850000000002,
+      "start_frame": 6734,
+      "end_frame": 6744,
+      "result_keys": [
+        "ticks"
+      ]
+    },
+    {
+      "cmd": "shape_schedule",
+      "args": {
+        "tag": "sync_apres_plein_r1",
+        "steps": [
+          {
+            "t": 0,
+            "async": 64,
+            "sync": 8
+          }
+        ],
+        "first_poll_age": 1,
+        "poll_every": 1,
+        "ticks": 1,
+        "order": "poll_first",
+        "ray_kind": "ground",
+        "flags": 1,
+        "limit_age": 40
+      },
+      "ticks": 2,
+      "wall_ms": 110.7343,
+      "start_frame": 6748,
+      "end_frame": 6750,
+      "local_dir": "20261205T141939Z_80363261_sync_apres_plein_r1",
+      "result_keys": [
+        "counts",
+        "local_dir",
+        "requests",
+        "run_dir"
+      ]
+    },
+    {
+      "cmd": "wait",
+      "args": {
+        "ticks": 10
+      },
+      "ticks": 10,
+      "wall_ms": 235.3282,
+      "start_frame": 6754,
+      "end_frame": 6764,
+      "result_keys": [
+        "ticks"
+      ]
+    },
+    {
+      "cmd": "shape_schedule",
+      "args": {
+        "tag": "age5_r1",
+        "steps": [
+          {
+            "t": 0,
+            "async": 8
+          }
+        ],
+        "first_poll_age": 5,
+        "poll_every": 1,
+        "ticks": 1,
+        "order": "poll_first",
+        "ray_kind": "ground",
+        "flags": 1,
+        "limit_age": 40
+      },
+      "ticks": 6,
+      "wall_ms": 212.497,
+      "start_frame": 6766,
+      "end_frame": 6772,
+      "local_dir": "20261205T141940Z_80363263_age5_r1",
+      "result_keys": [
+        "counts",
+        "local_dir",
+        "requests",
+        "run_dir"
+      ]
+    },
+    {
+      "cmd": "wait",
+      "args": {
+        "ticks": 10
+      },
+      "ticks": 10,
+      "wall_ms": 266.5888,
+      "start_frame": 6777,
+      "end_frame": 6787,
+      "result_keys": [
+        "ticks"
+      ]
+    },
+    {
+      "cmd": "shape_schedule",
+      "args": {
+        "tag": "age3_r1",
+        "steps": [
+          {
+            "t": 0,
+            "async": 8
+          }
+        ],
+        "first_poll_age": 3,
+        "poll_every": 1,
+        "ticks": 1,
+        "order": "poll_first",
+        "ray_kind": "ground",
+        "flags": 1,
+        "limit_age": 40
+      },
+      "ticks": 4,
+      "wall_ms": 148.0326,
+      "start_frame": 6788,
+      "end_frame": 6792,
+      "local_dir": "20261205T141940Z_80363265_age3_r1",
+      "result_keys": [
+        "counts",
+        "local_dir",
+        "requests",
+        "run_dir"
+      ]
+    },
+    {
+      "cmd": "wait",
+      "args": {
+        "ticks": 10
+      },
+      "ticks": 10,
+      "wall_ms": 241.6233,
+      "start_frame": 6796,
+      "end_frame": 6806,
+      "result_keys": [
+        "ticks"
+      ]
+    },
+    {
+      "cmd": "shape_schedule",
+      "args": {
+        "tag": "age2_r1",
+        "steps": [
+          {
+            "t": 0,
+            "async": 8
+          }
+        ],
+        "first_poll_age": 2,
+        "poll_every": 1,
+        "ticks": 1,
+        "order": "poll_first",
+        "ray_kind": "ground",
+        "flags": 1,
+        "limit_age": 40
+      },
+      "ticks": 3,
+      "wall_ms": 124.98110000000001,
+      "start_frame": 6807,
+      "end_frame": 6810,
+      "local_dir": "20261205T141941Z_80363267_age2_r1",
+      "result_keys": [
+        "counts",
+        "local_dir",
+        "requests",
+        "run_dir"
+      ]
+    },
+    {
+      "cmd": "wait",
+      "args": {
+        "ticks": 10
+      },
+      "ticks": 10,
+      "wall_ms": 255.21550000000002,
+      "start_frame": 6814,
+      "end_frame": 6824,
+      "result_keys": [
+        "ticks"
+      ]
+    },
+    {
+      "cmd": "shape_schedule",
+      "args": {
+        "tag": "age1_r1",
+        "steps": [
+          {
+            "t": 0,
+            "async": 8
+          }
+        ],
+        "first_poll_age": 1,
+        "poll_every": 1,
+        "ticks": 1,
+        "order": "poll_first",
+        "ray_kind": "ground",
+        "flags": 1,
+        "limit_age": 40
+      },
+      "ticks": 2,
+      "wall_ms": 111.5682,
+      "start_frame": 6828,
+      "end_frame": 6830,
+      "local_dir": "20261205T141941Z_80363269_age1_r1",
+      "result_keys": [
+        "counts",
+        "local_dir",
+        "requests",
+        "run_dir"
+      ]
+    },
+    {
+      "cmd": "wait",
+      "args": {
+        "ticks": 10
+      },
+      "ticks": 10,
+      "wall_ms": 257.8931,
+      "start_frame": 6834,
+      "end_frame": 6844,
+      "result_keys": [
+        "ticks"
+      ]
+    },
+    {
+      "cmd": "shape_schedule",
+      "args": {
+        "tag": "age0_r1",
+        "steps": [
+          {
+            "t": 0,
+            "async": 8
+          }
+        ],
+        "first_poll_age": 0,
+        "poll_every": 1,
+        "ticks": 1,
+        "order": "issue_first",
+        "ray_kind": "ground",
+        "flags": 1,
+        "limit_age": 40
+      },
+      "ticks": 2,
+      "wall_ms": 107.34240000000001,
+      "start_frame": 6846,
+      "end_frame": 6848,
+      "local_dir": "20261205T141942Z_80363271_age0_r1",
+      "result_keys": [
+        "counts",
+        "local_dir",
+        "requests",
+        "run_dir"
+      ]
+    },
+    {
+      "cmd": "wait",
+      "args": {
+        "ticks": 10
+      },
+      "ticks": 10,
+      "wall_ms": 236.5954,
+      "start_frame": 6852,
+      "end_frame": 6862,
+      "result_keys": [
+        "ticks"
+      ]
+    },
+    {
+      "cmd": "shape_schedule",
+      "args": {
+        "tag": "dix_par_tick_lecture_r1",
+        "steps": [
+          {
+            "t": 0,
+            "async": 10
+          },
+          {
+            "t": 1,
+            "async": 10
+          },
+          {
+            "t": 2,
+            "async": 10
+          },
+          {
+            "t": 3,
+            "async": 10
+          },
+          {
+            "t": 4,
+            "async": 10
+          },
+          {
+            "t": 5,
+            "async": 10
+          }
+        ],
+        "first_poll_age": 1,
+        "poll_every": 1,
+        "ticks": 6,
+        "order": "poll_first",
+        "ray_kind": "ground",
+        "flags": 1,
+        "limit_age": 40
+      },
+      "ticks": 7,
+      "wall_ms": 215.56480000000002,
+      "start_frame": 6864,
+      "end_frame": 6871,
+      "local_dir": "20261205T141942Z_80363273_dix_par_tick_lecture_r1",
+      "result_keys": [
+        "counts",
+        "local_dir",
+        "requests",
+        "run_dir"
+      ]
+    },
+    {
+      "cmd": "wait",
+      "args": {
+        "ticks": 10
+      },
+      "ticks": 10,
+      "wall_ms": 232.1586,
+      "start_frame": 6875,
+      "end_frame": 6885,
+      "result_keys": [
+        "ticks"
+      ]
+    },
+    {
+      "cmd": "shape_schedule",
+      "args": {
+        "tag": "dix_par_tick_sans_lecture_r1",
+        "steps": [
+          {
+            "t": 0,
+            "async": 10
+          },
+          {
+            "t": 1,
+            "async": 10
+          },
+          {
+            "t": 2,
+            "async": 10
+          },
+          {
+            "t": 3,
+            "async": 10
+          },
+          {
+            "t": 4,
+            "async": 10
+          },
+          {
+            "t": 5,
+            "async": 10
+          }
+        ],
+        "first_poll_age": 8,
+        "poll_every": 1,
+        "ticks": 6,
+        "order": "poll_first",
+        "ray_kind": "ground",
+        "flags": 1,
+        "limit_age": 40
+      },
+      "ticks": 13,
+      "wall_ms": 415.9966,
+      "start_frame": 6889,
+      "end_frame": 6902,
+      "local_dir": "20261205T141943Z_80363275_dix_par_tick_sans_lecture_r1",
+      "result_keys": [
+        "counts",
+        "local_dir",
+        "requests",
+        "run_dir"
+      ]
+    },
+    {
+      "cmd": "wait",
+      "args": {
+        "ticks": 10
+      },
+      "ticks": 10,
+      "wall_ms": 250.94420000000002,
+      "start_frame": 6906,
+      "end_frame": 6916,
+      "result_keys": [
+        "ticks"
+      ]
+    },
+    {
+      "cmd": "shape_schedule",
+      "args": {
+        "tag": "rafale64_ciel_r1",
+        "steps": [
+          {
+            "t": 0,
+            "async": 64
+          }
+        ],
+        "first_poll_age": 1,
+        "poll_every": 1,
+        "ticks": 1,
+        "order": "poll_first",
+        "ray_kind": "sky",
+        "flags": 1,
+        "limit_age": 40
+      },
+      "ticks": 2,
+      "wall_ms": 103.3721,
+      "start_frame": 6918,
+      "end_frame": 6920,
+      "local_dir": "20261205T141944Z_80363277_rafale64_ciel_r1",
+      "result_keys": [
+        "counts",
+        "local_dir",
+        "requests",
+        "run_dir"
+      ]
+    },
+    {
+      "cmd": "wait",
+      "args": {
+        "ticks": 10
+      },
+      "ticks": 10,
+      "wall_ms": 257.0664,
+      "start_frame": 6924,
+      "end_frame": 6934,
+      "result_keys": [
+        "ticks"
+      ]
+    },
+    {
+      "cmd": "shape_schedule",
+      "args": {
+        "tag": "rafale256_r1",
+        "steps": [
+          {
+            "t": 0,
+            "async": 256
+          }
+        ],
+        "first_poll_age": 1,
+        "poll_every": 1,
+        "ticks": 1,
+        "order": "poll_first",
+        "ray_kind": "ground",
+        "flags": 1,
+        "limit_age": 40
+      },
+      "ticks": 2,
+      "wall_ms": 107.1508,
+      "start_frame": 6936,
+      "end_frame": 6938,
+      "local_dir": "20261205T141944Z_80363279_rafale256_r1",
+      "result_keys": [
+        "counts",
+        "local_dir",
+        "requests",
+        "run_dir"
+      ]
+    },
+    {
+      "cmd": "wait",
+      "args": {
+        "ticks": 10
+      },
+      "ticks": 10,
+      "wall_ms": 238.3077,
+      "start_frame": 6942,
+      "end_frame": 6952,
+      "result_keys": [
+        "ticks"
+      ]
+    },
+    {
+      "cmd": "shape_schedule",
+      "args": {
+        "tag": "rafale64_r1",
+        "steps": [
+          {
+            "t": 0,
+            "async": 64
+          }
+        ],
+        "first_poll_age": 1,
+        "poll_every": 1,
+        "ticks": 1,
+        "order": "poll_first",
+        "ray_kind": "ground",
+        "flags": 1,
+        "limit_age": 40
+      },
+      "ticks": 2,
+      "wall_ms": 112.1819,
+      "start_frame": 6956,
+      "end_frame": 6958,
+      "local_dir": "20261205T141945Z_80363281_rafale64_r1",
+      "result_keys": [
+        "counts",
+        "local_dir",
+        "requests",
+        "run_dir"
+      ]
+    },
+    {
+      "cmd": "wait",
+      "args": {
+        "ticks": 10
+      },
+      "ticks": 10,
+      "wall_ms": 243.05030000000002,
+      "start_frame": 6962,
+      "end_frame": 6972,
+      "result_keys": [
+        "ticks"
+      ]
+    },
+    {
+      "cmd": "shape_schedule",
+      "args": {
+        "tag": "rafale64_r2",
+        "steps": [
+          {
+            "t": 0,
+            "async": 64
+          }
+        ],
+        "first_poll_age": 1,
+        "poll_every": 1,
+        "ticks": 1,
+        "order": "poll_first",
+        "ray_kind": "ground",
+        "flags": 1,
+        "limit_age": 40
+      },
+      "ticks": 2,
+      "wall_ms": 112.18220000000001,
+      "start_frame": 6974,
+      "end_frame": 6976,
+      "local_dir": "20261205T141945Z_80363283_rafale64_r2",
+      "result_keys": [
+        "counts",
+        "local_dir",
+        "requests",
+        "run_dir"
+      ]
+    },
+    {
+      "cmd": "wait",
+      "args": {
+        "ticks": 10
+      },
+      "ticks": 10,
+      "wall_ms": 258.5271,
+      "start_frame": 6980,
+      "end_frame": 6990,
+      "result_keys": [
+        "ticks"
+      ]
+    },
+    {
+      "cmd": "shape_schedule",
+      "args": {
+        "tag": "rafale256_r2",
+        "steps": [
+          {
+            "t": 0,
+            "async": 256
+          }
+        ],
+        "first_poll_age": 1,
+        "poll_every": 1,
+        "ticks": 1,
+        "order": "poll_first",
+        "ray_kind": "ground",
+        "flags": 1,
+        "limit_age": 40
+      },
+      "ticks": 2,
+      "wall_ms": 116.49090000000001,
+      "start_frame": 6992,
+      "end_frame": 6994,
+      "local_dir": "20261205T141946Z_80363285_rafale256_r2",
+      "result_keys": [
+        "counts",
+        "local_dir",
+        "requests",
+        "run_dir"
+      ]
+    },
+    {
+      "cmd": "wait",
+      "args": {
+        "ticks": 10
+      },
+      "ticks": 10,
+      "wall_ms": 238.4557,
+      "start_frame": 6998,
+      "end_frame": 7008,
+      "result_keys": [
+        "ticks"
+      ]
+    },
+    {
+      "cmd": "shape_schedule",
+      "args": {
+        "tag": "rafale64_ciel_r2",
+        "steps": [
+          {
+            "t": 0,
+            "async": 64
+          }
+        ],
+        "first_poll_age": 1,
+        "poll_every": 1,
+        "ticks": 1,
+        "order": "poll_first",
+        "ray_kind": "sky",
+        "flags": 1,
+        "limit_age": 40
+      },
+      "ticks": 2,
+      "wall_ms": 99.1229,
+      "start_frame": 7010,
+      "end_frame": 7012,
+      "local_dir": "20261205T141946Z_80363287_rafale64_ciel_r2",
+      "result_keys": [
+        "counts",
+        "local_dir",
+        "requests",
+        "run_dir"
+      ]
+    },
+    {
+      "cmd": "wait",
+      "args": {
+        "ticks": 10
+      },
+      "ticks": 10,
+      "wall_ms": 248.62990000000002,
+      "start_frame": 7016,
+      "end_frame": 7026,
+      "result_keys": [
+        "ticks"
+      ]
+    },
+    {
+      "cmd": "shape_schedule",
+      "args": {
+        "tag": "dix_par_tick_sans_lecture_r2",
+        "steps": [
+          {
+            "t": 0,
+            "async": 10
+          },
+          {
+            "t": 1,
+            "async": 10
+          },
+          {
+            "t": 2,
+            "async": 10
+          },
+          {
+            "t": 3,
+            "async": 10
+          },
+          {
+            "t": 4,
+            "async": 10
+          },
+          {
+            "t": 5,
+            "async": 10
+          }
+        ],
+        "first_poll_age": 8,
+        "poll_every": 1,
+        "ticks": 6,
+        "order": "poll_first",
+        "ray_kind": "ground",
+        "flags": 1,
+        "limit_age": 40
+      },
+      "ticks": 13,
+      "wall_ms": 418.3099,
+      "start_frame": 7028,
+      "end_frame": 7041,
+      "local_dir": "20261205T141947Z_80363289_dix_par_tick_sans_lecture_r2",
+      "result_keys": [
+        "counts",
+        "local_dir",
+        "requests",
+        "run_dir"
+      ]
+    },
+    {
+      "cmd": "wait",
+      "args": {
+        "ticks": 10
+      },
+      "ticks": 10,
+      "wall_ms": 242.2048,
+      "start_frame": 7045,
+      "end_frame": 7055,
+      "result_keys": [
+        "ticks"
+      ]
+    },
+    {
+      "cmd": "shape_schedule",
+      "args": {
+        "tag": "dix_par_tick_lecture_r2",
+        "steps": [
+          {
+            "t": 0,
+            "async": 10
+          },
+          {
+            "t": 1,
+            "async": 10
+          },
+          {
+            "t": 2,
+            "async": 10
+          },
+          {
+            "t": 3,
+            "async": 10
+          },
+          {
+            "t": 4,
+            "async": 10
+          },
+          {
+            "t": 5,
+            "async": 10
+          }
+        ],
+        "first_poll_age": 1,
+        "poll_every": 1,
+        "ticks": 6,
+        "order": "poll_first",
+        "ray_kind": "ground",
+        "flags": 1,
+        "limit_age": 40
+      },
+      "ticks": 7,
+      "wall_ms": 215.16910000000001,
+      "start_frame": 7058,
+      "end_frame": 7065,
+      "local_dir": "20261205T141948Z_80363291_dix_par_tick_lecture_r2",
+      "result_keys": [
+        "counts",
+        "local_dir",
+        "requests",
+        "run_dir"
+      ]
+    },
+    {
+      "cmd": "wait",
+      "args": {
+        "ticks": 10
+      },
+      "ticks": 10,
+      "wall_ms": 232.4249,
+      "start_frame": 7069,
+      "end_frame": 7079,
+      "result_keys": [
+        "ticks"
+      ]
+    },
+    {
+      "cmd": "shape_schedule",
+      "args": {
+        "tag": "age0_r2",
+        "steps": [
+          {
+            "t": 0,
+            "async": 8
+          }
+        ],
+        "first_poll_age": 0,
+        "poll_every": 1,
+        "ticks": 1,
+        "order": "issue_first",
+        "ray_kind": "ground",
+        "flags": 1,
+        "limit_age": 40
+      },
+      "ticks": 2,
+      "wall_ms": 109.5351,
+      "start_frame": 7081,
+      "end_frame": 7083,
+      "local_dir": "20261205T141948Z_80363293_age0_r2",
+      "result_keys": [
+        "counts",
+        "local_dir",
+        "requests",
+        "run_dir"
+      ]
+    },
+    {
+      "cmd": "wait",
+      "args": {
+        "ticks": 10
+      },
+      "ticks": 10,
+      "wall_ms": 241.4677,
+      "start_frame": 7087,
+      "end_frame": 7097,
+      "result_keys": [
+        "ticks"
+      ]
+    },
+    {
+      "cmd": "shape_schedule",
+      "args": {
+        "tag": "age1_r2",
+        "steps": [
+          {
+            "t": 0,
+            "async": 8
+          }
+        ],
+        "first_poll_age": 1,
+        "poll_every": 1,
+        "ticks": 1,
+        "order": "poll_first",
+        "ray_kind": "ground",
+        "flags": 1,
+        "limit_age": 40
+      },
+      "ticks": 2,
+      "wall_ms": 104.2552,
+      "start_frame": 7101,
+      "end_frame": 7103,
+      "local_dir": "20261205T141949Z_80363295_age1_r2",
+      "result_keys": [
+        "counts",
+        "local_dir",
+        "requests",
+        "run_dir"
+      ]
+    },
+    {
+      "cmd": "wait",
+      "args": {
+        "ticks": 10
+      },
+      "ticks": 10,
+      "wall_ms": 249.51770000000002,
+      "start_frame": 7107,
+      "end_frame": 7117,
+      "result_keys": [
+        "ticks"
+      ]
+    },
+    {
+      "cmd": "shape_schedule",
+      "args": {
+        "tag": "age2_r2",
+        "steps": [
+          {
+            "t": 0,
+            "async": 8
+          }
+        ],
+        "first_poll_age": 2,
+        "poll_every": 1,
+        "ticks": 1,
+        "order": "poll_first",
+        "ray_kind": "ground",
+        "flags": 1,
+        "limit_age": 40
+      },
+      "ticks": 3,
+      "wall_ms": 134.35920000000002,
+      "start_frame": 7121,
+      "end_frame": 7124,
+      "local_dir": "20261205T141950Z_80363297_age2_r2",
+      "result_keys": [
+        "counts",
+        "local_dir",
+        "requests",
+        "run_dir"
+      ]
+    },
+    {
+      "cmd": "wait",
+      "args": {
+        "ticks": 10
+      },
+      "ticks": 10,
+      "wall_ms": 268.47380000000004,
+      "start_frame": 7128,
+      "end_frame": 7138,
+      "result_keys": [
+        "ticks"
+      ]
+    },
+    {
+      "cmd": "shape_schedule",
+      "args": {
+        "tag": "age3_r2",
+        "steps": [
+          {
+            "t": 0,
+            "async": 8
+          }
+        ],
+        "first_poll_age": 3,
+        "poll_every": 1,
+        "ticks": 1,
+        "order": "poll_first",
+        "ray_kind": "ground",
+        "flags": 1,
+        "limit_age": 40
+      },
+      "ticks": 4,
+      "wall_ms": 168.85420000000002,
+      "start_frame": 7141,
+      "end_frame": 7145,
+      "local_dir": "20261205T141950Z_80363299_age3_r2",
+      "result_keys": [
+        "counts",
+        "local_dir",
+        "requests",
+        "run_dir"
+      ]
+    },
+    {
+      "cmd": "wait",
+      "args": {
+        "ticks": 10
+      },
+      "ticks": 10,
+      "wall_ms": 249.82520000000002,
+      "start_frame": 7149,
+      "end_frame": 7159,
+      "result_keys": [
+        "ticks"
+      ]
+    },
+    {
+      "cmd": "shape_schedule",
+      "args": {
+        "tag": "age5_r2",
+        "steps": [
+          {
+            "t": 0,
+            "async": 8
+          }
+        ],
+        "first_poll_age": 5,
+        "poll_every": 1,
+        "ticks": 1,
+        "order": "poll_first",
+        "ray_kind": "ground",
+        "flags": 1,
+        "limit_age": 40
+      },
+      "ticks": 6,
+      "wall_ms": 214.0985,
+      "start_frame": 7161,
+      "end_frame": 7167,
+      "local_dir": "20261205T141951Z_80363301_age5_r2",
+      "result_keys": [
+        "counts",
+        "local_dir",
+        "requests",
+        "run_dir"
+      ]
+    },
+    {
+      "cmd": "wait",
+      "args": {
+        "ticks": 10
+      },
+      "ticks": 10,
+      "wall_ms": 252.13230000000001,
+      "start_frame": 7171,
+      "end_frame": 7181,
+      "result_keys": [
+        "ticks"
+      ]
+    },
+    {
+      "cmd": "shape_schedule",
+      "args": {
+        "tag": "sync_apres_plein_r2",
+        "steps": [
+          {
+            "t": 0,
+            "async": 64,
+            "sync": 8
+          }
+        ],
+        "first_poll_age": 1,
+        "poll_every": 1,
+        "ticks": 1,
+        "order": "poll_first",
+        "ray_kind": "ground",
+        "flags": 1,
+        "limit_age": 40
+      },
+      "ticks": 2,
+      "wall_ms": 104.0297,
+      "start_frame": 7183,
+      "end_frame": 7185,
+      "local_dir": "20261205T141951Z_80363303_sync_apres_plein_r2",
+      "result_keys": [
+        "counts",
+        "local_dir",
+        "requests",
+        "run_dir"
+      ]
+    },
+    {
+      "cmd": "wait",
+      "args": {
+        "ticks": 10
+      },
+      "ticks": 10,
+      "wall_ms": 237.3925,
+      "start_frame": 7189,
+      "end_frame": 7199,
+      "result_keys": [
+        "ticks"
+      ]
+    },
+    {
+      "cmd": "shape_schedule",
+      "args": {
+        "tag": "soutenu16_r2",
+        "steps": [
+          {
+            "t": 0,
+            "async": 16
+          },
+          {
+            "t": 1,
+            "async": 16
+          },
+          {
+            "t": 2,
+            "async": 16
+          },
+          {
+            "t": 3,
+            "async": 16
+          },
+          {
+            "t": 4,
+            "async": 16
+          },
+          {
+            "t": 5,
+            "async": 16
+          },
+          {
+            "t": 6,
+            "async": 16
+          },
+          {
+            "t": 7,
+            "async": 16
+          },
+          {
+            "t": 8,
+            "async": 16
+          },
+          {
+            "t": 9,
+            "async": 16
+          },
+          {
+            "t": 10,
+            "async": 16
+          },
+          {
+            "t": 11,
+            "async": 16
+          },
+          {
+            "t": 12,
+            "async": 16
+          },
+          {
+            "t": 13,
+            "async": 16
+          },
+          {
+            "t": 14,
+            "async": 16
+          },
+          {
+            "t": 15,
+            "async": 16
+          },
+          {
+            "t": 16,
+            "async": 16
+          },
+          {
+            "t": 17,
+            "async": 16
+          },
+          {
+            "t": 18,
+            "async": 16
+          },
+          {
+            "t": 19,
+            "async": 16
+          },
+          {
+            "t": 20,
+            "async": 16
+          },
+          {
+            "t": 21,
+            "async": 16
+          },
+          {
+            "t": 22,
+            "async": 16
+          },
+          {
+            "t": 23,
+            "async": 16
+          },
+          {
+            "t": 24,
+            "async": 16
+          },
+          {
+            "t": 25,
+            "async": 16
+          },
+          {
+            "t": 26,
+            "async": 16
+          },
+          {
+            "t": 27,
+            "async": 16
+          },
+          {
+            "t": 28,
+            "async": 16
+          },
+          {
+            "t": 29,
+            "async": 16
+          },
+          {
+            "t": 30,
+            "async": 16
+          },
+          {
+            "t": 31,
+            "async": 16
+          },
+          {
+            "t": 32,
+            "async": 16
+          },
+          {
+            "t": 33,
+            "async": 16
+          },
+          {
+            "t": 34,
+            "async": 16
+          },
+          {
+            "t": 35,
+            "async": 16
+          },
+          {
+            "t": 36,
+            "async": 16
+          },
+          {
+            "t": 37,
+            "async": 16
+          },
+          {
+            "t": 38,
+            "async": 16
+          },
+          {
+            "t": 39,
+            "async": 16
+          },
+          {
+            "t": 40,
+            "async": 16
+          },
+          {
+            "t": 41,
+            "async": 16
+          },
+          {
+            "t": 42,
+            "async": 16
+          },
+          {
+            "t": 43,
+            "async": 16
+          },
+          {
+            "t": 44,
+            "async": 16
+          },
+          {
+            "t": 45,
+            "async": 16
+          },
+          {
+            "t": 46,
+            "async": 16
+          },
+          {
+            "t": 47,
+            "async": 16
+          },
+          {
+            "t": 48,
+            "async": 16
+          },
+          {
+            "t": 49,
+            "async": 16
+          },
+          {
+            "t": 50,
+            "async": 16
+          },
+          {
+            "t": 51,
+            "async": 16
+          },
+          {
+            "t": 52,
+            "async": 16
+          },
+          {
+            "t": 53,
+            "async": 16
+          },
+          {
+            "t": 54,
+            "async": 16
+          },
+          {
+            "t": 55,
+            "async": 16
+          },
+          {
+            "t": 56,
+            "async": 16
+          },
+          {
+            "t": 57,
+            "async": 16
+          },
+          {
+            "t": 58,
+            "async": 16
+          },
+          {
+            "t": 59,
+            "async": 16
+          }
+        ],
+        "first_poll_age": 1,
+        "poll_every": 1,
+        "ticks": 60,
+        "order": "poll_first",
+        "ray_kind": "ground",
+        "flags": 1,
+        "limit_age": 40
+      },
+      "ticks": 61,
+      "wall_ms": 1607.5791000000002,
+      "start_frame": 7200,
+      "end_frame": 7261,
+      "local_dir": "20261205T141952Z_80363305_soutenu16_r2",
+      "result_keys": [
+        "counts",
+        "local_dir",
+        "requests",
+        "run_dir"
+      ]
+    },
+    {
+      "cmd": "wait",
+      "args": {
+        "ticks": 10
+      },
+      "ticks": 10,
+      "wall_ms": 247.93130000000002,
+      "start_frame": 7266,
+      "end_frame": 7276,
+      "result_keys": [
+        "ticks"
+      ]
+    },
+    {
+      "cmd": "shape_schedule",
+      "args": {
+        "tag": "lecture_puis_emission_r2",
+        "steps": [
+          {
+            "t": 0,
+            "async": 64
+          },
+          {
+            "t": 1,
+            "async": 64
+          },
+          {
+            "t": 2,
+            "async": 64
+          }
+        ],
+        "first_poll_age": 1,
+        "poll_every": 1,
+        "ticks": 3,
+        "order": "poll_first",
+        "ray_kind": "ground",
+        "flags": 1,
+        "limit_age": 40
+      },
+      "ticks": 4,
+      "wall_ms": 162.37390000000002,
+      "start_frame": 7277,
+      "end_frame": 7281,
+      "local_dir": "20261205T141954Z_80363307_lecture_puis_emission_r2",
+      "result_keys": [
+        "counts",
+        "local_dir",
+        "requests",
+        "run_dir"
+      ]
+    },
+    {
+      "cmd": "wait",
+      "args": {
+        "ticks": 10
+      },
+      "ticks": 10,
+      "wall_ms": 287.5561,
+      "start_frame": 7285,
+      "end_frame": 7295,
+      "result_keys": [
+        "ticks"
+      ]
+    },
+    {
+      "cmd": "delete",
+      "args": {},
+      "ticks": 0,
+      "wall_ms": 0.0591,
+      "start_frame": 7308,
+      "end_frame": 7308,
+      "result_keys": [
+        "deleted"
+      ]
+    },
+    {
+      "cmd": "scene",
+      "args": {
+        "lock": false
+      },
+      "ticks": 0,
+      "wall_ms": 0.07010000000000001,
+      "start_frame": 7312,
+      "end_frame": 7312,
+      "result_keys": [
+        "clock",
+        "lock",
+        "weather"
+      ]
+    }
+  ],
+  "notes": []
+}

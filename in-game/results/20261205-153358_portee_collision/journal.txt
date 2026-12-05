@@ -1,0 +1,30 @@
+15:33:58 scene  ok (0 ticks, 106 ms)
+15:34:03 teleport  ok (164 ticks, 4920 ms)
+15:34:03 scene  ok (0 ticks, 80 ms)
+15:34:14 stream_range city_froid_r0 ok (450 ticks, 11174 ms)
+15:34:17 stream_range city_chaud_r0 ok (120 ticks, 2929 ms)
+15:34:17 scene  ok (0 ticks, 104 ms)
+15:34:19 teleport  ok (56 ticks, 1749 ms)
+15:34:19 scene  ok (0 ticks, 138 ms)
+15:34:27 stream_range city_focus_r0 ok (450 ticks, 7588 ms)
+15:34:30 stream_range city_loin_r0 ok (120 ticks, 3508 ms)
+15:34:30 scene  ok (0 ticks, 105 ms)
+15:34:32 teleport  ok (49 ticks, 1593 ms)
+15:34:32 scene  ok (0 ticks, 107 ms)
+15:34:45 stream_range desert_froid_r0 ok (450 ticks, 13382 ms)
+15:34:49 stream_range desert_chaud_r0 ok (120 ticks, 3585 ms)
+15:34:49 scene  ok (0 ticks, 108 ms)
+15:34:51 teleport  ok (55 ticks, 1901 ms)
+15:34:51 scene  ok (0 ticks, 114 ms)
+15:34:59 stream_range desert_focus_r0 ok (450 ticks, 8166 ms)
+15:35:03 stream_range desert_loin_r0 ok (120 ticks, 4011 ms)
+15:35:04 [H4.1-city] La collision statique n'est disponible que dans un rayon borne autour du joueur (chaud, joueur au centre) -> REFUTEE
+15:35:04 [H4.2-city] Apres teleportation, la collision proche (<=100 m) atteint 90 % en moins de 2 s (echantillons de 15 ticks) -> CONFIRMEE
+15:35:04 [H4.3-city] SET_FOCUS_POS_AND_VEL deplace le centre de streaming de la collision (joueur a l'ecart) -> NON TRANCHEE
+15:35:04 [H4.4-city] GET_GROUND_Z_FOR_3D_COORD reussit exactement la ou un rayon vertical touche (meme collision) -> CONFIRMEE
+15:35:04 [H4.1-desert] La collision statique n'est disponible que dans un rayon borne autour du joueur (chaud, joueur au centre) -> REFUTEE
+15:35:04 [H4.2-desert] Apres teleportation, la collision proche (<=100 m) atteint 90 % en moins de 2 s (echantillons de 15 ticks) -> CONFIRMEE
+15:35:04 [H4.3-desert] SET_FOCUS_POS_AND_VEL deplace le centre de streaming de la collision (joueur a l'ecart) -> NON TRANCHEE
+15:35:04 [H4.4-desert] GET_GROUND_Z_FOR_3D_COORD reussit exactement la ou un rayon vertical touche (meme collision) -> CONFIRMEE
+15:35:04 delete  ok (0 ticks, 103 ms)
+15:35:04 scene  ok (0 ticks, 134 ms)

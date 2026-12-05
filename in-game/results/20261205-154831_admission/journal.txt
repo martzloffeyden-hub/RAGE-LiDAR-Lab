@@ -1,0 +1,10 @@
+15:48:31 scene  ok (0 ticks, 98 ms)
+15:48:34 teleport  ok (66 ticks, 2036 ms)
+15:48:34 scene  ok (0 ticks, 122 ms)
+15:48:34 shape_schedule rafale64_r0 ok (2 ticks, 274 ms)
+15:48:34 wait  ok (10 ticks, 354 ms)
+15:48:35 shape_schedule rafale64_r1 ok (2 ticks, 241 ms)
+15:48:35 wait  ok (10 ticks, 345 ms)
+15:48:35 [H1.5] Une requete asynchrone lue a chaque image est prete a l'age 1 (une image) -> CONFIRMEE
+15:48:35 delete  ok (0 ticks, 126 ms)
+15:48:35 scene  ok (0 ticks, 102 ms)
