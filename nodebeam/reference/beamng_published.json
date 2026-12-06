@@ -1,0 +1,46 @@
+{
+ "_note": "Everything BeamNG publishes that this lab could use, read on 2026-12-06. No BeamNG software, vehicle file or capture was available on the lab machine, so no BeamNG run was made. 'documented' = BeamNG documentation; 'published output' = numbers produced by BeamNG's own simulation and published by BeamNG.",
+ "physics": {
+  "kind": "documented",
+  "physics_rate_hz": 2000,
+  "statement": "The base real-time simulation frequency of BeamNG physics core is 2 kHz, fixed for the entertainment version; spring-mass model; plastic deflection changes the beam rest length; beams break above a force threshold.",
+  "source": "Maul, Mueller, Enkler, Pigova, Fischer, Stamatogiannakis (2021) BeamNG.tech Technical Paper, https://beamng.tech/blog/2021-06-21-beamng-tech-whitepaper/bng_technical_paper.pdf"
+ },
+ "beam_defaults": {
+  "kind": "documented",
+  "beamSpring_N_per_m": 4300000, "beamDamp_N_per_mps": 580, "beamDeform_N": 220000, "beamStrength": "FLT_MAX", "beamPrecompression": 1.0,
+  "semantics": {"beamDeform": "force required to deform the beam permanently", "beamStrength": "force the beam can resist before breaking",
+                "deformLimit": "limits plastic deformation in compression (fraction of original length)", "deformLimitExpansion": "same in expansion",
+                "deformLimitStress": "limits the beamDeform gain (N)", "beam types": "NORMAL, SUPPORT, HYDRO, ANISOTROPIC, BOUNDED, LBEAM, PRESSURED, BROKEN"},
+  "source": "https://documentation.beamng.com/modding/vehicle/sections/beams/ and /beams/bounded/"
+ },
+ "node_defaults": {"kind": "documented", "nodeWeight_kg": 25, "frictionCoef": 1, "stribeckExponent": 1.75, "noLoadCoef": 1, "fullLoadCoef": 0, "treadCoef": 1, "softnessCoef": 0.6,
+                   "source": "https://documentation.beamng.com/modding/vehicle/sections/nodes/"},
+ "pressure_wheel_example": {
+  "kind": "documented (advanced example)",
+  "radius_m": 0.28, "tireWidth_m": 0.135, "hubRadius_m": 0.18, "hubWidth_m": 0.16, "numRays": 16, "nodeWeight_kg": 0.11, "hubNodeWeight_kg": 0.40,
+  "frictionCoef": 1.0, "slidingFrictionCoef": 1.0, "treadCoef": 0.7, "noLoadCoef": 1.28, "loadSensitivitySlope_per_N": 0.00019, "fullLoadCoef": 0.4, "softnessCoef": 0.7,
+  "wheelSideBeam": {"spring": "tirepressure_psi * 550", "damp": 20, "springExpansion": 281000, "dampExpansion": 30, "transitionZone": 0.09, "precompression": 0.98, "deform": 11000, "strength": 15000},
+  "wheelReinfBeam": {"spring": 15000, "damp": 140, "precompression": 0.98},
+  "wheelTreadBeam": {"spring": 50000, "damp": 50, "precompression": 0.98, "deform": 10000, "strength": 13000},
+  "wheelTreadReinfBeam": {"spring": 120000, "damp": 40},
+  "wheelPeripheryBeam": {"spring": 35000, "damp": 23, "deform": 40000, "strength": 40000},
+  "wheelPeripheryReinfBeam": {"spring": 95000, "damp": 23},
+  "hub": {"hubTreadBeamSpring": 901000, "hubPeripheryBeamSpring": 901000, "hubSideBeamSpring": 1351000, "damp": 6, "hubBeamDeform": 15000, "hubBeamStrength": 66000, "hubFrictionCoef": 0.5},
+  "not_published": ["beam topology of each family", "load-sensitivity formula", "Stribeck formula", "meaning of dampCutoffHz in time integration", "integrator"],
+  "source": "https://documentation.beamng.com/modding/vehicle/sections/wheels/"
+ },
+ "ibishu_covet_1_5_dxi_m": {
+  "kind": "published output",
+  "drivetrain": "FWD", "transmission": "manual", "power": "88 bhp @ 5750-6500 rpm", "torque": "125 Nm @ 3150-4450 rpm",
+  "mass_kg": 1051, "top_speed_kmh": 190, "zero_to_100_kmh_s": 12.40,
+  "missing": "braking distance, lateral acceleration, gear ratios, drag area, weight distribution and the test procedure are not published",
+  "source": "https://documentation.beamng.com/official_content/vehicles/ibishu/ (Covet section)"
+ },
+ "barrier_study": {
+  "kind": "published claim (summary only)",
+  "statement": "A BeamNG.tech mass-spring model of F1 tyre barriers and an FE model both predicted the vehicle peak g-force within 1 g and the maximum barrier intrusion within 8 cm of physical crash tests.",
+  "paper": "Arya, Yao, Davy, Fard, A novel and fast crash simulation method: revolutionising racetrack safety barrier analysis, Results in Engineering (2024), https://www.sciencedirect.com/science/article/pii/S2590123024021133",
+  "access": "Only BeamNG's research listing and blog summary were readable; the paper's tables returned HTTP 403 to the lab's fetcher."
+ }
+}
