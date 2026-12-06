@@ -13,7 +13,7 @@ if errorlevel 1 goto fail
 gcc -std=c11 -O2 -Wall -Wextra -Wpedantic -Werror exemple_c.c build/liblidar_lab.dll.a -o build/exemple_c.exe
 if errorlevel 1 goto fail
 pushd build || goto fail
-exemple_c.exe > abi-resultat.txt 2>&1
+.\exemple_c.exe > abi-resultat.txt 2>&1
 if errorlevel 1 (
     type abi-resultat.txt
     popd
@@ -21,19 +21,19 @@ if errorlevel 1 (
 )
 type abi-resultat.txt
 if /i "%~1"=="--bench" goto bench
-lidar_bench.exe
+.\lidar_bench.exe
 set "lidar_status=%errorlevel%"
 if not "%lidar_status%"=="0" goto done
-lidar_maturation.exe
+.\lidar_maturation.exe
 set "lidar_status=%errorlevel%"
 goto done
 
 :bench
-lidar_bench.exe --bench > resultats.txt 2>&1
+.\lidar_bench.exe --bench > resultats.txt 2>&1
 set "lidar_status=%errorlevel%"
 type resultats.txt
 if not "%lidar_status%"=="0" goto done
-lidar_maturation.exe --bench > maturation-resultats.txt 2>&1
+.\lidar_maturation.exe --bench > maturation-resultats.txt 2>&1
 set "lidar_status=%errorlevel%"
 type maturation-resultats.txt
 

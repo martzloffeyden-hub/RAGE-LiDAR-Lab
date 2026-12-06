@@ -11,7 +11,7 @@ g++ %geometry_flags% -static geometry_checks.cpp build\libgeometry_exchange.a ..
 copy /Y ..\..\lidar\build\lidar_lab.dll build\lidar_lab.dll >nul || goto failure
 copy /Y ..\..\softbody\bin\SoftBodyCore.dll build\SoftBodyCore.dll >nul || goto failure
 pushd build || goto failure
-geometry_checks.exe %*
+.\geometry_checks.exe %*
 set "geometry_exit=%errorlevel%"
 popd
 popd
