@@ -9,6 +9,7 @@ The repository includes original synthetic fixtures, source code and benchmark d
 - **Research guides** · [GTA V and RAGE collision evidence](RAGE.md) · [Synthetic LiDAR](lidar/LIDAR.md) · [Deformable vehicle physics](softbody/SOFTBODY.md) · [Hybrid simulation](HYBRID.md)
 - **Cite and measure** · [Versioned offline campaign](https://github.com/martzloffeyden-hub/RAGE-LiDAR-Lab/releases/tag/offline-missions-01-15) · [Citation metadata](CITATION.cff) · [GitHub discoverability audit and benchmark](discoverability/README.md)
 
+- **Decide and measure (December 6, 2026)** · [Mission 16: decompiling RAGE is exhausted](continuation/mission-16/README.md) · [Mission 17: NodeBeam, a BeamNG-style soft-body car with 21 measured scenarios](nodebeam/README.md) · [Gap report](nodebeam/GAP_REPORT.md)
 - **Play** · [SoftBody V 2: BeamNG-style crashes for GTA V](softbody-v/README.md) · [Download SoftBody.dll](softbody-v/release/SoftBody.dll) · [SoftBody.ini](softbody-v/release/SoftBody.ini)
 - **Measured in game** · [December 5 in-game validation](in-game/README.md) · [Per-run reports](in-game/results/) · [In-game bench source](in-game/bench/)
 - **Get started** · [Download the complete lab (ZIP)](https://github.com/martzloffeyden-hub/RAGE-LiDAR-Lab/archive/refs/heads/main.zip) · [Playable counterpart: GTA-LIDAR](https://github.com/martzloffeyden-hub/GTA-LIDAR) · [Run it on Windows](#run-the-lab) · [Verify the build](#reproduce-offline)
@@ -29,6 +30,20 @@ Each car gets a node-beam cage (63 nodes, 238 beams) at its first crash. A crash
 **Install:** copy [SoftBody.dll](softbody-v/release/SoftBody.dll) and [SoftBody.ini](softbody-v/release/SoftBody.ini) into `Grand Theft Auto V\scripts\` (ScriptHookVDotNet 3), then press Ctrl+Alt+S in story mode. [Full guide, settings and limits](softbody-v/README.md) · [Source](softbody-v/src/)
 
 ## Latest results
+
+### Decompilation decision and NodeBeam · December 6, 2026
+
+| Result | Evidence |
+| --- | --- |
+| **The executable code of GTA V Legacy 1.0.3889.0 is ciphertext on disk.** Its two code sections sit at 7.99 bits/byte. Only 1 of 90,719 functions has a prologue matching its unwind data, against 97–99.4 % in five MSVC controls. RTTI holds 30 descriptors, none physical. Decompiling would mean dumping the protected running process, which the lab excludes, so the vein is closed. | [Mission 16](continuation/mission-16/README.md) · [Census](rage/evidence/static-surface.json) |
+| The plaintext data layer still answers questions. It declares 18,000 physics instances and 213 materials with friction and elasticity, and **no shape-test pool**. The 10-request async reserve measured in game is fixed in code. | [Data layer](rage/evidence/data-layer.json) |
+| **NodeBeam** follows BeamNG's documented model: 2 kHz, the documented beam laws and the documented pressure-wheel example. At 56 km/h into a rigid wall: **0.565 m** residual crush, 23.8 g mean pulse, restitution 0.16, 69 % of the lost energy in plastic work. Two of three hold-out speeds fall within 25 % of Campbell's law. | [Mission 17](nodebeam/README.md) · [Gap table](nodebeam/results/gap_table.md) |
+| Against BeamNG's only published outputs for the reference car: 0–100 km/h in 10.6 s vs 12.4 s, top speed 157 vs 190 km/h. **No BeamNG run could be captured**; an untested capture kit closes that loop. | [Gap report](nodebeam/GAP_REPORT.md) · [Capture kit](nodebeam/beamng-capture/) |
+| Damage changes the drive. With the wheel locked, the undamaged car drifts 0.3 mm in 60 m; after a 30 % offset crash at 30 km/h it drifts 19.5 m. | [Figure](nodebeam/figures/damage-drift.svg) |
+
+```powershell
+python -B nodebeam/tools/run_all.py
+```
 
 ### In-game validation · December 5, 2026
 
@@ -131,6 +146,8 @@ Open the reports, measured data and counterexamples directly from this table.
 - **[Mission 10](continuation/mission-10/README.md)** · Exact contact census, rigid identity and equal-range witnesses.
 - **[December revision](continuation/revision-2026-12-03/README.md)** · Certified interfaces, subdivision, managed corrections and clock-qualified telemetry.
 - **[Missions 11–15](continuation/campaign-11-15/README.md)** · Collision time, streamed proxies, native response, kernel verification and the story-mode validation pilot.
+- **[Mission 16](continuation/mission-16/README.md)** · Static surface of GTA5.exe, plaintext data layer and the decision to stop decompiling.
+- **[Mission 17](nodebeam/README.md)** · NodeBeam soft-body car: BeamNG's documented laws, crash calibration with hold-out speeds, suspension, driving, damage-to-driving and the gap report.
 - **[Claude’s independent audit](continuation/missions-01-05/CLAUDE_AUDIT.md)** · Optical, latency and temporal reanalyses with preserved counterexamples and replayable inputs.
 
 ## Code and documentation
@@ -145,6 +162,8 @@ Open the reports, measured data and counterexamples directly from this table.
 | Interop and suspension | [Interop probe](bridge/InteropProbe.cs) · [Quarter-car model](suspension/quarter_car.cpp) · [Integration guide](INTEGRATION.md) |
 | Convoy | [Native chain model](towing/tow_chain.cpp) · [Convoy report](towing/TOWING.md) |
 | In-game bench | [Python driver](in-game/bench/ragelab.py) · [Protocols](in-game/bench/ragelab/experiments.py) · [C# agent](in-game/bench/agent/Agent.cs) · [In-game guide](in-game/README.md) |
+| NodeBeam soft-body prototype | [Core](nodebeam/src/nb_core.cpp) · [Car](nodebeam/src/nb_vehicle.cpp) · [Scenarios](nodebeam/src/nb_main.cpp) · [Checks](nodebeam/src/nb_tests.cpp) · [Runner](nodebeam/tools/run_all.py) · [3D viewer](nodebeam/viewer/index.html) |
+| Static surface census | [Entropy, unwind and RTTI](rage/static_surface.py) · [Data layer](rage/data_layer_probe.py) · [Decision](continuation/mission-16/README.md) |
 | SoftBody V 2 (playable mod) | [Cage solver](softbody-v/src/CageRules.cs) · [Core solver](softbody-v/src/SoftBodyRules.cs) · [Game script](softbody-v/src/SoftBody.cs) · [Tests](softbody-v/tests/SoftBodyTests.cs) · [Mod guide](softbody-v/README.md) |
 
 ## Related work
@@ -164,6 +183,7 @@ The point is not to replace them. It is to give a reader the numbers behind a cl
 - **Confirmed offline.** The cold-scan and revision replays, conforming-seam controls, discrete collision inference and verified export aggregates are scoped to their recorded inputs. The corrected decimal geometry totals use [17 distinct geometries](continuation/mission-07/rage/GEOMETRY.md#distinct-geometries-and-corrected-mission-06-counts).
 - **Experimental.** The world-plane and tolerant-interface variants expose opposite errors on coincident and genuinely separate surfaces. The most tolerant variant merges 24,472 of the 108,392 exact two-interface rays in the sweep. [Tolerant collector experiments](continuation/mission-07/seams/SEAMS.md) · [Certified collector and remaining counterexamples](continuation/revision-2026-12-03/README.md#limits-and-next-measurements)
 - **Measured in GTA V (December 5, 2026).** Shape-test admission and latency, pose timing, impulse units and the frame-time anomaly, streamed collision range, per-instance bone poses, native deformation and the LiDAR V autotest. [In-game results](in-game/README.md)
+- **Measured offline in NodeBeam (December 6, 2026).** Crash, suspension and driving metrics with their references in the [gap table](nodebeam/results/gap_table.md). BeamNG comparisons are limited to its documented model and two published performance figures. No BeamNG run was captured.
 - **Still open in GTA V.** The consumer that held one async slot early in the session, impulse gain above 33 ms frames, streaming focus, the city collision radius and whether collision follows a bone pose. Optical calibration still needs a dedicated capture. [Validation plan](GTA_VALIDATION.md)
 
 ## Reproduce offline
