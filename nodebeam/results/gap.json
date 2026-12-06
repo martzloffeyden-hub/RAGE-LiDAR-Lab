@@ -1,0 +1,242 @@
+[
+ {
+  "group": "crash",
+  "metric": "residual crush, rigid wall 15 km/h (m)",
+  "model": 0.076,
+  "reference": 0.08,
+  "reference_kind": "physical (Campbell law)",
+  "verdict": "within 25 % (-5 %)",
+  "note": "calibration point"
+ },
+ {
+  "group": "crash",
+  "metric": "residual crush, rigid wall 30 km/h (m)",
+  "model": 0.337,
+  "reference": 0.252,
+  "reference_kind": "physical (Campbell law)",
+  "verdict": "outside 25 % (+34 %)",
+  "note": "hold-out"
+ },
+ {
+  "group": "crash",
+  "metric": "residual crush, rigid wall 50 km/h (m)",
+  "model": 0.505,
+  "reference": 0.481,
+  "reference_kind": "physical (Campbell law)",
+  "verdict": "within 25 % (+5 %)",
+  "note": "hold-out"
+ },
+ {
+  "group": "crash",
+  "metric": "residual crush, rigid wall 56 km/h (m)",
+  "model": 0.565,
+  "reference": 0.55,
+  "reference_kind": "physical (Campbell law)",
+  "verdict": "within 25 % (+3 %)",
+  "note": "calibration point"
+ },
+ {
+  "group": "crash",
+  "metric": "residual crush, rigid wall 64 km/h (m)",
+  "model": 0.643,
+  "reference": 0.641,
+  "reference_kind": "physical (Campbell law)",
+  "verdict": "within 25 % (+0 %)",
+  "note": "hold-out"
+ },
+ {
+  "group": "crash",
+  "metric": "residual crush, rigid wall 80 km/h (m)",
+  "model": 0.773,
+  "reference": 0.825,
+  "reference_kind": "physical (Campbell law)",
+  "verdict": "within 25 % (-6 %)",
+  "note": "calibration point"
+ },
+ {
+  "group": "crash",
+  "metric": "pulse mean, 56 km/h (g, time to zero)",
+  "model": 23.8,
+  "reference": [
+   18,
+   25
+  ],
+  "reference_kind": "physical range",
+  "verdict": "inside",
+  "note": ""
+ },
+ {
+  "group": "crash",
+  "metric": "pulse peak, 56 km/h (g, CFC 60)",
+  "model": 43.1,
+  "reference": [
+   30,
+   50
+  ],
+  "reference_kind": "physical range",
+  "verdict": "inside",
+  "note": ""
+ },
+ {
+  "group": "crash",
+  "metric": "pulse duration, 56 km/h (s)",
+  "model": 0.067,
+  "reference": [
+   0.06,
+   0.1
+  ],
+  "reference_kind": "physical range",
+  "verdict": "inside",
+  "note": ""
+ },
+ {
+  "group": "crash",
+  "metric": "restitution, 56 km/h",
+  "model": 0.16,
+  "reference": [
+   0.05,
+   0.2
+  ],
+  "reference_kind": "physical range",
+  "verdict": "inside",
+  "note": ""
+ },
+ {
+  "group": "crash",
+  "metric": "restitution, 15 km/h",
+  "model": 0.247,
+  "reference": [
+   0.2,
+   0.5
+  ],
+  "reference_kind": "physical range",
+  "verdict": "inside",
+  "note": ""
+ },
+ {
+  "group": "suspension",
+  "metric": "heave frequency (Hz)",
+  "model": 1.42,
+  "reference": [
+   1.0,
+   1.5
+  ],
+  "reference_kind": "physical range",
+  "verdict": "inside",
+  "note": ""
+ },
+ {
+  "group": "suspension",
+  "metric": "heave damping ratio",
+  "model": 0.39,
+  "reference": [
+   0.2,
+   0.4
+  ],
+  "reference_kind": "physical range",
+  "verdict": "inside",
+  "note": ""
+ },
+ {
+  "group": "driving",
+  "metric": "yaw-rate response time, 80 km/h step (s)",
+  "model": 0.415,
+  "reference": [
+   0.15,
+   0.35
+  ],
+  "reference_kind": "physical range",
+  "verdict": "above",
+  "note": ""
+ },
+ {
+  "group": "driving",
+  "metric": "roll gradient (deg/g)",
+  "model": 8.1,
+  "reference": [
+   3,
+   8
+  ],
+  "reference_kind": "physical range",
+  "verdict": "above",
+  "note": ""
+ },
+ {
+  "group": "driving",
+  "metric": "steer gradient on a 40 m circle (deg/g)",
+  "model": 3.19,
+  "reference": [
+   1,
+   5
+  ],
+  "reference_kind": "physical range",
+  "verdict": "inside",
+  "note": "path-following driver, noisy"
+ },
+ {
+  "group": "driving",
+  "metric": "braking 100-0, MFDD (g)",
+  "model": 1.053,
+  "reference": [
+   0.8,
+   1.05
+  ],
+  "reference_kind": "physical range",
+  "verdict": "above",
+  "note": "wheels locked: 0/1 (front/rear)"
+ },
+ {
+  "group": "driving",
+  "metric": "0-100 km/h (s)",
+  "model": 10.61,
+  "reference": 12.4,
+  "reference_kind": "BeamNG published output (Covet 1.5 DXi M)",
+  "verdict": "-14 %",
+  "note": "gear ratios, drag area and launch are hypotheses; BeamNG does not publish them"
+ },
+ {
+  "group": "driving",
+  "metric": "top speed (km/h)",
+  "model": 157.49,
+  "reference": 190,
+  "reference_kind": "BeamNG published output (Covet 1.5 DXi M)",
+  "verdict": "-17 %",
+  "note": "gear ratios, drag area and launch are hypotheses; BeamNG does not publish them"
+ },
+ {
+  "group": "damage-to-driving",
+  "metric": "lateral drift (m): undamaged car, steering locked, 60 m",
+  "model": 0.0,
+  "reference": "no numeric reference",
+  "reference_kind": "qualitative (BeamNG: damaged cars pull)",
+  "verdict": "measured",
+  "note": "toe FL 0.01 deg, FR -0.01 deg"
+ },
+ {
+  "group": "damage-to-driving",
+  "metric": "lateral drift (m): after 20 cm kerb at 60 km/h, 60 m",
+  "model": -0.433,
+  "reference": "no numeric reference",
+  "reference_kind": "qualitative (BeamNG: damaged cars pull)",
+  "verdict": "measured",
+  "note": "toe FL -0.05 deg, FR 0.03 deg"
+ },
+ {
+  "group": "damage-to-driving",
+  "metric": "lateral drift (m): after 30 % offset crash at 30 km/h, 60 m",
+  "model": 19.463,
+  "reference": "no numeric reference",
+  "reference_kind": "qualitative (BeamNG: damaged cars pull)",
+  "verdict": "measured",
+  "note": "toe FL 8.08 deg, FR -2.93 deg"
+ },
+ {
+  "group": "irreversibility",
+  "metric": "second 30 km/h hit adds (m)",
+  "model": 0.068,
+  "reference": "positive and smaller than the first",
+  "reference_kind": "qualitative",
+  "verdict": "inside",
+  "note": "first hit 0.339 m"
+ }
+]

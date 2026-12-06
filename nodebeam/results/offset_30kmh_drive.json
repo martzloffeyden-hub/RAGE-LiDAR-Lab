@@ -1,0 +1,18 @@
+{
+  "scenario": "offset_30kmh_drive",
+  "args": {"speed": "30"},
+  "toe_front_left_deg": 8.07513,
+  "toe_front_right_deg": -2.93453,
+  "toe_rear_left_deg": 0.179077,
+  "toe_rear_right_deg": -0.162336,
+  "suspension_plastic_J": 0,
+  "suspension_broken": 0,
+  "tyres_below_half_pressure": 0,
+  "drift_after_60m_m": 19.4631,
+  "heading_change_deg": 39.8823,
+  "speed_after_60m_kmh": 18.757,
+  "plastic_J_bumper": 10268.7,
+  "plastic_J_crumple": 13233.1,
+  "plastic_J_firewall": 304.84,
+  "plastic_J_mount": 2067.23
+}

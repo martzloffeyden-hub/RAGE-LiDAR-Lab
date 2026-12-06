@@ -1,0 +1,14 @@
+{
+  "scenario": "baseline_40kmh_drive",
+  "args": {"speed": "40"},
+  "toe_front_left_deg": 0.010328,
+  "toe_front_right_deg": -0.0105065,
+  "toe_rear_left_deg": 0.289653,
+  "toe_rear_right_deg": -0.289618,
+  "suspension_plastic_J": 0,
+  "suspension_broken": 0,
+  "tyres_below_half_pressure": 0,
+  "drift_after_60m_m": 0.000342868,
+  "heading_change_deg": 0.000750883,
+  "speed_after_60m_kmh": 37.7049
+}

@@ -1,0 +1,14 @@
+{
+  "scenario": "stepsteer_80kmh",
+  "args": {"input": "0.06", "speed": "80"},
+  "speed_kmh": 80,
+  "steer_input": 0.06,
+  "road_wheel_steer_deg": 1.27712,
+  "steady_yaw_rate_degs": 10.6992,
+  "steady_lateral_g": 0.415883,
+  "yaw_gain_per_s": 8.37758,
+  "yaw_response_time_s": 0.415,
+  "yaw_peak_response_time_s": 0.925,
+  "yaw_overshoot_pct": -3.38772,
+  "roll_gradient_deg_per_g": 8.14151
+}

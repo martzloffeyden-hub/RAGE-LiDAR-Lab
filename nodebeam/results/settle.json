@@ -1,0 +1,21 @@
+{
+  "scenario": "settle",
+  "args": {},
+  "nodes": 354,
+  "beams": 1746,
+  "mass_kg": 1051,
+  "cog_x_design_m": 0.260993,
+  "cog_height_design_m": 0.515691,
+  "cog_height_static_m": 0.5307,
+  "sag_m": 0.022797,
+  "load_fl_N": 3143.09,
+  "load_fr_N": 3143.09,
+  "load_rl_N": 2004.73,
+  "load_rr_N": 2004.74,
+  "front_share": 0.610567,
+  "ground_load_over_weight": 0.998579,
+  "tyre_pressure_kpa": 193.239,
+  "broken_at_rest": 0,
+  "plastic_at_rest_J": 0,
+  "steer_gain_check_deg": 0
+}

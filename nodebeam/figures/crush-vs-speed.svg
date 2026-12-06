@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="v" viewBox="0 0 760 440" width="760" height="440" role="img" aria-label="Residual crush, full-width rigid wall">
+
+<style>
+.v{--surface:#ffffff;--ink:#191919;--ink2:#666666;--grid:#e7e7e7;--axis:#c2c2c2;--ref:#666666;--a:#257de0;--b:#f47230;--c:#00b894}
+@media (prefers-color-scheme: dark){.v{--surface:#191919;--ink:#efefef;--ink2:#9c9c9c;--grid:#303030;--axis:#474747;--ref:#9c9c9c;--a:#338ced;--b:#e76624;--c:#00a888}}
+.v text{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums}
+.t{fill:var(--ink);font-size:16px;font-weight:600}.s{fill:var(--ink2);font-size:12px}.l{fill:var(--ink);font-size:12px}
+.g{stroke:var(--grid);stroke-width:1}.ax{stroke:var(--axis);stroke-width:1}
+.ln{fill:none;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.mk{stroke:var(--surface);stroke-width:2}
+</style>
+<rect width="760" height="440" fill="var(--surface)"/>
+<title>Residual crush, full-width rigid wall</title>
+<text class="t" x="70" y="26">Residual crush, full-width rigid wall</text>
+<line x1="70" y1="48" x2="88" y2="48" class="ln" stroke="var(--ref)"/>
+<text class="s" x="94" y="52">Campbell law (physical)</text>
+<line x1="265" y1="48" x2="283" y2="48" class="ln" stroke="var(--a)"/>
+<text class="s" x="289" y="52">NodeBeam prototype</text>
+<line x1="427" y1="48" x2="445" y2="48" class="ln" stroke="var(--b)"/>
+<text class="s" x="451" y="52">SoftBody V 2 cage (offline)</text>
+<line x1="70" y1="66" x2="88" y2="66" class="ln" stroke="var(--c)"/>
+<text class="s" x="94" y="70">GTA V alone, visible dent (in game, E8)</text>
+<line class="g" x1="70" x2="610" y1="384.0" y2="384.0"/>
+<text class="s" x="62" y="388.0" text-anchor="end">0</text>
+<line class="g" x1="70" x2="610" y1="325.6" y2="325.6"/>
+<text class="s" x="62" y="329.6" text-anchor="end">0.25</text>
+<line class="g" x1="70" x2="610" y1="267.2" y2="267.2"/>
+<text class="s" x="62" y="271.2" text-anchor="end">0.5</text>
+<line class="g" x1="70" x2="610" y1="208.8" y2="208.8"/>
+<text class="s" x="62" y="212.8" text-anchor="end">0.75</text>
+<line class="g" x1="70" x2="610" y1="150.4" y2="150.4"/>
+<text class="s" x="62" y="154.4" text-anchor="end">1</text>
+<line class="g" x1="70" x2="610" y1="92.0" y2="92.0"/>
+<text class="s" x="62" y="96.0" text-anchor="end">1.25</text>
+<text class="s" x="70.0" y="402" text-anchor="middle">0</text>
+<text class="s" x="205.0" y="402" text-anchor="middle">20</text>
+<text class="s" x="340.0" y="402" text-anchor="middle">40</text>
+<text class="s" x="475.0" y="402" text-anchor="middle">60</text>
+<text class="s" x="610.0" y="402" text-anchor="middle">80</text>
+<line class="ax" x1="70" x2="610" y1="384.0" y2="384.0"/>
+<text class="s" x="340" y="426" text-anchor="middle">Impact speed (km/h)</text>
+<text class="s" transform="translate(18,238) rotate(-90)" text-anchor="middle">Residual crush (m)</text>
+<polygon points="171.2,360.6 272.5,310.4 407.5,243.5 448.0,223.4 502.0,196.8 610.0,143.1 610.0,239.5 502.0,271.7 448.0,287.6 407.5,299.7 272.5,339.8 171.2,370.0" fill="var(--ref)" fill-opacity="0.10"><title>reference band (+-25 %)</title></polygon>
+<polyline class="ln" stroke="var(--ref)" points="171.2,365.3 272.5,325.1 407.5,271.6 448.0,255.5 502.0,234.3 610.0,191.3"/>
+<circle class="mk" cx="171.2" cy="365.3" r="4.5" fill="var(--ref)"><title>Campbell law (physical): 15, 0.08</title></circle>
+<circle class="mk" cx="272.5" cy="325.1" r="4.5" fill="var(--ref)"><title>Campbell law (physical): 30, 0.25</title></circle>
+<circle class="mk" cx="407.5" cy="271.6" r="4.5" fill="var(--ref)"><title>Campbell law (physical): 50, 0.48</title></circle>
+<circle class="mk" cx="448.0" cy="255.5" r="4.5" fill="var(--ref)"><title>Campbell law (physical): 56, 0.55</title></circle>
+<circle class="mk" cx="502.0" cy="234.3" r="4.5" fill="var(--ref)"><title>Campbell law (physical): 64, 0.64</title></circle>
+<circle class="mk" cx="610.0" cy="191.3" r="4.5" fill="var(--ref)"><title>Campbell law (physical): 80, 0.82</title></circle>
+<polyline class="ln" stroke="var(--a)" points="171.2,366.2 272.5,305.2 407.5,266.1 448.0,252.0 502.0,233.7 610.0,203.3"/>
+<circle class="mk" cx="171.2" cy="366.2" r="4.5" fill="var(--a)"><title>NodeBeam prototype: 15, 0.08</title></circle>
+<circle class="mk" cx="272.5" cy="305.2" r="4.5" fill="var(--a)"><title>NodeBeam prototype: 30, 0.34</title></circle>
+<circle class="mk" cx="407.5" cy="266.1" r="4.5" fill="var(--a)"><title>NodeBeam prototype: 50, 0.51</title></circle>
+<circle class="mk" cx="448.0" cy="252.0" r="4.5" fill="var(--a)"><title>NodeBeam prototype: 56, 0.56</title></circle>
+<circle class="mk" cx="502.0" cy="233.7" r="4.5" fill="var(--a)"><title>NodeBeam prototype: 64, 0.64</title></circle>
+<circle class="mk" cx="610.0" cy="203.3" r="4.5" fill="var(--a)"><title>NodeBeam prototype: 80, 0.77</title></circle>
+<polyline class="ln" stroke="var(--b)" points="171.2,372.3 272.5,344.3 407.5,267.2 610.0,183.1"/>
+<circle class="mk" cx="171.2" cy="372.3" r="4.5" fill="var(--b)"><title>SoftBody V 2 cage (offline): 15, 0.05</title></circle>
+<circle class="mk" cx="272.5" cy="344.3" r="4.5" fill="var(--b)"><title>SoftBody V 2 cage (offline): 30, 0.17</title></circle>
+<circle class="mk" cx="407.5" cy="267.2" r="4.5" fill="var(--b)"><title>SoftBody V 2 cage (offline): 50, 0.5</title></circle>
+<circle class="mk" cx="610.0" cy="183.1" r="4.5" fill="var(--b)"><title>SoftBody V 2 cage (offline): 80, 0.86</title></circle>
+<circle class="mk" cx="407.5" cy="361.8" r="4.5" fill="var(--c)"><title>GTA V alone, visible dent (in game, E8): 50, 0.1</title></circle>
+</svg>

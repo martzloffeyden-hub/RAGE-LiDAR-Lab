@@ -1,0 +1,18 @@
+{
+  "scenario": "kerb_60kmh_drive",
+  "args": {"angle": "60", "height": "0.20", "speed": "60"},
+  "toe_front_left_deg": -0.0463848,
+  "toe_front_right_deg": 0.0257033,
+  "toe_rear_left_deg": 0.281198,
+  "toe_rear_right_deg": -0.485053,
+  "suspension_plastic_J": 848.18,
+  "suspension_broken": 0,
+  "tyres_below_half_pressure": 0,
+  "drift_after_60m_m": -0.43285,
+  "heading_change_deg": -0.727234,
+  "speed_after_60m_kmh": 37.7336,
+  "plastic_J_bumper": 91.3432,
+  "plastic_J_crumple": 189.136,
+  "plastic_J_suspension": 784.12,
+  "plastic_J_hub": 64.0609
+}
