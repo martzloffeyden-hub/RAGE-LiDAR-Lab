@@ -1,0 +1,10 @@
+{
+  "scenario": "lanechange_60kmh",
+  "args": {"speed": "60"},
+  "speed_kmh": 60,
+  "max_path_deviation_m": 0.71198,
+  "max_lateral_g": 0.512683,
+  "max_yaw_rate_degs": 17.3488,
+  "max_sideslip_deg": 1.95111,
+  "completed": 1
+}

@@ -1,0 +1,31 @@
+PASS elastic beam frequency 71.325 Hz vs 71.176 Hz
+PASS undamped elastic beam: no secular energy drift (-0.0489 %; bounded symplectic oscillation 12.6 %)
+PASS compression force capped near beamDeform: 10201 N (deform 10000, hardened)
+PASS irreversible set: rest length 0.9802 m after 3 cm push (elastic 1 cm)
+PASS unloading does not change the rest length
+PASS 5 mm past the new rest length the beam pulls back elastically: 5000 N
+PASS hardened deform threshold capped at deformLimitStress: 15000 N
+PASS flow force at the cap 15000 N
+PASS plastic work 7829 J within [yield, cap] x flow
+PASS brittle beam breaks with no plastic work
+PASS brittle break at beamStrength: last force 10000 N
+PASS ductile beam yields, hardens, then breaks after 21 cm of stretch
+PASS deformLimit 0.1 breaks at 10 % plastic shortening (L0 0.8996)
+PASS SUPPORT beam: no tension (0 N), compression -5000 N
+PASS BOUNDED: 800 N inside, 21400 N past the long bound
+PASS ANISOTROPIC: expansion 2000 N, compression -100 N
+PASS ANISOTROPIC with transition zone is continuous: 4100 N at 3 cm (expected 4100)
+PASS HYDRO: input 0.5 with gain 0.1 lengthens the rest length by 5 % (-50000 N)
+PASS static friction holds a push of 0.7 mu m g (drift 0.00e+00 m)
+PASS sliding node accelerates at F/m - mu g: 2.354 vs 2.354 m/s2
+PASS load-sensitive friction at 196 N: deceleration 12.191 vs 12.191 m/s2
+PASS load-sensitive friction at 1962 N: deceleration 8.900 vs 8.900 m/s2
+PASS load-sensitive friction at 7848 N: deceleration 3.924 vs 3.924 m/s2
+PASS positive gauge pressure pushes nodes outward
+PASS isothermal gas: half volume doubles absolute pressure (402650 Pa)
+PASS internal forces conserve momentum (|dp| = 2.31e-13)
+PASS crash energy balance closes within 2 % (-0.39 %; plastic 10902 J of 18000 J)
+PASS most crash energy goes into plastic work (61 %)
+PASS two identical runs are bit-identical
+29 passed, 0 failed
+exit 0

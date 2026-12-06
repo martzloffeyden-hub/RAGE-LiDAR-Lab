@@ -1,0 +1,9 @@
+{
+  "scenario": "drop_050cm",
+  "args": {"height": "0.5"},
+  "drop_height_m": 0.5,
+  "peak_body_accel_g_cfc60": 15.2271,
+  "max_front_compression_m": 0.0899654,
+  "bump_stop_engaged": 1,
+  "energy_plastic_J": 0
+}

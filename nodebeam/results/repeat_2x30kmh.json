@@ -1,0 +1,14 @@
+{
+  "scenario": "repeat_2x30kmh",
+  "args": {"speed": "30", "times": "2"},
+  "speed_kmh": 30,
+  "crush_after_hit1_m": 0.339068,
+  "increment_hit1_m": 0.339068,
+  "crush_after_hit2_m": 0.407223,
+  "increment_hit2_m": 0.0681546,
+  "energy_plastic_J": 54857.7,
+  "plastic_J_bumper": 21013.3,
+  "plastic_J_crumple": 26126.1,
+  "plastic_J_firewall": 811.962,
+  "plastic_J_mount": 6906.37
+}

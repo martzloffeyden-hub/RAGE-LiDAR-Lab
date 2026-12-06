@@ -1,0 +1,9 @@
+{
+  "scenario": "accel",
+  "args": {},
+  "t_0_60kmh_s": 4.4695,
+  "t_0_100kmh_s": 10.606,
+  "t_quarter_mile_s": 17.5315,
+  "v_max_kmh": 157.487,
+  "t_at_vmax_s": 76.44
+}

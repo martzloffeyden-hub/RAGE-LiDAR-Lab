@@ -1,0 +1,11 @@
+{
+  "scenario": "bounce",
+  "args": {},
+  "sprung_mass_kg": 905.72,
+  "heave_stiffness_Npm": 72089.4,
+  "heave_frequency_static_hz": 1.4199,
+  "release_overshoot": 0.269229,
+  "heave_damping_ratio": 0.385415,
+  "heave_frequency_damped_hz": 1.35135,
+  "static_cog_height_m": 0.530331
+}
