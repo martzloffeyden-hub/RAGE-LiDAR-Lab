@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>NodeBeam replay viewer</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  :root { color-scheme: light dark; --bg:#f9f9f9; --panel:#ffffff; --ink:#191919; --ink2:#666666; --line:#e7e7e7; --beam:#9c9c9c; --tyre:#c2c2c2; --hot:#f47230; --obj:#257de0; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#0b0b0b; --panel:#191919; --ink:#efefef; --ink2:#9c9c9c; --line:#303030; --beam:#7a7a7a; --tyre:#474747; --hot:#e76624; --obj:#338ced; } }
+  body { margin:0; background:var(--bg); color:var(--ink); font:14px system-ui,-apple-system,"Segoe UI",sans-serif; }
+  header { padding:12px 16px; display:flex; gap:12px; align-items:center; flex-wrap:wrap; background:var(--panel); border-bottom:1px solid var(--line); }
+  header h1 { font-size:16px; margin:0 12px 0 0; }
+  select, button, input[type=file] { font:inherit; color:var(--ink); background:var(--bg); border:1px solid var(--line); border-radius:6px; padding:4px 8px; }
+  #wrap { position:relative; }
+  canvas { display:block; width:100%; height:calc(100vh - 150px); background:var(--panel); cursor:grab; }
+  footer { padding:8px 16px; display:flex; gap:12px; align-items:center; background:var(--panel); border-top:1px solid var(--line); }
+  #time { flex:1; }
+  .muted { color:var(--ink2); font-variant-numeric:tabular-nums; }
+  .key { display:inline-block; width:18px; height:2px; vertical-align:middle; margin-right:4px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>NodeBeam replay</h1>
+  <label>Scenario <select id="pick">
+    <option value="../results/wall_56kmh.replay.json">Rigid wall, 56 km/h</option>
+    <option value="../results/offset_56kmh.replay.json">40 % offset barrier, 56 km/h</option>
+    <option value="../results/pole_30kmh.replay.json">Pole, 30 km/h</option>
+    <option value="../results/lanechange_80kmh.replay.json">Double lane change, 80 km/h</option>
+  </select></label>
+  <label>or a local file <input type="file" id="file" accept=".json"></label>
+  <span class="muted"><span class="key" style="background:var(--beam)"></span>structure <span class="key" style="background:var(--hot)"></span>plastic strain (darker = more) <span class="key" style="background:var(--obj)"></span>obstacle</span>
+  <span id="status" class="muted"></span>
+</header>
+<div id="wrap"><canvas id="c" aria-label="3D view of the node-beam car; drag to orbit, wheel to zoom"></canvas></div>
+<footer>
+  <button id="play">Play</button>
+  <label class="muted">speed <select id="rate"><option>0.05</option><option selected>0.1</option><option>0.25</option><option>1</option></select>x</label>
+  <input type="range" id="time" min="0" max="0" value="0" aria-label="time">
+  <span id="clock" class="muted">t = 0.000 s</span>
+</footer>
+<script>
+'use strict';
+const cv = document.getElementById('c'), ctx = cv.getContext('2d');
+const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+let R = null, frame = 0, playing = false, last = 0, simT = 0;
+let yaw = -0.9, pitch = 0.35, dist = 9, target = [0, 0, 0.6];
+
+function load(url) {
+  document.getElementById('status').textContent = 'loading...';
+  fetch(url).then(r => r.json()).then(setReplay).catch(e => {
+    document.getElementById('status').textContent = 'cannot fetch ' + url + ' (open the page through a web server, or pick the file)';
+  });
+}
+document.getElementById('file').onchange = e => {
+  const f = e.target.files[0]; if (!f) return;
+  f.text().then(t => setReplay(JSON.parse(t)));
+};
+document.getElementById('pick').onchange = e => load(e.target.value);
+
+function setReplay(d) {
+  R = d; frame = 0; simT = d.times[0];
+  const s = document.getElementById('time'); s.max = d.frames.length - 1; s.value = 0;
+  const f0 = d.frames[0]; let cx = 0, cy = 0, n = d.nodes;
+  for (let i = 0; i < n; i++) { cx += f0[3 * i]; cy += f0[3 * i + 1]; }
+  target = [cx / n / 1000 + 1.0, cy / n / 1000, 0.6];
+  document.getElementById('status').textContent = d.nodes + ' nodes, ' + d.beams.length / 2 + ' beams, ' + d.frames.length + ' frames';
+  draw();
+}
+
+function project(p, W, H) {
+  const dx = p[0] - target[0], dy = p[1] - target[1], dz = p[2] - target[2];
+  const cyw = Math.cos(yaw), syw = Math.sin(yaw), cp = Math.cos(pitch), sp = Math.sin(pitch);
+  const x1 = cyw * dx + syw * dy, y1 = -syw * dx + cyw * dy;      // yaw about z
+  const depth = x1 * cp + dz * sp, up = -x1 * sp + dz * cp;       // pitch
+  const z = dist + depth, f = Math.min(W, H) * 1.2 / Math.max(0.5, z);
+  return [W / 2 - y1 * f, H / 2 - up * f, z];
+}
+
+function strainColor(s) {   // one-hue sequential ramp (orange), light to dark
+  const k = Math.min(1, s / 0.3);
+  const a = [244, 184, 140], b = [190, 70, 10];
+  return 'rgb(' + a.map((v, i) => Math.round(v + (b[i] - v) * k)).join(',') + ')';
+}
+
+function draw() {
+  const W = cv.clientWidth, H = cv.clientHeight, dpr = window.devicePixelRatio || 1;
+  cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  ctx.fillStyle = css('--panel'); ctx.fillRect(0, 0, W, H);
+  if (!R) return;
+  const f = R.frames[frame], t = R.times[frame], P = i => [f[3 * i] / 1000, f[3 * i + 1] / 1000, f[3 * i + 2] / 1000];
+  // ground grid
+  ctx.strokeStyle = css('--line'); ctx.lineWidth = 1;
+  for (let g = -10; g <= 10; g++) {
+    const a = project([target[0] + g, target[1] - 10, 0], W, H), b = project([target[0] + g, target[1] + 10, 0], W, H);
+    const c = project([target[0] - 10, target[1] + g, 0], W, H), d = project([target[0] + 10, target[1] + g, 0], W, H);
+    ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); ctx.moveTo(c[0], c[1]); ctx.lineTo(d[0], d[1]); ctx.stroke();
+  }
+  // obstacles
+  ctx.strokeStyle = css('--obj'); ctx.lineWidth = 2;
+  for (const o of R.colliders) {
+    if (o.kind === 1) {
+      const cyw = Math.cos(o.yaw), syw = Math.sin(o.yaw), pts = [];
+      for (const sx of [-1, 1]) for (const sy of [-1, 1]) for (const sz of [-1, 1]) {
+        const lx = sx * o.half[0], ly = sy * o.half[1];
+        pts.push(project([o.c[0] + cyw * lx - syw * ly, o.c[1] + syw * lx + cyw * ly, Math.max(0, o.c[2] + sz * o.half[2])], W, H));
+      }
+      const E = [[0,1],[2,3],[4,5],[6,7],[0,2],[1,3],[4,6],[5,7],[0,4],[1,5],[2,6],[3,7]];
+      ctx.beginPath(); for (const [i, j] of E) { ctx.moveTo(pts[i][0], pts[i][1]); ctx.lineTo(pts[j][0], pts[j][1]); } ctx.stroke();
+    } else if (o.kind === 2) {
+      ctx.beginPath();
+      for (let k = 0; k <= 24; k++) {
+        const a = 2 * Math.PI * k / 24, x = o.c[0] + o.radius * Math.cos(a), y = o.c[1] + o.radius * Math.sin(a);
+        const p0 = project([x, y, 0], W, H), p1 = project([x, y, 1.5], W, H);
+        ctx.moveTo(p0[0], p0[1]); ctx.lineTo(p1[0], p1[1]);
+      }
+      ctx.stroke();
+    }
+  }
+  // beams, far to near
+  const order = [];
+  for (let k = 0; k < R.beams.length / 2; k++) {
+    const bt = R.brokenTime[k];
+    if (bt >= 0 && t >= bt) continue;
+    const a = project(P(R.beams[2 * k]), W, H), b = project(P(R.beams[2 * k + 1]), W, H);
+    order.push([a[2] + b[2], a, b, k]);
+  }
+  order.sort((u, v) => v[0] - u[0]);
+  const beamC = css('--beam'), tyreC = css('--tyre'), tEnd = R.times[R.times.length - 1];
+  for (const [, a, b, k] of order) {
+    const zone = R.zones[k], tyre = zone === 12 || zone === 13, s = R.plasticStrain[k];
+    // plastic strain is the final value; it is faded in over the replay
+    const shown = tyre ? 0 : s * Math.min(1, (t - R.times[0]) / Math.max(1e-6, (tEnd - R.times[0]) * 0.3));
+    ctx.strokeStyle = tyre ? tyreC : (shown > 0.01 ? strainColor(shown) : beamC);
+    ctx.lineWidth = tyre ? 0.6 : (shown > 0.01 ? 1.8 : 1);
+    ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); ctx.stroke();
+  }
+  document.getElementById('clock').textContent = 't = ' + t.toFixed(3) + ' s';
+}
+
+function tick(ts) {
+  if (playing && R) {
+    const dt = (ts - last) / 1000 * parseFloat(document.getElementById('rate').value);
+    simT += dt;
+    while (frame < R.frames.length - 1 && R.times[frame + 1] <= simT) frame++;
+    if (frame >= R.frames.length - 1) { playing = false; document.getElementById('play').textContent = 'Play'; }
+    document.getElementById('time').value = frame;
+    draw();
+  }
+  last = ts;
+  requestAnimationFrame(tick);
+}
+document.getElementById('play').onclick = () => {
+  if (!R) return;
+  if (frame >= R.frames.length - 1) { frame = 0; simT = R.times[0]; }
+  playing = !playing; document.getElementById('play').textContent = playing ? 'Pause' : 'Play';
+};
+document.getElementById('time').oninput = e => { frame = +e.target.value; simT = R.times[frame]; draw(); };
+let drag = null;
+cv.onpointerdown = e => { drag = [e.clientX, e.clientY, yaw, pitch]; cv.setPointerCapture(e.pointerId); };
+cv.onpointermove = e => { if (!drag) return; yaw = drag[2] + (e.clientX - drag[0]) * 0.008; pitch = Math.max(-0.2, Math.min(1.4, drag[3] + (e.clientY - drag[1]) * 0.008)); draw(); };
+cv.onpointerup = () => { drag = null; };
+cv.onwheel = e => { e.preventDefault(); dist = Math.max(2, Math.min(40, dist * (e.deltaY > 0 ? 1.1 : 0.9))); draw(); };
+window.onresize = draw;
+requestAnimationFrame(tick);
+load(document.getElementById('pick').value);
+</script>
+</body>
+</html>
