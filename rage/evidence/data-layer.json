@@ -1,0 +1,68 @@
+{
+ "archives_failed": [
+  [
+   "common/data/materials/materials.dat",
+   "[DECOMPRESS_FAILED] Failed to decompress file (error code 1)"
+  ]
+ ],
+ "gameconfig": {
+  "archive": "mods/update/update.rpf",
+  "entry": "common/data/gameconfig.xml",
+  "pools_declared": 183,
+  "physics_related_pools": {
+   "fraginstgta": 5000,
+   "cvehiclestreamrequestgfx": 240,
+   "cvehiclestreamrendergfx": 400,
+   "wheels": 3000,
+   "vehicleglasscomponententity": 256,
+   "BlendshapeStore": 150,
+   "CVehicleCombatAvoidanceArea": 5,
+   "CVehicleChaseDirector": 8,
+   "CVehicleClipRequestHelper": 45,
+   "FragmentStore": 299000,
+   "phInstGta": 18000,
+   "PhysicsBounds": 1450,
+   "StaticBounds": 46700,
+   "Vehicles": 300,
+   "VehicleStreamRequest": 240,
+   "VehicleStreamRender": 240,
+   "VehicleStruct": 600,
+   "VehicleScenarioAttractors": 64
+  },
+  "pools_matching_shape_or_probe": [
+   "BlendshapeStore"
+  ]
+ },
+ "materials": {
+  "archive": "update/update.rpf",
+  "entry": "common/data/materials/materials.dat",
+  "rows": 213,
+  "coefficient_columns": [
+   "RAGE_FRICTION",
+   "RAGE_ELASTICITY",
+   "DENSITY",
+   "TYRE_GRIP",
+   "WET_GRIP"
+  ],
+  "examples": {
+   "CONCRETE": {
+    "RAGE_FRICTION": 1.0,
+    "RAGE_ELASTICITY": 0.3,
+    "DENSITY": 7850.5,
+    "TYRE_GRIP": 1.0
+   },
+   "TARMAC": {
+    "RAGE_FRICTION": 1.0,
+    "RAGE_ELASTICITY": 0.4,
+    "DENSITY": 6300.0,
+    "TYRE_GRIP": 1.0
+   },
+   "CAR_METAL": {
+    "RAGE_FRICTION": 0.4,
+    "RAGE_ELASTICITY": 0.1,
+    "DENSITY": 3363.5,
+    "TYRE_GRIP": 0.9
+   }
+  }
+ }
+}

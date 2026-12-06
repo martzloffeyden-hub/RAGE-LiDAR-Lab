@@ -1,0 +1,756 @@
+{
+ "method": "Static surface census of a Windows x64 PE (read-only, nothing is executed).",
+ "target": {
+  "file": "GTA5.exe",
+  "sha256": "677e4e355cfbdb13273b1d992407e3c261b3a108dc4dd5c8a0c4c1da651802e5",
+  "bytes": 47467128,
+  "msvc_rich_header": true,
+  "sections": [
+   {
+    "index": 0,
+    "name": ".text",
+    "executable": true,
+    "raw_bytes": 27055616,
+    "entropy_bits_per_byte": 7.9982,
+    "pages_4k": 6605,
+    "pages_entropy_ge_7_8": 6538
+   },
+   {
+    "index": 1,
+    "name": "BINK",
+    "executable": true,
+    "raw_bytes": 3072,
+    "entropy_bits_per_byte": 7.9382,
+    "pages_4k": 0,
+    "pages_entropy_ge_7_8": 0
+   },
+   {
+    "index": 2,
+    "name": "BINKBSS",
+    "executable": false,
+    "raw_bytes": 0,
+    "entropy_bits_per_byte": 0.0,
+    "pages_4k": 0,
+    "pages_entropy_ge_7_8": 0
+   },
+   {
+    "index": 3,
+    "name": ".rdata",
+    "executable": false,
+    "raw_bytes": 3442176,
+    "entropy_bits_per_byte": 6.0592,
+    "pages_4k": 840,
+    "pages_entropy_ge_7_8": 124
+   },
+   {
+    "index": 4,
+    "name": ".data",
+    "executable": false,
+    "raw_bytes": 1679360,
+    "entropy_bits_per_byte": 3.5404,
+    "pages_4k": 410,
+    "pages_entropy_ge_7_8": 47
+   },
+   {
+    "index": 5,
+    "name": ".pdata",
+    "executable": false,
+    "raw_bytes": 1101312,
+    "entropy_bits_per_byte": 6.6863,
+    "pages_4k": 268,
+    "pages_entropy_ge_7_8": 0
+   },
+   {
+    "index": 6,
+    "name": ".tls",
+    "executable": false,
+    "raw_bytes": 11264,
+    "entropy_bits_per_byte": 0.4789,
+    "pages_4k": 2,
+    "pages_entropy_ge_7_8": 0
+   },
+   {
+    "index": 7,
+    "name": "BINKCONS",
+    "executable": false,
+    "raw_bytes": 512,
+    "entropy_bits_per_byte": 7.6014,
+    "pages_4k": 0,
+    "pages_entropy_ge_7_8": 0
+   },
+   {
+    "index": 8,
+    "name": ".rsrc",
+    "executable": false,
+    "raw_bytes": 187904,
+    "entropy_bits_per_byte": 6.522,
+    "pages_4k": 45,
+    "pages_entropy_ge_7_8": 23
+   },
+   {
+    "index": 9,
+    "name": ".reloc",
+    "executable": false,
+    "raw_bytes": 523776,
+    "entropy_bits_per_byte": 4.4939,
+    "pages_4k": 127,
+    "pages_entropy_ge_7_8": 0
+   },
+   {
+    "index": 10,
+    "name": ".text",
+    "executable": true,
+    "raw_bytes": 13450240,
+    "entropy_bits_per_byte": 7.9914,
+    "pages_4k": 3283,
+    "pages_entropy_ge_7_8": 3115
+   }
+  ],
+  "unwind": {
+   "entries": 91764,
+   "chained": 134,
+   "tested": 90719,
+   "consistent": 1,
+   "inconsistent": 90718,
+   "untestable": 1045,
+   "ops_checked": 214617,
+   "ops_matched": 304,
+   "consistency_rate": 1.1e-05
+  },
+  "rtti": {
+   "type_descriptors": 30,
+   "by_family": {
+    "other": 30
+   },
+   "complete_object_locators": 24,
+   "vtables_by_family": {
+    "other": 24
+   },
+   "vtable_slots": 108,
+   "vtable_slots_on_exception_starts": 54,
+   "vtable_slots_by_family": {
+    "other": 108
+   }
+  }
+ },
+ "controls": [
+  {
+   "file": "GFSDK_ShadowLib.win64.dll",
+   "sha256": "9c899fd74373adbbbe079bf26d5c3ff3e4a46b3e555f69191124f5de4fa3219b",
+   "bytes": 3964912,
+   "msvc_rich_header": true,
+   "sections": [
+    {
+     "index": 0,
+     "name": ".text",
+     "executable": true,
+     "raw_bytes": 96256,
+     "entropy_bits_per_byte": 6.3922,
+     "pages_4k": 23,
+     "pages_entropy_ge_7_8": 0
+    },
+    {
+     "index": 1,
+     "name": ".rdata",
+     "executable": false,
+     "raw_bytes": 3831808,
+     "entropy_bits_per_byte": 3.4072,
+     "pages_4k": 935,
+     "pages_entropy_ge_7_8": 0
+    },
+    {
+     "index": 2,
+     "name": ".data",
+     "executable": false,
+     "raw_bytes": 11264,
+     "entropy_bits_per_byte": 4.555,
+     "pages_4k": 2,
+     "pages_entropy_ge_7_8": 0
+    },
+    {
+     "index": 3,
+     "name": ".pdata",
+     "executable": false,
+     "raw_bytes": 5120,
+     "entropy_bits_per_byte": 4.8604,
+     "pages_4k": 1,
+     "pages_entropy_ge_7_8": 0
+    },
+    {
+     "index": 4,
+     "name": "text",
+     "executable": true,
+     "raw_bytes": 2048,
+     "entropy_bits_per_byte": 4.9535,
+     "pages_4k": 0,
+     "pages_entropy_ge_7_8": 0
+    },
+    {
+     "index": 5,
+     "name": ".rsrc",
+     "executable": false,
+     "raw_bytes": 512,
+     "entropy_bits_per_byte": 5.1102,
+     "pages_4k": 0,
+     "pages_entropy_ge_7_8": 0
+    },
+    {
+     "index": 6,
+     "name": ".reloc",
+     "executable": false,
+     "raw_bytes": 6656,
+     "entropy_bits_per_byte": 1.0912,
+     "pages_4k": 1,
+     "pages_entropy_ge_7_8": 0
+    }
+   ],
+   "unwind": {
+    "entries": 396,
+    "chained": 40,
+    "tested": 344,
+    "consistent": 339,
+    "inconsistent": 5,
+    "untestable": 52,
+    "ops_checked": 920,
+    "ops_matched": 915,
+    "consistency_rate": 0.985465
+   }
+  },
+  {
+   "file": "GPUPerfAPIDX11-x64.dll",
+   "sha256": "f27e5012635d9afb1c6ba9bae9d169d629a3955e7c46a9b59a5d116140ced8d5",
+   "bytes": 8670704,
+   "msvc_rich_header": true,
+   "sections": [
+    {
+     "index": 0,
+     "name": ".text",
+     "executable": true,
+     "raw_bytes": 1207808,
+     "entropy_bits_per_byte": 6.1116,
+     "pages_4k": 294,
+     "pages_entropy_ge_7_8": 0
+    },
+    {
+     "index": 1,
+     "name": ".rdata",
+     "executable": false,
+     "raw_bytes": 210432,
+     "entropy_bits_per_byte": 5.5579,
+     "pages_4k": 51,
+     "pages_entropy_ge_7_8": 0
+    },
+    {
+     "index": 2,
+     "name": ".data",
+     "executable": false,
+     "raw_bytes": 6648832,
+     "entropy_bits_per_byte": 2.2726,
+     "pages_4k": 1623,
+     "pages_entropy_ge_7_8": 0
+    },
+    {
+     "index": 3,
+     "name": ".pdata",
+     "executable": false,
+     "raw_bytes": 14336,
+     "entropy_bits_per_byte": 5.6932,
+     "pages_4k": 3,
+     "pages_entropy_ge_7_8": 0
+    },
+    {
+     "index": 4,
+     "name": ".rsrc",
+     "executable": false,
+     "raw_bytes": 1024,
+     "entropy_bits_per_byte": 2.9676,
+     "pages_4k": 0,
+     "pages_entropy_ge_7_8": 0
+    },
+    {
+     "index": 5,
+     "name": ".reloc",
+     "executable": false,
+     "raw_bytes": 577024,
+     "entropy_bits_per_byte": 5.4583,
+     "pages_4k": 140,
+     "pages_entropy_ge_7_8": 0
+    }
+   ],
+   "unwind": {
+    "entries": 1178,
+    "chained": 193,
+    "tested": 972,
+    "consistent": 958,
+    "inconsistent": 14,
+    "untestable": 206,
+    "ops_checked": 2787,
+    "ops_matched": 2773,
+    "consistency_rate": 0.985597
+   }
+  },
+  {
+   "file": "Menyoo.asi",
+   "sha256": "0d7de98805fb536021bcc379eec178683ce0f35b0c3beba718695dfc698d4097",
+   "bytes": 4202496,
+   "msvc_rich_header": true,
+   "sections": [
+    {
+     "index": 0,
+     "name": ".text",
+     "executable": true,
+     "raw_bytes": 3148288,
+     "entropy_bits_per_byte": 6.45,
+     "pages_4k": 768,
+     "pages_entropy_ge_7_8": 0
+    },
+    {
+     "index": 1,
+     "name": ".rdata",
+     "executable": false,
+     "raw_bytes": 762880,
+     "entropy_bits_per_byte": 6.0422,
+     "pages_4k": 186,
+     "pages_entropy_ge_7_8": 0
+    },
+    {
+     "index": 2,
+     "name": ".data",
+     "executable": false,
+     "raw_bytes": 23040,
+     "entropy_bits_per_byte": 3.1954,
+     "pages_4k": 5,
+     "pages_entropy_ge_7_8": 0
+    },
+    {
+     "index": 3,
+     "name": ".pdata",
+     "executable": false,
+     "raw_bytes": 178688,
+     "entropy_bits_per_byte": 5.638,
+     "pages_4k": 43,
+     "pages_entropy_ge_7_8": 0
+    },
+    {
+     "index": 4,
+     "name": ".fptable",
+     "executable": false,
+     "raw_bytes": 512,
+     "entropy_bits_per_byte": -0.0,
+     "pages_4k": 0,
+     "pages_entropy_ge_7_8": 0
+    },
+    {
+     "index": 5,
+     "name": "_RDATA",
+     "executable": false,
+     "raw_bytes": 78848,
+     "entropy_bits_per_byte": 5.4827,
+     "pages_4k": 19,
+     "pages_entropy_ge_7_8": 0
+    },
+    {
+     "index": 6,
+     "name": ".rsrc",
+     "executable": false,
+     "raw_bytes": 3072,
+     "entropy_bits_per_byte": 2.7001,
+     "pages_4k": 0,
+     "pages_entropy_ge_7_8": 0
+    },
+    {
+     "index": 7,
+     "name": ".reloc",
+     "executable": false,
+     "raw_bytes": 6144,
+     "entropy_bits_per_byte": 5.444,
+     "pages_4k": 1,
+     "pages_entropy_ge_7_8": 0
+    }
+   ],
+   "unwind": {
+    "entries": 14866,
+    "chained": 1269,
+    "tested": 13570,
+    "consistent": 13487,
+    "inconsistent": 83,
+    "untestable": 1296,
+    "ops_checked": 29677,
+    "ops_matched": 29594,
+    "consistency_rate": 0.993884
+   }
+  },
+  {
+   "file": "d3d11.dll",
+   "sha256": "9253355cd78fbc6aacb72e91be264d04b145ef06d64cbf496c8de3e5f0e44edb",
+   "bytes": 2537512,
+   "msvc_rich_header": true,
+   "sections": [
+    {
+     "index": 0,
+     "name": ".text",
+     "executable": true,
+     "raw_bytes": 978944,
+     "entropy_bits_per_byte": 6.2319,
+     "pages_4k": 239,
+     "pages_entropy_ge_7_8": 0
+    },
+    {
+     "index": 1,
+     "name": ".text_hf",
+     "executable": true,
+     "raw_bytes": 917504,
+     "entropy_bits_per_byte": 6.3315,
+     "pages_4k": 224,
+     "pages_entropy_ge_7_8": 0
+    },
+    {
+     "index": 2,
+     "name": "fothk",
+     "executable": true,
+     "raw_bytes": 4096,
+     "entropy_bits_per_byte": 0.0164,
+     "pages_4k": 1,
+     "pages_entropy_ge_7_8": 0
+    },
+    {
+     "index": 3,
+     "name": ".rdata",
+     "executable": false,
+     "raw_bytes": 380928,
+     "entropy_bits_per_byte": 5.4688,
+     "pages_4k": 93,
+     "pages_entropy_ge_7_8": 0
+    },
+    {
+     "index": 4,
+     "name": ".data",
+     "executable": false,
+     "raw_bytes": 8192,
+     "entropy_bits_per_byte": 2.1361,
+     "pages_4k": 2,
+     "pages_entropy_ge_7_8": 0
+    },
+    {
+     "index": 5,
+     "name": ".pdata",
+     "executable": false,
+     "raw_bytes": 86016,
+     "entropy_bits_per_byte": 6.0993,
+     "pages_4k": 21,
+     "pages_entropy_ge_7_8": 0
+    },
+    {
+     "index": 6,
+     "name": ".didat",
+     "executable": false,
+     "raw_bytes": 4096,
+     "entropy_bits_per_byte": 1.5232,
+     "pages_4k": 1,
+     "pages_entropy_ge_7_8": 0
+    },
+    {
+     "index": 7,
+     "name": ".rsrc",
+     "executable": false,
+     "raw_bytes": 65536,
+     "entropy_bits_per_byte": 3.8574,
+     "pages_4k": 16,
+     "pages_entropy_ge_7_8": 0
+    },
+    {
+     "index": 8,
+     "name": ".reloc",
+     "executable": false,
+     "raw_bytes": 24576,
+     "entropy_bits_per_byte": 5.3921,
+     "pages_4k": 6,
+     "pages_entropy_ge_7_8": 0
+    }
+   ],
+   "unwind": {
+    "entries": 6960,
+    "chained": 497,
+    "tested": 6316,
+    "consistent": 6152,
+    "inconsistent": 164,
+    "untestable": 644,
+    "ops_checked": 19394,
+    "ops_matched": 19230,
+    "consistency_rate": 0.974034
+   }
+  },
+  {
+   "file": "kernel32.dll",
+   "sha256": "6fa302f4cb70a130778615afbb52578c94bd196a70f0410256190a1e737d07ea",
+   "bytes": 862008,
+   "msvc_rich_header": true,
+   "sections": [
+    {
+     "index": 0,
+     "name": ".text",
+     "executable": true,
+     "raw_bytes": 548864,
+     "entropy_bits_per_byte": 6.2645,
+     "pages_4k": 134,
+     "pages_entropy_ge_7_8": 0
+    },
+    {
+     "index": 1,
+     "name": "fothk",
+     "executable": true,
+     "raw_bytes": 4096,
+     "entropy_bits_per_byte": 0.0159,
+     "pages_4k": 1,
+     "pages_entropy_ge_7_8": 0
+    },
+    {
+     "index": 2,
+     "name": ".rdata",
+     "executable": false,
+     "raw_bytes": 233472,
+     "entropy_bits_per_byte": 5.6044,
+     "pages_4k": 57,
+     "pages_entropy_ge_7_8": 0
+    },
+    {
+     "index": 3,
+     "name": ".data",
+     "executable": false,
+     "raw_bytes": 4096,
+     "entropy_bits_per_byte": 1.3108,
+     "pages_4k": 1,
+     "pages_entropy_ge_7_8": 0
+    },
+    {
+     "index": 4,
+     "name": ".pdata",
+     "executable": false,
+     "raw_bytes": 20480,
+     "entropy_bits_per_byte": 5.4518,
+     "pages_4k": 5,
+     "pages_entropy_ge_7_8": 0
+    },
+    {
+     "index": 5,
+     "name": ".didat",
+     "executable": false,
+     "raw_bytes": 4096,
+     "entropy_bits_per_byte": 0.2261,
+     "pages_4k": 1,
+     "pages_entropy_ge_7_8": 0
+    },
+    {
+     "index": 6,
+     "name": ".rsrc",
+     "executable": false,
+     "raw_bytes": 4096,
+     "entropy_bits_per_byte": 1.3276,
+     "pages_4k": 1,
+     "pages_entropy_ge_7_8": 0
+    },
+    {
+     "index": 7,
+     "name": ".reloc",
+     "executable": false,
+     "raw_bytes": 4096,
+     "entropy_bits_per_byte": 3.2627,
+     "pages_4k": 1,
+     "pages_entropy_ge_7_8": 0
+    }
+   ],
+   "unwind": {
+    "entries": 1529,
+    "chained": 43,
+    "tested": 1458,
+    "consistent": 1414,
+    "inconsistent": 44,
+    "untestable": 71,
+    "ops_checked": 4380,
+    "ops_matched": 4336,
+    "consistency_rate": 0.969822
+   }
+  },
+  {
+   "file": "control.exe",
+   "sha256": "8e6c16726da6b0089b2c0105ee4a1a767724b2cf62fb83d2195be47ac4dad1d1",
+   "bytes": 61439,
+   "msvc_rich_header": false,
+   "sections": [
+    {
+     "index": 0,
+     "name": ".text",
+     "executable": true,
+     "raw_bytes": 9728,
+     "entropy_bits_per_byte": 5.442,
+     "pages_4k": 2,
+     "pages_entropy_ge_7_8": 0
+    },
+    {
+     "index": 1,
+     "name": ".data",
+     "executable": false,
+     "raw_bytes": 512,
+     "entropy_bits_per_byte": 0.6019,
+     "pages_4k": 0,
+     "pages_entropy_ge_7_8": 0
+    },
+    {
+     "index": 2,
+     "name": ".rdata",
+     "executable": false,
+     "raw_bytes": 2048,
+     "entropy_bits_per_byte": 4.0432,
+     "pages_4k": 0,
+     "pages_entropy_ge_7_8": 0
+    },
+    {
+     "index": 3,
+     "name": "/4",
+     "executable": false,
+     "raw_bytes": 512,
+     "entropy_bits_per_byte": -0.0,
+     "pages_4k": 0,
+     "pages_entropy_ge_7_8": 0
+    },
+    {
+     "index": 4,
+     "name": ".pdata",
+     "executable": false,
+     "raw_bytes": 1024,
+     "entropy_bits_per_byte": 2.8331,
+     "pages_4k": 0,
+     "pages_entropy_ge_7_8": 0
+    },
+    {
+     "index": 5,
+     "name": ".xdata",
+     "executable": false,
+     "raw_bytes": 1024,
+     "entropy_bits_per_byte": 2.9054,
+     "pages_4k": 0,
+     "pages_entropy_ge_7_8": 0
+    },
+    {
+     "index": 6,
+     "name": ".bss",
+     "executable": false,
+     "raw_bytes": 0,
+     "entropy_bits_per_byte": 0.0,
+     "pages_4k": 0,
+     "pages_entropy_ge_7_8": 0
+    },
+    {
+     "index": 7,
+     "name": ".idata",
+     "executable": false,
+     "raw_bytes": 2560,
+     "entropy_bits_per_byte": 3.7277,
+     "pages_4k": 0,
+     "pages_entropy_ge_7_8": 0
+    },
+    {
+     "index": 8,
+     "name": ".tls",
+     "executable": false,
+     "raw_bytes": 512,
+     "entropy_bits_per_byte": -0.0,
+     "pages_4k": 0,
+     "pages_entropy_ge_7_8": 0
+    },
+    {
+     "index": 9,
+     "name": ".rsrc",
+     "executable": false,
+     "raw_bytes": 1024,
+     "entropy_bits_per_byte": 4.0698,
+     "pages_4k": 0,
+     "pages_entropy_ge_7_8": 0
+    },
+    {
+     "index": 10,
+     "name": ".reloc",
+     "executable": false,
+     "raw_bytes": 512,
+     "entropy_bits_per_byte": 1.2433,
+     "pages_4k": 0,
+     "pages_entropy_ge_7_8": 0
+    },
+    {
+     "index": 11,
+     "name": "/14",
+     "executable": false,
+     "raw_bytes": 512,
+     "entropy_bits_per_byte": 0.2365,
+     "pages_4k": 0,
+     "pages_entropy_ge_7_8": 0
+    },
+    {
+     "index": 12,
+     "name": "/29",
+     "executable": false,
+     "raw_bytes": 5120,
+     "entropy_bits_per_byte": 5.0872,
+     "pages_4k": 1,
+     "pages_entropy_ge_7_8": 0
+    },
+    {
+     "index": 13,
+     "name": "/41",
+     "executable": false,
+     "raw_bytes": 512,
+     "entropy_bits_per_byte": 2.4144,
+     "pages_4k": 0,
+     "pages_entropy_ge_7_8": 0
+    },
+    {
+     "index": 14,
+     "name": "/55",
+     "executable": false,
+     "raw_bytes": 512,
+     "entropy_bits_per_byte": 1.447,
+     "pages_4k": 0,
+     "pages_entropy_ge_7_8": 0
+    },
+    {
+     "index": 15,
+     "name": "/67",
+     "executable": false,
+     "raw_bytes": 512,
+     "entropy_bits_per_byte": 0.707,
+     "pages_4k": 0,
+     "pages_entropy_ge_7_8": 0
+    },
+    {
+     "index": 16,
+     "name": "/80",
+     "executable": false,
+     "raw_bytes": 512,
+     "entropy_bits_per_byte": 1.7168,
+     "pages_4k": 0,
+     "pages_entropy_ge_7_8": 0
+    },
+    {
+     "index": 17,
+     "name": "/91",
+     "executable": false,
+     "raw_bytes": 512,
+     "entropy_bits_per_byte": 3.7516,
+     "pages_4k": 0,
+     "pages_entropy_ge_7_8": 0
+    }
+   ],
+   "unwind": {
+    "entries": 54,
+    "chained": 0,
+    "tested": 50,
+    "consistent": 49,
+    "inconsistent": 1,
+    "untestable": 4,
+    "ops_checked": 97,
+    "ops_matched": 96,
+    "consistency_rate": 0.98
+   }
+  }
+ ]
+}
