@@ -1,0 +1,13 @@
+{
+ "_note": "Physical (real-world) references. They are not BeamNG captures. Ranges are typical passenger-car values from the cited textbooks and test literature; single numbers come from the stated formula.",
+ "wall_residual_crush_m": {"15": 0.080, "30": 0.252, "50": 0.481, "56": 0.550, "64": 0.641, "80": 0.825},
+ "wall_residual_crush_model": "Campbell linear crush law v = b0 + b1*C with b0 = 8 km/h (no permanent crush below ~5 mph) and the lab's anchor C(56 km/h) = 0.55 m (rigid wall, NCAP-era small car), so b1 = 87.3 km/h per metre. Vehicle-to-vehicle scatter of b1 is large: the gap report uses a +-25 % band. Campbell, K. L. (1974) Energy basis for collision severity, SAE 740565.",
+ "wall_56kmh_pulse": {"mean_g_time_to_zero": [18, 25], "peak_g_cfc60": [30, 50], "duration_s": [0.06, 0.10], "restitution": [0.05, 0.20],
+                      "source": "Typical NCAP 56 km/h full-frontal rigid barrier pulses of small cars; Huang, M. (2002) Vehicle Crash Mechanics, CRC Press, ch. 2-3."},
+ "wall_15kmh_restitution": {"range": [0.2, 0.5], "source": "Low-speed barrier/bumper impacts are markedly elastic; restitution falls with impact speed. Antonetti, V. W. (1998) SAE 980552; Huang (2002)."},
+ "ride": {"heave_frequency_hz": [1.0, 1.5], "damping_ratio": [0.2, 0.4], "source": "Gillespie, T. D. (1992) Fundamentals of Vehicle Dynamics, SAE, ch. 5-6."},
+ "handling_80kmh": {"yaw_response_time_s": [0.15, 0.35], "roll_gradient_deg_per_g": [3, 8], "understeer_gradient_deg_per_g": [1, 5],
+                    "source": "ISO 7401 step steer results of passenger cars; Gillespie (1992) ch. 6; Milliken & Milliken (1995) Race Car Vehicle Dynamics."},
+ "rolling_resistance_coefficient": {"range": [0.010, 0.015], "source": "Passenger-car tyres on asphalt; Wong, J. Y. (2008) Theory of Ground Vehicles, ch. 1."},
+ "braking_100_0": {"mfdd_g": [0.8, 1.05], "source": "Dry asphalt, passenger cars; locked wheels typically 0.7-0.8 g (Wong 2008)."}
+}

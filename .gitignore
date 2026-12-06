@@ -13,3 +13,7 @@
 /towing/run/
 /towing/tow_chain.exe
 __pycache__/
+/nodebeam/bin/
+/nodebeam/results/dev/
+/nodebeam/results/calibration/
+/nodebeam/results/_det/
