@@ -55,4 +55,11 @@ Codex and Claude contributed to the implementation and verification recorded bel
 | Independent audit | Traversal-order counterexamples, the canonical collector prototype and independent BVH and RAGE timing analyses. The original implementation and the Mission 05 attenuation changes have separate credits. | Claude |
 | Release checks | Reconciliation of counts by export and by distinct geometry, source fingerprint checks and deterministic comparisons from the public inputs. | Codex publication verification |
 
+## Missions 16–17
+
+| Work | Evidence and deliverables | Credit |
+| --- | --- | --- |
+| Decompilation decision | Independent entropy, unwind-consistency and RTTI census of the executable against five MSVC controls, plus a plaintext data-layer probe. The decision is documented and reproducible. | Claude |
+| NodeBeam | A soft-body car written from BeamNG's public documentation: core, vehicle, 21 scenarios, 29 checks, crash calibration with hold-out speeds, viewer, gap report and an untested BeamNG capture kit. | Claude |
+
 The reports describe the inputs and checks that support each result. Runtime tests remain in the [deferred validation plan](GTA_VALIDATION.md).

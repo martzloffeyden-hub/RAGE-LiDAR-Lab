@@ -112,3 +112,18 @@ python -B continuation/mission-06/rage/mesh_junctions.py
 ```
 
 See the report for the sequence of the near-coplanar audit, independent rays, exclusion triage and geometry identity. The pair-order counterexample bounds the reported recall. [Exact audit](continuation/mission-06/rage/GEOMETRY.md) · [Near-coplanar audit](continuation/mission-07/rage/GEOMETRY.md)
+
+## Missions 16 and 17
+
+The NodeBeam run needs only MinGW-w64 g++ and Python. It rebuilds, runs the 29 checks and the 21 scenarios, and checks determinism. It also rewrites `nodebeam/results/` and `nodebeam/figures/`. On the reference machine (GCC 16.2.0, i7-1255U) the outputs match `nodebeam/results/SHA256SUMS.txt`.
+
+```powershell
+python -B nodebeam/tools/run_all.py
+python -B nodebeam/tools/calibrate_crash.py nodebeam/bin/nodebeam.exe nodebeam/results/calibration
+```
+
+The Mission 16 census reads a local copy of the game, nothing is executed. See [Mission 16](continuation/mission-16/README.md#reproduce) for the control binaries and the optional data-layer probe.
+
+```powershell
+python -B rage/static_surface.py build/static-surface.json "<GTA V folder>\GTA5.exe" --control "<GTA V folder>\GFSDK_ShadowLib.win64.dll" --control C:\Windows\System32\kernel32.dll
+```

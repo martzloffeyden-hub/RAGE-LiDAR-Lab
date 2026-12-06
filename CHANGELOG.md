@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-06 — Missions 16 and 17
+
+- Measured the static surface of GTA V Legacy 1.0.3889.0: both code sections are ciphertext on disk (1 of 90,719 prologues consistent, against 97–99.4 % in five MSVC controls), RTTI is stripped, and the data layer is plaintext. Decided to stop decompiling. [Mission 16](continuation/mission-16/README.md)
+- Added NodeBeam, a node-beam soft-body car written from BeamNG's public documentation. It ships 29 unit checks, 21 scenarios, a crash calibration with hold-out speeds, a bit-for-bit determinism check, a 3D replay viewer, a gap report and an untested BeamNG capture kit. [Mission 17](nodebeam/README.md)
+
 ## 2026-12-05 — In-game validation and SoftBody V 2
 
 - Ran the story-mode pilot inside GTA V with an automated bench: a C# agent driven from Python, frame-by-frame protocols and recorded verdicts. [In-game results](in-game/README.md)
