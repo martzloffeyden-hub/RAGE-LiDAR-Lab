@@ -1,4 +1,4 @@
-# RAGE-LiDAR-Lab
+# RAGE-LiDAR-Lab — open-source LiDAR simulator for GTA V
 
 > Independent research project on GTA V and the Rockstar Advanced Game Engine. Not affiliated with Rockstar Games or Take-Two Interactive. No game assets are redistributed: the `.yft` and `.ytyp` files under `continuation/campaign-11-15/fixtures/` are synthetic fixtures produced by this lab.
 
