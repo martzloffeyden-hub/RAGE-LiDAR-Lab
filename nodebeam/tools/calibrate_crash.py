@@ -1,10 +1,15 @@
 """Crash-curve calibration of the NodeBeam car against the lab's Campbell reference.
 
-Calibration targets: residual crush at 15, 56 and 80 km/h (Campbell law) and the
-56 km/h pulse mean (22 g, middle of the physical range). Cost = rms crush error / 5 cm
-+ |pulse mean - 22 g| / 5 g (declared weights). Engine setback fixed at 0.10 m.
-Hold-out points (reported, never fitted): residual crush at 30, 50 and 64 km/h.
-Grid search over three shape parameters; writes results/calibration.json.
+Fitted: residual crush at 15, 56 and 80 km/h (Campbell law) and the 56 km/h pulse mean
+(22 g, middle of the physical range). Cost = rms relative crush error / 5 % + |pulse mean
+- 22 g| / 5 g (declared weights). Grid over the bumper and firewall crush forces and the
+bumper stiffness, everything else fixed at the defaults of nb_vehicle.h.
+
+Never fitted: 30, 50 and 64 km/h. Their errors in the first version of the car are what
+showed that the front had to be rebuilt, so they are not blind any more. 22 and 72 km/h
+are: they were first simulated after the parameters had been frozen.
+
+Runs in parallel (one process per simulation); writes results/calibration.json.
 Usage: python -B tools/calibrate_crash.py [bin/nodebeam.exe] [results/calibration]
 """
 import itertools
@@ -12,46 +17,52 @@ import json
 import os
 import subprocess
 import sys
+from concurrent.futures import ThreadPoolExecutor
 
-EXE = os.path.abspath(sys.argv[1] if len(sys.argv) > 1 else os.path.join('bin', 'nodebeam.exe'))
+EXE = os.path.abspath(sys.argv[1] if len(sys.argv) > 1 else os.path.join('bin', 'nodebeam.exe' if os.name == 'nt' else 'nodebeam'))
 OUT = sys.argv[2] if len(sys.argv) > 2 else os.path.join('results', 'calibration')
-REF = json.load(open(os.path.join(os.path.dirname(__file__), '..', 'reference', 'physical.json')))['wall_residual_crush_m']
-FIT = ['15', '56', '80']
-HOLD = ['30', '50', '64']
-
-
-SETBACK = 0.10
+REF = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'reference', 'physical.json')))['wall_residual_crush_m']
+FIT, KNOWN, BLIND = ['15', '56', '80'], ['30', '50', '64'], ['22', '72']
 PULSE_TARGET = 22.0
+GRID = {'f0': [80e3, 85e3, 90e3, 95e3], 'f1': [185e3, 200e3, 215e3], 'bumperk': [2.5e6, 3.0e6]}
 
 
-def run_full(speed, deform, bumper, firewall):
-    name = 'cal_%s_%d_%.2f_%.2f' % (speed, deform, bumper, firewall)
-    subprocess.run([EXE, 'wall', 'speed=' + speed, 'deform=%d' % deform, 'bumper=%.2f' % bumper, 'firewall=%.2f' % firewall,
-                    'setback=%.2f' % SETBACK, 'out=' + OUT, 'name=' + name], check=True, capture_output=True)
-    return json.load(open(os.path.join(OUT, name + '.json')))
-
-
-def run(speed, deform, bumper, firewall):
-    return run_full(speed, deform, bumper, firewall)['crush_residual_m']
+def run(job):
+    speed, params = job
+    name = 'cal_%s_%s' % (speed, '_'.join('%g' % v for v in params))
+    subprocess.run([EXE, 'wall', 'speed=' + speed, 'out=' + OUT, 'name=' + name] + ['%s=%g' % kv for kv in zip(GRID, params)],
+                   check=True, capture_output=True)
+    d = json.load(open(os.path.join(OUT, name + '.json')))
+    os.remove(os.path.join(OUT, name + '.csv'))
+    return d
 
 
 def main():
     os.makedirs(OUT, exist_ok=True)
+    combos = list(itertools.product(*GRID.values()))
+    pool = ThreadPoolExecutor(max(1, (os.cpu_count() or 4) - 2))
+    jobs = [(s, c) for c in combos for s in FIT]
+    done = dict(zip(jobs, pool.map(run, jobs)))
     rows = []
-    for deform, bumper, firewall in itertools.product([16000, 18000, 20000, 22000], [0.8, 1.1, 1.4], [1.6, 2.4, 3.2]):
-        full = {s: run_full(s, deform, bumper, firewall) for s in FIT}
-        c = {s: full[s]['crush_residual_m'] for s in FIT}
-        pulse = full['56']['pulse_mean_g']
-        err = (sum((c[s] - REF[s]) ** 2 for s in FIT) / len(FIT)) ** 0.5
-        cost = err / 0.05 + abs(pulse - PULSE_TARGET) / 5.0
-        rows.append({'deform': deform, 'bumper': bumper, 'firewall': firewall, 'crush': c, 'pulse_mean_56_g': pulse, 'rms_error_m': err, 'cost': cost})
-        print('%6d %.2f %.2f  %s  pulse %.1f g  rms %.3f  cost %.2f' % (deform, bumper, firewall, ' '.join('%s:%.3f' % (s, c[s]) for s in FIT), pulse, err, cost), flush=True)
-    best = min(rows, key=lambda r: r['cost'])
-    hold = {s: run(s, best['deform'], best['bumper'], best['firewall']) for s in HOLD}
-    result = {'reference': REF, 'engine_setback_m': SETBACK, 'pulse_target_g': PULSE_TARGET, 'cost': 'rms crush / 0.05 m + |pulse - 22 g| / 5 g', 'fit_speeds_kmh': FIT, 'holdout_speeds_kmh': HOLD, 'grid': rows, 'best': best,
-              'holdout_crush': hold, 'holdout_error_m': {s: hold[s] - REF[s] for s in HOLD}}
+    for c in combos:
+        crush = {s: done[s, c]['crush_residual_m'] for s in FIT}
+        pulse = done['56', c]['pulse_mean_g']
+        rel = (sum((crush[s] / REF[s] - 1) ** 2 for s in FIT) / len(FIT)) ** 0.5
+        rows.append({'parameters': dict(zip(GRID, c)), 'crush': crush, 'pulse_mean_56_g': pulse, 'rms_relative_error': rel,
+                     'cost': rel / 0.05 + abs(pulse - PULSE_TARGET) / 5.0})
+    rows.sort(key=lambda r: r['cost'])
+    best = rows[0]
+    c = tuple(best['parameters'].values())
+    held = dict(zip(KNOWN + BLIND, pool.map(run, [(s, c) for s in KNOWN + BLIND])))
+    ref = {s: REF.get(s, (float(s) - 8.0) / 87.27) for s in KNOWN + BLIND}
+    result = {'reference': REF, 'pulse_target_g': PULSE_TARGET, 'cost': 'rms relative crush error / 5 % + |pulse - 22 g| / 5 g',
+              'fit_speeds_kmh': FIT, 'grid': rows, 'best': best,
+              'not_fitted': {s: {'crush_m': held[s]['crush_residual_m'], 'reference_m': ref[s], 'relative_error': held[s]['crush_residual_m'] / ref[s] - 1,
+                                 'blind': s in BLIND} for s in KNOWN + BLIND}}
     json.dump(result, open(os.path.join(OUT, '..', 'calibration.json'), 'w'), indent=1)
-    print('best', best, 'holdout', hold)
+    for r in rows[:6]:
+        print('cost %.2f  %s  %s  pulse %.1f g' % (r['cost'], r['parameters'], ' '.join('%s:%+.0f%%' % (s, 100 * (r['crush'][s] / REF[s] - 1)) for s in FIT), r['pulse_mean_56_g']))
+    print('not fitted: ' + ' '.join('%s:%+.0f%%%s' % (s, 100 * v['relative_error'], ' (blind)' if v['blind'] else '') for s, v in result['not_fitted'].items()))
 
 
 if __name__ == '__main__':

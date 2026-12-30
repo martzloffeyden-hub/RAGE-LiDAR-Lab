@@ -1,6 +1,7 @@
 {
  "_note": "Physical (real-world) references. They are not BeamNG captures. Ranges are typical passenger-car values from the cited textbooks and test literature; single numbers come from the stated formula.",
  "wall_residual_crush_m": {"15": 0.080, "30": 0.252, "50": 0.481, "56": 0.550, "64": 0.641, "80": 0.825},
+ "wall_residual_crush_blind_m": {"22": 0.160, "72": 0.733},
  "wall_residual_crush_model": "Campbell linear crush law v = b0 + b1*C with b0 = 8 km/h (no permanent crush below ~5 mph) and the lab's anchor C(56 km/h) = 0.55 m (rigid wall, NCAP-era small car), so b1 = 87.3 km/h per metre. Vehicle-to-vehicle scatter of b1 is large: the gap report uses a +-25 % band. Campbell, K. L. (1974) Energy basis for collision severity, SAE 740565.",
  "wall_56kmh_pulse": {"mean_g_time_to_zero": [18, 25], "peak_g_cfc60": [30, 50], "duration_s": [0.06, 0.10], "restitution": [0.05, 0.20],
                       "source": "Typical NCAP 56 km/h full-frontal rigid barrier pulses of small cars; Huang, M. (2002) Vehicle Crash Mechanics, CRC Press, ch. 2-3."},
@@ -8,6 +9,12 @@
  "ride": {"heave_frequency_hz": [1.0, 1.5], "damping_ratio": [0.2, 0.4], "source": "Gillespie, T. D. (1992) Fundamentals of Vehicle Dynamics, SAE, ch. 5-6."},
  "handling_80kmh": {"yaw_response_time_s": [0.15, 0.35], "roll_gradient_deg_per_g": [3, 8], "understeer_gradient_deg_per_g": [1, 5],
                     "source": "ISO 7401 step steer results of passenger cars; Gillespie (1992) ch. 6; Milliken & Milliken (1995) Race Car Vehicle Dynamics."},
+ "crash3_stiffness": {"A_lb_per_in": {"front": [259, 302], "side": [77, 140], "rear": [366, 391]}, "B_lb_per_in2": {"front": [43, 47], "side": [37, 67], "rear": [38, 41]},
+                       "source": "Categories 'mini' and 'subcompact' (the car's 2.40 m wheelbase sits on their boundary), read from figures 3.2 and 3.3 of DOT HS 807 336, CRASH III Model Improvements: Vehicle Categorization for Stiffness Parameters, Volume I (NHTSA, June 1987), https://rosap.ntl.bts.gov/view/dot/29986 . Force per unit width F/w = A + B C, energy per unit width A C + B C^2 / 2 + A^2 / (2 B)."},
+ "rear_wall_residual_crush_m": {"30": 0.166, "40": 0.302, "50": 0.439, "model": "Kinetic energy of the car = CRASH3 rear energy over 1.6 m of width, mean of the two categories."},
+ "side_50kmh": {"struck_side_m": [0.216, 0.361], "bullet_front_m": [0.156, 0.200], "model": "Two 1051 kg cars, common velocity, equal force: bullet front from the Campbell law, struck side from the CRASH3 side stiffness over 1.45 m, one end of the range per category. Mean of the B-pillar and mid-door crush at bumper height."},
+ "pole_30kmh": {"max_crush_m": [0.232, 0.554], "central_m": 0.393, "source": "Nystrom & Kost (1992), Application of the NHTSA crash database to pole impact predictions, SAE 920605: published confidence of about +-9 km/h. The regression coefficients used for the range (V = 5 + X (0.964 - 0.0000351 W), mph, in, lb) are quoted from memory and could not be checked on line."},
+ "grip": {"max_lateral_g": [0.70, 0.85], "abs_mfdd_g": [0.85, 1.0], "locked_mfdd_g": [0.7, 0.8], "source": "Usual dry-asphalt figures for small road cars; Wong (2008) and Gillespie (1992) for peak and sliding friction. No single measured reference."},
  "rolling_resistance_coefficient": {"range": [0.010, 0.015], "source": "Passenger-car tyres on asphalt; Wong, J. Y. (2008) Theory of Ground Vehicles, ch. 1."},
  "braking_100_0": {"mfdd_g": [0.8, 1.05], "source": "Dry asphalt, passenger cars; locked wheels typically 0.7-0.8 g (Wong 2008)."}
 }

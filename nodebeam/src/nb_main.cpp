@@ -144,6 +144,16 @@ struct Replay {
     }
 };
 
+// Largest rise of the mechanical energy above its lowest value so far: a crash may only lose energy.
+struct EnergyWatch {
+    double low = 1e300, rise = 0;
+    void look(const Sim& s) {
+        const double e = s.kinetic() + s.potential() - s.energy.external;
+        low = std::min(low, e);
+        rise = std::max(rise, e - low);
+    }
+};
+
 // ------------------------------------------------------------------ scenario base
 struct Bench {
     Sim sim;
@@ -156,15 +166,33 @@ struct Bench {
     explicit Bench(const std::string& nm, double z0 = 0.0) : name(nm) {
         out = args("out", "results");
         VehicleParams P;
-        P.crumpleDeform = argd("deform", P.crumpleDeform);
+        P.crushF0 = argd("f0", P.crushF0);
+        P.crushF1 = argd("f1", P.crushF1);
         P.strength = argd("strength", 1.0);
-        P.bodySpringScale = argd("bodyk", P.bodySpringScale);
+        P.bayStiffness = argd("bayk", P.bayStiffness);
         P.crumpleCap = argd("cap", P.crumpleCap);
-        P.bumperFactor = argd("bumper", P.bumperFactor);
-        P.firewallFactor = argd("firewall", P.firewallFactor);
+        P.minRest = argd("minrest", P.minRest);
+        P.tensionRatio = argd("tension", P.tensionRatio);
+        P.solidVolume = argd("solid", P.solidVolume);
+        P.solidBulk = argd("bulk", P.solidBulk);
+        P.bumperStiffness = argd("bumperk", P.bumperStiffness);
+        P.springGrowth = argd("growth", P.springGrowth);
         P.engineSetback = argd("setback", P.engineSetback);
+        P.rearF0 = argd("r0", P.rearF0);
+        P.rearF1 = argd("r1", P.rearF1);
+        P.sideForce = argd("sidef", P.sideForce);
+        P.doorForce = argd("doorf", P.doorForce);
+        P.doorMembrane = argd("doorm", P.doorMembrane);
         P.tyreDampScale = argd("tyredamp", P.tyreDampScale);
         P.tyreContactZeta = argd("tyrezeta", P.tyreContactZeta);
+        P.hystereticSpeed = argd("hyst", P.hystereticSpeed);
+        P.smoothTread = argd("arcs", P.smoothTread) > 0;
+        P.antiRollF = argd("arbf", P.antiRollF);
+        P.abs = argd("abs", P.abs) > 0;
+        P.brakeTorqueF = argd("bf", P.brakeTorqueF);
+        P.brakeTorqueR = argd("br", P.brakeTorqueR);
+        P.antiRollR = argd("arbr", P.antiRollR);
+        P.stribeckSpeed = argd("stribeck", P.stribeckSpeed);
         P.cdA = argd("cda", P.cdA);
         P.tyrePSI = argd("psi", P.tyrePSI);
         P.frictionCoef = argd("mu", P.frictionCoef);
@@ -174,6 +202,9 @@ struct Bench {
         g.friction = argd("ground", 1.0);
         g.name = "ground";
         sim.colliders.push_back(g);
+        sim.dt = 1.0 / argd("rate", 2000);  // time-step convergence checks only: the reference rate is 2 kHz
+        sim.skinOmega = argd("skinw", sim.skinOmega);
+        sim.skinZeta = argd("skinz", sim.skinZeta);
         veh = buildVehicle(sim, P, V3(0, 0, z0));
         veh.pt.clutch = 0;
         sim.externalForces = [this](Sim& s) { veh.forces(s); if (extra) extra(s); };
@@ -256,13 +287,17 @@ static int scenarioCrash(const std::string& kind) {
     }
     double L0 = B.veh.length(B.sim), L0l = B.veh.lengthSide(B.sim, 1), L0r = B.veh.lengthSide(B.sim, -1);
     double fw0 = 0.5 * (B.veh.lengthSide(B.sim, 1) + B.veh.lengthSide(B.sim, -1));
-    auto firewall = [&]() {
-        V3 f = B.veh.forward(B.sim);
-        V3 fw = (B.sim.nodes[B.veh.stations[4][0]].p + B.sim.nodes[B.veh.stations[4][1]].p) * 0.5;
+    auto firewall = [&](const std::vector<int>& ids) {
+        V3 f = B.veh.forward(B.sim), fw;
+        for (int id : ids) fw += B.sim.nodes[id].p / (double)ids.size();
         V3 ref = (B.sim.nodes[B.veh.cabinRef[0]].p + B.sim.nodes[B.veh.cabinRef[1]].p) * 0.5;
         return dot(fw - ref, f);
     };
-    double fwL0 = firewall();
+    double fwL0 = firewall(B.veh.firewallLow), toe0 = firewall(B.veh.toePan);
+    // deepest point of the bumper face: what a tape measure reads after a pole impact
+    auto bumper = [&](int lv, int j) { return firewall({B.veh.shell.grid[0][lv][j]}); };
+    double face0[2][5];
+    for (int lv : {LOW, MID}) for (int j = 0; j < 5; ++j) face0[lv][j] = bumper(lv, j);
     (void)fw0;
     B.launch(v0);
     double ke0 = B.sim.kinetic(), pe0 = B.sim.potential();
@@ -271,10 +306,12 @@ static int scenarioCrash(const std::string& kind) {
     double tContact = -1, maxCrush = 0, vcogMin = 1e9, tSep = -1;
     const double T = B.sim.t + argd("duration", 1.5);
     int frame = 0;
+    EnergyWatch watch;
     while (B.sim.t < T) {
         // after the rebound the driver brakes so the residual crush is read at rest
         if (tContact > 0 && B.sim.t > tContact + 0.3) B.veh.ctl.brake = 0.6;
         B.sim.step();
+        watch.look(B.sim);
         if (tContact < 0) {
             for (const Contact& c : B.sim.contacts) if (c.collider == wallIdx) { tContact = B.sim.t; break; }
             if (B.sim.edgeContacts > 0) tContact = B.sim.t;
@@ -319,7 +356,11 @@ static int scenarioCrash(const std::string& kind) {
     M.set("crush_residual_m", L0 - B.veh.length(B.sim));
     M.set("crush_residual_left_m", L0l - B.veh.lengthSide(B.sim, 1));
     M.set("crush_residual_right_m", L0r - B.veh.lengthSide(B.sim, -1));
-    M.set("firewall_intrusion_m", fwL0 - firewall());
+    double deepest = 0;
+    for (int lv : {LOW, MID}) for (int j = 0; j < 5; ++j) deepest = std::max(deepest, face0[lv][j] - bumper(lv, j));
+    M.set("crush_max_residual_m", deepest);
+    M.set("firewall_intrusion_m", fwL0 - firewall(B.veh.firewallLow));
+    M.set("toepan_intrusion_m", toe0 - firewall(B.veh.toePan));
     M.set("pulse_peak_g_cfc60", peak);
     M.set("pulse_duration_s", tEnd - tContact);
     M.set("pulse_mean_g", v0 / std::max(1e-6, tEnd - tContact) / GRAV);
@@ -328,15 +369,18 @@ static int scenarioCrash(const std::string& kind) {
     M.set("restitution", std::max(0.0, -vcogMin) / v0);
     M.set("cabin_rebound_peak_ms", std::max(0.0, -vmin));        // floor-average, includes vibration
     const Energy& E = B.sim.energy;
-    double diss = E.plastic + E.damping + E.friction + E.contactDamping;
+    double diss = E.lost();
     M.set("energy_plastic_J", E.plastic);
     M.set("energy_damping_J", E.damping);
     M.set("energy_friction_J", E.friction);
     M.set("energy_contact_J", E.contactDamping);
+    M.set("energy_brakes_J", E.brakes);
     double lost = ke0 + pe0 + E.external - B.sim.kinetic() - B.sim.potential();
     M.set("energy_mech_lost_J", lost);
     M.set("plastic_share_of_loss", E.plastic / lost);
     M.set("energy_booking_bias", (diss - lost) / ke0);  // booked dissipation minus measured loss, / initial KE
+    M.set("energy_largest_rise", watch.rise / ke0);
+    M.set("max_omega_dt_end", B.sim.maxOmega() * B.sim.dt);
     M.set("broken_beams", B.sim.brokenCount);
     int glassBroken = 0;
     for (int id : B.veh.glassBeams) glassBroken += B.sim.beams[id].broken;
@@ -346,7 +390,212 @@ static int scenarioCrash(const std::string& kind) {
     M.set("engine_mounts_broken", mounts);
     M.set("toe_front_left_deg", B.veh.steerAngle(B.sim, B.veh.wheels[0]) * 180 / PI);
     M.set("toe_front_right_deg", B.veh.steerAngle(B.sim, B.veh.wheels[1]) * 180 / PI);
+    // where the front crushed: remaining length of each bay, fraction of its initial length
+    {
+        const Body& sh = B.veh.shell;
+        V3 f = B.veh.forward(B.sim);
+        auto meanX = [&](int st) { V3 p; int n = 0; for (int lv : {LOW, MID}) for (int id : sh.grid[st][lv]) { p += B.sim.nodes[id].p; ++n; } return dot(p / n, f); };
+        for (int i = 0; i < sh.shape.firewall; ++i) {
+            char k[32];
+            std::snprintf(k, sizeof k, "bay%d_length_ratio", i + 1);
+            M.set(k, (meanX(i) - meanX(i + 1)) / (sh.shape.st[i].x - sh.shape.st[i + 1].x));
+        }
+    }
     B.zoneWork(M, "");
+    B.finish(M, S);
+    return 0;
+}
+
+// ------------------------------------------------------------------ two cars
+// Lengths that a crash changes, measured in the car's own axes.
+struct Gauge {
+    double front = 0, rear = 0;   // bumper faces to the floor centre at the B-pillar
+    double left = 0, right = 0;   // B-pillar at bumper height to the floor centre
+    double door[2] = {0, 0}, belt[2] = {0, 0}, sill[2] = {0, 0};  // mid front door, belt line and sill at the B-pillar
+    static Gauge of(const Sim& s, const Vehicle& v) {
+        const Body& b = v.shell;
+        const int BP = b.shape.bPillar, NS = (int)b.grid.size();
+        const V3 f = v.forward(s), l = v.left(s), c = s.nodes[b.grid[BP][LOW][2]].p;
+        auto mean = [&](int st) { V3 p; int n = 0; for (int lv : {LOW, MID}) for (int id : b.grid[st][lv]) { p += s.nodes[id].p; ++n; } return p / n; };
+        Gauge g;
+        g.front = dot(mean(0) - c, f);
+        g.rear = dot(c - mean(NS - 1), f);
+        const V3 cA = s.nodes[b.grid[b.shape.aPillar][LOW][2]].p;
+        for (int k = 0; k < 2; ++k) {
+            const double sg = k ? -1 : 1;
+            (k ? g.right : g.left) = sg * dot(s.nodes[b.grid[BP][DOOR][k]].p - c, l);
+            g.door[k] = sg * dot(s.nodes[b.grid[b.shape.aPillar][DOOR][k]].p - cA, l);
+            g.belt[k] = sg * dot(s.nodes[b.outer(BP, MID, k)].p - c, l);
+            g.sill[k] = sg * dot(s.nodes[b.outer(BP, LOW, k)].p - c, l);
+        }
+        return g;
+    }
+};
+
+// Reversing into a rigid wall: rear crush against the CRASH3 rear stiffness of small cars.
+static int scenarioRearWall() {
+    const double kmh = argd("speed", 40);
+    char nm[48];
+    std::snprintf(nm, sizeof nm, "rearwall_%02.0fkmh", kmh);
+    Bench B(args("name", nm));
+    B.settle(1.0);
+    Sim& s = B.sim;
+    double xr = 1e9;
+    for (int id : B.veh.body) xr = std::min(xr, s.nodes[id].p.x);
+    Collider w = wallBox(0, -3, 3, "rigid wall");
+    w.c.x = xr - 0.05 - w.half.x;
+    s.colliders.push_back(w);
+    const Gauge g0 = Gauge::of(s, B.veh);
+    setSpeed(s, B.veh, -kmh / 3.6, 0);
+    const double t0 = s.t;
+    double dyn = 0, vMax = 0;
+    Series S;
+    S.cols = {"t", "vx", "crush"};
+    while (s.t < t0 + argd("duration", 0.9)) {
+        if (s.t > t0 + 0.4) B.veh.ctl.brake = 0.6;
+        s.step();
+        const double v = s.velocityOfMass(B.veh.all).x, c = g0.rear - Gauge::of(s, B.veh).rear;
+        dyn = std::max(dyn, c);
+        vMax = std::max(vMax, v);
+        if (s.steps % 4 == 0) S.row({s.t, v, c});
+        if (s.steps % 20 == 0) B.rep.capture(s);
+    }
+    Metrics M;
+    M.set("speed_kmh", kmh);
+    M.set("crush_rear_dynamic_m", dyn);
+    M.set("crush_rear_residual_m", g0.rear - Gauge::of(s, B.veh).rear);
+    M.set("restitution", vMax / (kmh / 3.6));
+    M.set("broken_beams", s.brokenCount);
+    M.set("max_omega_dt_end", s.maxOmega() * s.dt);
+    B.zoneWork(M, "");
+    B.finish(M, S);
+    return 0;
+}
+
+// headon: both cars at `speed`, `overlap` = shared width fraction. rearend: car 1 at `speed`
+// into car 2 at `speed2` (default 0). side: car 1 at `speed` into the side of car 2.
+// Every skin must be a closed surface seen from outside: its volume is positive and does not
+// depend on the heading. (A car turned by 180 degrees once had its faces inside out.)
+static double skinVolume(const Sim& s, const Skin& k) {
+    double v = 0;
+    const V3 o = s.nodes[k.tris[0].a].p;
+    for (const Tri& t : k.tris) v += dot(s.nodes[t.a].p - o, cross(s.nodes[t.b].p - o, s.nodes[t.c].p - o)) / 6;
+    return v;
+}
+
+static int scenarioTwoCars(const std::string& kind) {
+    const double kmh = argd("speed", 56), overlap = argd("overlap", 1.0);
+    char nm[96];
+    std::snprintf(nm, sizeof nm, "%s_%02.0fkmh%s", kind.c_str(), kmh, overlap < 1 ? "_offset" : "");
+    Bench B(args("name", nm));
+    Sim& s = B.sim;
+    VehicleParams P2 = B.veh.P;
+    P2.mass = argd("mass2", P2.mass);
+    const double r2 = P2.mass / B.veh.P.mass;  // a heavier car of the same design is stronger in proportion
+    P2.crushF0 *= r2; P2.crushF1 *= r2; P2.rearF0 *= r2; P2.rearF1 *= r2;
+    P2.springF *= r2; P2.springR *= r2;
+    Vehicle v2 = buildVehicle(s, P2, V3(0, 0, 0));
+    v2.pt.clutch = 0;
+    for (int i = (int)B.rep.nodes.size(); i < (int)s.nodes.size(); ++i) B.rep.nodes.push_back(i);  // both cars in the replay
+    const double side = 0.2, halfW = 0.66, reach = 2.0;  // initial gap, bumper half width, bumper distance from the origin
+    double yaw = 0, sp2 = argd("speed2", kind == "headon" ? kmh : 0);
+    V3 at;
+    if (kind == "headon") { yaw = PI; at = V3(2 * reach + side, 2 * halfW * (1 - overlap), 0); }
+    else if (kind == "rearend") { at = V3(2 * reach + side, 2 * halfW * (1 - overlap), 0); }
+    else { yaw = PI / 2; at = V3(reach + 0.85 + side, argd("aim", 0.3), 0); }  // struck at the B-pillar / rear door
+    placeVehicle(s, v2, yaw, at);
+    const bool swap = argd("swap", 0) > 0;  // order of the contact pairs: must not decide who crushes more
+    addVehicleSkin(s, swap ? v2 : B.veh, 1);
+    addVehicleSkin(s, swap ? B.veh : v2, 2);
+    for (const Skin& k : s.skins)
+        if (skinVolume(s, k) < 3) { std::printf("skin of %.2f m3: not closed or inside out\n", skinVolume(s, k)); return 1; }
+    B.extra = [&](Sim& q) { v2.forces(q); };
+    v2.ctl.brake = 0.4;
+    B.settle(1.0);
+    v2.ctl.brake = 0;
+    Vehicle* car[2] = {&B.veh, &v2};
+    Gauge g0[2] = {Gauge::of(s, *car[0]), Gauge::of(s, *car[1])};
+    setSpeed(s, *car[0], kmh / 3.6, 0);
+    setSpeed(s, *car[1], sp2 / 3.6, 0);
+    V3 u0[2];
+    for (int i = 0; i < 2; ++i) u0[i] = s.velocityOfMass(car[i]->all);
+    const double m1 = s.mass(car[0]->all), m2 = s.mass(car[1]->all), ke0 = s.kinetic(), pe0 = s.potential();
+    const V3 mom0 = u0[0] * m1 + u0[1] * m2;
+    Series S;
+    S.cols = {"t", "vx_1", "vy_1", "vx_2", "vy_2", "crush_1", "contacts"};
+    std::vector<double> cab[2][2];
+    double tHit = -1, tEnd = s.t + argd("duration", 0.9);
+    V3 mom1;
+    V3 uSep[2];
+    double dv[2] = {0, 0};
+    double tSep = -1;
+    size_t maxContacts = 0;
+    int frame = 0;
+    EnergyWatch watch;
+    while (s.t < tEnd) {
+        s.step();
+        watch.look(s);
+        if (tHit < 0 && !s.skinContacts.empty()) tHit = s.t;
+        if (tHit > 0 && s.t < tHit + 0.20)
+            for (int i = 0; i < 2; ++i) dv[i] = std::max(dv[i], norm(s.velocityOfMass(car[i]->all) - u0[i]));
+        if (tHit > 0 && s.t < tHit + 0.35 && !s.skinContacts.empty()) {  // last touch of the main impact
+            tSep = s.t;
+            for (int i = 0; i < 2; ++i) uSep[i] = s.velocityOfMass(car[i]->all);
+            mom1 = uSep[0] * m1 + uSep[1] * m2;
+        }
+        maxContacts = std::max(maxContacts, s.skinContacts.size());
+        if (tHit > 0 && s.t > tHit + 0.35) { B.veh.ctl.brake = 0.6; v2.ctl.brake = 0.6; }
+        for (int i = 0; i < 2; ++i) {
+            const V3 v = s.velocityOfMass(car[i]->cabinFloor);
+            cab[i][0].push_back(v.x);
+            cab[i][1].push_back(v.y);
+        }
+        if (++frame % 4 == 0) {
+            const V3 a = s.velocityOfMass(car[0]->all), b = s.velocityOfMass(car[1]->all);
+            S.row({s.t, a.x, a.y, b.x, b.y, g0[0].front - Gauge::of(s, *car[0]).front, (double)s.skinContacts.size()});
+        }
+        if (frame % (tHit > 0 && s.t < tHit + 0.25 ? 10 : 40) == 0) B.rep.capture(s);
+    }
+    Metrics M;
+    M.set("speed_kmh", kmh);
+    M.set("speed2_kmh", sp2);
+    M.set("overlap", overlap);
+    M.set("mass1_kg", m1);
+    M.set("mass2_kg", m2);
+    M.set("contact_duration_s", tSep - tHit);
+    M.set("max_skin_contacts", (double)maxContacts);
+    M.set("skin_volume_m3", skinVolume(s, s.skins[0]));
+    for (int i = 0; i < 2; ++i) {
+        const std::string k = i ? "car2_" : "car1_";
+        const Gauge g = Gauge::of(s, *car[i]);
+        M.set(k + "delta_v_kmh", dv[i] * 3.6);
+        M.set(k + "crush_front_m", g0[i].front - g.front);
+        M.set(k + "crush_rear_m", g0[i].rear - g.rear);
+        M.set(k + "intrusion_left_m", g0[i].left - g.left);
+        M.set(k + "intrusion_right_m", g0[i].right - g.right);
+        if (kind == "side" && i == 1) {
+            M.set("struck_mid_door_m", std::max(g0[i].door[0] - g.door[0], g0[i].door[1] - g.door[1]));
+            M.set("struck_belt_m", std::max(g0[i].belt[0] - g.belt[0], g0[i].belt[1] - g.belt[1]));
+            M.set("struck_sill_m", std::max(g0[i].sill[0] - g.sill[0], g0[i].sill[1] - g.sill[1]));
+        }
+        double peak = 0;
+        std::vector<double> ax(cab[i][0].size(), 0.0), ay(ax);
+        for (size_t q = 1; q + 1 < ax.size(); ++q) { ax[q] = (cab[i][0][q + 1] - cab[i][0][q - 1]) / (2 * s.dt); ay[q] = (cab[i][1][q + 1] - cab[i][1][q - 1]) / (2 * s.dt); }
+        ax = cfc(ax, s.dt, 60);
+        ay = cfc(ay, s.dt, 60);
+        for (size_t q = 0; q < ax.size(); ++q) peak = std::max(peak, std::hypot(ax[q], ay[q]) / GRAV);
+        M.set(k + "pulse_peak_g_cfc60", peak);
+    }
+    const V3 w0 = u0[0] - u0[1], w1 = uSep[0] - uSep[1];
+    M.set("restitution", std::max(0.0, -dot(w1, w0) / dot(w0, w0)));
+    M.set("momentum_change_share", norm(mom1 - mom0) / (m1 * norm(u0[0]) + m2 * norm(u0[1])));  // tyres on the road only
+    const Energy& E = s.energy;
+    const double lost = ke0 + pe0 + E.external - s.kinetic() - s.potential();
+    M.set("energy_plastic_J", E.plastic);
+    M.set("energy_mech_lost_J", lost);
+    M.set("energy_booking_bias", (E.lost() - lost) / ke0);
+    M.set("energy_largest_rise", watch.rise / ke0);
+    M.set("broken_beams", s.brokenCount);
     B.finish(M, S);
     return 0;
 }
@@ -553,6 +802,22 @@ static int scenarioAccel() {
     M.set("t_quarter_mile_s", tq);
     M.set("v_max_kmh", vmax);
     M.set("t_at_vmax_s", tAtVmax);
+    // where the engine power goes at the end of the run, averaged over 1 s
+    {
+        const Energy e0 = B.sim.energy;
+        double wheel = 0, ta = B.sim.t, xa = B.cog().x;
+        for (int i = 0; i < 2000; ++i) {
+            for (const Wheel& w : V.wheels) if (w.driven) wheel += 0.5 * V.pt.torqueWheel * w.omega * B.sim.dt;
+            B.sim.step();
+        }
+        const double T1 = B.sim.t - ta, v = (B.cog().x - xa) / T1;
+        const Energy& e1 = B.sim.energy;
+        M.set("power_at_wheels_kw", wheel / T1 / 1000);
+        M.set("power_aero_kw", 0.5 * 1.225 * V.P.cdA * v * v * v / 1000);
+        M.set("power_beam_damping_kw", (e1.damping - e0.damping) / T1 / 1000);
+        M.set("power_contact_damping_kw", (e1.contactDamping - e0.contactDamping) / T1 / 1000);
+        M.set("power_tyre_slip_kw", (e1.friction - e0.friction) / T1 / 1000);
+    }
     B.finish(M, S);
     return 0;
 }
@@ -604,6 +869,36 @@ static int scenarioBrake() {
     return 0;
 }
 
+// Rolling resistance: free rolling without aerodynamic drag. The deceleration times the
+// effective mass (rotating parts included) over the weight is the coefficient Crr.
+static int scenarioCoast() {
+    const double kmh = argd("speed", 60);
+    char nm[48];
+    std::snprintf(nm, sizeof nm, "coast_%03.0fkmh", kmh);
+    Bench B(args("name", nm));
+    B.veh.P.cdA = 0;
+    B.settle(1.0);
+    B.launch(kmh / 3.6);
+    B.sim.run(1.0);
+    const double M0 = B.sim.mass(B.veh.all);
+    double J = 0;  // rotating inertia over radius squared
+    for (const Wheel& w : B.veh.wheels) {
+        V3 c = (B.sim.nodes[w.axleIn].p + B.sim.nodes[w.axleOut].p) * 0.5;
+        for (int id : w.rotating) { V3 r = B.sim.nodes[id].p - c; r.y = 0; J += B.sim.nodes[id].m * dot(r, r); }
+    }
+    const double v1 = B.sim.velocityOfMass(B.veh.all).x, t1 = B.sim.t, rEff = v1 / std::max(1.0, B.veh.wheels[2].omega);
+    double zMin = 1e9, zMax = -1e9;
+    while (B.sim.t < t1 + argd("duration", 2.0)) { B.sim.step(); double z = B.cog().z; zMin = std::min(zMin, z); zMax = std::max(zMax, z); }
+    const double v2 = B.sim.velocityOfMass(B.veh.all).x, a = (v1 - v2) / (B.sim.t - t1);
+    Metrics M;
+    M.set("speed_kmh", kmh);
+    M.set("rolling_radius_m", rEff);
+    M.set("rolling_resistance_coefficient", a * (1 + J / (rEff * rEff) / M0) / GRAV);
+    M.set("body_heave_range_mm", (zMax - zMin) * 1000);
+    B.finish(M, Series());
+    return 0;
+}
+
 // ------------------------------------------------------------------ lateral family
 static int scenarioSkidpad() {
     double R = argd("radius", 40);
@@ -627,6 +922,7 @@ static int scenarioSkidpad() {
     V.pt.locked = false;
     SpeedPI pi;
     size_t idx = 0;
+    double trim = 0;  // slow integral of the path error: without it the driver runs wide as understeer builds up
     Series S;
     S.cols = {"t", "speed_kmh", "ay_g", "steer_deg", "yaw_rate", "radius_err", "beta_deg"};
     double t0 = B.sim.t, maxAy = 0, yawPrev = V.yaw(B.sim), yawRate = 0;
@@ -638,7 +934,9 @@ static int scenarioSkidpad() {
         double target = v0 + rate * el;
         V3 pos = B.cog(), vel = B.cogVel();
         double yaw = V.yaw(B.sim), speed = norm(vel);
-        V.steerTarget = purePursuit(path, idx, pos, yaw, std::max(4.0, 0.6 * speed), V.P.wheelbase, V.P.steerMaxDeg * PI / 180);
+        trim += 0.03 * (std::hypot(pos.x - start.x, pos.y - (start.y + R)) - R) * B.sim.dt;
+        trim = std::max(-0.4, std::min(0.4, trim));
+        V.steerTarget = trim + purePursuit(path, idx, pos, yaw, std::max(4.0, 0.6 * speed), V.P.wheelbase, V.P.steerMaxDeg * PI / 180);
         pi.apply(V, target, speed, B.sim.dt);
         B.sim.step();
         if (B.sim.steps % 40 == 0) {
@@ -907,14 +1205,17 @@ static int scenarioSettle() {
     M.set("tyre_pressure_kpa", B.sim.pressure[0].pGauge / 1000);
     M.set("broken_at_rest", B.sim.brokenCount);
     M.set("plastic_at_rest_J", B.sim.energy.plastic);
-    M.set("steer_gain_check_deg", 0);
+    double body = 0;
+    for (const Beam& b : B.sim.beams) body += b.m.zone <= Z_REAR;
+    M.set("body_beams", body);
+    M.set("max_omega_dt", B.sim.maxOmega() * B.sim.dt);  // explicit stability limit: 2
     B.finish(M, Series());
     return 0;
 }
 
 int main(int argc, char** argv) {
     if (argc < 2) {
-        std::printf("usage: nodebeam <settle|wall|offset|pole|repeat|bounce|drop|accel|brake|skidpad|stepsteer|lanechange|kerb|offsetdrive|baseline> [key=value] out=DIR\n");
+        std::printf("usage: nodebeam <settle|wall|offset|pole|rearwall|headon|rearend|side|repeat|bounce|drop|accel|brake|coast|skidpad|stepsteer|lanechange|kerb|offsetdrive|baseline> [key=value] out=DIR\n");
         return 2;
     }
     std::string sc = argv[1];
@@ -925,11 +1226,14 @@ int main(int argc, char** argv) {
     }
     if (sc == "settle") return scenarioSettle();
     if (sc == "wall" || sc == "offset" || sc == "pole") return scenarioCrash(sc);
+    if (sc == "headon" || sc == "rearend" || sc == "side") return scenarioTwoCars(sc);
+    if (sc == "rearwall") return scenarioRearWall();
     if (sc == "repeat") return scenarioRepeat();
     if (sc == "bounce") return scenarioBounce();
     if (sc == "drop") return scenarioDrop();
     if (sc == "accel") return scenarioAccel();
     if (sc == "brake") return scenarioBrake();
+    if (sc == "coast") return scenarioCoast();
     if (sc == "skidpad") return scenarioSkidpad();
     if (sc == "stepsteer") return scenarioStepSteer();
     if (sc == "lanechange") return scenarioLaneChange();

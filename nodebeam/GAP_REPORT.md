@@ -23,108 +23,105 @@ What the prototype is compared against instead:
 
 | Level | Source | What it covers |
 |---|---|---|
-| BeamNG documented model | Technical paper, JBeam documentation | 2 kHz, beam types, plasticity and break semantics, defaults, a complete pressure-wheel example. Checked by 29 unit checks. |
+| BeamNG documented model | Technical paper, JBeam documentation | 2 kHz, beam types, plasticity and break semantics, defaults, a complete pressure-wheel example. Checked by 44 unit checks, which also cover NodeBeam's own additions. |
 | BeamNG published output | Ibishu Covet 1.5 DXi (M) page | 0–100 km/h 12.4 s, top speed 190 km/h, 1,051 kg, 88 bhp, 125 Nm. These are the only BeamNG simulation numbers available for a comparable car. |
-| Physical reality | Campbell crush law, crash-pulse and vehicle-dynamics ranges | Crush versus speed, pulse, restitution, ride, handling, braking. BeamNG cars are built to approximate these; they are not BeamNG measurements. |
+| Physical reality | Campbell crush law, NHTSA stiffness categories, crash-pulse and vehicle-dynamics ranges | Crush versus speed, rear and side stiffness, pulse, restitution, ride, handling, braking. BeamNG cars are built to approximate these; they are not BeamNG measurements. |
 
-**Consequence.** No statement in this report says "NodeBeam behaves like BeamNG" on crashes, suspension or handling. It says NodeBeam implements BeamNG's documented laws, matches or misses physical targets, and differs from BeamNG's two published numbers by −14 % and −17 %. [beamng-capture/](beamng-capture/) closes that gap on a machine with BeamNG: it writes the same metric names into `reference/beamng_captures/`, and the runner adds a "BeamNG capture" column. The ingestion path is exercised; the capture script itself has never run.
+**Consequence.** No statement in this report says "NodeBeam behaves like BeamNG" on crashes, suspension or handling. It says NodeBeam implements BeamNG's documented laws, matches or misses physical targets, and differs from BeamNG's two published numbers by −10 % each. [beamng-capture/](beamng-capture/) closes that gap on a machine with BeamNG: it writes the same metric names into `reference/beamng_captures/`, and the runner adds a "BeamNG capture" column. The ingestion path is exercised; the capture script itself has never run.
 
 ## 1. Continuous and irreversible deformation
 
 **Reproduced:**
 - **Plastic flow at the documented threshold.** The yield force is the threshold within 2 % in the unit test; the unloaded beam keeps its set.
-- **Damage accumulates.** A second 30 km/h hit adds 6.8 cm to 33.9 cm.
-- **Monotone response.** The calibrated car's crush grows smoothly from 15 to 80 km/h.
-- **Most of the energy becomes plastic work.** 69 % of the mechanical energy lost at 56 km/h.
+- **Crush follows Campbell's law at eight speeds.** Within about 4 % from 15 to 80 km/h. Two of those speeds, 22 and 72 km/h, were simulated for the first time after the parameters had been frozen.
+- **Poles wrap.** The first body had two nodes per cross-section and was pushed back flat. With five, a 30 km/h pole digs a 0.54 m pocket while the bumper recedes by 0.10 m on average.
+- **Damage accumulates.** A second 30 km/h hit adds 14.8 cm to 24.6 cm.
+- **The cabin gives way late.** The toe-pan comes in by 5 cm at 56 km/h and by 20 cm at 80 km/h.
+- **Most of the energy becomes plastic work.** 65 % of the mechanical energy lost at 56 km/h.
 
 **Gaps:**
-- **Crush is too high at 30 km/h.** 0.337 m against 0.252 m, +34 %, a hold-out point outside the ±25 % band. The calibration trades it against 15 and 80 km/h. A single coarse crumple zone cannot follow Campbell's linear law everywhere.
-- **The body resolution is coarse.** 9 stations, 354 nodes. BeamNG cars use far more nodes. Consequences:
-  - The calibration was non-monotone before the subframe fix: 13 cm of residual-crush jump between two close settings.
-  - A pole cannot wrap the bumper, which crushes flat.
-  - The cabin never intrudes: 0.6 mm at 56 km/h, 2.2 cm at 80 km/h. The cabin cells are five times stronger than the crumple zone, and no door or footwell structure exists to fold.
+- **The striking front is too soft in a side impact.** 0.23 m, against 0.16–0.20 m, while the door it hits is inside its range (0.34 m, range 0.22–0.36). The cause was not investigated.
+- **The rear curve bends the wrong way.** +16 % at 30 km/h, −16 % at 40, −3 % at 50, against the straight line of the NHTSA law. Those categories date from 1987 and describe older cars.
+- **Panels are not parts.** The shell is one structure of 936 beams. The bonnet, doors and bumper cannot open, hang or fall.
 - **The hardening law is a hypothesis.** BeamNG documents that `beamDeform` grows and is capped by `deformLimitStress`, but not how. NodeBeam uses the rest-length ratio.
+- **Roof and cabin strengths are hypotheses.** No roof-crush or rollover test was played against a reference. The force that folds an upper pillar (4 kN) and the cabin strength (2.2 times the crumple zone) are plausible values, not measured ones.
 
 ## 2. Restitution
 
 **Reproduced:**
-- **Inside the physical ranges.** 0.16 at 56 km/h (range 0.05–0.20) and 0.25 at 15 km/h (range 0.2–0.5).
-- **Elasticity falls with speed.** The trend is right.
-- **Measured from whole-vehicle momentum.** A single sill node vibrates at ±1.5 m/s after impact. An earlier version read restitution from that one node, which overstated it; the bug was found and fixed.
+- **Inside the physical ranges.** 0.10 at 56 km/h (range 0.05–0.20) and 0.26 at 15 km/h (range 0.2–0.5).
+- **Elasticity falls with speed.** From 0.26 at 15 km/h to 0.09 at 80 km/h.
+- **Measured from whole-vehicle momentum.** A single sill node vibrates after impact. An earlier version read restitution from that one node, which overstated it.
 
-**Gap:** springback depends on how much elastic energy the stiff beams store. Doubling the body stiffness was needed to bring the 56 km/h springback down to ~9 cm (dynamic 0.65 m, residual 0.565 m). The body stiffness multiplier (×2) is a calibration choice, not a documented value.
+**Gap:** springback depends on how much elastic energy the beams store. Two additions to the JBeam semantics set it: a crushed beam gets stiffer as it shortens (exponent 1.5; a shorter bar of the same metal would give 1), and the first bay stands for the bumper foam. Both are calibration choices, not documented values.
 
 ## 3. Rupture
 
 **Reproduced:**
 - **Brittle and ductile breaks.** Both follow the documented semantics.
-- **Glass breaks.** Windows break in the 40 % offset crash (20 beams).
-- **A suspension pivot yields.** In the 60 km/h kerb strike (848 J).
+- **Glass breaks with severity.** No pane at 30 km/h; 2 glass beams at 50 km/h, 6 at 56, 10 at 64, 11 at 80.
+- **Suspension links bend and stay bent.** 261 J of plastic work after the 60 km/h kerb strike.
 
 **Gaps:**
-- **No part detaches at 56 km/h.** No glass, no engine mount. BeamNG crashes at that speed usually break more.
-- **No break threshold is calibrated.** On real parts the thresholds are lab choices: engine mounts at 70 kN, glass at 12 kN. Without BeamNG captures, the share of broken beams per speed cannot be compared.
+- **No part detaches.** The engine mounts never broke in any scenario, even at 80 km/h.
+- **No break threshold is calibrated.** Engine mounts (35 kN) and glass (9 kN) are lab choices. Without BeamNG captures, the share of broken beams per speed cannot be compared.
 
 ## 4. Contacts
 
 **Reproduced:**
-- **Contacts and friction.**
-  - Penalty contacts scaled by node mass.
-  - Stick-slip Coulomb friction solved after all other forces: static drift 0 m in the unit test.
-  - The documented load-sensitive tyre friction: exact at three loads.
-- **Thin obstacles.** Beam segments against poles, added after the first pole run showed the car passing through the pole between two nodes.
+- **Ground, walls and poles.** Penalty contacts scaled by node mass; stick-slip Coulomb friction solved after all other forces: static drift 0 m in the unit test. Beam segments collide with poles, so a pole cannot slip between two nodes.
+- **The documented load-sensitive tyre friction.** Exact at three loads.
+- **Car against car.** Closed skins collide node against triangle in both directions, with friction. Momentum and angular momentum are conserved to 10⁻¹³ in the unit test. In a symmetric head-on the two cars crush by the same amount within 4 mm.
 
 **Gaps:**
-- **Static world only.** No car-to-car, no deformable barrier: the offset test uses a rigid block, not an ODB honeycomb.
-- **No self-collision.** Wheels and engine are held off the body only by SUPPORT beams.
-- **Contact damping is not documented by BeamNG.** The value matters: it changed rolling resistance by a factor of 2.5.
-- **Booked friction and contact work overestimate the true loss.** By 0.5 % of the initial kinetic energy at 56 km/h. The mechanical energy itself always decreases; nothing is created.
+- **Edges do not collide with edges.** Two sharp corners can interpenetrate until a node meets a face.
+- **No deformable barrier.** The offset test uses a rigid block, not a honeycomb face.
+- **No self-collision.** Wheels and engine are held off the body by SUPPORT beams and the volume of the body cells.
+- **Contact damping is not documented by BeamNG.** The value matters: in the first version it changed rolling resistance by a factor of 2.5.
 
 ## 5. Suspension
 
 **Reproduced:**
-- **Heave.** 1.42 Hz, damping ratio 0.39, both inside physical ranges.
-- **Bump stops.** They engage in a 0.5 m drop; the peak body acceleration is 15 g.
+- **Heave.** 1.40 Hz, damping ratio 0.28, both inside physical ranges.
+- **Bump stops.** They engage in a 0.5 m drop; the peak body acceleration is 17 g and nothing deforms.
 - **Corner loads match the target distribution.** 61.1 % front.
-- **Bump steer is small.** 0.12°/cm, after a geometry fix: the first build had 14° of toe-out from a tie-rod mounting that let the rack pivot move.
+- **Anti-roll bars.** Real torsion bars between the lower arms and the body. Roll gradient 6.3 °/g, inside the 3–8 range.
 
-**Gaps:**
-- **No anti-roll bar.** Roll gradient 8.1 °/g, just above the 3–8 range.
-- **Steering compliance is high.** The road-wheel angle under load is 1.28° for a 2.1° kinematic command, 40 % compliance.
-- **Spring rates, damper rates and geometry are hypotheses.** BeamNG does not publish them for the Covet.
+**Gap:** spring rates, damper rates, anti-roll rates and geometry are hypotheses. BeamNG does not publish them for the Covet.
 
 ## 6. Driving feel
 
 **Reproduced:**
-- **Grip.** 0.61 g held on a 40 m circle, 0.74 g reached while running wide (understeer).
-- **The car drives.** A lane change at 60 km/h passes. Braking from 100 km/h takes 39.8 m.
-- **Damage changes the drive, as in BeamNG.** An undamaged car coasting with the wheel locked drifts 0.3 mm in 60 m. After a 30 % offset crash at 30 km/h it drifts 19.5 m, because the crushed corner moved the suspension pivots (+8.1° toe). After a hard kerb strike it drifts 0.43 m.
+- **Grip.** 0.76 g held on a 40 m circle. A sliding tyre grips less than a rolling one: 0.92 g with ABS, 0.79 g with the wheels locked, both inside the usual ranges.
+- **Rolling resistance no longer grows with speed.** 0.0126 / 0.0135 / 0.0128 at 30 / 60 / 100 km/h. Rubber loses the same energy per turn at any speed, so the viscous damping of the documented tyre is divided by the wheel spin.
+- **Yaw response.** 0.18 s at 80 km/h, with 15 % overshoot. The first version took 0.42 s.
+- **Damage changes the drive, as in BeamNG.** An undamaged car coasting with the wheel locked stays within 0.1 mm of its line over 60 m. After a kerb strike it drifts 5.7 m, after a 30 % offset crash at 30 km/h 4.8 m.
 
 **Gaps:**
-- **Slow yaw response.** 0.42 s at 80 km/h, against 0.15–0.35 s. Likely causes: steering compliance, soft tyre sidewall in shear, no anti-roll bar.
-- **Lane change at 80 km/h fails.** 7° sideslip at 1.08 g with a pure-pursuit driver. The driver model is a confounder: a failure of the car is not proven.
-- **No grip loss when sliding.** MFDD 1.05 g with a locked rear axle, at the top of the physical range. The documented example tyre has equal static and sliding coefficients (1.0/1.0), so a locked wheel loses no grip. Real tyres lose about 20 %.
-- **Rolling resistance grows with speed.** With linear dampers in the tyre it rises linearly: 0.004 at 20 km/h, 0.017 at 80 km/h, against roughly constant 0.010–0.015 for real tyres. This, plus the drag area and gearing hypotheses, explains the −17 % top speed against BeamNG's published 190 km/h. Lower tyre losses or a 0.50 m² drag area each give 173 km/h.
-- **0–100 km/h is 14 % quicker than BeamNG's 12.4 s.** Gear ratios, launch rpm and driveline efficiency are hypotheses. BeamNG publishes neither its test procedure nor the car's gearing.
+- **Lane change at 80 km/h not completed.** The car strays 1.38 m from the path with 2° of sideslip at 0.59 g, so it does not slide. The pure-pursuit driver is a confounder: a failure of the car is not proven.
+- **0–100 km/h is 10 % quicker than BeamNG's 12.4 s, and top speed 10 % lower than BeamNG's 190 km/h.** Gear ratios, launch rpm, driveline efficiency and drag area are hypotheses. BeamNG publishes neither its test procedure nor the car's gearing. They were left alone rather than tuned to two numbers.
+- **Peak grip is a hypothesis.** Peak and sliding coefficients (0.94 and 0.70 before load sensitivity) were set on usual dry-asphalt ranges, not on a tyre test.
 - **Feel itself is not measured.** No steering torque, no force feedback, no human in the loop. The metrics above are the objective proxies used in vehicle dynamics (ISO 7401, ISO 3888-1); they are not a subjective assessment.
 
 ## 7. Checks that tried to invalidate the results
 
 | Check | Outcome |
 |---|---|
-| Energy bookkeeping in crashes | Two bookkeeping bugs found and fixed: contact damping booked with the start-of-step velocity, and plastic work counting a discretisation artefact. Booking bias now 0.5 %. The mechanical energy is monotone in every crash inspected. |
+| Energy bookkeeping | The books disagreed with the measured loss by 9 % of the initial energy at 56 km/h and 24 % in a rear-end crash. Three causes, all fixed: friction and beam damping were booked with the slip speed seen by the solver, which counts a loss for nodes that never move; the brakes applied after the crash were not booked; and the next line. The gap is now at most 1.4 % in the 17 crash scenarios. |
+| A tie rod that healed | The energy gap at 80 km/h led to a real bug: the steering links were reset to their commanded length at every step, so a bent tie rod straightened itself and yielded again, 2,000 times a second. It now stays bent. The drift after the kerb strike went from 4.0 to 5.7 m. Two unit checks cover it. |
+| Does a crash ever create energy? | The mechanical energy never rises by more than 0.7 % of its initial value above its lowest point, in any crash. At 4 and 8 kHz the figure is 0.01 %. |
+| Time step | Residual crush at 56 km/h changes by 0.5 % between 2 and 8 kHz. The stiffest mode of the car (ω·dt = 2.07) sits just above the limit of 2 of an undamped explicit step; only its damping, applied implicitly, keeps it stable at 2 kHz. |
 | Explicit stability at 2 kHz | The documented tyre damping diverged in 11 ms with explicit damping. Implicit damping fixed it without changing any documented stiffness. |
-| Residual crush timing | Read 0.2 s after contact in the first version, mid-rebound. Now read after the car is braked to rest. |
-| Pole impacts | The car went through a 0.127 m pole between nodes. Segment-pole contacts added. The "wrap" claim was checked in the 3D replay and withdrawn. |
-| Gear shifts | The first automatic shifter jumped 2→3→4→5 in 0.75 s on a free-revving engine. It now shifts on gearbox-side speed with the throttle lifted. |
-| Determinism | Two runs of the 56 km/h crash give byte-identical CSVs (SHA-256 `094e592b…`). This holds for this compiler and these flags; other machines were not tested. |
-| Calibration circularity | Fitted points and hold-out points are reported separately: 2 of 3 hold-out points within ±25 %. |
+| Does the order of the cars matter? | Five crashes were replayed with the two cars swapped in the solver (`swap=1`). No crush changes by more than 4 mm and no speed change by more than 0.11 km/h. |
+| Pole impacts | In the first version the car went through a 0.127 m pole between two nodes, then was pushed back flat. The claim that the front wrapped around it was checked in the 3D replay and withdrawn. It was made again only after the new body showed the pocket in the replay. |
+| Determinism | Two runs of the 56 km/h crash give byte-identical CSVs (SHA-256 `19dafd38…`). This holds for this compiler and these flags; other machines were not tested. |
+| Calibration circularity | Fitted, seen and blind speeds are reported separately. The errors at 30, 50 and 64 km/h guided the redesign of the front, so only 22 and 72 km/h count as evidence: +4 % each. |
 
-## Next two weeks
+## Next steps
 
 In order of expected return:
 1. **Capture BeamNG** (2–3 days, needs a BeamNG.tech licence or a BeamNG.drive copy on the lab machine). Run [capture_beamng.py](beamng-capture/capture_beamng.py) on the Covet 1.5 DXi (M): walls at 15–80 km/h, 0–100 km/h, braking, step steer. Fix the script against the real BeamNGpy version, then read the new column of the gap table. This is the only way to state "like BeamNG" with evidence.
-2. **Refine the body** (3 days). Use 5 nodes per cross-section instead of 2, so poles, offsets and footwell intrusion have structure to fold, plus doors and an A-pillar load path. Recalibrate with the existing script and keep the same hold-out discipline.
-3. **Model tyre sliding and rate-independent losses** (2 days). Give the tyre a sliding coefficient below the static one, and hysteretic rather than viscous damping. Targets: constant rolling resistance, top speed and locked-wheel braking.
-4. **Port to the game** (3–4 days). Run NodeBeam as the crash solver inside SoftBody V on the player's car, in place of the 63-node XPBD cage. The C++ core is already single-threaded and deterministic and could load as a native module like LiDAR V's. Then measure in game with the existing bench (`softbody_choc`): the cost per frame and the crush against these offline numbers.
-5. **Add an anti-roll bar and stiffen the steering** (1 day). Check response time and roll gradient against the physical ranges. Repeat the lane change at 80 km/h with a preview driver, to separate the car from the driver model.
+2. **Measure it in the game.** The core and the body now load as a native module inside the lab's in-game crash mod, in place of its 63-node cage. It passes its offline checks; nothing has been measured in game yet. The existing bench (`softbody_choc`) gives the cost per frame and the visible crush to compare with these numbers.
+3. **Make panels into parts.** Bonnet, doors and bumper on hinges and latches with break forces, so they can open, hang and fall.
+4. **Find out why the striking front is too soft in a side impact**, and correct it without moving the wall curve.
+5. **Separate the car from the driver.** Repeat the lane change at 80 km/h with a preview driver.

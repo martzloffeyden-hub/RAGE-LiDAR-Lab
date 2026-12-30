@@ -175,6 +175,22 @@ static void testTypes() {
     h.s.inputs[0] = 0.5;
     double fh = h.setLength(1.0);
     CHECK(std::fabs(fh + 5e4) < 1, "HYDRO: input 0.5 with gain 0.1 lengthens the rest length by 5 %% (%.0f N)", fh);
+
+    // a tie rod pushed past its limit stays bent, whatever the steering command, and its loss is booked once
+    hy.beamDeform = 1e4;
+    Rig t(hy, 1.0);
+    Beam& rod = t.s.beams[t.beam];
+    rod.hydroInput = 0;
+    rod.hydroGain = 0.1;
+    t.s.inputs[0] = 0;
+    for (int i = 0; i <= 30; ++i) t.setLength(1.0 - 0.001 * i);
+    const double once = t.s.energy.plastic;
+    for (int i = 0; i < 50; ++i) t.setLength(0.97);
+    const double bent = t.s.beams[t.beam].L0, booked = t.s.energy.plastic;
+    t.s.inputs[0] = 0.5;
+    t.setLength(bent + 0.05);  // no load at the commanded length
+    CHECK(std::fabs(bent - 0.98) < 5e-4 && std::fabs(t.s.beams[t.beam].L0 - (bent + 0.05)) < 1e-9, "HYDRO: 3 cm push leaves a rest length of %.4f m, and the command adds to it", bent);
+    CHECK(booked == once && std::fabs(booked - 200) < 10, "HYDRO: the bend is booked once (%.0f J)", booked);
 }
 
 static void testFriction() {
@@ -284,6 +300,140 @@ static Sim crashBox(double speed) {
     return s;
 }
 
+// Linear and angular momentum of a free system, for forces that must be internal.
+static void momenta(const Sim& s, V3& p, V3& L) {
+    p = V3();
+    L = V3();
+    for (const Node& n : s.nodes) {
+        p += n.v * n.m;
+        L += cross(n.p, n.v * n.m);
+    }
+}
+
+static void testTorsionBar() {
+    // two arms on a 1 m axis, one of them twisted by 0.2 rad
+    Sim s;
+    s.gravity = V3();
+    int a = s.addNode(V3(0.3, 0, 0), 2.0), b = s.addNode(V3(0, 0, 0), 5.0), c = s.addNode(V3(0, 1, 0), 5.0), d = s.addNode(V3(0.3, 1, 0), 2.0);
+    for (auto e : {std::pair<int, int>{a, b}, {b, c}, {c, d}, {a, c}, {b, d}}) s.addBeam(e.first, e.second, plain(5e6));
+    s.addBar(a, b, c, d, 500);
+    s.nodes[d].p = V3(0.3 * std::cos(0.2), 1, 0.3 * std::sin(0.2));
+    s.step();
+    CHECK(std::fabs(std::fabs(s.bars[0].torque) - 100) < 0.5, "torsion bar torque %.2f N m for 0.2 rad x 500 N m/rad", s.bars[0].torque);
+    const double e0 = s.kinetic() + s.potential();
+    V3 p0, L0, p1, L1;
+    momenta(s, p0, L0);
+    double eMin = 1e30, eMax = 0;
+    for (int i = 0; i < 4000; ++i) { s.step(); double e = s.kinetic() + s.potential(); eMin = std::min(eMin, e); eMax = std::max(eMax, e); }
+    momenta(s, p1, L1);
+    CHECK(norm(p1 - p0) < 1e-9 && norm(L1 - L0) < 1e-9, "torsion bar conserves momentum and angular momentum (%.1e, %.1e)", norm(p1 - p0), norm(L1 - L0));
+    CHECK(eMax / e0 < 1.05 && eMin / e0 > 0.95, "torsion bar vibration keeps its energy within 5 %% (%.3f to %.3f)", eMin / e0, eMax / e0);
+}
+
+static void testCrushCell() {
+    // a 0.2 m cube without any beam, its two opposite faces thrown at each other
+    Sim s;
+    s.gravity = V3();
+    std::array<int, 8> n{};
+    for (int i = 0; i < 8; ++i) {
+        const double y = (i == 1 || i == 2 || i == 5 || i == 6) ? 0.2 : 0, z = (i % 4 >= 2) ? 0.2 : 0;
+        n[i] = s.addNode(V3(i < 4 ? 0 : 0.2, y, z), 5.0);
+        s.nodes[n[i]].v = V3(i < 4 ? 5 : -5, 0, 0);
+    }
+    s.addCell(n, 0.25, 6e6, 0);
+    const double e0 = s.kinetic(), V0 = s.cells[0].V0;
+    CHECK(std::fabs(V0 - 0.008) < 1e-12, "cell volume %.6f m3 vs 0.008 m3", V0);
+    double vMin = 1;
+    for (int i = 0; i < 400; ++i) { s.step(); vMin = std::min(vMin, s.cells[0].V / V0); }
+    V3 p, L;
+    momenta(s, p, L);
+    CHECK(vMin > 0.05 && vMin < 0.25, "a crushed cell never turns inside out (smallest volume %.2f of the initial one)", vMin);
+    CHECK(s.nodes[n[0]].v.x < 0 && std::fabs(s.kinetic() / e0 - 1) < 0.03, "undamped cell gives the energy back (%.3f)", s.kinetic() / e0);
+    CHECK(norm(p) < 1e-9 && norm(L) < 1e-9, "cell forces conserve momentum and angular momentum");
+}
+
+static void testSpringGrowth() {
+    // a crushed beam gets stiffer; the energy put in must equal plastic work + stored energy
+    Material m = plain(1e6);
+    m.beamDeform = 1e4;
+    m.springGrowth = 1.5;
+    m.springMax = 5e6;
+    Rig r(m, 1.0);
+    double L = 1.0, work = 0, f = 0;
+    for (int i = 0; i < 4000; ++i) { double L1 = L - 1e-4, f1 = r.setLength(L1); work += 0.5 * (std::fabs(f) + std::fabs(f1)) * 1e-4; f = f1; L = L1; }
+    const Beam& b = r.s.beams[r.beam];
+    const double stored = r.s.elastic(), lost = r.s.energy.plastic;
+    CHECK(b.k > 1.5e6, "a beam crushed to %.2f of its length is stiffer (%.2e N/m)", b.L0 / b.Lorig, b.k);
+    CHECK(std::fabs(work / (stored + lost) - 1) < 0.01, "stiffening beam: work in %.0f J = plastic %.0f J + stored %.0f J", work, lost, stored);
+}
+
+static void testHysteresis() {
+    // damping divided by the frequency: same loss per cycle at 5 and 20 Hz
+    double loss[2];
+    for (int k = 0; k < 2; ++k) {
+        const double f = k ? 20 : 5;
+        Material m = plain(1e5, 200);
+        m.dampGroup = 0;
+        Sim s;
+        s.gravity = V3();
+        s.dampScale = {5.0 / f};
+        int a = s.addNode(V3(), 1e9), b = s.addNode(V3(1, 0, 0), 1e9);
+        s.addBeam(a, b, m);
+        const int N = (int)(2000 / f);
+        for (int i = 0; i < N; ++i) {
+            const double w = 2 * PI * f, t = i * s.dt;
+            s.nodes[b].p = V3(1 + 0.01 * std::sin(w * t), 0, 0);
+            s.nodes[b].v = V3(0.01 * w * std::cos(w * t), 0, 0);
+            s.step();
+        }
+        loss[k] = s.energy.damping;
+    }
+    CHECK(std::fabs(loss[1] / loss[0] - 1) < 0.02, "rate-independent tyre loss: %.3f J per cycle at 5 Hz, %.3f J at 20 Hz", loss[0], loss[1]);
+}
+
+static void testSkinContact() {
+    // two elastic cubes thrown at each other, off centre, one of them turned by 180 degrees
+    Sim s;
+    s.gravity = V3();
+    for (int k = 0; k < 2; ++k) {
+        Skin skin;
+        skin.group = k;
+        const V3 c = k ? V3(0.72, 0.11, 0.07) : V3();
+        const double sg = k ? -1 : 1;
+        int id[8];
+        for (int i = 0; i < 8; ++i) {
+            const V3 l((i & 1) ? 0.25 : -0.25, (i & 2) ? 0.25 : -0.25, (i & 4) ? 0.25 : -0.25);
+            id[i] = s.addNode(c + V3(sg * l.x, sg * l.y, l.z), 2.0);
+            s.nodes[id[i]].v = V3(-sg * -6.0, 0, 0);
+            skin.nodes.push_back(id[i]);
+        }
+        for (int i = 0; i < 8; ++i) for (int j = i + 1; j < 8; ++j) s.addBeam(id[i], id[j], plain(8e5));
+        static const int q[6][4] = {{0, 2, 6, 4}, {1, 3, 7, 5}, {0, 1, 5, 4}, {2, 3, 7, 6}, {0, 1, 3, 2}, {4, 5, 7, 6}};
+        for (auto& f : q)
+            for (int t = 0; t < 2; ++t) {
+                int a = id[f[0]], b = id[f[t + 1]], d = id[f[t + 2]];
+                const V3 A = s.nodes[a].p;
+                if (dot(cross(s.nodes[b].p - A, s.nodes[d].p - A), A - c) < 0) std::swap(b, d);
+                skin.tris.push_back({a, b, d});
+            }
+        skin.friction = 0;
+        s.skins.push_back(skin);
+    }
+    s.skinZeta = 0;
+    V3 p0, L0, p1, L1;
+    momenta(s, p0, L0);
+    const double e0 = s.kinetic();
+    size_t touch = 0;
+    for (int i = 0; i < 400; ++i) { s.step(); touch = std::max(touch, s.skinContacts.size()); }
+    momenta(s, p1, L1);
+    const double e1 = s.kinetic() + s.potential();
+    V3 c0, c1, v0, v1;
+    for (int i = 0; i < 8; ++i) { c0 += s.nodes[i].p / 8; c1 += s.nodes[8 + i].p / 8; v0 += s.nodes[i].v / 8; v1 += s.nodes[8 + i].v / 8; }
+    CHECK(touch >= 2 && s.skinContacts.empty() && v0.x < 0 && v1.x > 0 && c1.x - c0.x > 0.5, "two skins bounce off each other (up to %d contacts, %.2f and %.2f m/s after)", (int)touch, v0.x, v1.x);
+    CHECK(norm(p1 - p0) < 1e-9 && norm(L1 - L0) < 1e-9, "skin contacts conserve momentum and angular momentum (%.1e, %.1e)", norm(p1 - p0), norm(L1 - L0));
+    CHECK(std::fabs(e1 / e0 - 1) < 0.05, "frictionless undamped skin contact keeps the energy (%.3f)", e1 / e0);
+}
+
 static void testInvariants() {
     // momentum conservation without external forces
     Sim s = crashBox(3.0);
@@ -301,7 +451,7 @@ static void testInvariants() {
     double e0 = c.kinetic() + c.potential();
     c.run(0.6);
     const Energy& E = c.energy;
-    double diss = E.plastic + E.damping + E.friction + E.contactDamping;
+    double diss = E.lost();
     double e1 = c.kinetic() + c.potential() + diss;
     CHECK(std::fabs(e1 - e0) / e0 < 0.02, "crash energy balance closes within 2 %% (%.2f %%; plastic %.0f J of %.0f J)", 100 * (e1 - e0) / e0, E.plastic, e0);
     CHECK(E.plastic > 0.3 * e0, "most crash energy goes into plastic work (%.0f %%)", 100 * E.plastic / e0);
@@ -324,6 +474,11 @@ int main() {
     testTypes();
     testFriction();
     testPressure();
+    testTorsionBar();
+    testCrushCell();
+    testSpringGrowth();
+    testHysteresis();
+    testSkinContact();
     testInvariants();
     std::printf("%d passed, %d failed\n", g_pass, g_fail);
     return g_fail ? 1 : 0;

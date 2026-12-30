@@ -26,6 +26,10 @@
     <option value="../results/wall_56kmh.replay.json">Rigid wall, 56 km/h</option>
     <option value="../results/offset_56kmh.replay.json">40 % offset barrier, 56 km/h</option>
     <option value="../results/pole_30kmh.replay.json">Pole, 30 km/h</option>
+    <option value="../results/headon_56kmh.replay.json">Head-on, two cars at 56 km/h</option>
+    <option value="../results/headon_56kmh_offset.replay.json">Offset head-on, two cars at 56 km/h</option>
+    <option value="../results/rearend_50kmh.replay.json">Rear-end, 50 km/h</option>
+    <option value="../results/side_50kmh.replay.json">Side impact, 50 km/h</option>
     <option value="../results/lanechange_80kmh.replay.json">Double lane change, 80 km/h</option>
   </select></label>
   <label>or a local file <input type="file" id="file" accept=".json"></label>
@@ -45,6 +49,9 @@ const cv = document.getElementById('c'), ctx = cv.getContext('2d');
 const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
 let R = null, frame = 0, playing = false, last = 0, simT = 0;
 let yaw = -0.9, pitch = 0.35, dist = 9, target = [0, 0, 0.6];
+const query = new URLSearchParams(location.search);
+for (const [k, set] of [['yaw', v => yaw = v], ['pitch', v => pitch = v], ['dist', v => dist = v]])
+  if (isFinite(parseFloat(query.get(k)))) set(parseFloat(query.get(k)));
 
 function load(url) {
   document.getElementById('status').textContent = 'loading...';
@@ -64,6 +71,9 @@ function setReplay(d) {
   const f0 = d.frames[0]; let cx = 0, cy = 0, n = d.nodes;
   for (let i = 0; i < n; i++) { cx += f0[3 * i]; cy += f0[3 * i + 1]; }
   target = [cx / n / 1000 + 1.0, cy / n / 1000, 0.6];
+  const at = parseFloat(query.get('t'));   // ?replay=side_50kmh&t=0.2 opens a replay 0.2 s after its first frame
+  if (at > 0) while (frame < d.frames.length - 1 && d.times[frame + 1] - d.times[0] <= at) frame++;
+  simT = d.times[frame]; s.value = frame;
   document.getElementById('status').textContent = d.nodes + ' nodes, ' + d.beams.length / 2 + ' beams, ' + d.frames.length + ' frames';
   draw();
 }
@@ -163,7 +173,9 @@ cv.onpointerup = () => { drag = null; };
 cv.onwheel = e => { e.preventDefault(); dist = Math.max(2, Math.min(40, dist * (e.deltaY > 0 ? 1.1 : 0.9))); draw(); };
 window.onresize = draw;
 requestAnimationFrame(tick);
-load(document.getElementById('pick').value);
+const pick = document.getElementById('pick'), wanted = '../results/' + query.get('replay') + '.replay.json';
+if ([...pick.options].some(o => o.value === wanted)) pick.value = wanted;
+load(pick.value);
 </script>
 </body>
 </html>

@@ -2,10 +2,10 @@
   "scenario": "brake_100kmh",
   "args": {"speed": "100"},
   "speed_kmh": 100,
-  "stopping_distance_m": 39.7743,
-  "stopping_time_s": 2.776,
-  "mfdd_g": 1.05339,
-  "front_locked": 0,
+  "stopping_distance_m": 51.4402,
+  "stopping_time_s": 3.5255,
+  "mfdd_g": 0.785153,
+  "front_locked": 1,
   "rear_locked": 1,
-  "yaw_drift_deg": 0.00319113
+  "yaw_drift_deg": -0.000107795
 }

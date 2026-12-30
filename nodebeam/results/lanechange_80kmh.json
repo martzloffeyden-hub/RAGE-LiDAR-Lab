@@ -2,9 +2,9 @@
   "scenario": "lanechange_80kmh",
   "args": {"replay": "1", "speed": "80"},
   "speed_kmh": 80,
-  "max_path_deviation_m": 2.20209,
-  "max_lateral_g": 1.07529,
-  "max_yaw_rate_degs": 27.543,
-  "max_sideslip_deg": 6.97805,
+  "max_path_deviation_m": 1.37562,
+  "max_lateral_g": 0.588524,
+  "max_yaw_rate_degs": 15.0681,
+  "max_sideslip_deg": 2.09304,
   "completed": 0
 }

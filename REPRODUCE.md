@@ -115,7 +115,7 @@ See the report for the sequence of the near-coplanar audit, independent rays, ex
 
 ## Missions 16 and 17
 
-The NodeBeam run needs only MinGW-w64 g++ and Python. It rebuilds, runs the 29 checks and the 21 scenarios, and checks determinism. It also rewrites `nodebeam/results/` and `nodebeam/figures/`. On the reference machine (GCC 16.2.0, i7-1255U) the outputs match `nodebeam/results/SHA256SUMS.txt`.
+The NodeBeam run needs only MinGW-w64 g++ and Python. It rebuilds, runs the 44 checks and the 37 scenarios, and checks determinism. It also rewrites `nodebeam/results/` and `nodebeam/figures/`. On the reference machine (GCC 16.2.0, i7-1255U) the outputs match `nodebeam/results/SHA256SUMS.txt`.
 
 ```powershell
 python -B nodebeam/tools/run_all.py

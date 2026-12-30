@@ -7,12 +7,9 @@
 #include <vector>
 
 #include "nb.h"
+#include "nb_body.h"
 
 namespace nb {
-
-enum Zone { Z_BUMPER = 1, Z_CRUMPLE, Z_FIREWALL, Z_CABIN, Z_ROOF, Z_GLASS, Z_REAR, Z_ENGINE, Z_MOUNT,
-            Z_SUSP, Z_KNUCKLE, Z_HUB, Z_TYRE, Z_PIVOT, Z_COUNT };
-const char* zoneName(int z);
 
 struct VehicleParams {
     double mass = 1051.0;          // kg (BeamNG Covet 1.5 DXi (M), published)
@@ -24,23 +21,35 @@ struct VehicleParams {
     double treadNodeWeight = 0.11, hubNodeWeight = 0.40;
     double tyrePSI = 30.0;         // HYPOTHESIS: road tyre pressure (doc range 25-35 psi)
     double noLoadCoef = 1.28, fullLoadCoef = 0.4, loadSensitivitySlope = 0.00019;
-    double frictionCoef = 1.0, slidingFrictionCoef = 1.0;
+    // dry-asphalt grip: peak and locked-wheel levels (HYPOTHESIS, targets in reference/physical.json)
+    double frictionCoef = 0.94, slidingFrictionCoef = 0.70, stribeckSpeed = 9.0;
+    bool smoothTread = true;       // extra contact points on the tread arcs between nodes
     // Rolling-loss calibration (HYPOTHESIS, physical target Crr ~0.013 at 60 km/h): the documented
     // tyre damping is scaled down and the tread/ground contact is lightly damped.
     double tyreDampScale = 0.15;   // multiplier on the documented tyre beam damping
-    double tyreContactZeta = 0.1;  // tread node / ground contact damping ratio (not documented by BeamNG)
+    double tyreContactZeta = 0.2;  // tread node / ground contact damping ratio (not documented by BeamNG)
+    // Rubber loses the same energy per cycle at any frequency (hysteresis), so the viscous beam
+    // damping is divided by the wheel spin above this speed (m/s at the tread). 0 = plain viscous.
+    double hystereticSpeed = 8.0;
     double hubSpringScale = 1.0;   // multiplier on the documented hub beam springs (stability, see README)
-    // body crash calibration: deform force of a crumple-zone beam (N)
-    double crumpleDeform = 18000;  // calibrated with the factors below by tools/calibrate_crash.py
-    double strength = 1.0;         // global multiplier on body deform/strength
-    double bodySpringScale = 2.0;  // multiplier on body beam stiffness (springback study, see report)
-    double crumpleCap = 3.0;       // deformLimitStress of crumple beams, in units of crumpleDeform
-    double bumperFactor = 0.8;     // bumper deform force relative to crumpleDeform (crush-curve shape)
-    double firewallFactor = 2.4;   // firewall-zone deform force relative to crumpleDeform
-    double engineSetback = 0.10;   // engine front 0.50 m behind the bumper face (stack-up timing)
+    // body: crush force of the first (bumper) and last (firewall) front bay, N. Set by
+    // tools/calibrate_crash.py on the calibration speeds only.
+    double crushF0 = 90e3, crushF1 = 200e3;
+    double rearF0 = 130e3, rearF1 = 90e3;  // same for the rear bays
+    double strength = 1.0;         // global multiplier on body forces
+    double bayStiffness = 6.0e7;   // axial stiffness of one bay, N/m (sets the springback)
+    double bumperStiffness = 3.0e6;  // first bay (cover, foam, crush cans), N/m
+    double springGrowth = 1.5;     // stiffening exponent of crushed beams (see Material)
+    double crumpleCap = 2.0;       // hardened threshold limit of crushed beams, in units of the initial one
+    double minRest = 0.18;         // solid height of a crushed beam
+    double tensionRatio = 3.0;     // body members stretch at this multiple of their folding force
+    double solidVolume = 0.22, solidBulk = 8.0e6;  // compacted structure (see CrushCell)
+    double sideForce = 20e3, doorForce = 6e3, doorMembrane = 0.65;  // side structure, see BodyParams
+    double engineSetback = 0.0;    // m; 0 puts the engine front 0.40 m behind the bumper face
     // suspension
     double springF = 23000, springR = 20000;          // wheel rate N/m (ride ~1.4 Hz)
     double dampBumpF = 800, dampReboundF = 1600, dampBumpR = 700, dampReboundR = 1400;  // HYPOTHESIS: ride damping ~0.2-0.35
+    double antiRollF = 9000, antiRollR = 5000;  // anti-roll bars, N m per rad of body roll (HYPOTHESIS: roll gradient ~5.5 deg/g)
     double steerMaxDeg = 35.0;
     // powertrain (88 bhp @ 5750-6500 rpm, 125 Nm @ 3150-4450 rpm: published)
     std::vector<double> gears = {3.25, 1.89, 1.30, 0.97, 0.78};  // HYPOTHESIS
@@ -48,7 +57,8 @@ struct VehicleParams {
     double drivelineEff = 0.92;                                    // HYPOTHESIS
     double engineInertia = 0.12;                                   // kg m2, HYPOTHESIS
     double cdA = 0.61;                                             // m2, HYPOTHESIS (Cd 0.34 x 1.8 m2)
-    double brakeTorqueF = 1200, brakeTorqueR = 500;                // Nm per wheel at full pedal
+    double brakeTorqueF = 1350, brakeTorqueR = 320;                // Nm per wheel at full pedal: front wheels lock first
+    bool abs = false;                                              // slip-controlled brake pressure, one channel per wheel
 };
 
 struct Wheel {
@@ -59,10 +69,13 @@ struct Wheel {
     std::vector<int> hubIn, hubOut, treadIn, treadOut;
     std::vector<int> rotating;         // hub + tread nodes
     int spring = -1, tieRod = -1;
+    int dampGroup = -1;                // index in Sim::dampScale
+    int barPivot = -1;                 // body end of the anti-roll bar
     std::vector<int> suspBeams;        // arms, tie rod, spring, pivots
     double omega = 0;                  // spin rate about the axle (rad/s), + = forward rolling
     double load = 0;                   // ground normal force on tread nodes (N)
     double driveTorque = 0, brakeTorque = 0;
+    double pressure = 1;               // anti-lock modulation of the brake torque, 0..1
 };
 
 struct Powertrain {
@@ -85,17 +98,17 @@ struct Vehicle {
     std::vector<int> sprung;      // body + engine
     std::vector<int> engine;
     std::vector<int> all;
-    std::vector<std::array<int, 6>> stations;  // per station: lowL lowR midL midR highL highR (-1 if none)
-    std::vector<double> stationX;
+    Body shell;                   // stations and rows of the body grid
     int frontL = -1, frontR = -1;  // bumper face nodes
     std::vector<int> cabinRef;     // B-pillar sill nodes (length reference)
-    std::vector<int> cabinFloor;   // floor nodes of stations 4-7 (accelerometer average)
+    std::vector<int> cabinFloor;   // floor nodes from the A-pillar to the rear bulkhead (accelerometer average)
+    std::vector<int> firewallLow, toePan;  // sill ends and inner firewall nodes (intrusion)
     std::vector<int> frameFront, frameRear;  // cabin floor nodes for heading
     Powertrain pt;
     Controls ctl;
     double steerTarget = 0, steerRate = 2.5;  // input units per second
     double cogHeight = 0, cogX = 0;
-    std::vector<int> glassBeams, latchBeams;
+    std::vector<int> glassBeams;
     int mountBeamsBegin = 0, mountBeamsEnd = 0;
 
     // diagnostics
@@ -111,6 +124,12 @@ struct Vehicle {
 };
 
 Vehicle buildVehicle(Sim& sim, const VehicleParams& P, V3 origin = V3(0, 0, 0));
+// Turn a vehicle about the vertical axis of the origin, then move it.
+void placeVehicle(Sim& sim, const Vehicle& veh, double yaw, V3 shift);
+// Same velocity for the whole vehicle along its heading, wheels rolling on the ground.
+void setSpeed(Sim& sim, Vehicle& veh, double speed, double groundZ);
+// Let the body, the tyres and the engine touch the other vehicles.
+void addVehicleSkin(Sim& sim, const Vehicle& veh, int group);
 double engineTorqueCurve(double rpm);
 
 // wheel spin helpers

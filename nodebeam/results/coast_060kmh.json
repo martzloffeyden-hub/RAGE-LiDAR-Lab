@@ -1,0 +1,8 @@
+{
+  "scenario": "coast_060kmh",
+  "args": {"speed": "60"},
+  "speed_kmh": 60,
+  "rolling_radius_m": 0.277094,
+  "rolling_resistance_coefficient": 0.0135085,
+  "body_heave_range_mm": 0.464268
+}

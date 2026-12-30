@@ -2,10 +2,10 @@
   "scenario": "skidpad_r40",
   "args": {"radius": "40"},
   "radius_m": 40,
-  "max_lateral_g_on_path": 0.611981,
-  "steer_gradient_deg_per_g": 3.19018,
-  "understeer_gradient_deg_per_g": 3.19018,
+  "max_lateral_g_on_path": 0.764249,
+  "steer_gradient_deg_per_g": 1.33637,
+  "understeer_gradient_deg_per_g": 1.33637,
   "ackermann_steer_deg": 3.43775,
   "left_path": 1,
-  "speed_at_end_kmh": 65.2448
+  "speed_at_end_kmh": 63.4569
 }

@@ -18,7 +18,7 @@ If you searched for how to simulate a LiDAR in GTA V, export a point cloud from 
 - **Hybrid coupling** — the lab drives a simulated physics host, so the same scene can run with or without the game attached.
 
 - **Measured inside GTA V** — on December 5, 2026 an automated bench ran the experiments in the live game: shape-test admission, pose timing, impulse units, streamed collision range, bone poses and native deformation.
-- **NodeBeam, a BeamNG-style soft-body car you can measure** — written from BeamNG's public documentation, 21 reproducible crash, suspension and driving scenarios, with an honest gap report.
+- **NodeBeam, a BeamNG-style soft-body car you can measure** — written from BeamNG's public documentation, 37 reproducible crash, suspension and driving scenarios, with an honest gap report.
 - **SoftBody V 2, a playable BeamNG-style crash mod** — a node-beam cage per car, calibrated on real crash data, that crushes the bodywork, dents the sheet metal and breaks glass, latches and hinges.
 
 The offline checks run on Windows x64, from source, with the fixtures shipped in the repository. The in-game bench and the mod need GTA V Legacy in story mode with ScriptHookVDotNet 3.

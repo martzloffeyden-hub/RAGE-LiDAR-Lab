@@ -16,16 +16,31 @@ PASS BOUNDED: 800 N inside, 21400 N past the long bound
 PASS ANISOTROPIC: expansion 2000 N, compression -100 N
 PASS ANISOTROPIC with transition zone is continuous: 4100 N at 3 cm (expected 4100)
 PASS HYDRO: input 0.5 with gain 0.1 lengthens the rest length by 5 % (-50000 N)
-PASS static friction holds a push of 0.7 mu m g (drift 0.00e+00 m)
+PASS HYDRO: 3 cm push leaves a rest length of 0.9802 m, and the command adds to it
+PASS HYDRO: the bend is booked once (200 J)
+PASS static friction holds a push of 0.7 mu m g (drift 2.12e-19 m)
 PASS sliding node accelerates at F/m - mu g: 2.354 vs 2.354 m/s2
 PASS load-sensitive friction at 196 N: deceleration 12.191 vs 12.191 m/s2
 PASS load-sensitive friction at 1962 N: deceleration 8.900 vs 8.900 m/s2
 PASS load-sensitive friction at 7848 N: deceleration 3.924 vs 3.924 m/s2
 PASS positive gauge pressure pushes nodes outward
 PASS isothermal gas: half volume doubles absolute pressure (402650 Pa)
-PASS internal forces conserve momentum (|dp| = 2.31e-13)
-PASS crash energy balance closes within 2 % (-0.39 %; plastic 10902 J of 18000 J)
+PASS torsion bar torque -100.00 N m for 0.2 rad x 500 N m/rad
+PASS torsion bar conserves momentum and angular momentum (7.8e-15, 9.7e-15)
+PASS torsion bar vibration keeps its energy within 5 % (0.980 to 1.025)
+PASS cell volume 0.008000 m3 vs 0.008 m3
+PASS a crushed cell never turns inside out (smallest volume 0.12 of the initial one)
+PASS undamped cell gives the energy back (1.007)
+PASS cell forces conserve momentum and angular momentum
+PASS a beam crushed to 0.61 of its length is stiffer (2.11e+06 N/m)
+PASS stiffening beam: work in 5000 J = plastic 4936 J + stored 64 J
+PASS rate-independent tyre loss: 1.974 J per cycle at 5 Hz, 1.974 J at 20 Hz
+PASS two skins bounce off each other (up to 2 contacts, -4.28 and 4.28 m/s after)
+PASS skin contacts conserve momentum and angular momentum (4.9e-14, 4.7e-14)
+PASS frictionless undamped skin contact keeps the energy (1.005)
+PASS internal forces conserve momentum (|dp| = 2.85e-13)
+PASS crash energy balance closes within 2 % (-0.95 %; plastic 10913 J of 18000 J)
 PASS most crash energy goes into plastic work (61 %)
 PASS two identical runs are bit-identical
-29 passed, 0 failed
+44 passed, 0 failed
 exit 0

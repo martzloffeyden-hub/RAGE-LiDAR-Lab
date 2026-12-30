@@ -1,0 +1,16 @@
+{
+  "scenario": "rearwall_40kmh",
+  "args": {"speed": "40"},
+  "speed_kmh": 40,
+  "crush_rear_dynamic_m": 0.352421,
+  "crush_rear_residual_m": 0.255008,
+  "restitution": 0.23691,
+  "broken_beams": 14,
+  "max_omega_dt_end": 2.07892,
+  "plastic_J_crumple": 6.73371,
+  "plastic_J_firewall": 2563.38,
+  "plastic_J_cabin": 4693.87,
+  "plastic_J_roof": 487.659,
+  "broken_glass": 14,
+  "plastic_J_rear": 29794.3
+}

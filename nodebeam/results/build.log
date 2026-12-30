@@ -5,7 +5,17 @@ This is free software; see the source for copying conditions.  There is NO
 warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
 
 exit 0
-$ g++ -std=c++17 -O2 -Wall -Wextra -static -o nodebeam\bin\nb_tests.exe nodebeam\src\nb_core.cpp nodebeam\src\nb_tests.cpp
+$ g++ -std=c++17 -O2 -Wall -Wextra -c -o nodebeam\bin\nb_core.o nodebeam\src\nb_core.cpp
 exit 0
-$ g++ -std=c++17 -O2 -Wall -Wextra -static -o nodebeam\bin\nodebeam.exe nodebeam\src\nb_core.cpp nodebeam\src\nb_vehicle.cpp nodebeam\src\nb_main.cpp
+$ g++ -std=c++17 -O2 -Wall -Wextra -c -o nodebeam\bin\nb_body.o nodebeam\src\nb_body.cpp
+exit 0
+$ g++ -std=c++17 -O2 -Wall -Wextra -c -o nodebeam\bin\nb_vehicle.o nodebeam\src\nb_vehicle.cpp
+exit 0
+$ g++ -std=c++17 -O2 -Wall -Wextra -c -o nodebeam\bin\nb_main.o nodebeam\src\nb_main.cpp
+exit 0
+$ g++ -std=c++17 -O2 -Wall -Wextra -c -o nodebeam\bin\nb_tests.o nodebeam\src\nb_tests.cpp
+exit 0
+$ g++ -static -o nodebeam\bin\nb_tests.exe nodebeam\bin\nb_core.o nodebeam\bin\nb_tests.o
+exit 0
+$ g++ -static -o nodebeam\bin\nodebeam.exe nodebeam\bin\nb_core.o nodebeam\bin\nb_body.o nodebeam\bin\nb_vehicle.o nodebeam\bin\nb_main.o
 exit 0

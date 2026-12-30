@@ -1,0 +1,11 @@
+{
+  "scenario": "brake_100kmh_abs",
+  "args": {"abs": "1", "name": "brake_100kmh_abs", "speed": "100"},
+  "speed_kmh": 100,
+  "stopping_distance_m": 45.1652,
+  "stopping_time_s": 3.142,
+  "mfdd_g": 0.915377,
+  "front_locked": 0,
+  "rear_locked": 0,
+  "yaw_drift_deg": -0.0283988
+}

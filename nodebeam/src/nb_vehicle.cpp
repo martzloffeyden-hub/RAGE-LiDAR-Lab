@@ -7,41 +7,10 @@
 
 namespace nb {
 
-const char* zoneName(int z) {
-    static const char* names[] = {"none", "bumper", "crumple", "firewall", "cabin", "roof", "glass", "rear",
-                                  "engine", "mount", "suspension", "knuckle", "hub", "tyre", "pivot"};
-    return (z >= 0 && z < Z_COUNT) ? names[z] : "?";
-}
-
 namespace {
-
 Material mat(double k, double c, double deform, double strength, int zone, double cap = INF) {
-    Material m;
-    m.edgeCollision = zone == Z_BUMPER || zone == Z_CRUMPLE || zone == Z_FIREWALL || zone == Z_CABIN || zone == Z_REAR;
-    m.beamSpring = k;
-    m.beamDamp = c;
-    m.beamDeform = deform;
-    m.beamStrength = strength;
-    m.deformLimitStress = cap;
-    m.zone = zone;
-    return m;
+    return makeMaterial(k, c, deform, strength, zone, cap);
 }
-
-struct Builder {
-    Sim& s;
-    std::set<std::pair<int, int>> seen;
-    explicit Builder(Sim& sim) : s(sim) {}
-    int beam(int a, int b, const Material& m) {
-        if (a < 0 || b < 0 || a == b) return -1;
-        auto key = std::minmax(a, b);
-        if (seen.count(key)) return -1;
-        seen.insert(key);
-        return s.addBeam(a, b, m);
-    }
-};
-
-struct StationDef { double x; int levels; double yl, zl, ym, zm, yh, zh; };
-
 }  // namespace
 
 double engineTorqueCurve(double rpm) {
@@ -60,158 +29,61 @@ double engineTorqueCurve(double rpm) {
 
 Vehicle buildVehicle(Sim& sim, const VehicleParams& P, V3 O) {
     Vehicle veh;
+    const int firstNode = (int)sim.nodes.size();
     veh.P = P;
     Builder B(sim);
-    const double D = P.crumpleDeform * P.strength;
 
     // ---------------------------------------------------------------- body grid
-    // stations front to back: x, levels, (y, z) per level (low, mid, high)
-    const StationDef st[] = {
-        {+1.95, 2, 0.62, 0.32, 0.62, 0.58, 0, 0},
-        {+1.72, 2, 0.58, 0.30, 0.66, 0.70, 0, 0},
-        {+1.42, 2, 0.55, 0.28, 0.70, 0.76, 0, 0},
-        {+1.10, 2, 0.55, 0.27, 0.74, 0.82, 0, 0},
-        {+0.82, 3, 0.78, 0.24, 0.80, 0.88, 0.70, 1.00},
-        {+0.25, 3, 0.80, 0.24, 0.82, 0.90, 0.66, 1.36},
-        {-0.40, 3, 0.80, 0.24, 0.82, 0.92, 0.66, 1.38},
-        {-1.20, 3, 0.52, 0.30, 0.80, 0.94, 0.62, 1.32},
-        {-1.90, 3, 0.62, 0.34, 0.66, 0.96, 0.58, 1.10},
-    };
-    const int NS = 9;
-    // per-node mass with a linear fore-aft tilt that puts the vehicle CoG at the target
-    // (wheels, knuckles and pivots are symmetric about x = 0; the engine sits at x = 1.30)
     const double mWheel = P.numRays * 2 * (P.hubNodeWeight + P.treadNodeWeight);
     const double mKnuckle = 5 * 4.0, mPivot = 6 * 1.5, mEngine = 8 * 18.0;
-    const double mGrid = P.mass - 4 * (mWheel + mKnuckle + mPivot) - mEngine;
-    const double xTarget = -P.wheelbase / 2 + P.wheelbase * P.frontShare;
-    // level weights put more mass in the floor than in the roof (floor pan, seats,
-    // occupants' share is not modelled): HYPOTHESIS tuned for a ~0.53 m CoG height
-    const double wLevel[3] = {1.6, 1.0, 0.45};
-    double N = 0, Sx = 0, Sxx = 0;
-    for (int i = 0; i < NS; ++i)
-        for (int lv = 0; lv < st[i].levels; ++lv) {
-            double c = 2 * wLevel[lv];
-            N += c; Sx += c * st[i].x; Sxx += c * st[i].x * st[i].x;
-        }
-    const double xGrid = (P.mass * xTarget - mEngine * (1.30 - P.engineSetback)) / mGrid;
-    const double alpha = (N * xGrid - Sx) / (Sxx - xGrid * Sx);
-    const double mBar = mGrid / (N + alpha * Sx);
-
-    veh.stations.assign(NS, {-1, -1, -1, -1, -1, -1});
-    for (int i = 0; i < NS; ++i) {
-        const StationDef& d = st[i];
-        double m = mBar * (1 + alpha * d.x);
-        double ys[3] = {d.yl, d.ym, d.yh}, zs[3] = {d.zl, d.zm, d.zh};
-        for (int lv = 0; lv < d.levels; ++lv)
-            for (int sd = 0; sd < 2; ++sd) {
-                double y = sd == 0 ? ys[lv] : -ys[lv];
-                int id = sim.addNode(O + V3(d.x, y, zs[lv]), m * wLevel[lv], 1);
-                veh.stations[i][lv * 2 + sd] = id;
-                veh.body.push_back(id);
-            }
-        veh.stationX.push_back(d.x);
-    }
-    auto S = [&](int i, int slot) { return veh.stations[i][slot]; };
-    enum { LL = 0, LR = 1, ML = 2, MR = 3, HL = 4, HR = 5 };
-
-    const double ks = P.bodySpringScale, cc = P.crumpleCap;
-    const double bf = P.bumperFactor, ff = P.firewallFactor;
-    const Material bumper = mat(2.0e6 * ks, 400, bf * D, 8 * bf * D, Z_BUMPER, 4 * bf * D);
-    const Material crumple = mat(3.0e6 * ks, 500, D, 5 * D, Z_CRUMPLE, cc * D);
-    const Material firewall = mat(3.5e6 * ks, 500, ff * D, 4.4 * ff * D, Z_FIREWALL, 2.8 * ff * D);
-    const Material cabin = mat(4.0e6 * ks, 600, 5.0 * D, 14 * D, Z_CABIN, 9.0 * D);
-    const Material roof = mat(3.0e6 * ks, 500, 2.5 * D, 9 * D, Z_ROOF, 5.0 * D);
-    const Material rear = mat(3.0e6 * ks, 500, 1.2 * D, 5 * D, Z_REAR, cc * D);
-    Material glass = mat(1.0e6, 100, 1e12, 1.2e4, Z_GLASS);
-
-    // hexahedral cell between stations a (front) and b (back) on levels lo/hi
-    auto cell = [&](int a, int b, int lo, int hi, const Material& edge, int kind) {
-        int fL = S(a, 2 * lo), fR = S(a, 2 * lo + 1), fLh = S(a, 2 * hi), fRh = S(a, 2 * hi + 1);
-        int bL = S(b, 2 * lo), bR = S(b, 2 * lo + 1), bLh = S(b, 2 * hi), bRh = S(b, 2 * hi + 1);
-        auto E = [&](int p, int q, const Material& m) { int id = B.beam(p, q, m); if (m.zone == Z_GLASS && id >= 0) veh.glassBeams.push_back(id); };
-        auto face = [&](int p, int q, int r, int s2, const Material& m) { E(p, r, m); E(q, s2, m); };
-        // cross-car edges at belt height (level 1) do not exist inside the open cabin (stations 5-7)
-        auto crossCar = [&](int stn, int lv, int p, int q) { if (kind != 0 && lv == 1 && stn >= 5 && stn <= 7) return; E(p, q, edge); };
-        // longitudinal edges
-        E(fL, bL, edge); E(fR, bR, edge); E(fLh, bLh, edge); E(fRh, bRh, edge);
-        // station edges
-        E(fL, fLh, edge); E(fR, fRh, edge); E(bL, bLh, edge); E(bR, bRh, edge);
-        crossCar(a, lo, fL, fR); crossCar(b, lo, bL, bR); crossCar(a, hi, fLh, fRh); crossCar(b, hi, bLh, bRh);
-        if (kind == 0) {  // solid front cell: all faces + body diagonals
-            face(fL, fR, fRh, fLh, edge);           // front station face
-            face(bL, bR, bRh, bLh, edge);           // back station face
-            face(fL, bL, bLh, fLh, edge);           // left
-            face(fR, bR, bRh, fRh, edge);           // right
-            face(fL, fR, bR, bL, edge);             // bottom
-            face(fLh, fRh, bRh, bLh, edge);         // top
-            E(fL, bRh, edge); E(fR, bLh, edge); E(fLh, bR, edge); E(fRh, bL, edge);
-        } else if (kind == 1) {  // cabin, lower half
-            face(fL, fR, bR, bL, cabin);            // floor
-            face(fL, bL, bLh, fLh, b == 8 ? rear : cabin);  // sides (sills, doors, quarter)
-            face(fR, bR, bRh, fRh, b == 8 ? rear : cabin);
-            if (a == 4) face(fL, fR, fRh, fLh, firewall);
-            if (b == 8) face(bL, bR, bRh, bLh, rear);
-        } else {  // cabin, upper half
-            face(fLh, fRh, bRh, bLh, a == 4 ? glass : roof);  // windscreen or roof
-            face(fL, bL, bLh, fLh, glass);          // side windows
-            face(fR, bR, bRh, fRh, glass);
-            if (a == 4) face(fL, fR, fRh, fLh, cabin);    // cowl strip
-            if (b == 8) face(bL, bR, bRh, bLh, glass);    // tailgate glass
-        }
-    };
-    cell(0, 1, 0, 1, bumper, 0);
-    cell(1, 2, 0, 1, crumple, 0);
-    cell(2, 3, 0, 1, crumple, 0);
-    cell(3, 4, 0, 1, firewall, 0);
-    for (int i = 4; i < 8; ++i) cell(i, i + 1, 0, 1, i == 7 ? rear : cabin, 1);
-    for (int i = 4; i < 8; ++i) cell(i, i + 1, 1, 2, roof, 2);
-    veh.frontL = S(0, ML);
-    veh.frontR = S(0, MR);
-    veh.cabinRef = {S(6, LL), S(6, LR)};
-    for (int i = 4; i <= 7; ++i) { veh.cabinFloor.push_back(S(i, LL)); veh.cabinFloor.push_back(S(i, LR)); }
-    veh.frameFront = {S(5, LL), S(5, LR)};
-    veh.frameRear = {S(7, LL), S(7, LR)};
+    const double xEngine = 1.30 - P.engineSetback, xTarget = -P.wheelbase / 2 + P.wheelbase * P.frontShare;
+    BodyParams bp;
+    bp.mass = P.mass - 4 * (mWheel + mKnuckle + mPivot) - mEngine;
+    // wheels, knuckles and pivots are symmetric about x = 0
+    bp.xCog = (P.mass * xTarget - mEngine * xEngine) / bp.mass;
+    bp.crushF0 = P.crushF0 * P.strength;
+    bp.crushF1 = P.crushF1 * P.strength;
+    bp.rearF0 = P.rearF0 * P.strength;
+    bp.rearF1 = P.rearF1 * P.strength;
+    bp.bayStiffness = P.bayStiffness;
+    bp.bumperStiffness = P.bumperStiffness;
+    bp.springGrowth = P.springGrowth;
+    bp.cap = P.crumpleCap;
+    bp.minRest = P.minRest;
+    bp.tensionRatio = P.tensionRatio;
+    bp.solidVolume = P.solidVolume;
+    bp.solidBulk = P.solidBulk;
+    bp.sideForce = P.sideForce;
+    bp.doorForce = P.doorForce;
+    bp.doorMembrane = P.doorMembrane;
+    veh.shell = buildBody(sim, B, compactShape(), bp, O);
+    const Body& shell = veh.shell;
+    const int FW = shell.shape.firewall, AP = shell.shape.aPillar, BP = shell.shape.bPillar, BH = shell.shape.bulkhead;
+    veh.body = shell.nodes;
+    veh.glassBeams = shell.glassBeams;
+    veh.frontL = shell.outer(0, MID, 0);
+    veh.frontR = shell.outer(0, MID, 1);
+    veh.cabinRef = {shell.outer(BP, LOW, 0), shell.outer(BP, LOW, 1)};
+    veh.frameFront = {shell.outer(AP, LOW, 0), shell.outer(AP, LOW, 1)};
+    veh.frameRear = {shell.outer(BH, LOW, 0), shell.outer(BH, LOW, 1)};
+    for (int i = AP; i <= BH; ++i) veh.cabinFloor.insert(veh.cabinFloor.end(), shell.grid[i][LOW].begin(), shell.grid[i][LOW].end());
+    veh.firewallLow = {shell.outer(FW, LOW, 0), shell.outer(FW, LOW, 1)};
+    for (int lv : {LOW, MID}) for (int j = 1; j < 4; ++j) veh.toePan.push_back(shell.grid[FW][lv][j]);
 
     // ---------------------------------------------------------------- engine
-    const Material eng = mat(4.0e6, 600, 1e9, INF, Z_ENGINE);
-    std::vector<int> E8;
-    for (double x : {1.55 - P.engineSetback, 1.05 - P.engineSetback})
-        for (double y : {0.28, -0.28})
-            for (double z : {0.34, 0.70}) {
-                int id = sim.addNode(O + V3(x, y, z), 18.0, 2);
-                E8.push_back(id);
-                veh.engine.push_back(id);
-            }
-    for (size_t i = 0; i < E8.size(); ++i)
-        for (size_t j = i + 1; j < E8.size(); ++j) B.beam(E8[i], E8[j], eng);
-    veh.mountBeamsBegin = (int)sim.beams.size();
-    const Material mount = mat(1.5e6, 300, 3e4, 7e4, Z_MOUNT);
-    auto nearest = [&](V3 p, int count, const std::vector<int>& pool) {
-        std::vector<std::pair<double, int>> d;
-        for (int id : pool) d.push_back({norm(sim.nodes[id].p - p), id});
-        std::sort(d.begin(), d.end());
-        std::vector<int> r;
-        for (int i = 0; i < count && i < (int)d.size(); ++i) r.push_back(d[i].second);
-        return r;
-    };
-    std::vector<int> frontGrid;
-    for (int i = 1; i <= 4; ++i)
-        for (int k = 0; k < 4; ++k) frontGrid.push_back(S(i, k));
-    for (int e : E8)
-        for (int g : nearest(sim.nodes[e].p, 2, frontGrid)) B.beam(e, g, mount);
-    veh.mountBeamsEnd = (int)sim.beams.size();
-    Material support = mat(2.0e6, 400, 6e4, INF, Z_FIREWALL);
-    support.type = BeamType::Support;
-    for (int e : E8)
-        if (sim.nodes[e].p.x < O.x + 1.2 - P.engineSetback)
-            for (int k : {LL, LR, ML, MR}) B.beam(e, S(4, k), support);
+    EngineParams ep;
+    ep.x = xEngine;
+    ep.mass = mEngine;
+    const Engine engine = addEngine(sim, B, shell, bp, ep, O);
+    veh.engine = engine.nodes;
+    veh.mountBeamsBegin = engine.mountBegin;
+    veh.mountBeamsEnd = engine.mountEnd;
 
     // ---------------------------------------------------------------- corners
     const Material pivotM = mat(3.0e6, 300, 1.2e5, 3e5, Z_PIVOT);
     const Material knuckleM = mat(4.0e6, 300, 3e5, INF, Z_KNUCKLE);
     const Material armM = mat(3.0e6, 300, 6e4, 1.5e5, Z_SUSP);
     const Material tieM = mat(3.0e6, 300, 2.5e4, 8e4, Z_SUSP);
-    std::vector<int> grid = veh.body;  // grid only at this point
     const double r = P.tyreRadius;
     for (int corner = 0; corner < 4; ++corner) {
         Wheel w;
@@ -221,17 +93,24 @@ Vehicle buildVehicle(Sim& sim, const VehicleParams& P, V3 O) {
         w.driven = w.front;
         const double xw = w.front ? P.wheelbase / 2 : -P.wheelbase / 2, s = w.side;
         auto at = [&](double x, double y, double z) { return O + V3(xw + x, s * y, z); };
-        // each pivot hangs from a well-conditioned set of 6 body nodes: low left/right and
-        // mid (same side) of the two stations nearest in x (a rigid "subframe")
+        // each pivot hangs from a well-conditioned set of body nodes at two stations: the
+        // nearest one and the nearest at least 0.28 m away from it (a rigid "subframe").
+        // Stations ahead of x = 1.40 are excluded: they belong to the first crush length.
         auto pivot = [&](V3 p) {
             int id = sim.addNode(p, 1.5, 1);
+            const std::vector<BodyStation>& st = shell.shape.st;
             std::vector<std::pair<double, int>> byX;
-            for (int i = 0; i < NS; ++i) byX.push_back({std::fabs(veh.stationX[i] + O.x - p.x), i});
+            for (int i = 0; i < (int)st.size(); ++i)
+                if (st[i].x <= 1.40 && i != AP && st[i].nMid == 5) byX.push_back({std::fabs(st[i].x + O.x - p.x), i});
             std::sort(byX.begin(), byX.end());
-            for (int k = 0; k < 2; ++k) {
-                int si = byX[k].second;
-                for (int slot : {LL, LR, s > 0 ? ML : MR}) {
-                    int b = B.beam(id, S(si, slot), pivotM);
+            const int s0 = byX[0].second;
+            int s1 = -1;
+            for (auto& q : byX) if (std::fabs(st[q.second].x - st[s0].x) >= 0.28) { s1 = q.second; break; }
+            for (int si : {s0, s1}) {
+                const std::vector<int>&lo = shell.grid[si][LOW], &mi = shell.grid[si][MID];
+                const int o = s > 0 ? 0 : 4, in = s > 0 ? 1 : 3;
+                for (int g : {lo[o], lo[in], lo[4 - o], mi[o], mi[in]}) {
+                    int b = B.beam(id, g, pivotM);
                     if (b >= 0) w.suspBeams.push_back(b);
                 }
             }
@@ -250,6 +129,7 @@ Vehicle buildVehicle(Sim& sim, const VehicleParams& P, V3 O) {
             for (size_t j = i + 1; j < w.knuckle.size(); ++j) B.beam(w.knuckle[i], w.knuckle[j], knuckleM);
         int lf = pivot(at(0.22, 0.32, 0.14)), lr = pivot(at(-0.18, 0.32, 0.14));
         int uf = pivot(at(0.12, 0.36, 0.46)), ur = pivot(at(-0.12, 0.36, 0.46));
+        w.barPivot = lr;
         int rk = pivot(at(-0.14, 0.32 + 0.04 * (0.12 / 0.32), 0.26)), tm = pivot(at(0.0, 0.52, 0.74));
         for (int b : {B.beam(lf, w.lbj, armM), B.beam(lr, w.lbj, armM), B.beam(uf, w.ubj, armM), B.beam(ur, w.ubj, armM)})
             w.suspBeams.push_back(b);
@@ -295,6 +175,8 @@ Vehicle buildVehicle(Sim& sim, const VehicleParams& P, V3 O) {
         Material hubTread = mat(901000 * hs, 6, 15000, 66000, Z_HUB);
         Material hubPer = mat(901000 * hs, 6, 15000, 66000, Z_HUB);
         const double td = P.tyreDampScale;
+        w.dampGroup = (int)sim.dampScale.size();
+        sim.dampScale.push_back(1.0);
         Material side = mat(P.tyrePSI * 550, 20 * td, 11000, 15000, Z_TYRE);
         side.type = BeamType::Anisotropic;
         side.springExpansion = 281000;
@@ -311,6 +193,7 @@ Vehicle buildVehicle(Sim& sim, const VehicleParams& P, V3 O) {
         per.precompression = 0.98;
         Material perReinf = mat(95000, 23 * td, INF, INF, Z_TYRE);
         perReinf.precompression = 0.98;
+        for (Material* q : {&side, &reinf, &tread, &treadReinf, &per, &perReinf}) q->dampGroup = w.dampGroup;
         for (int i = 0; i < R; ++i) {
             double th = 2 * PI * i / R;
             V3 radial = e1 * std::cos(th) + e2 * std::sin(th);
@@ -328,7 +211,10 @@ Vehicle buildVehicle(Sim& sim, const VehicleParams& P, V3 O) {
                 n.loadSensitivitySlope = P.loadSensitivitySlope;
                 n.frictionCoef = P.frictionCoef;
                 n.slidingFrictionCoef = P.slidingFrictionCoef;
+                n.stribeckVelMult = P.stribeckSpeed;
                 n.contactZeta = P.tyreContactZeta;
+                n.dampGroup = w.dampGroup;
+                if (P.smoothTread) n.contactShare = 1.0 / (1 + sim.arcPoints);
             }
             for (int id : {w.hubIn[i], w.hubOut[i]}) {
                 sim.nodes[id].frictionCoef = 0.5;  // hubFrictionCoef (doc example)
@@ -352,6 +238,11 @@ Vehicle buildVehicle(Sim& sim, const VehicleParams& P, V3 O) {
             B.beam(w.treadOut[i], w.treadIn[j], treadReinf);
             B.beam(w.treadIn[i], w.treadIn[j], per);
             B.beam(w.treadOut[i], w.treadOut[j], per);
+            if (P.smoothTread) {
+                const double sag = r * (1 - std::cos(PI / R));
+                sim.arcs.push_back({w.treadIn[i], w.treadIn[j], w.axleIn, w.axleOut, sag});
+                sim.arcs.push_back({w.treadOut[i], w.treadOut[j], w.axleIn, w.axleOut, sag});
+            }
             B.beam(w.treadIn[i], w.treadIn[k], perReinf);
             B.beam(w.treadOut[i], w.treadOut[k], perReinf);
         }
@@ -385,14 +276,52 @@ Vehicle buildVehicle(Sim& sim, const VehicleParams& P, V3 O) {
         for (int i = 0; i < R; ++i) for (int id : {w.hubIn[i], w.hubOut[i], w.treadIn[i], w.treadOut[i]}) w.rotating.push_back(id);
         veh.wheels.push_back(w);
     }
+    // anti-roll bars: torsion axis across the body, arms to the lower ball joints
+    for (int ax = 0; ax < 2; ++ax) {
+        const Wheel &L = veh.wheels[2 * ax], &Rw = veh.wheels[2 * ax + 1];
+        const double K = ax == 0 ? P.antiRollF : P.antiRollR;
+        if (K <= 0) continue;
+        const V3 b = sim.nodes[L.barPivot].p, u = unit(sim.nodes[Rw.barPivot].p - b), d = sim.nodes[L.lbj].p - b;
+        const double arm = norm(d - u * dot(d, u)), span = norm(sim.nodes[L.lbj].p - sim.nodes[Rw.lbj].p);
+        sim.addBar(L.lbj, L.barPivot, Rw.barPivot, Rw.lbj, K * (arm / span) * (arm / span), 2500);
+    }
     veh.sprung = veh.body;
     veh.sprung.insert(veh.sprung.end(), veh.engine.begin(), veh.engine.end());
-    for (int i = 0; i < (int)sim.nodes.size(); ++i) veh.all.push_back(i);
+    for (int i = firstNode; i < (int)sim.nodes.size(); ++i) veh.all.push_back(i);
     V3 cg = sim.centerOfMass(veh.all);
     veh.cogX = cg.x - O.x;
     veh.cogHeight = cg.z - O.z;
     veh.pt.omegaE = 850 * 2 * PI / 60;
     return veh;
+}
+
+void placeVehicle(Sim& sim, const Vehicle& veh, double yaw, V3 shift) {
+    const double c = std::cos(yaw), s = std::sin(yaw);
+    for (int id : veh.all) {
+        Node& n = sim.nodes[id];
+        for (V3* p : {&n.p, &n.v, &n.vPrev}) *p = V3(c * p->x - s * p->y, s * p->x + c * p->y, p->z);
+        n.p += shift;
+    }
+}
+
+void setSpeed(Sim& sim, Vehicle& veh, double speed, double groundZ) {
+    const V3 f = veh.forward(sim), v = unit(V3(f.x, f.y, 0)) * speed;
+    for (int id : veh.all) sim.nodes[id].v = v;
+    for (Wheel& w : veh.wheels) {
+        const V3 c = (sim.nodes[w.axleIn].p + sim.nodes[w.axleOut].p) * 0.5;
+        const V3 om = cross(V3(0, 0, 1), v) / std::max(0.2, c.z - groundZ);
+        for (int id : w.rotating) sim.nodes[id].v = v + cross(om, sim.nodes[id].p - c);
+    }
+    veh.pt.omegaE = 2 * PI * 900 / 60;
+}
+
+void addVehicleSkin(Sim& sim, const Vehicle& veh, int group) {
+    Skin k = bodySkin(sim, veh.shell);
+    k.group = group;
+    for (int id : veh.engine) k.nodes.push_back(id);
+    for (const Wheel& w : veh.wheels)
+        for (const std::vector<int>* r : {&w.treadIn, &w.treadOut}) k.nodes.insert(k.nodes.end(), r->begin(), r->end());
+    sim.skins.push_back(k);
 }
 
 // ------------------------------------------------------------------ helpers
@@ -480,7 +409,11 @@ void Vehicle::forces(Sim& s) {
     ctl.steer += std::max(-lim, std::min(lim, ds));
     ctl.steer = std::max(-1.0, std::min(1.0, ctl.steer));
     s.inputs[0] = ctl.steer;
-    for (Wheel& w : wheels) w.omega = wheelOmega(s, w);
+    for (Wheel& w : wheels) {
+        w.omega = wheelOmega(s, w);
+        const double vTread = std::fabs(w.omega) * P.tyreRadius;
+        s.dampScale[w.dampGroup] = P.hystereticSpeed > 0 ? 1.0 / std::max(1.0, vTread / P.hystereticSpeed) : 1.0;
+    }
 
     // ------------------------------------------------------------ powertrain
     Powertrain& p = pt;
@@ -521,17 +454,23 @@ void Vehicle::forces(Sim& s) {
     const double rpmGear = R * wW * 60 / (2 * PI);
     if (p.autoShift && ctl.throttle > 0.5 && p.shiftTimer <= 0 && rpmGear > 6400 && p.gear + 1 < (int)P.gears.size()) {
         ++p.gear;
-        p.shiftTimer = 0.25;
+        p.shiftTimer = 0.45;  // s, an ordinary driver with a manual gearbox
         p.locked = false;
     }
 
     // ------------------------------------------------------------ brakes
-    for (const Wheel& w : wheels) {
-        double Tb = ctl.brake * (w.front ? P.brakeTorqueF : P.brakeTorqueR);
+    for (Wheel& w : wheels) {
+        if (P.abs) {
+            const double vCar = norm(s.velocityOfMass(body)), slip = vCar > 2 ? 1 - std::fabs(w.omega) * P.tyreRadius / vCar : 0;
+            w.pressure += (slip > 0.10 ? -25.0 : 6.0) * s.dt;
+            w.pressure = std::max(0.0, std::min(1.0, w.pressure));
+        }
+        double Tb = ctl.brake * w.pressure * (w.front ? P.brakeTorqueF : P.brakeTorqueR);
         if (!w.front) Tb = std::max(Tb, ctl.handbrake * 1500.0);
         if (Tb <= 0) continue;
         double T = -Tb * std::max(-1.0, std::min(1.0, w.omega / 1.0));
         wheelTorque(s, w, T, w.knuckle);
+        s.energy.brakes -= T * w.omega * s.dt;
     }
 
     // ------------------------------------------------------------ aero drag

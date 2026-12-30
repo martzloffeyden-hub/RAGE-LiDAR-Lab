@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-22 — NodeBeam, second body
+
+- Rebuilt the car body: 474 nodes and 2,588 beams with doors, pillars, glass and solid crushed metal. The crush now follows Campbell's law within about 4 % at eight speeds, two of them blind; a pole digs a pocket instead of pushing the front back flat, and the footwell gives way at high speed. [Results](nodebeam/README.md#results)
+- Added car-to-car crashes through closed skins that conserve momentum: head-on, offset, rear-end and side impacts, with rear and side stiffness checked against NHTSA categories.
+- Added anti-roll bars, ABS, sliding friction and speed-independent tyre losses. The yaw response went from 0.42 to 0.18 s and rolling resistance no longer grows with speed.
+- Fixed a tie rod that straightened itself after a crash, and three errors in the energy books. Booked and measured losses now agree within 1.4 % in the 17 crash scenarios. [Checks](nodebeam/GAP_REPORT.md#7-checks-that-tried-to-invalidate-the-results)
+- The viewer now replays both cars of a collision.
+
 ## 2026-12-06 — Missions 16 and 17
 
 - Measured the static surface of GTA V Legacy 1.0.3889.0: both code sections are ciphertext on disk (1 of 90,719 prologues consistent, against 97–99.4 % in five MSVC controls), RTTI is stripped, and the data layer is plaintext. Decided to stop decompiling. [Mission 16](continuation/mission-16/README.md)

@@ -3,6 +3,7 @@
 Usage (from the repository root or from nodebeam/):
     python -B nodebeam/tools/run_all.py [--quick]
 
+Scenarios are independent processes and run in parallel (CPU threads minus two).
 Writes nodebeam/results/: build.log, unit_tests.txt, one CSV/JSON per scenario,
 summary.json, gap.json, gap_table.md, determinism.json, SHA256SUMS.txt and the SVG
 figures under nodebeam/figures/. Needs MinGW-w64 g++ (C++17) and Python 3.10+.
@@ -14,6 +15,7 @@ import os
 import shutil
 import subprocess
 import sys
+from concurrent.futures import ThreadPoolExecutor
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
@@ -28,18 +30,24 @@ STATIC = ['-static'] if os.name == 'nt' else []
 
 SCENARIOS = [
     ('settle', []),
-    ('wall', ['speed=15']), ('wall', ['speed=30']), ('wall', ['speed=50']),
-    ('wall', ['speed=56', 'replay=1']), ('wall', ['speed=64']), ('wall', ['speed=80']),
+    ('wall', ['speed=15']), ('wall', ['speed=22']), ('wall', ['speed=30']), ('wall', ['speed=50']),
+    ('wall', ['speed=56', 'replay=1']), ('wall', ['speed=64']), ('wall', ['speed=72']), ('wall', ['speed=80']),
+    ('wall', ['speed=56', 'rate=4000', 'name=wall_56kmh_4khz']), ('wall', ['speed=56', 'rate=8000', 'name=wall_56kmh_8khz']),
+    ('rearwall', ['speed=30']), ('rearwall', ['speed=40']), ('rearwall', ['speed=50']),
+    ('headon', ['speed=56', 'replay=1']), ('headon', ['speed=56', 'overlap=0.5', 'replay=1']),
+    ('headon', ['speed=50', 'mass2=1500', 'name=headon_50kmh_1500kg']), ('rearend', ['speed=50', 'replay=1']), ('side', ['speed=50', 'replay=1']),
     ('offset', ['speed=56', 'replay=1']), ('pole', ['speed=30', 'replay=1']),
     ('repeat', ['speed=30', 'times=2']),
     ('bounce', []), ('drop', ['height=0.5']),
-    ('accel', []), ('brake', ['speed=100']),
+    ('accel', []), ('brake', ['speed=100']), ('brake', ['speed=100', 'abs=1', 'name=brake_100kmh_abs']),
+    ('coast', ['speed=30']), ('coast', ['speed=60']), ('coast', ['speed=100']),
     ('stepsteer', ['speed=80', 'input=0.06']),
     ('lanechange', ['speed=60']), ('lanechange', ['speed=80', 'replay=1']),
     ('skidpad', ['radius=40']),
     ('baseline', ['speed=40']), ('kerb', ['speed=60', 'height=0.20', 'angle=60']), ('offsetdrive', ['speed=30']),
 ]
-QUICK = {'settle', 'wall', 'bounce', 'brake', 'stepsteer', 'baseline'}
+QUICK = {'settle', 'wall', 'headon', 'bounce', 'brake', 'stepsteer', 'baseline'}
+WORKERS = max(1, (os.cpu_count() or 4) - 2)
 
 
 def portable(text):
@@ -67,11 +75,21 @@ def build():
     if not gxx:
         sys.exit('g++ not found on PATH')
     sh([gxx, '--version'], log)
-    core = os.path.join(SRC, 'nb_core.cpp')
-    a = sh([gxx] + FLAGS + STATIC + ['-o', TEST, core, os.path.join(SRC, 'nb_tests.cpp')], log)
-    b = sh([gxx] + FLAGS + STATIC + ['-o', EXE, core, os.path.join(SRC, 'nb_vehicle.cpp'), os.path.join(SRC, 'nb_main.cpp')], log)
-    if a.returncode or b.returncode:
+    units = ['nb_core', 'nb_body', 'nb_vehicle', 'nb_main', 'nb_tests']
+    obj = {u: os.path.join(BIN, u + '.o') for u in units}
+    # one log per compiler process, joined in a fixed order afterwards
+    with ThreadPoolExecutor(WORKERS) as pool:
+        done = list(pool.map(lambda u: sh([gxx] + FLAGS + ['-c', '-o', obj[u], os.path.join(SRC, u + '.cpp')], log + '.' + u), units))
+    with open(log, 'a', encoding='utf-8') as f:
+        for u in units:
+            f.write(open(log + '.' + u, encoding='utf-8').read())
+            os.remove(log + '.' + u)
+    if any(p.returncode for p in done):
         sys.exit('build failed, see ' + log)
+    a = sh([gxx] + STATIC + ['-o', TEST, obj['nb_core'], obj['nb_tests']], log)
+    b = sh([gxx] + STATIC + ['-o', EXE] + [obj[u] for u in units[:4]], log)
+    if a.returncode or b.returncode:
+        sys.exit('link failed, see ' + log)
     warnings = sum(l.count('warning:') for l in open(log, encoding='utf-8'))
     return warnings
 
@@ -103,12 +121,16 @@ def sha(path):
 def determinism():
     tmp = os.path.join(RES, '_det')
     os.makedirs(tmp, exist_ok=True)
-    digests = []
-    for _ in range(2):
-        run_scenario('wall', ['speed=56', 'name=det'], tmp)
-        digests.append(sha(os.path.join(tmp, 'det.csv')))
-    shutil.rmtree(tmp)
-    return {'scenario': 'wall speed=56', 'csv_sha256': digests, 'identical': digests[0] == digests[1]}
+    runs = [('wall', ['speed=56', 'name=det%d' % i]) for i in range(2)] + [('headon', ['speed=56', 'name=two%d' % i]) for i in range(2)]
+    with ThreadPoolExecutor(4) as pool:
+        list(pool.map(lambda r: run_scenario(r[0], r[1], tmp), runs))
+    d = {n: [sha(os.path.join(tmp, '%s%d.csv' % (n, i))) for i in range(2)] for n in ('det', 'two')}
+    for n in d:
+        for i in range(2):
+            for ext in ('.csv', '.json'):
+                os.remove(os.path.join(tmp, '%s%d%s' % (n, i, ext)))
+    os.rmdir(tmp)
+    return {'wall speed=56': d['det'], 'headon speed=56': d['two'], 'identical': all(v[0] == v[1] for v in d.values())}
 
 
 # ------------------------------------------------------------------ comparison
@@ -139,9 +161,9 @@ def compare(M, captures=None):
         rows.append({'group': group, 'metric': metric, 'model': value, 'reference': ref, 'reference_kind': ref_kind,
                      'verdict': verdict, 'note': note})
 
-    cam = phys['wall_residual_crush_m']
-    fit = {'15', '56', '80'}
-    for s in ['15', '30', '50', '56', '64', '80']:
+    cam = dict(phys['wall_residual_crush_m'], **phys['wall_residual_crush_blind_m'])
+    fit, blind = {'15', '56', '80'}, set(phys['wall_residual_crush_blind_m'])
+    for s in ['15', '22', '30', '50', '56', '64', '72', '80']:
         d = M.get('wall_%skmh' % s)
         if not d:
             continue
@@ -149,7 +171,7 @@ def compare(M, captures=None):
         rel = (c - cam[s]) / cam[s]
         add('crash', 'residual crush, rigid wall %s km/h (m)' % s, round(c, 3), cam[s], 'physical (Campbell law)',
             ('within 25 %' if abs(rel) <= 0.25 else 'outside 25 %') + ' (%+.0f %%)' % (100 * rel),
-            'calibration point' if s in fit else 'hold-out')
+            'calibration point' if s in fit else 'never simulated before the parameters were frozen' if s in blind else 'not fitted, but its earlier error guided the redesign')
     w = M.get('wall_56kmh', {})
     p = phys['wall_56kmh_pulse']
     if w:
@@ -164,6 +186,45 @@ def compare(M, captures=None):
     if w15:
         r = phys['wall_15kmh_restitution']['range']
         add('crash', 'restitution, 15 km/h', round(w15['restitution'], 3), r, 'physical range', band(w15['restitution'], *r))
+    fine = M.get('wall_56kmh_8khz')
+    if w and fine:
+        rel = w['crush_residual_m'] / fine['crush_residual_m'] - 1
+        add('crash', 'time step: residual crush at 2 kHz against 8 kHz (%)', round(100 * rel, 1), 'close to 0', 'numerical check', 'inside' if abs(rel) < 0.05 else 'outside')
+    hard = M.get('wall_80kmh')
+    if w and hard:
+        gap = [100 * d['energy_booking_bias'] for d in (w, hard)]
+        add('crash', 'energy books, 56 / 80 km/h: booked minus measured loss (% of the initial energy)', '%+.1f / %+.1f' % tuple(gap), 'close to 0', 'numerical check',
+            'inside' if max(abs(g) for g in gap) < 2 else 'outside')
+    rises = [100 * d['energy_largest_rise'] for d in M.values() if isinstance(d, dict) and 'energy_largest_rise' in d]
+    if rises:
+        add('crash', 'largest rise of the mechanical energy during a crash, worst of %d (%% of the initial energy)' % len(rises), round(max(rises), 2), 'close to 0', 'numerical check',
+            'inside' if max(rises) < 1 else 'outside')
+    pole = M.get('pole_30kmh')
+    if pole:
+        add('crash', 'pole 25 cm, 30 km/h, deepest crush (m)', round(pole['crush_max_residual_m'], 3), phys['pole_30kmh']['max_crush_m'], 'published regression, +-9 km/h',
+            band(pole['crush_max_residual_m'], *phys['pole_30kmh']['max_crush_m']), 'regression coefficients quoted from memory')
+    for s in ('30', '40', '50'):
+        d = M.get('rearwall_%skmh' % s)
+        if d:
+            ref, c = phys['rear_wall_residual_crush_m'][s], d['crush_rear_residual_m']
+            add('crash', 'residual rear crush, rigid wall %s km/h (m)' % s, round(c, 3), ref, 'physical (CRASH3 rear stiffness)',
+                ('within 25 %' if abs(c / ref - 1) <= 0.25 else 'outside 25 %') + ' (%+.0f %%)' % (100 * (c / ref - 1)), 'rear forces set on 30 and 50 km/h' if s != '40' else 'not fitted')
+    h = M.get('headon_56kmh')
+    if h and w:
+        mean = 0.5 * (h['car1_crush_front_m'] + h['car2_crush_front_m'])
+        add('car to car', 'head-on 56 + 56 km/h, crush of each car (m)', '%.3f / %.3f' % (h['car1_crush_front_m'], h['car2_crush_front_m']), round(cam['56'], 3), 'symmetry: each car as against a wall',
+            '%+.0f %%' % (100 * (mean / cam['56'] - 1)), 'difference between the two identical cars %.1f cm' % (100 * abs(h['car1_crush_front_m'] - h['car2_crush_front_m'])))
+        add('car to car', 'head-on, momentum created by the contact (share)', round(h['momentum_change_share'], 4), 'close to 0', 'conservation law', 'inside' if h['momentum_change_share'] < 0.02 else 'outside', 'tyre forces included')
+    m2 = M.get('headon_50kmh_1500kg')
+    if m2:
+        rm, rv = m2['mass2_kg'] / m2['mass1_kg'], m2['car1_delta_v_kmh'] / m2['car2_delta_v_kmh']
+        add('car to car', 'head-on with a 1500 kg car: delta-v ratio', round(rv, 2), round(rm, 2), 'momentum: inverse mass ratio', '%+.0f %%' % (100 * (rv / rm - 1)))
+    sd = M.get('side_50kmh')
+    if sd:
+        q = phys['side_50kmh']
+        c = 0.5 * (sd['car2_intrusion_left_m'] + sd['struck_mid_door_m'])
+        add('car to car', 'side impact 50 km/h, door and B-pillar crush (m)', round(c, 3), q['struck_side_m'], 'physical (CRASH3 side stiffness)', band(c, *q['struck_side_m']), 'door strength set on this case')
+        add('car to car', 'side impact 50 km/h, front of the striking car (m)', round(sd['car1_crush_front_m'], 3), q['bullet_front_m'], 'physical (equal force)', band(sd['car1_crush_front_m'], *q['bullet_front_m']))
     b = M.get('bounce')
     if b:
         add('suspension', 'heave frequency (Hz)', round(b['heave_frequency_static_hz'], 2), phys['ride']['heave_frequency_hz'], 'physical range',
@@ -181,10 +242,22 @@ def compare(M, captures=None):
     if sk:
         add('driving', 'steer gradient on a 40 m circle (deg/g)', round(sk['understeer_gradient_deg_per_g'], 2), h['understeer_gradient_deg_per_g'],
             'physical range', band(sk['understeer_gradient_deg_per_g'], *h['understeer_gradient_deg_per_g']), 'path-following driver, noisy')
+        g = phys['grip']['max_lateral_g']
+        add('driving', 'highest lateral acceleration, 40 m circle (g)', round(sk['max_lateral_g_on_path'], 2), g, 'usual range', band(sk['max_lateral_g_on_path'], *g))
+    for s in ('30', '60', '100'):
+        d = M.get('coast_%03dkmh' % int(s))
+        if d:
+            r = phys['rolling_resistance_coefficient']['range']
+            add('driving', 'rolling resistance at %s km/h' % s, round(d['rolling_resistance_coefficient'], 4), r, 'physical range', band(d['rolling_resistance_coefficient'], *r))
+    br = M.get('brake_100kmh_abs')
+    if br:
+        g = phys['grip']['abs_mfdd_g']
+        add('driving', 'braking 100-0 with ABS, MFDD (g)', round(br['mfdd_g'], 3), g, 'usual range', band(br['mfdd_g'], *g), 'stops in %.1f m' % br['stopping_distance_m'])
     br = M.get('brake_100kmh')
     if br:
-        add('driving', 'braking 100-0, MFDD (g)', round(br['mfdd_g'], 3), phys['braking_100_0']['mfdd_g'], 'physical range',
-            band(br['mfdd_g'], *phys['braking_100_0']['mfdd_g']), 'wheels locked: %s/%s (front/rear)' % (int(br['front_locked']), int(br['rear_locked'])))
+        g = phys['grip']['locked_mfdd_g']
+        add('driving', 'braking 100-0, wheels locked, MFDD (g)', round(br['mfdd_g'], 3), g, 'physical range',
+            band(br['mfdd_g'], *g), 'wheels locked: %s/%s (front/rear)' % (int(br['front_locked']), int(br['rear_locked'])))
     cov = bng['ibishu_covet_1_5_dxi_m']
     ac = M.get('accel')
     if ac:
@@ -230,7 +303,7 @@ def figures(M):
     os.makedirs(FIG, exist_ok=True)
     phys = json.load(open(os.path.join(ROOT, 'reference', 'physical.json'), encoding='utf-8'))
     cam = phys['wall_residual_crush_m']
-    speeds = [15, 30, 50, 56, 64, 80]
+    speeds = [15, 22, 30, 50, 56, 64, 72, 80]
     model = [(s, M['wall_%dkmh' % s]['crush_residual_m']) for s in speeds if 'wall_%dkmh' % s in M]
     ref = [(int(s), v) for s, v in sorted(cam.items(), key=lambda kv: int(kv[0]))]
     lo = [(x, 0.75 * y) for x, y in ref]
@@ -276,10 +349,10 @@ def main():
     t = sh([TEST])
     open(os.path.join(RES, 'unit_tests.txt'), 'w', encoding='utf-8').write(t.stdout + 'exit %d\n' % t.returncode)
     print(t.stdout.strip().splitlines()[-1], '| build warnings:', warnings)
-    for name, args in SCENARIOS:
-        if a.quick and name not in QUICK:
-            continue
-        print(run_scenario(name, args)[:300], flush=True)
+    todo = [s for s in SCENARIOS if not a.quick or s[0] in QUICK]
+    with ThreadPoolExecutor(WORKERS) as pool:
+        for text in pool.map(lambda s: run_scenario(*s), todo):
+            print(text[:200], flush=True)
     M = load_metrics()
     json.dump(M, open(os.path.join(RES, 'summary.json'), 'w', encoding='utf-8'), indent=1, sort_keys=True)
     det = determinism()

@@ -1,9 +1,14 @@
 {
   "scenario": "accel",
   "args": {},
-  "t_0_60kmh_s": 4.4695,
-  "t_0_100kmh_s": 10.606,
-  "t_quarter_mile_s": 17.5315,
-  "v_max_kmh": 157.487,
-  "t_at_vmax_s": 76.44
+  "t_0_60kmh_s": 4.9465,
+  "t_0_100kmh_s": 11.188,
+  "t_quarter_mile_s": 17.8995,
+  "v_max_kmh": 170.422,
+  "t_at_vmax_s": 44.005,
+  "power_at_wheels_kw": 57.8946,
+  "power_aero_kw": 37.2231,
+  "power_beam_damping_kw": 2.03567,
+  "power_contact_damping_kw": 4.38538,
+  "power_tyre_slip_kw": 2.13658
 }
