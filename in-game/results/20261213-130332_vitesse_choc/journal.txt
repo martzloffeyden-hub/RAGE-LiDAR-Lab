@@ -1,0 +1,13 @@
+13:03:33 scene  ok (0 ticks, 80 ms)
+13:03:34 teleport  ok (47 ticks, 1267 ms)
+13:03:34 scene  ok (0 ticks, 61 ms)
+13:03:34 rays  ok (0 ticks, 149 ms)
+13:03:34 sol mesure z=12.944 (joueur z=14.944, impact=True)
+13:03:37 arriere_300_0_ts1.0_r0 -> {'avance_mediane_libre': None, 'avance_mediane_forcee': None, 'vitesse_fin_kmh': None, 'vitesse_avant_kmh': 295.3, 'retention_t': None, 'retention_1': {1: 0.406, 2: 0.3962, 3: 0.3938, 5: 0.3937, 10: 0.3866, 20: 0.3751}, 'exces_sur_borne_ms': None, 'conservation_qdm': {1: 0.7012, 2: 0.6908, 3: 0.6876, 5: 0.6804, 10: 0.6687, 20: 0.6338}, 'angle_normale_vraie_deg': None}
+13:03:40 decale_500_0_ts1.0_r0 -> {'avance_mediane_libre': None, 'avance_mediane_forcee': None, 'vitesse_fin_kmh': None, 'vitesse_avant_kmh': 488.7, 'retention_t': None, 'retention_1': {1: 0.4195, 2: 0.4189, 3: 0.4178, 5: 0.4169, 10: 0.4114, 20: 0.4056}, 'exces_sur_borne_ms': None, 'conservation_qdm': {1: 0.7076, 2: 0.7058, 3: 0.7014, 5: 0.6986, 10: 0.6902, 20: 0.6794}, 'angle_normale_vraie_deg': None}
+13:03:44 arriere_300_0_ts1.0_r1 -> {'avance_mediane_libre': None, 'avance_mediane_forcee': None, 'vitesse_fin_kmh': None, 'vitesse_avant_kmh': 295.3, 'retention_t': None, 'retention_1': {1: 0.4025, 2: 0.3923, 3: 0.391, 5: 0.3884, 10: 0.3815, 20: 0.3727}, 'exces_sur_borne_ms': None, 'conservation_qdm': {1: 0.7014, 2: 0.6906, 3: 0.6888, 5: 0.6844, 10: 0.6728, 20: 0.6435}, 'angle_normale_vraie_deg': None}
+13:03:47 decale_500_0_ts1.0_r1 -> {'avance_mediane_libre': None, 'avance_mediane_forcee': None, 'vitesse_fin_kmh': None, 'vitesse_avant_kmh': 488.0, 'retention_t': None, 'retention_1': {1: 0.4299, 2: 0.4172, 3: 0.4147, 5: 0.4137, 10: 0.4107, 20: 0.4053}, 'exces_sur_borne_ms': None, 'conservation_qdm': {1: 0.7114, 2: 0.6985, 3: 0.6954, 5: 0.6932, 10: 0.6869, 20: 0.6773}, 'angle_normale_vraie_deg': None}
+13:03:47 [H10.1] Un frolement de mur retire plus de vitesse tangentielle que la borne de Coulomb (mu=1, e=0,6) au-dela d'une certaine vitesse -> NON TRANCHEE
+13:03:47 [H10.4] Choc entre voitures : la quantite de mouvement totale n'est pas conservee (< 80 % trois ticks apres) -> CONFIRMEE
+13:03:47 delete  ok (0 ticks, 64 ms)
+13:03:47 scene  ok (0 ticks, 59 ms)

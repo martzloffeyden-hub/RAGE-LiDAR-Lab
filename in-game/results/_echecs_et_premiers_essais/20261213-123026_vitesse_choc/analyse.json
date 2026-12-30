@@ -1,0 +1,772 @@
+{
+  "experience": "vitesse_choc",
+  "dossier": "<lab>/in-game\\resultats\\20261213-123026_vitesse_choc",
+  "hypotheses": [
+    {
+      "id": "H10.1",
+      "enonce": "Un frolement de mur retire plus de vitesse tangentielle que la borne de Coulomb (mu=1, e=0,6) au-dela d'une certaine vitesse",
+      "verdict": "CONFIRMEE",
+      "preuves": {
+        "essais": {
+          "mur_300_3_ts1.0_r0": {
+            "kmh": 293.3,
+            "ret3": 0.9813,
+            "exces3": -5.29,
+            "dtv": 1.938
+          },
+          "mur_500_3_ts1.0_r0": {
+            "kmh": 485.8,
+            "ret3": 0.3991,
+            "exces3": 69.43,
+            "dtv": 3.649
+          },
+          "mur_500_3_ts0.2_r0": {
+            "kmh": 486.3,
+            "ret3": 0.0,
+            "exces3": 123.07,
+            "dtv": 0.134
+          }
+        },
+        "anormaux": [
+          "mur_500_3_ts0.2_r0",
+          "mur_500_3_ts1.0_r0"
+        ]
+      },
+      "portee": "en jeu"
+    },
+    {
+      "id": "H10.2",
+      "enonce": "La perte anormale depend du deplacement par pas (v x dt), pas de la vitesse : le bras ralenti x0,2 la supprime",
+      "verdict": "NON TRANCHEE",
+      "preuves": {
+        "ralenti": {
+          "mur_500_3_ts0.2_r0": {
+            "kmh": 486.3,
+            "ret3": 0.0,
+            "exces3": 123.07,
+            "dtv": 0.134
+          }
+        },
+        "note": "verdict pose a la lecture, voir analyse"
+      },
+      "portee": "en jeu"
+    }
+  ],
+  "mesures": {
+    "vitesse": {
+      "site": [
+        -1336,
+        -3044,
+        14.944438934326172
+      ],
+      "cap": 100,
+      "releve": 100,
+      "essais": {
+        "sol_100_0_ts1.0_r0": {
+          "vitesse_lacher_kmh": 99.7,
+          "avance_mediane_libre": 0.998,
+          "avance_mediane_forcee": 0.998,
+          "blocages": [],
+          "vitesse_fin_kmh": 80.9,
+          "type": "sol",
+          "kmh": 100,
+          "angle": 0,
+          "time_scale": 1.0,
+          "raw": "20261213T113029Z_61426774_sol_100_0_ts1.0_r0"
+        },
+        "sol_300_0_ts1.0_r0": {
+          "vitesse_lacher_kmh": 299.2,
+          "avance_mediane_libre": 0.998,
+          "avance_mediane_forcee": 0.998,
+          "blocages": [],
+          "vitesse_fin_kmh": 247.6,
+          "type": "sol",
+          "kmh": 300,
+          "angle": 0,
+          "time_scale": 1.0,
+          "raw": "20261213T113034Z_61426777_sol_300_0_ts1.0_r0"
+        },
+        "sol_500_0_ts1.0_r0": {
+          "vitesse_lacher_kmh": 497.6,
+          "avance_mediane_libre": 0.997,
+          "avance_mediane_forcee": 0.998,
+          "blocages": [],
+          "vitesse_fin_kmh": 387.9,
+          "type": "sol",
+          "kmh": 500,
+          "angle": 0,
+          "time_scale": 1.0,
+          "raw": "20261213T113037Z_61426780_sol_500_0_ts1.0_r0"
+        },
+        "sol_500_0_ts0.2_r0": {
+          "vitesse_lacher_kmh": 499.6,
+          "avance_mediane_libre": 1.0,
+          "avance_mediane_forcee": 1.0,
+          "blocages": [],
+          "vitesse_fin_kmh": 479.5,
+          "type": "sol",
+          "kmh": 500,
+          "angle": 0,
+          "time_scale": 0.2,
+          "raw": "20261213T113041Z_61426783_sol_500_0_ts0.2_r0"
+        },
+        "mur_300_3_ts1.0_r0": {
+          "vitesse_lacher_kmh": 299.1,
+          "contact": true,
+          "ticks_libres_avant": 8,
+          "derive_libre_ms_par_tick": 0.231,
+          "image_ms": 23.79,
+          "vitesse_avant_kmh": 293.3,
+          "dt_x_v_m": 1.938,
+          "v_t_avant": 81.37,
+          "v_n_avant": -4.26,
+          "borne_coulomb_dv_t": 6.81,
+          "retention_t": {
+            "1": 0.9972,
+            "2": 0.9878,
+            "3": 0.9813,
+            "5": 0.9708,
+            "10": 0.8202,
+            "20": 0.8038
+          },
+          "perte_t_ms": {
+            "1": 0.23,
+            "2": 1.0,
+            "3": 1.52,
+            "5": 2.38,
+            "10": 14.63,
+            "20": 15.97
+          },
+          "exces_sur_borne_ms": {
+            "1": -6.58,
+            "2": -5.82,
+            "3": -5.29,
+            "5": -4.43,
+            "10": 7.81,
+            "20": 9.15
+          },
+          "v_n_apres": {
+            "1": -4.24,
+            "2": -2.3,
+            "3": -1.35,
+            "5": -0.2,
+            "10": 15.34,
+            "20": 14.8
+          },
+          "normale_moteur": [
+            -0.118,
+            0.719,
+            0.684
+          ],
+          "angle_normale_vraie_deg": 136.8,
+          "normale_contre_marche": 0.009,
+          "trace": [
+            {
+              "t": 32,
+              "ph": "f",
+              "v": 294.9,
+              "c": 0,
+              "n": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "dt": 23.8
+            },
+            {
+              "t": 33,
+              "ph": "f",
+              "v": 294.2,
+              "c": 0,
+              "n": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "dt": 22.4
+            },
+            {
+              "t": 34,
+              "ph": "f",
+              "v": 293.3,
+              "c": 0,
+              "n": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "dt": 23.7
+            },
+            {
+              "t": 35,
+              "ph": "f",
+              "v": 292.5,
+              "c": 1,
+              "n": [
+                -0.12,
+                0.72,
+                0.68
+              ],
+              "dt": 23.8
+            },
+            {
+              "t": 36,
+              "ph": "f",
+              "v": 289.5,
+              "c": 1,
+              "n": [
+                -0.12,
+                0.7,
+                0.7
+              ],
+              "dt": 22.5
+            },
+            {
+              "t": 37,
+              "ph": "f",
+              "v": 287.5,
+              "c": 1,
+              "n": [
+                -0.12,
+                0.7,
+                0.7
+              ],
+              "dt": 23.7
+            },
+            {
+              "t": 38,
+              "ph": "f",
+              "v": 285.0,
+              "c": 1,
+              "n": [
+                -0.13,
+                0.73,
+                0.68
+              ],
+              "dt": 35.1
+            },
+            {
+              "t": 39,
+              "ph": "f",
+              "v": 284.4,
+              "c": 1,
+              "n": [
+                -0.13,
+                0.72,
+                0.68
+              ],
+              "dt": 15.8
+            },
+            {
+              "t": 40,
+              "ph": "f",
+              "v": 283.5,
+              "c": 1,
+              "n": [
+                -0.12,
+                0.7,
+                0.7
+              ],
+              "dt": 22.1
+            },
+            {
+              "t": 41,
+              "ph": "f",
+              "v": 282.1,
+              "c": 1,
+              "n": [
+                -0.12,
+                0.7,
+                0.7
+              ],
+              "dt": 25.1
+            },
+            {
+              "t": 42,
+              "ph": "f",
+              "v": 270.6,
+              "c": 1,
+              "n": [
+                -0.18,
+                0.49,
+                0.85
+              ],
+              "dt": 25.1
+            }
+          ],
+          "type": "mur",
+          "kmh": 300,
+          "angle": 3,
+          "time_scale": 1.0,
+          "raw": "20261213T113046Z_61426786_mur_300_3_ts1.0_r0"
+        },
+        "mur_500_3_ts1.0_r0": {
+          "vitesse_lacher_kmh": 498.3,
+          "contact": true,
+          "ticks_libres_avant": 7,
+          "derive_libre_ms_par_tick": 0.56,
+          "image_ms": 27.05,
+          "vitesse_avant_kmh": 485.8,
+          "dt_x_v_m": 3.649,
+          "v_t_avant": 134.73,
+          "v_n_avant": -7.21,
+          "borne_coulomb_dv_t": 11.53,
+          "retention_t": {
+            "1": 0.8869,
+            "2": 0.4846,
+            "3": 0.3991,
+            "5": 0.3981,
+            "10": 0.395,
+            "20": 0.389
+          },
+          "perte_t_ms": {
+            "1": 15.23,
+            "2": 69.45,
+            "3": 80.96,
+            "5": 81.1,
+            "10": 81.51,
+            "20": 82.33
+          },
+          "exces_sur_borne_ms": {
+            "1": 3.7,
+            "2": 57.91,
+            "3": 69.43,
+            "5": 69.56,
+            "10": 69.98,
+            "20": 70.8
+          },
+          "v_n_apres": {
+            "1": 6.82,
+            "2": 32.49,
+            "3": 34.81,
+            "5": 34.72,
+            "10": 34.45,
+            "20": 33.92
+          },
+          "normale_moteur": [
+            -0.193,
+            0.383,
+            0.903
+          ],
+          "angle_normale_vraie_deg": 114.3,
+          "normale_contre_marche": -0.124,
+          "trace": [
+            {
+              "t": 27,
+              "ph": "f",
+              "v": 490.8,
+              "c": 0,
+              "n": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "dt": 24.6
+            },
+            {
+              "t": 28,
+              "ph": "f",
+              "v": 488.1,
+              "c": 0,
+              "n": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "dt": 25.2
+            },
+            {
+              "t": 29,
+              "ph": "f",
+              "v": 485.7,
+              "c": 0,
+              "n": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "dt": 25.3
+            },
+            {
+              "t": 30,
+              "ph": "f",
+              "v": 430.9,
+              "c": 1,
+              "n": [
+                -0.19,
+                0.38,
+                0.9
+              ],
+              "dt": 27.0
+            },
+            {
+              "t": 31,
+              "ph": "f",
+              "v": 262.5,
+              "c": 1,
+              "n": [
+                -0.19,
+                0.38,
+                0.9
+              ],
+              "dt": 26.2
+            },
+            {
+              "t": 32,
+              "ph": "f",
+              "v": 230.6,
+              "c": 0,
+              "n": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "dt": 45.8
+            },
+            {
+              "t": 33,
+              "ph": "f",
+              "v": 230.3,
+              "c": 0,
+              "n": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "dt": 19.9
+            },
+            {
+              "t": 34,
+              "ph": "f",
+              "v": 230.0,
+              "c": 0,
+              "n": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "dt": 18.6
+            },
+            {
+              "t": 35,
+              "ph": "f",
+              "v": 229.7,
+              "c": 0,
+              "n": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "dt": 24.2
+            },
+            {
+              "t": 36,
+              "ph": "f",
+              "v": 229.3,
+              "c": 0,
+              "n": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "dt": 25.3
+            },
+            {
+              "t": 37,
+              "ph": "f",
+              "v": 228.9,
+              "c": 0,
+              "n": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "dt": 23.4
+            }
+          ],
+          "type": "mur",
+          "kmh": 500,
+          "angle": 3,
+          "time_scale": 1.0,
+          "raw": "20261213T113049Z_61426789_mur_500_3_ts1.0_r0"
+        },
+        "mur_500_3_ts0.2_r0": {
+          "vitesse_lacher_kmh": 499.6,
+          "contact": true,
+          "ticks_libres_avant": 32,
+          "derive_libre_ms_par_tick": 0.107,
+          "image_ms": 4.97,
+          "vitesse_avant_kmh": 486.3,
+          "dt_x_v_m": 0.134,
+          "v_t_avant": 134.87,
+          "v_n_avant": -7.38,
+          "borne_coulomb_dv_t": 11.8,
+          "retention_t": {
+            "1": 0.9807,
+            "2": 0.918,
+            "3": 0.0,
+            "5": -0.0
+          },
+          "perte_t_ms": {
+            "1": 2.6,
+            "2": 11.06,
+            "3": 134.87,
+            "5": 134.88
+          },
+          "exces_sur_borne_ms": {
+            "1": -9.21,
+            "2": -0.74,
+            "3": 123.07,
+            "5": 123.07
+          },
+          "v_n_apres": {
+            "1": 0.85,
+            "2": 12.34,
+            "3": 0.0,
+            "5": -0.03
+          },
+          "normale_moteur": [
+            -0.13,
+            0.737,
+            0.663
+          ],
+          "angle_normale_vraie_deg": 138.5,
+          "normale_contre_marche": -0.0,
+          "trace": [
+            {
+              "t": 132,
+              "ph": "f",
+              "v": 487.2,
+              "c": 0,
+              "n": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "dt": 5.0
+            },
+            {
+              "t": 133,
+              "ph": "f",
+              "v": 486.7,
+              "c": 0,
+              "n": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "dt": 6.0
+            },
+            {
+              "t": 134,
+              "ph": "f",
+              "v": 486.3,
+              "c": 0,
+              "n": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "dt": 4.6
+            },
+            {
+              "t": 135,
+              "ph": "f",
+              "v": 476.2,
+              "c": 1,
+              "n": [
+                -0.13,
+                0.74,
+                0.66
+              ],
+              "dt": 5.0
+            },
+            {
+              "t": 136,
+              "ph": "f",
+              "v": 447.9,
+              "c": 1,
+              "n": [
+                -0.19,
+                0.49,
+                0.85
+              ],
+              "dt": 8.8
+            },
+            {
+              "t": 137,
+              "ph": "f",
+              "v": 0.0,
+              "c": 0,
+              "n": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "dt": 4.1
+            },
+            {
+              "t": 138,
+              "ph": "f",
+              "v": 0.1,
+              "c": 0,
+              "n": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "dt": 3.8
+            },
+            {
+              "t": 139,
+              "ph": "f",
+              "v": 0.1,
+              "c": 0,
+              "n": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "dt": 4.5
+            },
+            {
+              "t": 140,
+              "ph": "f",
+              "v": 0.0,
+              "c": 0,
+              "n": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "dt": 5.5
+            },
+            {
+              "t": 141,
+              "ph": "f",
+              "v": 0.0,
+              "c": 0,
+              "n": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "dt": 4.6
+            },
+            {
+              "t": 142,
+              "ph": "f",
+              "v": 0.0,
+              "c": 0,
+              "n": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "dt": 5.5
+            }
+          ],
+          "type": "mur",
+          "kmh": 500,
+          "angle": 3,
+          "time_scale": 0.2,
+          "raw": "20261213T113052Z_61426792_mur_500_3_ts0.2_r0"
+        }
+      }
+    },
+    "duree_s": 29.61579704284668
+  },
+  "appels": [
+    {
+      "cmd": "scene",
+      "args": {
+        "lock": true,
+        "population_off": true,
+        "wanted_off": true,
+        "invincible": true,
+        "weather": "EXTRASUNNY"
+      },
+      "ticks": 0,
+      "wall_ms": 0.0748,
+      "start_frame": 11021,
+      "end_frame": 11021,
+      "result_keys": [
+        "clock",
+        "lock",
+        "weather"
+      ]
+    },
+    {
+      "cmd": "teleport",
+      "args": {
+        "pos": [
+          -1336.0,
+          -3044.0,
+          13.9
+        ],
+        "heading": 0.0,
+        "timeout_ticks": 1200,
+        "settle_ticks": 30,
+        "snap_ground": true
+      },
+      "ticks": 48,
+      "wall_ms": 991.5627000000001,
+      "start_frame": 11023,
+      "end_frame": 11071,
+      "result_keys": [
+        "collision_tick",
+        "ground_found",
+        "ground_z",
+        "player",
+        "scene_tick"
+      ]
+    },
+    {
+      "cmd": "scene",
+      "args": {
+        "clear_radius": 150.0,
+        "clear_at": [
+          -1336,
+          -3044,
+          14.944438934326172
+        ]
+      },
+      "ticks": 0,
+      "wall_ms": 0.17550000000000002,
+      "start_frame": 11075,
+      "end_frame": 11075,
+      "result_keys": [
+        "clock",
+        "lock",
+        "weather"
+      ]
+    },
+    {
+      "cmd": "delete",
+      "args": {},
+      "ticks": 0,
+      "wall_ms": 0.018500000000000003,
+      "start_frame": 12337,
+      "end_frame": 12337,
+      "result_keys": [
+        "deleted"
+      ]
+    },
+    {
+      "cmd": "scene",
+      "args": {
+        "lock": false
+      },
+      "ticks": 0,
+      "wall_ms": 0.10160000000000001,
+      "start_frame": 12339,
+      "end_frame": 12339,
+      "result_keys": [
+        "clock",
+        "lock",
+        "weather"
+      ]
+    }
+  ],
+  "notes": []
+}

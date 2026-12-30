@@ -1,0 +1,52 @@
+13:06:13 scene  ok (0 ticks, 77 ms)
+13:06:16 teleport  ok (118 ticks, 3277 ms)
+13:06:16 road_node  ok (0 ticks, 131 ms)
+13:06:18 teleport  ok (50 ticks, 1600 ms)
+13:06:18 rays  ok (0 ticks, 153 ms)
+13:06:18 rays  ok (0 ticks, 116 ms)
+13:06:18 releve (2672.8, 4915.6) -> {'heading': 192.875, 'rail': None, 'ground_span': 0.20037460327148438}
+13:06:19 teleport  ok (60 ticks, 1382 ms)
+13:06:19 road_node  ok (0 ticks, 108 ms)
+13:06:21 teleport  ok (38 ticks, 1177 ms)
+13:06:21 rays  ok (0 ticks, 129 ms)
+13:06:21 rays  ok (0 ticks, 56 ms)
+13:06:21 releve (-2470.34, -217.65) -> {'heading': 242.354034, 'rail': None, 'ground_span': 5.635532379150391}
+13:06:24 teleport  ok (102 ticks, 2910 ms)
+13:06:24 road_node  ok (0 ticks, 112 ms)
+13:06:25 teleport  ok (43 ticks, 1241 ms)
+13:06:25 rays  ok (0 ticks, 86 ms)
+13:06:25 rays  ok (0 ticks, 131 ms)
+13:06:25 releve (1584.56, 6410.63) -> {'heading': 67.49017, 'rail': None, 'ground_span': 8.731496810913086}
+13:06:28 teleport  ok (96 ticks, 2685 ms)
+13:06:28 road_node  ok (0 ticks, 86 ms)
+13:06:29 teleport  ok (41 ticks, 1408 ms)
+13:06:30 rays  ok (0 ticks, 128 ms)
+13:06:30 rays  ok (0 ticks, 114 ms)
+13:06:30 releve (-785.07, 5483.9) -> {'heading': 301.373016, 'rail': None, 'ground_span': 3.5898704528808594}
+13:06:33 teleport  ok (100 ticks, 2979 ms)
+13:06:33 road_node  ok (0 ticks, 66 ms)
+13:06:34 teleport  ok (38 ticks, 1061 ms)
+13:06:34 rays  ok (0 ticks, 133 ms)
+13:06:34 rays  ok (0 ticks, 112 ms)
+13:06:34 releve (2115.15, 2671.62) -> {'heading': 309.95755, 'rail': None, 'ground_span': 7.020755767822266}
+13:06:37 teleport  ok (92 ticks, 2761 ms)
+13:06:37 road_node  ok (0 ticks, 111 ms)
+13:06:38 teleport  ok (39 ticks, 1150 ms)
+13:06:38 rays  ok (0 ticks, 109 ms)
+13:06:38 rays  ok (0 ticks, 137 ms)
+13:06:38 releve (1465.37, 779.07) -> {'heading': 145.203964, 'rail': None, 'ground_span': 1.78857421875}
+13:06:41 teleport  ok (82 ticks, 2474 ms)
+13:06:41 road_node  ok (0 ticks, 133 ms)
+13:06:42 teleport  ok (36 ticks, 999 ms)
+13:06:42 rays  ok (0 ticks, 140 ms)
+13:06:42 rays  ok (0 ticks, 113 ms)
+13:06:42 releve (1618.69, -957.07) -> {'heading': 300.827667, 'rail': None, 'ground_span': 9.744251251220703}
+13:06:44 teleport  ok (66 ticks, 1994 ms)
+13:06:44 road_node  ok (0 ticks, 111 ms)
+13:06:45 teleport  ok (41 ticks, 1131 ms)
+13:06:45 rays  ok (0 ticks, 91 ms)
+13:06:46 rays  ok (0 ticks, 118 ms)
+13:06:46 releve (2536.28, 467.63) -> {'heading': 181.1935, 'rail': None, 'ground_span': 3.1114959716796875}
+13:06:46 [H10.9] Une vraie glissiere droite est trouvee automatiquement -> REFUTEE
+13:06:46 delete  ok (0 ticks, 112 ms)
+13:06:46 scene  ok (0 ticks, 85 ms)

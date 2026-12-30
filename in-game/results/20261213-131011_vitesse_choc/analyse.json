@@ -1,0 +1,363 @@
+{
+  "experience": "vitesse_choc",
+  "dossier": "<lab>/in-game\\resultats\\20261213-131011_vitesse_choc",
+  "hypotheses": [
+    {
+      "id": "H10.1",
+      "enonce": "Un frolement de mur retire plus de vitesse tangentielle que la borne de Coulomb (mu=1, e=0,6) au-dela d'une certaine vitesse",
+      "verdict": "NON TRANCHEE",
+      "preuves": {
+        "essais": {},
+        "anormaux": []
+      },
+      "portee": "en jeu"
+    },
+    {
+      "id": "H10.4",
+      "enonce": "Choc entre voitures : la quantite de mouvement totale n'est pas conservee (< 80 % trois ticks apres)",
+      "verdict": "REFUTEE",
+      "preuves": {
+        "essais": {
+          "arriere_300_0_ts1.0_r0": {
+            "kmh": 294.2,
+            "qdm3": 0.8949,
+            "ret3": 0.1831,
+            "ideal": 0.2466,
+            "dummy": 0
+          }
+        },
+        "pertes": []
+      },
+      "portee": "en jeu"
+    }
+  ],
+  "mesures": {
+    "vitesse": {
+      "site": [
+        -1336,
+        -3044,
+        14.944438934326172
+      ],
+      "cap": 100,
+      "releve": 100,
+      "sol_z": 12.94444465637207,
+      "essais": {
+        "arriere_300_0_ts1.0_r0": {
+          "vitesse_lacher_kmh": 298.6,
+          "contact": true,
+          "ticks_libres_avant": 4,
+          "derive_libre_ms_par_tick": 0.404,
+          "image_ms": 26.37,
+          "vitesse_avant_kmh": 294.2,
+          "dt_x_v_m": 2.155,
+          "masses": [
+            1800,
+            5500
+          ],
+          "v1_avant": 81.73,
+          "v2_avant": 0.0,
+          "v_commune_inelastique": 20.15,
+          "autre_dummy": 0,
+          "v1_apres": {
+            "1": 81.3,
+            "2": 22.45,
+            "3": 14.97,
+            "5": 14.92,
+            "10": 14.91,
+            "20": 14.87
+          },
+          "v2_apres": {
+            "1": 0.0,
+            "2": 18.3,
+            "3": 19.04,
+            "5": 18.98,
+            "10": 18.9,
+            "20": 18.54
+          },
+          "conservation_qdm": {
+            "1": 0.9947,
+            "2": 0.9589,
+            "3": 0.8949,
+            "5": 0.8921,
+            "10": 0.889,
+            "20": 0.875
+          },
+          "retention_1": {
+            "1": 0.9947,
+            "2": 0.2747,
+            "3": 0.1831,
+            "5": 0.1826,
+            "10": 0.1825,
+            "20": 0.1819
+          },
+          "retention_1_inelastique_ideale": 0.2466,
+          "normale_moteur": [
+            -0.947,
+            -0.167,
+            0.275
+          ],
+          "trace": [
+            {
+              "t": 24,
+              "ph": "f",
+              "v": 297.1,
+              "c": 0,
+              "n": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "dt": 24.4
+            },
+            {
+              "t": 25,
+              "ph": "f",
+              "v": 295.7,
+              "c": 0,
+              "n": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "dt": 24.4
+            },
+            {
+              "t": 26,
+              "ph": "f",
+              "v": 294.2,
+              "c": 0,
+              "n": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "dt": 24.7
+            },
+            {
+              "t": 27,
+              "ph": "f",
+              "v": 292.7,
+              "c": 1,
+              "n": [
+                -0.95,
+                -0.17,
+                0.27
+              ],
+              "dt": 26.4
+            },
+            {
+              "t": 28,
+              "ph": "f",
+              "v": 80.9,
+              "c": 1,
+              "n": [
+                -0.95,
+                -0.17,
+                0.27
+              ],
+              "dt": 25.3
+            },
+            {
+              "t": 29,
+              "ph": "f",
+              "v": 53.9,
+              "c": 1,
+              "n": [
+                -0.27,
+                -0.05,
+                0.96
+              ],
+              "dt": 41.6
+            },
+            {
+              "t": 30,
+              "ph": "f",
+              "v": 53.7,
+              "c": 0,
+              "n": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "dt": 23.9
+            },
+            {
+              "t": 31,
+              "ph": "f",
+              "v": 53.7,
+              "c": 0,
+              "n": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "dt": 23.4
+            },
+            {
+              "t": 32,
+              "ph": "f",
+              "v": 53.7,
+              "c": 0,
+              "n": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "dt": 27.6
+            },
+            {
+              "t": 33,
+              "ph": "f",
+              "v": 53.7,
+              "c": 0,
+              "n": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "dt": 66.7
+            },
+            {
+              "t": 34,
+              "ph": "f",
+              "v": 53.7,
+              "c": 0,
+              "n": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "dt": 13.9
+            }
+          ],
+          "type": "arriere",
+          "kmh": 300,
+          "angle": 0,
+          "time_scale": 1.0,
+          "raw": "20261213T121014Z_63811223_arriere_300_0_ts1.0_r0"
+        }
+      }
+    },
+    "duree_s": 5.304096937179565
+  },
+  "appels": [
+    {
+      "cmd": "scene",
+      "args": {
+        "lock": true,
+        "population_off": true,
+        "wanted_off": true,
+        "invincible": true,
+        "weather": "EXTRASUNNY"
+      },
+      "ticks": 0,
+      "wall_ms": 0.164,
+      "start_frame": 113634,
+      "end_frame": 113634,
+      "result_keys": [
+        "clock",
+        "lock",
+        "weather"
+      ]
+    },
+    {
+      "cmd": "teleport",
+      "args": {
+        "pos": [
+          -1336.0,
+          -3044.0,
+          13.9
+        ],
+        "heading": 0.0,
+        "timeout_ticks": 1200,
+        "settle_ticks": 30,
+        "snap_ground": true
+      },
+      "ticks": 47,
+      "wall_ms": 1131.632,
+      "start_frame": 113638,
+      "end_frame": 113685,
+      "result_keys": [
+        "collision_tick",
+        "ground_found",
+        "ground_z",
+        "player",
+        "scene_tick"
+      ]
+    },
+    {
+      "cmd": "scene",
+      "args": {
+        "clear_radius": 150.0,
+        "clear_at": [
+          -1336,
+          -3044,
+          14.944438934326172
+        ]
+      },
+      "ticks": 0,
+      "wall_ms": 0.3205,
+      "start_frame": 113687,
+      "end_frame": 113687,
+      "result_keys": [
+        "clock",
+        "lock",
+        "weather"
+      ]
+    },
+    {
+      "cmd": "rays",
+      "args": {
+        "rays": [
+          {
+            "from": [
+              -1336,
+              -3044,
+              19.944438934326172
+            ],
+            "to": [
+              -1336,
+              -3044,
+              4.944438934326172
+            ]
+          }
+        ],
+        "mode": "sync"
+      },
+      "ticks": 0,
+      "wall_ms": 0.8004,
+      "start_frame": 113689,
+      "end_frame": 113689,
+      "result_keys": [
+        "results"
+      ]
+    },
+    {
+      "cmd": "delete",
+      "args": {},
+      "ticks": 0,
+      "wall_ms": 0.034,
+      "start_frame": 113837,
+      "end_frame": 113837,
+      "result_keys": [
+        "deleted"
+      ]
+    },
+    {
+      "cmd": "scene",
+      "args": {
+        "lock": false
+      },
+      "ticks": 0,
+      "wall_ms": 0.0723,
+      "start_frame": 113841,
+      "end_frame": 113841,
+      "result_keys": [
+        "clock",
+        "lock",
+        "weather"
+      ]
+    }
+  ],
+  "notes": []
+}

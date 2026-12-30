@@ -1,0 +1,14 @@
+12:30:27 scene  ok (0 ticks, 80 ms)
+12:30:28 teleport  ok (48 ticks, 1051 ms)
+12:30:28 scene  ok (0 ticks, 105 ms)
+12:30:32 sol_100_0_ts1.0_r0 -> {'avance_mediane_libre': 0.998, 'avance_mediane_forcee': 0.998, 'vitesse_fin_kmh': 80.9, 'vitesse_avant_kmh': None, 'retention_t': None, 'retention_1': None, 'exces_sur_borne_ms': None, 'conservation_qdm': None, 'angle_normale_vraie_deg': None}
+12:30:36 sol_300_0_ts1.0_r0 -> {'avance_mediane_libre': 0.998, 'avance_mediane_forcee': 0.998, 'vitesse_fin_kmh': 247.6, 'vitesse_avant_kmh': None, 'retention_t': None, 'retention_1': None, 'exces_sur_borne_ms': None, 'conservation_qdm': None, 'angle_normale_vraie_deg': None}
+12:30:39 sol_500_0_ts1.0_r0 -> {'avance_mediane_libre': 0.997, 'avance_mediane_forcee': 0.998, 'vitesse_fin_kmh': 387.9, 'vitesse_avant_kmh': None, 'retention_t': None, 'retention_1': None, 'exces_sur_borne_ms': None, 'conservation_qdm': None, 'angle_normale_vraie_deg': None}
+12:30:45 sol_500_0_ts0.2_r0 -> {'avance_mediane_libre': 1.0, 'avance_mediane_forcee': 1.0, 'vitesse_fin_kmh': 479.5, 'vitesse_avant_kmh': None, 'retention_t': None, 'retention_1': None, 'exces_sur_borne_ms': None, 'conservation_qdm': None, 'angle_normale_vraie_deg': None}
+12:30:48 mur_300_3_ts1.0_r0 -> {'avance_mediane_libre': None, 'avance_mediane_forcee': None, 'vitesse_fin_kmh': None, 'vitesse_avant_kmh': 293.3, 'retention_t': {1: 0.9972, 2: 0.9878, 3: 0.9813, 5: 0.9708, 10: 0.8202, 20: 0.8038}, 'retention_1': None, 'exces_sur_borne_ms': {1: -6.58, 2: -5.82, 3: -5.29, 5: -4.43, 10: 7.81, 20: 9.15}, 'conservation_qdm': None, 'angle_normale_vraie_deg': 136.8}
+12:30:51 mur_500_3_ts1.0_r0 -> {'avance_mediane_libre': None, 'avance_mediane_forcee': None, 'vitesse_fin_kmh': None, 'vitesse_avant_kmh': 485.8, 'retention_t': {1: 0.8869, 2: 0.4846, 3: 0.3991, 5: 0.3981, 10: 0.395, 20: 0.389}, 'retention_1': None, 'exces_sur_borne_ms': {1: 3.7, 2: 57.91, 3: 69.43, 5: 69.56, 10: 69.98, 20: 70.8}, 'conservation_qdm': None, 'angle_normale_vraie_deg': 114.3}
+12:30:56 mur_500_3_ts0.2_r0 -> {'avance_mediane_libre': None, 'avance_mediane_forcee': None, 'vitesse_fin_kmh': None, 'vitesse_avant_kmh': 486.3, 'retention_t': {1: 0.9807, 2: 0.918, 3: 0.0, 5: -0.0}, 'retention_1': None, 'exces_sur_borne_ms': {1: -9.21, 2: -0.74, 3: 123.07, 5: 123.07}, 'conservation_qdm': None, 'angle_normale_vraie_deg': 138.5}
+12:30:56 [H10.1] Un frolement de mur retire plus de vitesse tangentielle que la borne de Coulomb (mu=1, e=0,6) au-dela d'une certaine vitesse -> CONFIRMEE
+12:30:56 [H10.2] La perte anormale depend du deplacement par pas (v x dt), pas de la vitesse : le bras ralenti x0,2 la supprime -> NON TRANCHEE
+12:30:57 delete  ok (0 ticks, 106 ms)
+12:30:57 scene  ok (0 ticks, 61 ms)

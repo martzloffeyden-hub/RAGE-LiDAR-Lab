@@ -1,0 +1,1 @@
+NOTE: essais mur INVALIDES (conteneurs poses a z joueur-1 = 13.94, sol mesure ~12.94 : mur flottant 1 m, la voiture passe dessous). Essais sol et voiture-voiture valides.

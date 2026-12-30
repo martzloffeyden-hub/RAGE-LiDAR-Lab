@@ -1,0 +1,11 @@
+12:27:55 scene  ok (0 ticks, 76 ms)
+12:27:57 teleport  ok (89 ticks, 2158 ms)
+12:27:57 scene  ok (0 ticks, 101 ms)
+12:27:57 rays  ok (0 ticks, 136 ms)
+12:27:57 releve du site : {'cap': 100, 'libre_m': 0, 'ecart_sol_m': 1.0}
+12:28:01 mur_300_3_ts1.0_r0 -> {'vitesse_avant_kmh': 298.7, 'retention_t': {1: 0.6348, 2: 0.2936, 3: 0.1067, 5: 0.1013, 10: 0.0851, 20: 0.0134}, 'retention_1': None, 'exces_sur_borne_ms': {1: 22.12, 2: 50.38, 3: 65.86, 5: 66.31, 10: 67.65, 20: 73.59}, 'conservation_qdm': None, 'angle_normale_vraie_deg': 90.0}
+12:28:04 arriere_300_0_ts1.0_r0 -> {'vitesse_avant_kmh': 296.1, 'retention_t': None, 'retention_1': {1: 0.9974, 2: 0.3946, 3: 0.3952, 5: 0.3893, 10: 0.3845, 20: 0.3782}, 'exces_sur_borne_ms': None, 'conservation_qdm': {1: 0.9974, 2: 0.6938, 3: 0.6936, 5: 0.6829, 10: 0.6746, 20: 0.6553}, 'angle_normale_vraie_deg': None}
+12:28:05 [H10.1] Un frolement de mur retire plus de vitesse tangentielle que la borne de Coulomb (mu=1, e=0,6) au-dela d'une certaine vitesse -> CONFIRMEE
+12:28:05 [H10.4] Choc entre voitures : la quantite de mouvement totale n'est pas conservee (< 80 % trois ticks apres) -> CONFIRMEE
+12:28:05 delete  ok (0 ticks, 102 ms)
+12:28:05 scene  ok (0 ticks, 59 ms)

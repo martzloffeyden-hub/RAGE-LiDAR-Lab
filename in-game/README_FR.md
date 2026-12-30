@@ -107,6 +107,15 @@ Noyau optique certifié (108 392 cas à deux interfaces), coût apparié +2,80 m
 | La collision suit-elle la pose d'os ? | Non tranché : les rayons verticaux touchent toujours z = 13,919 m, apparemment le bas de caisse. Refaire avec des rayons visant le dessus du capot |
 | LOD et streaming des fixtures GEN8 originales | Non exécuté : il faut enregistrer les YFT/YTYP comme add-on |
 
+## Résultats du 13 décembre 2026 : chocs à très haute vitesse
+
+Pourquoi un simple frôlement arrête-t-il net la voiture au-delà de 300 km/h ? Tableau complet et preuves : [README anglais](README.md#high-speed-contacts-december-13-2026).
+
+- **Le moteur seul reste physique** : sans joueur au volant, de 292 à 519 km/h, la voiture garde 86 à 91 % de sa vitesse le long du mur après 20 ticks (5 essais sur 5).
+- **L'arrêt vient de la réparation automatique de Menyoo** : la native `SET_VEHICLE_FIXED` met la vitesse à exactement zéro (9 essais sur 9).
+- **Joueur au volant, la voiture heurtée compte double** dans les chocs arrière. Sans joueur, la quantité de mouvement est conservée à 1 à 3 % près vers 295 km/h. L'origine de cet écart reste ouverte : il faut rejouer les essais sans Menyoo ni GameplayFixesV.
+- Les essais ratés sont publiés avec leur note d'invalidité dans `results/_echecs_et_premiers_essais/`.
+
 ## Conséquences pour LiDAR V et le couplage hybride
 
 1. **La voie asynchrone est inutilisable pour un LiDAR** : 10 rayons par image au plus (parfois 9), soit environ 260 à 600 rayons/s, avec obligation de lire à l'image suivante. La voie synchrone est la seule viable. Le benchmark historique, qui comptait le statut 0 comme « prêt », mêlait des requêtes détruites aux résultats, ce qui confirme le soupçon hors jeu.

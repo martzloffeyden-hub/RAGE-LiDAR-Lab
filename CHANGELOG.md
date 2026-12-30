@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-30 — High-speed contacts measured in game
+
+- Published the December 13 runs: 32 folders with reports, analyses and journals, including the failed first attempts and their notes. [Results](in-game/README.md#high-speed-contacts-december-13-2026)
+- Added the `vitesse_choc` and `glissiere` protocols and their in-game agent code to the bench.
+
 ## 2026-12-22 — NodeBeam, second body
 
 - Rebuilt the car body: 474 nodes and 2,588 beams with doors, pillars, glass and solid crushed metal. The crush now follows Campbell's law within about 4 % at eight speeds, two of them blind; a pole digs a pocket instead of pushing the front back flat, and the footwell gives way at high speed. [Results](nodebeam/README.md#results)

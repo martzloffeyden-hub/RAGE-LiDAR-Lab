@@ -57,6 +57,7 @@ The staged pilot ran in GTA V Legacy 1.0.3889.0 (story mode, offline, ScriptHook
 | Native impulse gives **Δv = J/m** with handling mass, but **gain 0.5 when the frame lasts ≤ 1/60 s**. Doubling J fixes it (80/80). | [E3, E3b](in-game/README.md#measured-in-game) |
 | Static collision is streamed only within **400–700 m**. | [E4](in-game/README.md#measured-in-game) |
 | A bone pose moves one vehicle instance's rendering and persists. `SET_VEHICLE_DAMAGE` depth depends only on **damage × radius** (cap 27.3 cm). | [E5, E8](in-game/README.md#measured-in-game) |
+| `SET_VEHICLE_FIXED` zeroes a moving car's velocity (9/9): that, not the engine, is what stops a car grazing a wall at 300–500 km/h when a menu repairs it automatically. | [E10](in-game/README.md#high-speed-contacts-december-13-2026) |
 | The revised LiDAR V passes its 18-step in-game autotest. SoftBody V 1 and 2 are verified on controlled crashes. | [E6, E7, E9](in-game/README.md#measured-in-game) |
 
 [All in-game findings, open questions and consequences](in-game/README.md)

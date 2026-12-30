@@ -1,0 +1,12 @@
+12:46:18 scene  ok (0 ticks, 97 ms)
+12:46:19 teleport  ok (48 ticks, 1109 ms)
+12:46:19 scene  ok (0 ticks, 58 ms)
+12:46:19 rays  ok (0 ticks, 55 ms)
+12:46:19 sol mesure z=12.944 (joueur z=14.944, impact=True)
+12:46:21 mur_500_3_ts1.0_r0 -> {'avance_mediane_libre': None, 'avance_mediane_forcee': None, 'vitesse_fin_kmh': None, 'vitesse_avant_kmh': 487.5, 'retention_t': {1: 0.9874, 2: 0.9776, 3: 0.9651, 5: 0.9457, 10: 0.9252, 20: 0.9046}, 'retention_1': None, 'exces_sur_borne_ms': {1: -9.65, 2: -8.34, 3: -6.64, 5: -4.02, 10: -1.24, 20: 1.54}, 'conservation_qdm': None, 'angle_normale_vraie_deg': 180.0}
+12:46:25 mur_300_3_ts1.0_r0 -> {'avance_mediane_libre': None, 'avance_mediane_forcee': None, 'vitesse_fin_kmh': None, 'vitesse_avant_kmh': 293.8, 'retention_t': {1: 0.9866, 2: 0.9819, 3: 0.9695, 5: 0.9189, 10: 0.8862, 20: 0.8505}, 'retention_1': None, 'exces_sur_borne_ms': {1: -7.08, 2: -6.7, 3: -5.69, 5: -1.57, 10: 1.1, 20: 4.01}, 'conservation_qdm': None, 'angle_normale_vraie_deg': 180.0}
+12:46:28 arriere_300_0_ts1.0_r0 -> {'avance_mediane_libre': None, 'avance_mediane_forcee': None, 'vitesse_fin_kmh': None, 'vitesse_avant_kmh': 291.5, 'retention_t': None, 'retention_1': {1: 0.9954, 2: 0.5372, 3: 0.536, 5: 0.5372, 10: 0.5324, 20: 0.5258}, 'exces_sur_borne_ms': None, 'conservation_qdm': {1: 0.9954, 2: 0.9713, 3: 0.9694, 5: 0.9593, 10: 0.9488, 20: 0.9232}, 'angle_normale_vraie_deg': None}
+12:46:28 [H10.1] Un frolement de mur retire plus de vitesse tangentielle que la borne de Coulomb (mu=1, e=0,6) au-dela d'une certaine vitesse -> REFUTEE
+12:46:28 [H10.4] Choc entre voitures : la quantite de mouvement totale n'est pas conservee (< 80 % trois ticks apres) -> REFUTEE
+12:46:29 delete  ok (0 ticks, 112 ms)
+12:46:29 scene  ok (0 ticks, 130 ms)

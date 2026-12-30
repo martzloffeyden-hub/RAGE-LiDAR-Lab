@@ -1,0 +1,179 @@
+{
+  "experience": "vitesse_choc",
+  "dossier": "<lab>/in-game\\resultats\\20261213-124946_vitesse_choc",
+  "hypotheses": [
+    {
+      "id": "H10.1",
+      "enonce": "Un frolement de mur retire plus de vitesse tangentielle que la borne de Coulomb (mu=1, e=0,6) au-dela d'une certaine vitesse",
+      "verdict": "NON TRANCHEE",
+      "preuves": {
+        "essais": {},
+        "anormaux": []
+      },
+      "portee": "en jeu"
+    }
+  ],
+  "mesures": {
+    "vitesse": {
+      "site": [
+        -1336,
+        -3044,
+        14.944438934326172
+      ],
+      "cap": 100,
+      "releve": 100,
+      "sol_z": 12.94444465637207,
+      "essais": {
+        "sol_300_0_ts1.0_r0": {
+          "vitesse_lacher_kmh": 298.5,
+          "avance_mediane_libre": 0.996,
+          "avance_mediane_forcee": 0.997,
+          "blocages": [
+            {
+              "t": 30,
+              "ph": "f",
+              "avance_sur_attendu": 0.994,
+              "dv": -80.88,
+              "v_kmh": 291.2,
+              "n": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "z": 13.49,
+              "hag": 0.54,
+              "roues": 1
+            }
+          ],
+          "vitesse_fin_kmh": 0.0,
+          "type": "sol",
+          "kmh": 300,
+          "angle": 0,
+          "time_scale": 1.0,
+          "raw": "20261213T114948Z_62586468_sol_300_0_ts1.0_r0"
+        }
+      }
+    },
+    "duree_s": 4.9675209522247314
+  },
+  "appels": [
+    {
+      "cmd": "scene",
+      "args": {
+        "lock": true,
+        "population_off": true,
+        "wanted_off": true,
+        "invincible": true,
+        "weather": "EXTRASUNNY"
+      },
+      "ticks": 0,
+      "wall_ms": 0.0572,
+      "start_frame": 61928,
+      "end_frame": 61928,
+      "result_keys": [
+        "clock",
+        "lock",
+        "weather"
+      ]
+    },
+    {
+      "cmd": "teleport",
+      "args": {
+        "pos": [
+          -1336.0,
+          -3044.0,
+          13.9
+        ],
+        "heading": 0.0,
+        "timeout_ticks": 1200,
+        "settle_ticks": 30,
+        "snap_ground": true
+      },
+      "ticks": 47,
+      "wall_ms": 962.1419000000001,
+      "start_frame": 61930,
+      "end_frame": 61977,
+      "result_keys": [
+        "collision_tick",
+        "ground_found",
+        "ground_z",
+        "player",
+        "scene_tick"
+      ]
+    },
+    {
+      "cmd": "scene",
+      "args": {
+        "clear_radius": 150.0,
+        "clear_at": [
+          -1336,
+          -3044,
+          14.944438934326172
+        ]
+      },
+      "ticks": 0,
+      "wall_ms": 0.1279,
+      "start_frame": 61982,
+      "end_frame": 61982,
+      "result_keys": [
+        "clock",
+        "lock",
+        "weather"
+      ]
+    },
+    {
+      "cmd": "rays",
+      "args": {
+        "rays": [
+          {
+            "from": [
+              -1336,
+              -3044,
+              19.944438934326172
+            ],
+            "to": [
+              -1336,
+              -3044,
+              4.944438934326172
+            ]
+          }
+        ],
+        "mode": "sync"
+      },
+      "ticks": 0,
+      "wall_ms": 0.23520000000000002,
+      "start_frame": 61984,
+      "end_frame": 61984,
+      "result_keys": [
+        "results"
+      ]
+    },
+    {
+      "cmd": "delete",
+      "args": {},
+      "ticks": 0,
+      "wall_ms": 0.016300000000000002,
+      "start_frame": 62146,
+      "end_frame": 62146,
+      "result_keys": [
+        "deleted"
+      ]
+    },
+    {
+      "cmd": "scene",
+      "args": {
+        "lock": false
+      },
+      "ticks": 0,
+      "wall_ms": 0.0594,
+      "start_frame": 62148,
+      "end_frame": 62148,
+      "result_keys": [
+        "clock",
+        "lock",
+        "weather"
+      ]
+    }
+  ],
+  "notes": []
+}

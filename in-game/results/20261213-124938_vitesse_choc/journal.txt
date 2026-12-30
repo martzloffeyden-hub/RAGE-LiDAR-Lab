@@ -1,0 +1,9 @@
+12:49:39 scene  ok (0 ticks, 53 ms)
+12:49:40 teleport  ok (48 ticks, 1150 ms)
+12:49:40 scene  ok (0 ticks, 57 ms)
+12:49:40 rays  ok (0 ticks, 57 ms)
+12:49:40 sol mesure z=12.944 (joueur z=14.944, impact=True)
+12:49:43 sol_300_0_ts1.0_r0 -> {'avance_mediane_libre': 0.998, 'avance_mediane_forcee': 0.998, 'vitesse_fin_kmh': 0.0, 'vitesse_avant_kmh': None, 'retention_t': None, 'retention_1': None, 'exces_sur_borne_ms': None, 'conservation_qdm': None, 'angle_normale_vraie_deg': None}
+12:49:44 [H10.1] Un frolement de mur retire plus de vitesse tangentielle que la borne de Coulomb (mu=1, e=0,6) au-dela d'une certaine vitesse -> NON TRANCHEE
+12:49:44 delete  ok (0 ticks, 109 ms)
+12:49:44 scene  ok (0 ticks, 108 ms)

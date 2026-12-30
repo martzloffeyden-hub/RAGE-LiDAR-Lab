@@ -1,0 +1,13 @@
+13:03:15 scene  ok (0 ticks, 83 ms)
+13:03:17 teleport  ok (47 ticks, 1263 ms)
+13:03:17 scene  ok (0 ticks, 57 ms)
+13:03:17 rays  ok (0 ticks, 110 ms)
+13:03:17 sol mesure z=12.944 (joueur z=14.944, impact=True)
+13:03:20 arriere_300_0_ts1.0_r0 -> {'avance_mediane_libre': None, 'avance_mediane_forcee': None, 'vitesse_fin_kmh': None, 'vitesse_avant_kmh': 294.6, 'retention_t': None, 'retention_1': {1: 0.6948, 2: 0.6933, 3: 0.6853, 5: 0.684, 10: 0.6766, 20: 0.6588}, 'exces_sur_borne_ms': None, 'conservation_qdm': {1: 0.9974, 2: 0.9946, 3: 0.9848, 5: 0.9812, 10: 0.9694, 20: 0.9476}, 'angle_normale_vraie_deg': None}
+13:03:23 decale_500_0_ts1.0_r0 -> {'avance_mediane_libre': None, 'avance_mediane_forcee': None, 'vitesse_fin_kmh': None, 'vitesse_avant_kmh': 487.8, 'retention_t': None, 'retention_1': {1: 0.9955, 2: 0.7069, 3: 0.7023, 5: 0.7023, 10: 0.6955, 20: 0.6807}, 'exces_sur_borne_ms': None, 'conservation_qdm': {1: 0.9955, 2: 0.9911, 3: 0.9859, 5: 0.9821, 10: 0.9691, 20: 0.9476}, 'angle_normale_vraie_deg': None}
+13:03:26 arriere_300_0_ts1.0_r1 -> {'avance_mediane_libre': None, 'avance_mediane_forcee': None, 'vitesse_fin_kmh': None, 'vitesse_avant_kmh': 295.2, 'retention_t': None, 'retention_1': {1: 0.6948, 2: 0.6926, 3: 0.686, 5: 0.6846, 10: 0.679, 20: 0.6596}, 'exces_sur_borne_ms': None, 'conservation_qdm': {1: 0.9975, 2: 0.9938, 3: 0.9854, 5: 0.9818, 10: 0.9698, 20: 0.9482}, 'angle_normale_vraie_deg': None}
+13:03:29 decale_500_0_ts1.0_r1 -> {'avance_mediane_libre': None, 'avance_mediane_forcee': None, 'vitesse_fin_kmh': None, 'vitesse_avant_kmh': 488.0, 'retention_t': None, 'retention_1': {1: 0.9965, 2: 0.7034, 3: 0.698, 5: 0.698, 10: 0.6926, 20: 0.6782}, 'exces_sur_borne_ms': None, 'conservation_qdm': {1: 0.9965, 2: 0.9931, 3: 0.9866, 5: 0.9808, 10: 0.9657, 20: 0.9396}, 'angle_normale_vraie_deg': None}
+13:03:30 [H10.1] Un frolement de mur retire plus de vitesse tangentielle que la borne de Coulomb (mu=1, e=0,6) au-dela d'une certaine vitesse -> NON TRANCHEE
+13:03:30 [H10.4] Choc entre voitures : la quantite de mouvement totale n'est pas conservee (< 80 % trois ticks apres) -> REFUTEE
+13:03:30 delete  ok (0 ticks, 110 ms)
+13:03:30 scene  ok (0 ticks, 109 ms)

@@ -60,6 +60,7 @@ Codex and Claude contributed to the implementation and verification recorded bel
 | Work | Evidence and deliverables | Credit |
 | --- | --- | --- |
 | Decompilation decision | Independent entropy, unwind-consistency and RTTI census of the executable against five MSVC controls, plus a plaintext data-layer probe. The decision is documented and reproducible. | Claude |
+| High-speed contacts | In-game protocols, runs and analysis of wall, guardrail and car-to-car contacts from 300 to 525 km/h, with the invalid first attempts kept and labelled. | Claude |
 | NodeBeam | A soft-body car written from BeamNG's public documentation: core, body shell, vehicle, 37 scenarios, 44 checks, car-to-car crashes, crash calibration with blind speeds, viewer, gap report and an untested BeamNG capture kit. | Claude |
 
 The reports describe the inputs and checks that support each result. Runtime tests remain in the [deferred validation plan](GTA_VALIDATION.md).

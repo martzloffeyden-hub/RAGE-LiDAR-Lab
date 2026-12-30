@@ -1,0 +1,12 @@
+12:51:18 scene  ok (0 ticks, 104 ms)
+12:51:19 teleport  ok (47 ticks, 1194 ms)
+12:51:19 scene  ok (0 ticks, 82 ms)
+12:51:19 rays  ok (0 ticks, 126 ms)
+12:51:19 sol mesure z=12.944 (joueur z=14.944, impact=True)
+12:51:22 mur_300_3_ts1.0_r0 -> {'avance_mediane_libre': None, 'avance_mediane_forcee': None, 'vitesse_fin_kmh': None, 'vitesse_avant_kmh': 293.4, 'retention_t': {1: 0.0, 2: 0.0001, 3: -0.0003, 5: -0.0007, 10: -0.0003, 20: 0.0002}, 'retention_1': None, 'exces_sur_borne_ms': {1: 74.57, 2: 74.57, 3: 74.59, 5: 74.63, 10: 74.6, 20: 74.56}, 'conservation_qdm': None, 'angle_normale_vraie_deg': None}
+12:51:25 mur_500_3_ts1.0_r0 -> {'avance_mediane_libre': None, 'avance_mediane_forcee': None, 'vitesse_fin_kmh': None, 'vitesse_avant_kmh': 487.8, 'retention_t': {1: 0.0, 2: -0.0027, 3: -0.0034, 5: -0.0016, 10: -0.0002, 20: -0.0009}, 'retention_1': None, 'exces_sur_borne_ms': {1: 123.99, 2: 124.35, 3: 124.44, 5: 124.21, 10: 124.02, 20: 124.1}, 'conservation_qdm': None, 'angle_normale_vraie_deg': None}
+12:51:28 mur_300_3_ts1.0_r1 -> {'avance_mediane_libre': None, 'avance_mediane_forcee': None, 'vitesse_fin_kmh': None, 'vitesse_avant_kmh': 292.3, 'retention_t': {1: 0.0, 2: -0.0038, 3: -0.0025, 5: -0.001, 10: 0.0001, 20: 0.0}, 'retention_1': None, 'exces_sur_borne_ms': {1: 74.28, 2: 74.58, 3: 74.48, 5: 74.35, 10: 74.27, 20: 74.27}, 'conservation_qdm': None, 'angle_normale_vraie_deg': None}
+12:51:30 mur_500_3_ts1.0_r1 -> {'avance_mediane_libre': None, 'avance_mediane_forcee': None, 'vitesse_fin_kmh': None, 'vitesse_avant_kmh': 486.4, 'retention_t': {1: 0.0, 2: -0.0021, 3: -0.0017, 5: -0.0009, 10: -0.0003, 20: 0.0003}, 'retention_1': None, 'exces_sur_borne_ms': {1: 123.59, 2: 123.87, 3: 123.82, 5: 123.71, 10: 123.63, 20: 123.55}, 'conservation_qdm': None, 'angle_normale_vraie_deg': None}
+12:51:31 [H10.1] Un frolement de mur retire plus de vitesse tangentielle que la borne de Coulomb (mu=1, e=0,6) au-dela d'une certaine vitesse -> CONFIRMEE
+12:51:31 delete  ok (0 ticks, 62 ms)
+12:51:31 scene  ok (0 ticks, 57 ms)

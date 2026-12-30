@@ -26,6 +26,7 @@ python ragelab.py install                  # build and deploy the agent (game cl
 python ragelab.py launch                   # start GTA V through Steam, then click Story Mode
 python ragelab.py run --list               # available protocols
 python ragelab.py run softbody_choc --param grille=true
+python ragelab.py run vitesse_choc         # high-speed contacts (E10)
 python ragelab.py rollback --all           # remove everything the bench installed (game closed)
 ```
 
@@ -49,6 +50,25 @@ Profile "almost vanilla" GTA V on an Intel Iris Xe laptop, about 29 frames per s
 | E7 | **SoftBody V 1**: every controlled crash detected (GTA spreads a crash over 4–5 frames, so Δv is accumulated per event); bumper pushed in 3.0 cm at 30 km/h, 5.8 cm at 50 km/h; damped vibration; mod cost p95 ≤ 0.41 ms | 9/10 hypotheses, 2 final campaigns | `192955`, `193142_softbody_choc` |
 | E8 | **`SET_VEHICLE_DAMAGE` depth depends only on P = damage × radius**: nothing below P ≈ 600, 2.75 cm at 2,500, 13 cm at 10,000, 22 cm at 20,000, cap 27.3 cm. Repeated calls add up. The response is ~3× weaker on the side and ~15× on the roof. `DeformationDamageMultiplier = 0` disables it. A radius of 0.6 deforms nothing up to damage 1,600. A real 50 km/h crash leaves 7–11 cm | 29 operations + 6 variants | `194028`, `194335_degats_natifs`, `194123_softbody_choc` |
 | E9 | **SoftBody V 2 (BeamNG-style node-beam cage)**: a virtual crash per impact; front crush 1.8 / 21 / 41 cm at 15 / 30 / 50 km/h; bumper back 31 cm and sheet metal 45 cm deep at 50 km/h (GTA alone: 8–11 cm); windscreen and bonnet latch at 50 km/h, nothing at 15 km/h; stable deformation | 6/7; cost p95 0.66–0.91 ms during the dent phase misses its 0.6 ms target | `201549_softbody_choc` |
+
+## High-speed contacts (December 13, 2026)
+
+Question: above 300 km/h, why does a light graze against a wall or a guardrail stop the car dead? The `vitesse_choc` and `glissiere` protocols launch an 1,800 kg car, release it just before contact and record every tick. Setup: GTA V Legacy 1.0.3889.0 with Menyoo and GameplayFixesV installed.
+
+| # | Finding | Count | Evidence |
+|---|---|---|---|
+| E10.2 | **The engine alone keeps a wall graze physical.** Nobody at the wheel, 292 to 519 km/h, 3° and 10°: 92–99% of the tangential speed is left after 5 ticks, 86–91% after 20 ticks at normal time scale | 5/5 runs | `124228` |
+| E10.3 | **With the player driving, every graze is a dead stop** within 5 ticks, slow motion included. Speed reaches zero in the tick where vehicle health jumps to 2000, the signature of Menyoo's automatic repair | 5/5 | `124249` |
+| E10.4 | **`SET_VEHICLE_FIXED` sets linear velocity to exactly (0, 0, 0)** in the same tick, on open tarmac as well as against a wall. Position, orientation and rotation are kept. `SET_VEHICLE_DEFORMATION_FIXED` and `SET_VEHICLE_BODY_HEALTH` leave the speed alone (0/2 each) | 9/9 | `124938`, `124946`, `125041`, `125117`; controls `125056`, `125106` |
+| E10.5 | **Same stop on a real map guardrail** (Senora Freeway, 296 and 491 km/h). With a corrective script that restores the previous tick's velocity: 97–98% left after 5 ticks, 92–93% after 20 | 4/4 without, 4/4 with | `130725_glissiere` |
+| E10.6 | **Rear impact with the player driving: the struck car counts double.** Speed kept is close to m1/(m1 + 2·m2): 0.53 / 0.40 / 0.14 for struck cars of 800 / 1,400 / 5,500 kg, where a plastic impact gives 0.69 / 0.56 / 0.25. Between 24% and 43% of the momentum is missing after 3 ticks. Hitting a moving car shows the same deficit (`130021`) | 3 masses, then 12 more runs | `125855`, `125905`, `125914`, `130258`, `130332`, `130406` |
+| E10.7 | **Without the player at the wheel, momentum is conserved** near 295 km/h: 97–99% of it is left after 3 ticks. One run at 490 km/h kept only 86%, and one against a truck 89% | 1 run per case | `130006`, `130014`, `131002`, `131011`, `124044` |
+
+**Who was driving.** The run files do not store the driver setting. It can be read from body health, which jumps to 2000 only in the runs where the player drives and Menyoo repairs the car.
+
+**What remains open.** Whether the doubled mass comes from the engine or from an installed mod: the runs must be repeated without Menyoo and GameplayFixesV. Repairs repeated during one long scrape did not always zero the speed, and the exact condition is unknown.
+
+**Mistakes kept on record.** The [first attempts](results/_echecs_et_premiers_essais/) contain walls laid crosswise or floating one metre above the ground, and a guardrail detector that was too strict. Their notes say which parts are invalid. The corrective script (Élan V) is not part of this repository.
 
 ## Still open
 

@@ -1,0 +1,10 @@
+12:59:14 scene  ok (0 ticks, 81 ms)
+12:59:15 teleport  ok (48 ticks, 1071 ms)
+12:59:15 scene  ok (0 ticks, 80 ms)
+12:59:16 rays  ok (0 ticks, 58 ms)
+12:59:16 sol mesure z=12.944 (joueur z=14.944, impact=True)
+12:59:18 arriere_300_0_ts1.0_r0 -> {'avance_mediane_libre': None, 'avance_mediane_forcee': None, 'vitesse_fin_kmh': None, 'vitesse_avant_kmh': 296.2, 'retention_t': None, 'retention_1': {1: 0.1582, 2: 0.1361, 3: 0.1358, 5: 0.137, 10: 0.1314, 20: 0.128}, 'exces_sur_borne_ms': None, 'conservation_qdm': {1: 0.5757, 2: 0.5659, 3: 0.5657, 5: 0.5626, 10: 0.5391, 20: 0.5137}, 'angle_normale_vraie_deg': None}
+12:59:19 [H10.1] Un frolement de mur retire plus de vitesse tangentielle que la borne de Coulomb (mu=1, e=0,6) au-dela d'une certaine vitesse -> NON TRANCHEE
+12:59:19 [H10.4] Choc entre voitures : la quantite de mouvement totale n'est pas conservee (< 80 % trois ticks apres) -> CONFIRMEE
+12:59:19 delete  ok (0 ticks, 60 ms)
+12:59:19 scene  ok (0 ticks, 128 ms)

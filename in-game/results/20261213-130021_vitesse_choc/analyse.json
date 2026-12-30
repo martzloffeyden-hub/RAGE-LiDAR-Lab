@@ -1,0 +1,365 @@
+{
+  "experience": "vitesse_choc",
+  "dossier": "<lab>/in-game\\resultats\\20261213-130021_vitesse_choc",
+  "hypotheses": [
+    {
+      "id": "H10.1",
+      "enonce": "Un frolement de mur retire plus de vitesse tangentielle que la borne de Coulomb (mu=1, e=0,6) au-dela d'une certaine vitesse",
+      "verdict": "NON TRANCHEE",
+      "preuves": {
+        "essais": {},
+        "anormaux": []
+      },
+      "portee": "en jeu"
+    },
+    {
+      "id": "H10.4",
+      "enonce": "Choc entre voitures : la quantite de mouvement totale n'est pas conservee (< 80 % trois ticks apres)",
+      "verdict": "CONFIRMEE",
+      "preuves": {
+        "essais": {
+          "arriere_roule_300_0_ts1.0_r0": {
+            "kmh": 295.4,
+            "qdm3": 0.68,
+            "ret3": 0.3801,
+            "ideal": 0.5518,
+            "dummy": 0
+          }
+        },
+        "pertes": [
+          "arriere_roule_300_0_ts1.0_r0"
+        ]
+      },
+      "portee": "en jeu"
+    }
+  ],
+  "mesures": {
+    "vitesse": {
+      "site": [
+        -1336,
+        -3044,
+        14.944438934326172
+      ],
+      "cap": 100,
+      "releve": 100,
+      "sol_z": 12.94444465637207,
+      "essais": {
+        "arriere_roule_300_0_ts1.0_r0": {
+          "vitesse_lacher_kmh": 299.3,
+          "contact": true,
+          "ticks_libres_avant": 6,
+          "derive_libre_ms_par_tick": 0.203,
+          "image_ms": 22.02,
+          "vitesse_avant_kmh": 295.4,
+          "dt_x_v_m": 1.807,
+          "masses": [
+            1800,
+            1400
+          ],
+          "v1_avant": 82.05,
+          "v2_avant": -2.01,
+          "v_commune_inelastique": 45.27,
+          "autre_dummy": 0,
+          "v1_apres": {
+            "1": 31.22,
+            "2": 31.22,
+            "3": 31.18,
+            "5": 31.14,
+            "10": 31.06,
+            "20": 30.05
+          },
+          "v2_apres": {
+            "1": 30.48,
+            "2": 30.4,
+            "3": 30.27,
+            "5": 29.46,
+            "10": 29.0,
+            "20": 28.62
+          },
+          "conservation_qdm": {
+            "1": 0.6824,
+            "2": 0.6817,
+            "3": 0.68,
+            "5": 0.6716,
+            "10": 0.6662,
+            "20": 0.6499
+          },
+          "retention_1": {
+            "1": 0.3805,
+            "2": 0.3805,
+            "3": 0.3801,
+            "5": 0.3795,
+            "10": 0.3786,
+            "20": 0.3663
+          },
+          "retention_1_inelastique_ideale": 0.5518,
+          "normale_moteur": [
+            -1.0,
+            0.015,
+            0.002
+          ],
+          "trace": [
+            {
+              "t": 27,
+              "ph": "f",
+              "v": 296.7,
+              "c": 0,
+              "n": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "dt": 15.8
+            },
+            {
+              "t": 28,
+              "ph": "f",
+              "v": 296.1,
+              "c": 0,
+              "n": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "dt": 16.1
+            },
+            {
+              "t": 29,
+              "ph": "f",
+              "v": 295.4,
+              "c": 0,
+              "n": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "dt": 20.9
+            },
+            {
+              "t": 30,
+              "ph": "f",
+              "v": 112.5,
+              "c": 1,
+              "n": [
+                -1.0,
+                0.01,
+                0.0
+              ],
+              "dt": 22.0
+            },
+            {
+              "t": 31,
+              "ph": "f",
+              "v": 112.5,
+              "c": 1,
+              "n": [
+                -1.0,
+                -0.04,
+                0.04
+              ],
+              "dt": 22.1
+            },
+            {
+              "t": 32,
+              "ph": "f",
+              "v": 112.3,
+              "c": 0,
+              "n": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "dt": 23.4
+            },
+            {
+              "t": 33,
+              "ph": "f",
+              "v": 112.3,
+              "c": 0,
+              "n": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "dt": 25.2
+            },
+            {
+              "t": 34,
+              "ph": "f",
+              "v": 112.2,
+              "c": 0,
+              "n": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "dt": 24.5
+            },
+            {
+              "t": 35,
+              "ph": "f",
+              "v": 112.1,
+              "c": 0,
+              "n": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "dt": 60.9
+            },
+            {
+              "t": 36,
+              "ph": "f",
+              "v": 112.0,
+              "c": 0,
+              "n": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "dt": 12.1
+            },
+            {
+              "t": 37,
+              "ph": "f",
+              "v": 112.0,
+              "c": 0,
+              "n": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "dt": 14.3
+            }
+          ],
+          "type": "arriere_roule",
+          "kmh": 300,
+          "angle": 0,
+          "time_scale": 1.0,
+          "raw": "20261213T120024Z_63221978_arriere_roule_300_0_ts1.0_r0"
+        }
+      }
+    },
+    "duree_s": 4.655822277069092
+  },
+  "appels": [
+    {
+      "cmd": "scene",
+      "args": {
+        "lock": true,
+        "population_off": true,
+        "wanted_off": true,
+        "invincible": true,
+        "weather": "EXTRASUNNY"
+      },
+      "ticks": 0,
+      "wall_ms": 0.1226,
+      "start_frame": 89264,
+      "end_frame": 89264,
+      "result_keys": [
+        "clock",
+        "lock",
+        "weather"
+      ]
+    },
+    {
+      "cmd": "teleport",
+      "args": {
+        "pos": [
+          -1336.0,
+          -3044.0,
+          13.9
+        ],
+        "heading": 0.0,
+        "timeout_ticks": 1200,
+        "settle_ticks": 30,
+        "snap_ground": true
+      },
+      "ticks": 46,
+      "wall_ms": 1056.1877,
+      "start_frame": 89266,
+      "end_frame": 89312,
+      "result_keys": [
+        "collision_tick",
+        "ground_found",
+        "ground_z",
+        "player",
+        "scene_tick"
+      ]
+    },
+    {
+      "cmd": "scene",
+      "args": {
+        "clear_radius": 150.0,
+        "clear_at": [
+          -1336,
+          -3044,
+          14.944438934326172
+        ]
+      },
+      "ticks": 0,
+      "wall_ms": 0.1802,
+      "start_frame": 89316,
+      "end_frame": 89316,
+      "result_keys": [
+        "clock",
+        "lock",
+        "weather"
+      ]
+    },
+    {
+      "cmd": "rays",
+      "args": {
+        "rays": [
+          {
+            "from": [
+              -1336,
+              -3044,
+              19.944438934326172
+            ],
+            "to": [
+              -1336,
+              -3044,
+              4.944438934326172
+            ]
+          }
+        ],
+        "mode": "sync"
+      },
+      "ticks": 0,
+      "wall_ms": 0.2268,
+      "start_frame": 89318,
+      "end_frame": 89318,
+      "result_keys": [
+        "results"
+      ]
+    },
+    {
+      "cmd": "delete",
+      "args": {},
+      "ticks": 0,
+      "wall_ms": 0.0482,
+      "start_frame": 89456,
+      "end_frame": 89456,
+      "result_keys": [
+        "deleted"
+      ]
+    },
+    {
+      "cmd": "scene",
+      "args": {
+        "lock": false
+      },
+      "ticks": 0,
+      "wall_ms": 0.0367,
+      "start_frame": 89459,
+      "end_frame": 89459,
+      "result_keys": [
+        "clock",
+        "lock",
+        "weather"
+      ]
+    }
+  ],
+  "notes": []
+}

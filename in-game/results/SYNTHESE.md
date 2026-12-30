@@ -51,3 +51,53 @@
 | `20261205-155940_pose_os` | **H5.2** La pose persiste sans etre reappliquee a chaque image (mode 'once') | CONFIRMEE |
 | `20261205-155940_pose_os` | **H5.3** Le rendu suit la pose de l'os, uniquement sur le vehicule pose, et revient a l'identique a la remise en etat | CONFIRMEE |
 | `20261205-155940_pose_os` | **H5.4** La collision suit la pose de l'os | NON TRANCHEE |
+| `20261213-124228_vitesse_choc` | **H10.1** Un frolement de mur retire plus de vitesse tangentielle que la borne de Coulomb (mu=1, e=0,6) au-dela d'une certaine vitesse | REFUTEE |
+| `20261213-124228_vitesse_choc` | **H10.2** La perte anormale depend du deplacement par pas (v x dt), pas de la vitesse : le bras ralenti x0,2 la supprime | NON TRANCHEE |
+| `20261213-124249_vitesse_choc` | **H10.1** Un frolement de mur retire plus de vitesse tangentielle que la borne de Coulomb (mu=1, e=0,6) au-dela d'une certaine vitesse | CONFIRMEE |
+| `20261213-124249_vitesse_choc` | **H10.2** La perte anormale depend du deplacement par pas (v x dt), pas de la vitesse : le bras ralenti x0,2 la supprime | NON TRANCHEE |
+| `20261213-124603_vitesse_choc` | **H10.1** Un frolement de mur retire plus de vitesse tangentielle que la borne de Coulomb (mu=1, e=0,6) au-dela d'une certaine vitesse | REFUTEE |
+| `20261213-124603_vitesse_choc` | **H10.4** Choc entre voitures : la quantite de mouvement totale n'est pas conservee (< 80 % trois ticks apres) | REFUTEE |
+| `20261213-124617_vitesse_choc` | **H10.1** Un frolement de mur retire plus de vitesse tangentielle que la borne de Coulomb (mu=1, e=0,6) au-dela d'une certaine vitesse | REFUTEE |
+| `20261213-124617_vitesse_choc` | **H10.4** Choc entre voitures : la quantite de mouvement totale n'est pas conservee (< 80 % trois ticks apres) | REFUTEE |
+| `20261213-124632_vitesse_choc` | **H10.1** Un frolement de mur retire plus de vitesse tangentielle que la borne de Coulomb (mu=1, e=0,6) au-dela d'une certaine vitesse | REFUTEE |
+| `20261213-124632_vitesse_choc` | **H10.4** Choc entre voitures : la quantite de mouvement totale n'est pas conservee (< 80 % trois ticks apres) | REFUTEE |
+| `20261213-124938_vitesse_choc` | **H10.1** Un frolement de mur retire plus de vitesse tangentielle que la borne de Coulomb (mu=1, e=0,6) au-dela d'une certaine vitesse | NON TRANCHEE |
+| `20261213-124946_vitesse_choc` | **H10.1** Un frolement de mur retire plus de vitesse tangentielle que la borne de Coulomb (mu=1, e=0,6) au-dela d'une certaine vitesse | NON TRANCHEE |
+| `20261213-125041_vitesse_choc` | **H10.1** Un frolement de mur retire plus de vitesse tangentielle que la borne de Coulomb (mu=1, e=0,6) au-dela d'une certaine vitesse | NON TRANCHEE |
+| `20261213-125056_vitesse_choc` | **H10.1** Un frolement de mur retire plus de vitesse tangentielle que la borne de Coulomb (mu=1, e=0,6) au-dela d'une certaine vitesse | NON TRANCHEE |
+| `20261213-125106_vitesse_choc` | **H10.1** Un frolement de mur retire plus de vitesse tangentielle que la borne de Coulomb (mu=1, e=0,6) au-dela d'une certaine vitesse | NON TRANCHEE |
+| `20261213-125117_vitesse_choc` | **H10.1** Un frolement de mur retire plus de vitesse tangentielle que la borne de Coulomb (mu=1, e=0,6) au-dela d'une certaine vitesse | CONFIRMEE |
+| `20261213-125516_vitesse_choc` | **H10.1** Un frolement de mur retire plus de vitesse tangentielle que la borne de Coulomb (mu=1, e=0,6) au-dela d'une certaine vitesse | CONFIRMEE |
+| `20261213-125516_vitesse_choc` | **H10.4** Choc entre voitures : la quantite de mouvement totale n'est pas conservee (< 80 % trois ticks apres) | CONFIRMEE |
+| `20261213-125600_vitesse_choc` | **H10.1** Un frolement de mur retire plus de vitesse tangentielle que la borne de Coulomb (mu=1, e=0,6) au-dela d'une certaine vitesse | REFUTEE |
+| `20261213-125600_vitesse_choc` | **H10.4** Choc entre voitures : la quantite de mouvement totale n'est pas conservee (< 80 % trois ticks apres) | CONFIRMEE |
+| `20261213-125855_vitesse_choc` | **H10.1** Un frolement de mur retire plus de vitesse tangentielle que la borne de Coulomb (mu=1, e=0,6) au-dela d'une certaine vitesse | NON TRANCHEE |
+| `20261213-125855_vitesse_choc` | **H10.4** Choc entre voitures : la quantite de mouvement totale n'est pas conservee (< 80 % trois ticks apres) | CONFIRMEE |
+| `20261213-125905_vitesse_choc` | **H10.1** Un frolement de mur retire plus de vitesse tangentielle que la borne de Coulomb (mu=1, e=0,6) au-dela d'une certaine vitesse | NON TRANCHEE |
+| `20261213-125905_vitesse_choc` | **H10.4** Choc entre voitures : la quantite de mouvement totale n'est pas conservee (< 80 % trois ticks apres) | CONFIRMEE |
+| `20261213-125914_vitesse_choc` | **H10.1** Un frolement de mur retire plus de vitesse tangentielle que la borne de Coulomb (mu=1, e=0,6) au-dela d'une certaine vitesse | NON TRANCHEE |
+| `20261213-125914_vitesse_choc` | **H10.4** Choc entre voitures : la quantite de mouvement totale n'est pas conservee (< 80 % trois ticks apres) | CONFIRMEE |
+| `20261213-130006_vitesse_choc` | **H10.1** Un frolement de mur retire plus de vitesse tangentielle que la borne de Coulomb (mu=1, e=0,6) au-dela d'une certaine vitesse | NON TRANCHEE |
+| `20261213-130006_vitesse_choc` | **H10.4** Choc entre voitures : la quantite de mouvement totale n'est pas conservee (< 80 % trois ticks apres) | REFUTEE |
+| `20261213-130014_vitesse_choc` | **H10.1** Un frolement de mur retire plus de vitesse tangentielle que la borne de Coulomb (mu=1, e=0,6) au-dela d'une certaine vitesse | NON TRANCHEE |
+| `20261213-130014_vitesse_choc` | **H10.4** Choc entre voitures : la quantite de mouvement totale n'est pas conservee (< 80 % trois ticks apres) | REFUTEE |
+| `20261213-130021_vitesse_choc` | **H10.1** Un frolement de mur retire plus de vitesse tangentielle que la borne de Coulomb (mu=1, e=0,6) au-dela d'une certaine vitesse | NON TRANCHEE |
+| `20261213-130021_vitesse_choc` | **H10.4** Choc entre voitures : la quantite de mouvement totale n'est pas conservee (< 80 % trois ticks apres) | CONFIRMEE |
+| `20261213-130258_vitesse_choc` | **H10.1** Un frolement de mur retire plus de vitesse tangentielle que la borne de Coulomb (mu=1, e=0,6) au-dela d'une certaine vitesse | NON TRANCHEE |
+| `20261213-130258_vitesse_choc` | **H10.4** Choc entre voitures : la quantite de mouvement totale n'est pas conservee (< 80 % trois ticks apres) | CONFIRMEE |
+| `20261213-130315_vitesse_choc` | **H10.1** Un frolement de mur retire plus de vitesse tangentielle que la borne de Coulomb (mu=1, e=0,6) au-dela d'une certaine vitesse | NON TRANCHEE |
+| `20261213-130315_vitesse_choc` | **H10.4** Choc entre voitures : la quantite de mouvement totale n'est pas conservee (< 80 % trois ticks apres) | REFUTEE |
+| `20261213-130332_vitesse_choc` | **H10.1** Un frolement de mur retire plus de vitesse tangentielle que la borne de Coulomb (mu=1, e=0,6) au-dela d'une certaine vitesse | NON TRANCHEE |
+| `20261213-130332_vitesse_choc` | **H10.4** Choc entre voitures : la quantite de mouvement totale n'est pas conservee (< 80 % trois ticks apres) | CONFIRMEE |
+| `20261213-130350_vitesse_choc` | **H10.1** Un frolement de mur retire plus de vitesse tangentielle que la borne de Coulomb (mu=1, e=0,6) au-dela d'une certaine vitesse | NON TRANCHEE |
+| `20261213-130350_vitesse_choc` | **H10.4** Choc entre voitures : la quantite de mouvement totale n'est pas conservee (< 80 % trois ticks apres) | REFUTEE |
+| `20261213-130406_vitesse_choc` | **H10.1** Un frolement de mur retire plus de vitesse tangentielle que la borne de Coulomb (mu=1, e=0,6) au-dela d'une certaine vitesse | NON TRANCHEE |
+| `20261213-130406_vitesse_choc` | **H10.4** Choc entre voitures : la quantite de mouvement totale n'est pas conservee (< 80 % trois ticks apres) | CONFIRMEE |
+| `20261213-130423_vitesse_choc` | **H10.1** Un frolement de mur retire plus de vitesse tangentielle que la borne de Coulomb (mu=1, e=0,6) au-dela d'une certaine vitesse | NON TRANCHEE |
+| `20261213-130423_vitesse_choc` | **H10.4** Choc entre voitures : la quantite de mouvement totale n'est pas conservee (< 80 % trois ticks apres) | REFUTEE |
+| `20261213-130612_glissiere` | **H10.9** Une vraie glissiere droite est trouvee automatiquement | REFUTEE |
+| `20261213-130725_glissiere` | **H10.9** Sur une vraie glissiere, Elan V supprime l'arret (retention tangentielle a 5 ticks >= 0,85) | CONFIRMEE |
+| `20261213-131002_vitesse_choc` | **H10.1** Un frolement de mur retire plus de vitesse tangentielle que la borne de Coulomb (mu=1, e=0,6) au-dela d'une certaine vitesse | NON TRANCHEE |
+| `20261213-131002_vitesse_choc` | **H10.4** Choc entre voitures : la quantite de mouvement totale n'est pas conservee (< 80 % trois ticks apres) | REFUTEE |
+| `20261213-131011_vitesse_choc` | **H10.1** Un frolement de mur retire plus de vitesse tangentielle que la borne de Coulomb (mu=1, e=0,6) au-dela d'une certaine vitesse | NON TRANCHEE |
+| `20261213-131011_vitesse_choc` | **H10.4** Choc entre voitures : la quantite de mouvement totale n'est pas conservee (< 80 % trois ticks apres) | REFUTEE |

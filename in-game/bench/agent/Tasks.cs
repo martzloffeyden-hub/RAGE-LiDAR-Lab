@@ -36,6 +36,8 @@ namespace RageLab
                 case "softbody_crash": return SoftCrash(c);
                 case "deform_probe": return DeformProbe(c);
                 case "lidar": return Lidar(c);
+                case "hs_crash": return HighSpeedCrash(c);
+                case "road_node": return Once(c, RoadNode);
             }
             throw new ArgumentException("unknown command " + c.C.Name);
         }
@@ -227,6 +229,7 @@ namespace RageLab
             e.IsPersistent = true;
             c.A.Spawned.Add(e);
             into.Add(e);
+            if (e is Prop && spec.ContainsKey("ground") && Convert.ToBoolean(spec["ground"], Agent.Inv)) Function.Call(Hash.PLACE_OBJECT_ON_GROUND_PROPERLY, e.Handle);
             if (spec.ContainsKey("frozen")) Function.Call((Hash)N.FREEZE_ENTITY_POSITION, e.Handle, Convert.ToBoolean(spec["frozen"], Agent.Inv));
             if (spec.ContainsKey("gravity"))
             {

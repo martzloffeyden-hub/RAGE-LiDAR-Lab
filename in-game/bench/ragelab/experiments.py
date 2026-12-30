@@ -712,7 +712,7 @@ def pose_os(s, reps=1, params=None):
 
 # ---------------------------------------------------------------------------------------------
 def run_one(name, reps=None, params=None, root=None):
-    from . import verite, lidar_exp, softbody_exp  # noqa: F401  (enregistre E4b, E6 et E7)
+    from . import verite, lidar_exp, softbody_exp, vitesse_exp, glissiere  # noqa: F401  (enregistre E4b, E6, E7, E10 et E10b)
     fn = REGISTRY[name]
     if not game.running():
         raise SystemExit("GTA V n'est pas lance (python ragelab.py launch)")
