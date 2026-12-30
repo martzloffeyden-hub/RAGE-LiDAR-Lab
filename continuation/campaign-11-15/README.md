@@ -27,7 +27,7 @@ python -B "$m/check_interfaces.py" "$d/december" "$d/components" "$d/interface-p
 python -B "$m/check_hybrid.py" "$d/components" "$d/hybrid"
 ~~~
 
-For the instrument compilation, add `--shvdn3 PATH` to `check_hybrid.py`. The real assembly is a build input. The detached probe harness uses controlled native results. The legacy host comparison accepts `--prior-gate PATH`. Use a Git export of `continuation/host/HostAckGate.cs` from commit `312965c`.
+For the instrument compilation, add `--shvdn3 PATH` to `check_hybrid.py`. The real assembly is a build input. The detached probe harness uses controlled native results. The legacy host comparison accepts `--prior-gate PATH`. Use a Git export of `continuation/host/HostAckGate.cs` from commit `62d9fe5`.
 
 Run the timing study in isolation after the checks finish.
 
